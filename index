@@ -1068,6 +1068,164 @@
       display: flex; align-items: center; gap: 8px;
     }
     .picker-meta .has-prog { color: #6fe3b5; font-weight: 600; }
+
+    
+    /* === UX refinement: hierarchy, readability and responsive behavior === */
+    :root {
+      --gold-bright: #e7c66f;
+      --gold-mid: #aa8b48;
+      --gold-dim: #554725;
+      --surface-1: #151d22;
+      --surface-2: #10171b;
+      --text-main: #e9e2cf;
+      --text-muted: #b0bdc4;
+    }
+
+    .app-shell { min-height: 0; }
+    .civ-switcher { padding: 8px 20px; border-bottom-color: rgba(170,139,72,.24); }
+    .switcher-brand { font-size: 12px; }
+    .civ-hud {
+      padding: 12px 20px;
+      gap: 14px;
+      background: linear-gradient(180deg, #192329 0%, #11191e 100%);
+      border-bottom: 1px solid rgba(170,139,72,.42);
+      box-shadow: 0 3px 14px rgba(0,0,0,.38);
+    }
+    .hud-title { font-size: 19px; letter-spacing: .025em; }
+    .hud-subtitle { font-size: 12px; line-height: 1.45; color: #b1c0c8; }
+    .hud-stats { gap: 8px; }
+    .stat-pill { padding: 7px 11px; border-color: rgba(170,139,72,.35); }
+    .stat-label { font-size: 11px; letter-spacing: .045em; color: #bdc7cc; }
+    .stat-sub { font-size: 11px; color: #9eabb2; }
+    .stat-value { font-size: 16px; }
+
+    .civ-toolbar {
+      padding: 9px 20px;
+      gap: 10px 16px;
+      background: #11191e;
+      border-bottom-color: rgba(170,139,72,.2);
+    }
+    .btn-group { gap: 7px; }
+    .civ-btn, .orient-btn, .soc-type-btn, .nav-action-btn {
+      min-height: 38px;
+      font-size: 12px;
+    }
+    .civ-btn { padding: 7px 11px; border-color: #3d4a51; }
+    .orient-btn { padding: 7px 11px; }
+    .legend { gap: 12px; font-size: 12px; color: #bac5ca; }
+    .legend-dot { width: 11px; height: 11px; }
+
+    .tree-viewport { flex: 1 1 auto; min-height: 220px; }
+    .tree-sizer { overflow: visible; }
+    .era-header { background: linear-gradient(180deg, rgba(170,139,72,.11), rgba(16,21,24,.82)); }
+    .era-name { font-size: 13px; }
+    .era-sub { font-size: 11px; color: #b5c0c5; }
+
+    .tech-node {
+      border-radius: 9px;
+      padding-right: 12px;
+      box-shadow: 0 3px 9px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.09);
+    }
+    .tech-node.status-aprobado { border-color: #8eaa68; }
+    .tech-node.status-disponible { animation: none; }
+    .tech-node.status-encurso { animation: none; }
+    .tech-name { font-size: 13px; line-height: 1.3; font-weight: 650; }
+    .tech-meta { font-size: 11px; line-height: 1.25; color: #c1cbd0; }
+    .mini-chip { font-size: 10px; padding: 2px 5px; }
+    .tech-node:focus-visible, .civ-btn:focus-visible, .nav-action-btn:focus-visible,
+    .orient-btn:focus-visible, .soc-type-btn:focus-visible, .career-tab:focus-visible,
+    .drawer-close:focus-visible, .rel-item:focus-visible {
+      outline: 2px solid #f0d17d;
+      outline-offset: 3px;
+    }
+    .tech-node.is-dimmed { opacity: .14; }
+    .pipe-path { opacity: .27; }
+    .pipe-final { opacity: .42; }
+    .pipe-reg { opacity: .48; }
+
+    .civilopedia-drawer {
+      width: min(440px, 94vw);
+      background: linear-gradient(180deg, #182229 0%, #10171c 100%);
+      border-left: 1px solid rgba(170,139,72,.65);
+      box-shadow: -10px 0 30px rgba(0,0,0,.62);
+    }
+    .drawer-title { font-size: 20px; line-height: 1.3; }
+    .drawer-era { font-size: 11px; }
+    .drawer-content { gap: 18px; }
+    .info-box { padding: 10px 11px; }
+    .info-box-label { font-size: 11px; }
+    .info-box-val { font-size: 14px; line-height: 1.35; }
+    .section-title { font-size: 12px; }
+    .rel-item { padding: 10px 11px; font-size: 13px; line-height: 1.35; }
+    .rel-badge { font-size: 11px; }
+    .sim-note { font-size: 12px; line-height: 1.5; }
+
+    .civ-footer { padding: 8px 20px; }
+    .civ-footer-label, .civ-footer-meta { font-size: 11px; }
+    .land-lead { max-width: 720px; font-size: 17px; line-height: 1.65; color: #c1cbd0; }
+    .land-h1 { line-height: 1.12; }
+    .land-btn-primary { min-height: 46px; padding: 12px 22px; font-size: 14px; }
+    .picker-title { font-size: 25px; }
+    .picker-sub { font-size: 14px; line-height: 1.5; }
+    .picker-search { min-height: 42px; font-size: 14px; }
+    .picker-name { font-size: 15px; }
+    .picker-meta { font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .civ-hud { align-items: flex-start; flex-direction: column; }
+      .hud-title-block { flex-basis: auto; }
+      .hud-stats { width: 100%; }
+      .civ-toolbar { align-items: flex-start; flex-direction: column; }
+      .civ-toolbar > .btn-group { width: 100%; }
+      .legend { padding: 2px 0 1px; }
+      .soc-bar { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 600px) {
+      .civ-switcher { padding: 8px 12px; align-items: stretch; }
+      .civ-switcher > div { width: 100%; }
+      .switcher-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .nav-action-btn { justify-content: center; padding: 8px 9px; font-size: 11px; }
+      .civ-hud { padding: 11px 13px; gap: 10px; }
+      .crest { width: 34px; height: 34px; }
+      .hud-title { font-size: 17px; }
+      .hud-subtitle { font-size: 12px; }
+      .hud-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-pill { min-width: 0; padding: 7px 8px; }
+      .stat-label, .stat-sub { font-size: 10px; }
+      .stat-value { font-size: 15px; }
+      .civ-toolbar { padding: 9px 12px; gap: 9px; }
+      .civ-toolbar > .btn-group { gap: 6px; }
+      .civ-btn, .orient-btn, .soc-type-btn { min-height: 42px; }
+      .soc-bar { width: 100%; gap: 6px; }
+      .soc-select { min-width: 0; flex: 1; }
+      .soc-search { width: 100%; min-height: 42px; }
+      .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 11px; }
+      .tree-viewport { min-height: 180px; }
+      .civilopedia-drawer { width: 100%; height: 100dvh; border-left: 0; }
+      .drawer-header { padding: 15px 16px 12px; }
+      .drawer-content { padding: 14px 16px 26px; }
+      .drawer-title { font-size: 18px; }
+      .civ-footer { padding: 8px 12px; gap: 5px; align-items: flex-start; flex-direction: column; }
+      .land-container { padding-left: 20px; padding-right: 20px; }
+      .land-hero { padding: 28px 0 !important; }
+      .land-h1 { font-size: clamp(34px, 10vw, 48px); }
+      .land-lead { font-size: 15px; line-height: 1.6; }
+      .picker-container { padding: 24px 16px; }
+      .picker-controls { gap: 7px; }
+      .picker-search { width: 100%; }
+      .picker-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
   <!-- Librerías cliente: SheetJS (Excel/CSV), PDF.js (PDF) y Supabase (Auth + Postgres) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
@@ -1087,7 +1245,7 @@
       <header class="land-hero" style="padding: 40px 0;">
         <h1 class="land-h1">El mapa de tu carrera</h1>
         <p class="land-lead">
-          ¿Alguna vez te pasó de anotarte a una materia que no abre ninguna correlativa teniendo disponible otra que te habilita a cursar otras cruciales por falta de claridad a la hora de entender las correlatividades de tu carrera? Para eso, diseñamos una app para ver de forma gráfica qué materias abre cuáles.
+Explorá el plan de estudios como un árbol tecnológico: identificá qué materias podés cursar, qué correlativas necesitás y qué recorrido te acerca a las asignaturas que querés alcanzar. Marcá tu progreso o importá tu historia académica para planificar los próximos pasos.
         </p>
         <div class="land-cta-row">
           <button class="land-btn-primary" type="button" data-enter-app>▶ Probar aplicación</button>
