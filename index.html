@@ -9218,7 +9218,8 @@
 
     function getSupabaseClient() {
       if (sbClient) return sbClient;
-      if (!DEFAULT_SUPABASE_CONFIG.anonKey) {
+      const cfg = getActiveSupabaseConfig();
+      if (!cfg || !cfg.anonKey) {
         showAuthMsg("Falta configurar la publishable key de Supabase para habilitar el acceso.", "warn");
         return null;
       }
