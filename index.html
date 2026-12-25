@@ -1068,6 +1068,99 @@
       display: flex; align-items: center; gap: 8px;
     }
     .picker-meta .has-prog { color: #6fe3b5; font-weight: 600; }
+  
+    /* Footer positioning and responsive layout */
+    .tree-viewport {
+      flex: 1 1 auto;
+      min-height: 220px;
+    }
+
+    @media (max-width: 900px) {
+      .civ-hud {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .hud-title-block { flex-basis: auto; }
+      .hud-stats { width: 100%; }
+      .civ-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .civ-toolbar > .btn-group { width: 100%; }
+      .soc-bar { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 600px) {
+      .civ-switcher {
+        padding: 8px 12px;
+        align-items: stretch;
+      }
+      .civ-switcher > div { width: 100%; }
+      .switcher-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .civ-hud {
+        padding: 11px 13px;
+        gap: 10px;
+      }
+      .hud-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stat-pill { min-width: 0; }
+      .civ-toolbar {
+        padding: 9px 12px;
+        gap: 9px;
+      }
+      .civ-toolbar > .btn-group { gap: 6px; }
+      .soc-bar {
+        width: 100%;
+        gap: 6px;
+      }
+      .soc-select { min-width: 0; flex: 1; }
+      .soc-search { width: 100%; }
+      .legend {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .tree-viewport { min-height: 180px; }
+      .civilopedia-drawer {
+        width: 100%;
+        height: 100dvh;
+        border-left: 0;
+      }
+      .civ-footer {
+        gap: 5px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .land-container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .land-hero { padding: 28px 0 !important; }
+      .picker-container { padding: 24px 16px; }
+      .picker-controls { gap: 7px; }
+      .picker-search { width: 100%; }
+      .picker-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
   <!-- Librerías cliente: SheetJS (Excel/CSV), PDF.js (PDF) y Supabase (Auth + Postgres) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
@@ -1336,6 +1429,16 @@
             <button class="modal-tab active" data-authtab="login" type="button">Iniciar sesión</button>
             <button class="modal-tab" data-authtab="signup" type="button">Crear cuenta</button>
           </div>
+          <button class="nav-action-btn" id="btn-google-auth" type="button" style="width:100%;justify-content:center;padding:10px;margin-bottom:10px;">
+            <svg aria-hidden="true" viewBox="0 0 48 48" width="18" height="18" style="flex-shrink:0;">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.04 13.22l7.98 6.19C11.93 13.72 17.48 9.5 24 9.5Z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.37 37.98 46.98 31.92 46.98 24.55Z"/>
+              <path fill="#FBBC05" d="M10.02 28.59A14.4 14.4 0 0 1 9.25 24c0-1.59.27-3.13.77-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.58 10.78l7.44-6.19Z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.44-4.88 2.3-8.17 2.3-6.52 0-12.07-4.22-14.02-10.09l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
+            </svg>
+            Continuar con Google
+          </button>
+          <div class="modal-note" style="text-align:center;margin:0 0 10px;">o con tu correo electrónico</div>
           <form id="auth-form" style="display:flex;flex-direction:column;gap:10px;">
             <div class="modal-field">
               <label for="auth-email">Correo electrónico</label>
@@ -9082,8 +9185,8 @@
     // =========================================================================
     // Pegá aquí las credenciales públicas de tu proyecto Supabase para dejarlo activo por defecto:
     const DEFAULT_SUPABASE_CONFIG = {
-      url: "",
-      anonKey: ""
+      url: "https://ziiatyphfnrzuoejfwpz.supabase.co",
+      anonKey: "" // Reemplazar por la publishable key (sb_publishable_...) del proyecto.
     };
     const SB_CFG_STORAGE_KEY = "correlativas_supabase_cfg_v1";
 
@@ -9096,6 +9199,7 @@
     const authMsg = document.getElementById("auth-msg");
 
     function showAuthMsg(text, type = "ok") {
+      if (!authMsg) return;
       authMsg.textContent = text;
       authMsg.className = `modal-msg show ${type}`;
     }
@@ -9110,6 +9214,17 @@
         }
       } catch (e) {}
       return null;
+    }
+
+    function getSupabaseClient() {
+      if (sbClient) return sbClient;
+      const cfg = getActiveSupabaseConfig();
+      if (!cfg || !cfg.anonKey) {
+        showAuthMsg("Falta configurar la publishable key de Supabase para habilitar el acceso.", "warn");
+        return null;
+      }
+      if (!initSupabaseIfConfigured()) return null;
+      return sbClient;
     }
 
     function updateAuthUI() {
@@ -9142,13 +9257,18 @@
         if (urlInput && !urlInput.value) urlInput.value = cfg.url;
         if (keyInput && !keyInput.value) keyInput.value = cfg.anonKey;
       }
-      if (!cfg) return false;
+      if (!cfg) {
+        updateAuthUI();
+        return false;
+      }
       if (typeof window.supabase === "undefined" || typeof window.supabase.createClient !== "function") {
         showAuthMsg("El SDK de Supabase no se cargó (verificá la conexión a internet).", "warn");
         return false;
       }
       try {
-        sbClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+        sbClient = window.supabase.createClient(cfg.url, cfg.anonKey, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
         sbClient.auth.onAuthStateChange(async (_event, session) => {
           sbUser = session && session.user ? session.user : null;
           updateAuthUI();
@@ -9223,9 +9343,12 @@
 
     // Eventos modal Cuenta
     document.getElementById("btn-open-auth")?.addEventListener("click", () => {
-      authMsg.className = "modal-msg";
-
+      if (authMsg) authMsg.className = "modal-msg";
+      document.getElementById("auth-modal-title").textContent = sbUser ? "Tu cuenta" : "Acceder o crear cuenta";
       authModal.classList.add("open");
+      if (!sbClient && !DEFAULT_SUPABASE_CONFIG.anonKey) {
+        showAuthMsg("Conexión pendiente: falta agregar la publishable key del proyecto Supabase.", "warn");
+      }
     });
     document.getElementById("btn-close-auth")?.addEventListener("click", () => authModal.classList.remove("open"));
     authModal?.addEventListener("click", (e) => { if (e.target === authModal) authModal.classList.remove("open"); });
@@ -9241,15 +9364,13 @@
 
     document.getElementById("auth-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!sbClient && !initSupabaseIfConfigured()) {
-        showAuthMsg("La sincronización en la nube no está disponible en este momento. Tu progreso se sigue guardando en este navegador.", "warn");
-        return;
-      }
+      const client = getSupabaseClient();
+      if (!client) return;
       const email = document.getElementById("auth-email").value.trim();
       const password = document.getElementById("auth-password").value;
       try {
         if (authMode === "signup") {
-          const { data, error } = await sbClient.auth.signUp({ email, password });
+          const { data, error } = await client.auth.signUp({ email, password });
           if (error) throw error;
           if (data && data.session) {
             sbUser = data.user;
@@ -9260,12 +9381,28 @@
             showAuthMsg("¡Cuenta creada! Revisá tu correo para confirmar la dirección antes de iniciar sesión.", "ok");
           }
         } else {
-          const { error } = await sbClient.auth.signInWithPassword({ email, password });
+          const { error } = await client.auth.signInWithPassword({ email, password });
           if (error) throw error;
           showAuthMsg("Sesión iniciada correctamente.", "ok");
         }
       } catch (err) {
         showAuthMsg("Error de autenticación: " + (err.message || err), "err");
+      }
+    });
+
+    document.getElementById("btn-google-auth")?.addEventListener("click", async () => {
+      const client = getSupabaseClient();
+      if (!client) return;
+      try {
+        const { error } = await client.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: window.location.origin + window.location.pathname
+          }
+        });
+        if (error) throw error;
+      } catch (err) {
+        showAuthMsg("No se pudo iniciar sesión con Google: " + (err.message || err), "err");
       }
     });
 
