@@ -1162,7 +1162,7 @@
     }
 
   </style>
-  <!-- Librerías cliente: SheetJS (Excel/CSV), PDF.js (PDF) y Supabase (Auth + Postgres) -->
+  <!-- Librerías cliente: SheetJS (Excel/CSV), PDF.js (PDF) y cliente de autenticación -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -1231,7 +1231,7 @@
         <button class="nav-action-btn primary" id="btn-open-import" title="Subir PDF, Excel o CSV con tus materias aprobadas">
           <span>📄 Importar PDF / Excel</span>
         </button>
-        <button class="nav-action-btn" id="btn-open-auth" title="Iniciar sesión o crear cuenta para guardar en la nube (Supabase)">
+        <button class="nav-action-btn" id="btn-open-auth" title="Iniciar sesión o crear cuenta para guardar tu progreso en la nube">
           <span class="status-dot" id="auth-dot"></span>
           <span id="auth-btn-label">Iniciar sesión</span>
         </button>
@@ -1413,7 +1413,7 @@
     </div>
   </div>
 
-  <!-- Modal: Cuenta Supabase (Sign up / Log in / Sync) -->
+  <!-- Modal: Cuenta (Sign up / Log in / Sync) -->
   <div class="civ-modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <div class="civ-modal narrow">
       <div class="civ-modal-header">
@@ -1456,7 +1456,7 @@
           <div class="modal-note">
             Sesión iniciada como <strong style="color:var(--gold-bright);" id="auth-user-email"></strong>
           </div>
-          <div class="modal-note" id="auth-sync-status" style="margin-top:4px;">Sincronización automática activa con Supabase (Postgres).</div>
+          <div class="modal-note" id="auth-sync-status" style="margin-top:4px;">Sincronización automática activa en la nube.</div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
             <button class="nav-action-btn primary" id="btn-cloud-push" type="button" style="justify-content:center;">☁ Guardar datos actuales en la nube</button>
             <button class="nav-action-btn" id="btn-cloud-pull" type="button" style="justify-content:center;">↓ Recuperar datos desde la nube</button>
@@ -9220,7 +9220,7 @@
       if (sbClient) return sbClient;
       const cfg = getActiveSupabaseConfig();
       if (!cfg || !cfg.anonKey) {
-        showAuthMsg("Falta configurar la publishable key de Supabase para habilitar el acceso.", "warn");
+        showAuthMsg("Falta completar la configuración de acceso para habilitar esta función.", "warn");
         return null;
       }
       if (!initSupabaseIfConfigured()) return null;
@@ -9262,7 +9262,7 @@
         return false;
       }
       if (typeof window.supabase === "undefined" || typeof window.supabase.createClient !== "function") {
-        showAuthMsg("El SDK de Supabase no se cargó (verificá la conexión a internet).", "warn");
+        showAuthMsg("No se pudo cargar el servicio de acceso. Verificá tu conexión a internet.", "warn");
         return false;
       }
       try {
@@ -9281,7 +9281,7 @@
         });
         return true;
       } catch (err) {
-        showAuthMsg("Configuración de Supabase inválida: " + (err.message || err), "err");
+        showAuthMsg("La configuración de acceso no es válida: " + (err.message || err), "err");
         return false;
       }
     }
@@ -9332,7 +9332,7 @@
             renderSocialesView();
             fitSocialesView();
           }
-          if (!silent) showAuthMsg("Datos recuperados desde Supabase.", "ok");
+          if (!silent) showAuthMsg("Datos recuperados correctamente.", "ok");
         } else if (!silent) {
           showAuthMsg("Todavía no hay datos guardados en la nube para esta cuenta.", "warn");
         }
@@ -9347,7 +9347,7 @@
       document.getElementById("auth-modal-title").textContent = sbUser ? "Tu cuenta" : "Acceder o crear cuenta";
       authModal.classList.add("open");
       if (!sbClient && !DEFAULT_SUPABASE_CONFIG.anonKey) {
-        showAuthMsg("Conexión pendiente: falta agregar la publishable key del proyecto Supabase.", "warn");
+        showAuthMsg("Conexión pendiente: falta completar la configuración de acceso.", "warn");
       }
     });
     document.getElementById("btn-close-auth")?.addEventListener("click", () => authModal.classList.remove("open"));
@@ -9424,7 +9424,7 @@
       }
       localStorage.setItem(SB_CFG_STORAGE_KEY, JSON.stringify({ url, anonKey }));
       if (initSupabaseIfConfigured()) {
-        showAuthMsg("Supabase conectado. Ya podés crear tu cuenta o iniciar sesión.", "ok");
+        showAuthMsg("Conexión establecida. Ya podés crear tu cuenta o iniciar sesión.", "ok");
       }
     });
 
@@ -9435,7 +9435,7 @@
       sbClient = null;
       sbUser = null;
       updateAuthUI();
-      showAuthMsg("Configuración de Supabase eliminada de este navegador.", "warn");
+      showAuthMsg("Configuración de acceso eliminada de este navegador.", "warn");
     });
 
     // Cerrar modales con Escape
