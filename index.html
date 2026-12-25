@@ -1068,6 +1068,99 @@
       display: flex; align-items: center; gap: 8px;
     }
     .picker-meta .has-prog { color: #6fe3b5; font-weight: 600; }
+  
+    /* Footer positioning and responsive layout */
+    .tree-viewport {
+      flex: 1 1 auto;
+      min-height: 220px;
+    }
+
+    @media (max-width: 900px) {
+      .civ-hud {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .hud-title-block { flex-basis: auto; }
+      .hud-stats { width: 100%; }
+      .civ-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .civ-toolbar > .btn-group { width: 100%; }
+      .soc-bar { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 600px) {
+      .civ-switcher {
+        padding: 8px 12px;
+        align-items: stretch;
+      }
+      .civ-switcher > div { width: 100%; }
+      .switcher-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .civ-hud {
+        padding: 11px 13px;
+        gap: 10px;
+      }
+      .hud-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stat-pill { min-width: 0; }
+      .civ-toolbar {
+        padding: 9px 12px;
+        gap: 9px;
+      }
+      .civ-toolbar > .btn-group { gap: 6px; }
+      .soc-bar {
+        width: 100%;
+        gap: 6px;
+      }
+      .soc-select { min-width: 0; flex: 1; }
+      .soc-search { width: 100%; }
+      .legend {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .tree-viewport { min-height: 180px; }
+      .civilopedia-drawer {
+        width: 100%;
+        height: 100dvh;
+        border-left: 0;
+      }
+      .civ-footer {
+        gap: 5px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .land-container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .land-hero { padding: 28px 0 !important; }
+      .picker-container { padding: 24px 16px; }
+      .picker-controls { gap: 7px; }
+      .picker-search { width: 100%; }
+      .picker-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
   <!-- Librerías cliente: SheetJS (Excel/CSV), PDF.js (PDF) y Supabase (Auth + Postgres) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
