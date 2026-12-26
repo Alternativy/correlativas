@@ -13631,6 +13631,10 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       const r = getSocRecord(id);
       return !!(r && (r.status === "aprobado" || r.status === "equivalencia"));
     }
+    function isSocRegular(id) {
+      const r = getSocRecord(id);
+      return !!(r && ["encurso","aprobado","equivalencia"].includes(r.status));
+    }
 
     function socNodeStatus(node) {
       const r = getSocRecord(node.id);
@@ -14231,7 +14235,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           : "";
       }
       const preWrap = document.getElementById("d-prereqs");
-      const addPrereqGroup=(heading,ids,showStatus=false)=>{
+      const addPrereqGroup=(heading,ids,statusMode=false)=>{
         if(!ids || !ids.length) return;
         const h=document.createElement("div");
         h.style.cssText="font-size:11px;font-weight:700;color:var(--muted);margin:12px 0 5px";
@@ -14241,7 +14245,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           const pm=socLayout.nodeMap[pid]?.meta||SUBJECTS_DB[pid]||{name:pid};
           const btn=document.createElement("button");
           btn.className="rel-item";
-          btn.textContent=`${showStatus && isSocPassed(pid) ? "✓ " : ""}${pm.name}`;
+          const satisfied=statusMode==="regular"?isSocRegular(pid):statusMode==="approved"?isSocPassed(pid):false;
+          btn.textContent=`${satisfied ? "✓ " : ""}${pm.name}`;
           btn.onclick=()=>openSocDrawer(pid);
           preWrap.appendChild(btn);
         });
@@ -14251,8 +14256,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         if(!n.prereqRegular.length && !n.prereqApproved.length && !n.prereqExam.length){
           preWrap.innerHTML=`<div style="font-size:11.5px;color:#8c9da5;font-style:italic;">Sin correlativas previas.</div>`;
         }
-        addPrereqGroup("Para cursar: materia regular",n.prereqRegular,true);
-        addPrereqGroup("Para cursar: materia aprobada con final",n.prereqApproved,true);
+        addPrereqGroup("Para cursar: materia regular",n.prereqRegular,"regular");
+        addPrereqGroup("Para cursar: materia aprobada con final",n.prereqApproved,"approved");
         addPrereqGroup("Para rendir el examen final: materia aprobada con final",n.prereqExam,false);
       }else{
         preWrap.innerHTML = n.prereq.length
