@@ -9671,7 +9671,7 @@
     function scheduleCloudSync() {
       if (!sbUser || !sbClient || pendingProgressMerge) return;
       clearTimeout(cloudSyncTimer);
-      cloudSyncTimer = setTimeout(() => pushProgressToCloud(true), 800);
+      cloudSyncTimer = setTimeout(() => pullProgressFromCloud(true), 800);
     }
 
     async function pullProgressFromCloud(silent = false) {
@@ -9790,7 +9790,7 @@
     // El botón oficial de Google se renderiza mediante Google Identity Services.
     if (window.google?.accounts?.id) initializeGoogleIdentity();
 
-    document.getElementById("btn-cloud-push")?.addEventListener("click", () => pushProgressToCloud(false));
+    document.getElementById("btn-cloud-push")?.addEventListener("click", () => pullProgressFromCloud(false));
     document.getElementById("btn-cloud-pull")?.addEventListener("click", () => pullProgressFromCloud(false));
     document.getElementById("btn-auth-logout")?.addEventListener("click", async () => {
       if (sbClient) await sbClient.auth.signOut();
