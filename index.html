@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP y UNLa</title>
-  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 33 carreras: Ciencias Sociales y Derecho (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y Audiovisión (UNLa). Gratis, rápido y con importador de SIU." />
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 39 carreras: Ciencias Sociales y Derecho (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y Audiovisión (UNLa). Gratis, rápido y con importador de SIU." />
   <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
   <meta name="author" content="Iván González" />
   <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://correlativa.netlify.app/" />
   <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
-  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 31 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 35 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
   <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Correlativas — El mapa de tu carrera" />
-  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 31 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. Gratis y sin vueltas." />
+  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 39 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. Gratis y sin vueltas." />
   <meta name="twitter:image" content="https://correlativa.netlify.app/og-image.png" />
 
   <!-- Datos estructurados Schema.org -->
@@ -1461,13 +1461,14 @@
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (35)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (39)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (3)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>
       </div>
 
       <div class="picker-controls">
@@ -3171,6 +3172,106 @@
       "CE_ADM_06": { code: "ADM06", name: "Seminario de Planeamiento y Evaluación de Proyectos", regime: "Cuatrimestral" },
       "CE_ADM_07": { code: "ADM07", name: "Seminario de Dirección General", regime: "Cuatrimestral" },
       "CE_ADM_08": { code: "ADM08", name: "Marketing", regime: "Cuatrimestral" },
+
+      // ── Ingeniería UNLZ (materias compartidas entre las cuatro ingenierías) ──
+      "FI_01": { code: "FI01", name: "Medios de Representación Gráfica I", regime: "Cuatrimestral" },
+      "FI_02": { code: "FI02", name: "Introducción a la Ingeniería", regime: "Cuatrimestral" },
+      "FI_03": { code: "FI03", name: "Inglés", regime: "Cuatrimestral" },
+      "FI_04": { code: "FI04", name: "Taller de Informática General y Aplicada", regime: "Cuatrimestral" },
+      "FI_05": { code: "FI05", name: "Medios de Representación Gráfica II", regime: "Cuatrimestral" },
+      "FI_06": { code: "FI06", name: "Fundamentos de Programación Informática", regime: "Cuatrimestral" },
+      "FI_07": { code: "FI07", name: "Higiene y Seguridad en el Trabajo I", regime: "Cuatrimestral" },
+      "FI_08": { code: "FI08", name: "Introducción a la Gestión del Medio Ambiente", regime: "Cuatrimestral" },
+      "FI_09": { code: "FI09", name: "Economía I", regime: "Cuatrimestral" },
+      "FI_10": { code: "FI10", name: "Matemática I", regime: "Cuatrimestral" },
+      "FI_11": { code: "FI11", name: "Introducción a la Gestión de la Innovación y la Tecnología", regime: "Cuatrimestral" },
+      "FI_12": { code: "FI12", name: "Legislación y Ejercicio Profesional", regime: "Cuatrimestral" },
+      "FI_13": { code: "FI13", name: "Gestión de la Calidad", regime: "Cuatrimestral" },
+      "FI_14": { code: "FI14", name: "Economía II", regime: "Cuatrimestral" },
+      "FI_15": { code: "FI15", name: "Física I", regime: "Cuatrimestral" },
+      "FI_16": { code: "FI16", name: "Fundamentos de Química", regime: "Cuatrimestral" },
+      "FI_17": { code: "FI17", name: "Matemática II", regime: "Cuatrimestral" },
+      "FI_18": { code: "FI18", name: "Cálculo I", regime: "Cuatrimestral" },
+      "FI_19": { code: "FI19", name: "Termodinámica", regime: "Cuatrimestral" },
+      "FI_20": { code: "FI20", name: "Física II", regime: "Cuatrimestral" },
+      "FI_21": { code: "FI21", name: "Probabilidad y Estadística", regime: "Cuatrimestral" },
+      "FI_22": { code: "FI22", name: "Estática", regime: "Cuatrimestral" },
+      "FI_23": { code: "FI23", name: "Higiene y Seguridad en el Trabajo II", regime: "Cuatrimestral" },
+      "FI_24": { code: "FI24", name: "Cálculo II", regime: "Cuatrimestral" },
+      "FI_25": { code: "FI25", name: "Investigación Operativa", regime: "Cuatrimestral" },
+      "FI_26": { code: "FI26", name: "Ciencia y Tecnología de los Materiales", regime: "Cuatrimestral" },
+      "FI_27": { code: "FI27", name: "Electrotecnia", regime: "Cuatrimestral" },
+      "FI_28": { code: "FI28", name: "Mecánica de los Fluidos", regime: "Cuatrimestral" },
+      "FI_29": { code: "FI29", name: "Vigilancia Tecnológica e Inteligencia Competitiva", regime: "Cuatrimestral" },
+      "FI_30": { code: "FI30", name: "Formulación, Gestión y Evaluación de Proyectos", regime: "Cuatrimestral" },
+      "FI_31": { code: "FI31", name: "Práctica Profesional Supervisada", regime: "Anual" },
+      "FI_32": { code: "FI32", name: "Sociología Organizacional", regime: "Cuatrimestral" },
+      "FI_33": { code: "FI33", name: "Recursos Humanos", regime: "Cuatrimestral" },
+      "FI_34": { code: "FI34", name: "Ingeniería de la Calidad", regime: "Cuatrimestral" },
+      "FI_35": { code: "FI35", name: "Estática y Resistencia de los Materiales", regime: "Cuatrimestral" },
+      "FI_36": { code: "FI36", name: "Organización Industrial I", regime: "Cuatrimestral" },
+      "FI_37": { code: "FI37", name: "Organización Industrial II", regime: "Cuatrimestral" },
+      "FI_38": { code: "FI38", name: "Mecánica y Mecanismos", regime: "Cuatrimestral" },
+      "FI_39": { code: "FI39", name: "Economía II", regime: "Cuatrimestral" },
+      "FI_40": { code: "FI40", name: "Máquinas e Instalaciones Eléctricas", regime: "Cuatrimestral" },
+      "FI_41": { code: "FI41", name: "Instalaciones Auxiliares", regime: "Cuatrimestral" },
+      "FI_42": { code: "FI42", name: "Máquinas Térmicas", regime: "Cuatrimestral" },
+      "FI_43": { code: "FI43", name: "Planificación, Control y Optimización de Procesos", regime: "Cuatrimestral" },
+      "FI_44": { code: "FI44", name: "Comercialización", regime: "Cuatrimestral" },
+      "FI_45": { code: "FI45", name: "Tecnología de Fabricación", regime: "Cuatrimestral" },
+      "FI_46": { code: "FI46", name: "Planeamiento Estratégico", regime: "Cuatrimestral" },
+      "FI_47": { code: "FI47", name: "Logística", regime: "Cuatrimestral" },
+      "FI_48": { code: "FI48", name: "Proyecto en Ingeniería Industrial", regime: "Cuatrimestral" },
+      "FI_49": { code: "FI49", name: "Metrología", regime: "Cuatrimestral" },
+      "FI_50": { code: "FI50", name: "Organización y Gestión Industrial", regime: "Cuatrimestral" },
+      "FI_51": { code: "FI51", name: "Mecánica Teórica", regime: "Cuatrimestral" },
+      "FI_52": { code: "FI52", name: "Fundamentos de Electrónica", regime: "Cuatrimestral" },
+      "FI_53": { code: "FI53", name: "Mecánica de los Materiales", regime: "Cuatrimestral" },
+      "FI_54": { code: "FI54", name: "Mecanismos", regime: "Cuatrimestral" },
+      "FI_55": { code: "FI55", name: "Tecnología Mecánica", regime: "Cuatrimestral" },
+      "FI_56": { code: "FI56", name: "Tecnología del Calor", regime: "Cuatrimestral" },
+      "FI_57": { code: "FI57", name: "Modelado y Dinámica de Sistemas Mecánicos", regime: "Cuatrimestral" },
+      "FI_58": { code: "FI58", name: "Diseño de Componentes de Máquinas", regime: "Cuatrimestral" },
+      "FI_59": { code: "FI59", name: "Automatización Industrial", regime: "Cuatrimestral" },
+      "FI_60": { code: "FI60", name: "Tecnología del Frío", regime: "Cuatrimestral" },
+      "FI_61": { code: "FI61", name: "Gestión e Ingeniería del Mantenimiento", regime: "Cuatrimestral" },
+      "FI_62": { code: "FI62", name: "Sistemas de Control", regime: "Cuatrimestral" },
+      "FI_63": { code: "FI63", name: "Tecnología de la Soldadura", regime: "Cuatrimestral" },
+      "FI_64": { code: "FI64", name: "Proyecto en Ingeniería Mecánica", regime: "Cuatrimestral" },
+      "FI_65": { code: "FI65", name: "Fundamentos de los Computadores Digitales", regime: "Cuatrimestral" },
+      "FI_66": { code: "FI66", name: "Informática y Programación Industrial", regime: "Cuatrimestral" },
+      "FI_67": { code: "FI67", name: "Electrónica General y de Potencia", regime: "Cuatrimestral" },
+      "FI_68": { code: "FI68", name: "Sistemas y Tecnologías para la Gestión Ambiental", regime: "Cuatrimestral" },
+      "FI_69": { code: "FI69", name: "Tecnología de Fabricación", regime: "Cuatrimestral" },
+      "FI_70": { code: "FI70", name: "Diseño de Sistemas Mecatrónicos", regime: "Cuatrimestral" },
+      "FI_71": { code: "FI71", name: "Procesamiento de Señales", regime: "Cuatrimestral" },
+      "FI_72": { code: "FI72", name: "Fundamentos de Robótica", regime: "Cuatrimestral" },
+      "FI_73": { code: "FI73", name: "Instrumentación Industrial y Mediciones", regime: "Cuatrimestral" },
+      "FI_74": { code: "FI74", name: "Redes de Comunicación Industriales", regime: "Cuatrimestral" },
+      "FI_75": { code: "FI75", name: "Proyecto en Ingeniería Mecatrónica", regime: "Cuatrimestral" },
+      "FI_76": { code: "FI76", name: "Sistemas de Información y Control", regime: "Cuatrimestral" },
+      "FI_77": { code: "FI77", name: "Laboratorio y Taller de Material Rodante e Infraestructura", regime: "Cuatrimestral" },
+      "FI_78": { code: "FI78", name: "Legislación y Ejercicio Profesional Ferroviario", regime: "Cuatrimestral" },
+      "FI_79": { code: "FI79", name: "Infraestructura Ferroviaria I", regime: "Cuatrimestral" },
+      "FI_80": { code: "FI80", name: "Informática Aplicada a la Planificación y Programación Ferroviaria", regime: "Cuatrimestral" },
+      "FI_81": { code: "FI81", name: "Gestión de la Calidad Ferroviaria", regime: "Cuatrimestral" },
+      "FI_82": { code: "FI82", name: "Transporte Ferroviario", regime: "Cuatrimestral" },
+      "FI_83": { code: "FI83", name: "Introducción a la Gestión de la Innovación y la Tecnología Ferroviaria", regime: "Cuatrimestral" },
+      "FI_84": { code: "FI84", name: "Infraestructura Ferroviaria II", regime: "Cuatrimestral" },
+      "FI_85": { code: "FI85", name: "Ingeniería Ambiental Ferroviaria", regime: "Cuatrimestral" },
+      "FI_86": { code: "FI86", name: "Material Rodante", regime: "Cuatrimestral" },
+      "FI_87": { code: "FI87", name: "Mecánica de la Tracción", regime: "Cuatrimestral" },
+      "FI_88": { code: "FI88", name: "Máquinas Eléctricas e Instalaciones de Electrificación", regime: "Cuatrimestral" },
+      "FI_89": { code: "FI89", name: "Diseño de Componentes Ferroviarios y Tecnologías de Fabricación", regime: "Cuatrimestral" },
+      "FI_90": { code: "FI90", name: "Modelado y Dinámica de Sistemas Ferroviarios", regime: "Cuatrimestral" },
+      "FI_91": { code: "FI91", name: "Operación Ferroviaria", regime: "Cuatrimestral" },
+      "FI_92": { code: "FI92", name: "Mantenimiento Ferroviario", regime: "Cuatrimestral" },
+      "FI_93": { code: "FI93", name: "Automatización y Sistemas de Control Ferroviario", regime: "Cuatrimestral" },
+      "FI_94": { code: "FI94", name: "Evaluación Económica de Inversiones Ferroviarias", regime: "Cuatrimestral" },
+      "FI_95": { code: "FI95", name: "Señalamiento y Comunicaciones", regime: "Cuatrimestral" },
+      "FI_96": { code: "FI96", name: "Proyecto en Ingeniería Ferroviaria", regime: "Cuatrimestral" },
+      "FI_97": { code: "FI97", name: "Investigación Operativa Ferroviaria", regime: "Cuatrimestral" },
+
       // Tronco Común y Materias Transversales de Ciencias Sociales UNLZ
       "IPC":   { code: "30",  name: "Introducción a la Comunicación / Problemática Contemporánea", regime: "Cuatrimestral", aliases: ["introduccion a la comunicacion", "introduccion a la problematica contemporanea", "problematica contemporanea", "ipc"] },
       "SOC":   { code: "15",  name: "Introducción a la Sociología", regime: "Cuatrimestral", aliases: ["introduccion a la sociologia", "sociologia", "sociologia general"] },
@@ -10496,7 +10597,166 @@
       faculty: "Económicas",
       cycles: CE_ADMIN_CYCLES
     };
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER];
+
+    // Ingeniería UNLZ: los ciclos se transcriben de los planes oficiales publicados por la Facultad.
+    const FI_SUBJECT_NAMES = Object.fromEntries(Object.entries(SUBJECTS_DB).filter(([id]) => id.startsWith("FI_")).map(([id, meta]) => [meta.name, id]));
+    const FI_PREREQS_BY_NAME = {
+      "Medios de Representación Gráfica II": ["Medios de Representación Gráfica I"],
+      "Fundamentos de Programación Informática": ["Inglés"],
+      "Higiene y Seguridad en el Trabajo I": ["Introducción a la Ingeniería"],
+      "Introducción a la Gestión del Medio Ambiente": ["Introducción a la Ingeniería"],
+      "Economía I": ["Introducción a la Ingeniería"],
+      "Matemática I": ["Fundamentos de Programación Informática"],
+      "Introducción a la Gestión de la Innovación y la Tecnología": ["Introducción a la Ingeniería", "Inglés"],
+      "Legislación y Ejercicio Profesional": ["Higiene y Seguridad en el Trabajo I"],
+      "Gestión de la Calidad": ["Economía I"],
+      "Economía II": ["Economía I"],
+      "Física I": ["Matemática I"],
+      "Matemática II": ["Matemática I"],
+      "Cálculo I": ["Matemática II"],
+      "Termodinámica": ["Física I", "Fundamentos de Química"],
+      "Física II": ["Física I"],
+      "Probabilidad y Estadística": ["Matemática I", "Gestión de la Calidad"],
+      "Estática": ["Física I", "Medios de Representación Gráfica II"],
+      "Higiene y Seguridad en el Trabajo II": ["Higiene y Seguridad en el Trabajo I", "Física II"],
+      "Cálculo II": ["Cálculo I"],
+      "Investigación Operativa": ["Matemática II", "Probabilidad y Estadística"],
+      "Ciencia y Tecnología de los Materiales": ["Fundamentos de Química"],
+      "Electrotecnia": ["Física II", "Cálculo II"],
+      "Mecánica de los Fluidos": ["Termodinámica", "Cálculo II"],
+      "Vigilancia Tecnológica e Inteligencia Competitiva": ["Legislación y Ejercicio Profesional", "Introducción a la Gestión de la Innovación y la Tecnología"],
+      "Formulación, Gestión y Evaluación de Proyectos": ["Organización y Gestión Industrial"],
+      "Sociología Organizacional": ["Economía I"],
+      "Recursos Humanos": ["Sociología Organizacional"],
+      "Ingeniería de la Calidad": ["Probabilidad y Estadística"],
+      "Estática y Resistencia de los Materiales": ["Física I", "Medios de Representación Gráfica II"],
+      "Organización Industrial I": ["Recursos Humanos", "Ingeniería de la Calidad"],
+      "Organización Industrial II": ["Organización Industrial I", "Higiene y Seguridad en el Trabajo II"],
+      "Mecánica y Mecanismos": ["Estática y Resistencia de los Materiales", "Ciencia y Tecnología de los Materiales"],
+      "Máquinas e Instalaciones Eléctricas": ["Electrotecnia"],
+      "Instalaciones Auxiliares": ["Mecánica de los Fluidos"],
+      "Máquinas Térmicas": ["Termodinámica"],
+      "Planificación, Control y Optimización de Procesos": ["Organización Industrial II", "Investigación Operativa"],
+      "Comercialización": ["Economía II"],
+      "Tecnología de Fabricación": ["Mecánica y Mecanismos"],
+      "Planeamiento Estratégico": ["Planificación, Control y Optimización de Procesos"],
+      "Logística": ["Organización Industrial II"],
+      "Metrología": ["Medios de Representación Gráfica II"],
+      "Organización y Gestión Industrial": ["Gestión de la Calidad", "Economía II"],
+      "Fundamentos de Química": ["Introducción a la Gestión del Medio Ambiente"],
+      "Mecánica Teórica": ["Cálculo I"],
+      "Fundamentos de Electrónica": ["Fundamentos de Programación Informática", "Física II"],
+      "Mecánica de los Materiales": ["Estática"],
+      "Mecanismos": ["Mecánica Teórica"],
+      "Tecnología Mecánica": ["Mecanismos", "Mecánica de los Materiales"],
+      "Tecnología del Calor": ["Termodinámica", "Cálculo II"],
+      "Modelado y Dinámica de Sistemas Mecánicos": ["Mecánica de los Materiales"],
+      "Diseño de Componentes de Máquinas": ["Tecnología Mecánica", "Probabilidad y Estadística", "Modelado y Dinámica de Sistemas Mecánicos"],
+      "Automatización Industrial": ["Fundamentos de Electrónica"],
+      "Tecnología del Frío": ["Tecnología del Calor"],
+      "Gestión e Ingeniería del Mantenimiento": ["Instalaciones Auxiliares", "Diseño de Componentes de Máquinas", "Máquinas Térmicas", "Máquinas e Instalaciones Eléctricas"],
+      "Sistemas de Control": ["Automatización Industrial"],
+      "Tecnología de la Soldadura": ["Ciencia y Tecnología de los Materiales"],
+      "Fundamentos de los Computadores Digitales": ["Taller de Informática General y Aplicada"],
+      "Informática y Programación Industrial": ["Fundamentos de los Computadores Digitales"],
+      "Electrónica General y de Potencia": ["Física II", "Informática y Programación Industrial"],
+      "Sistemas y Tecnologías para la Gestión Ambiental": ["Organización y Gestión Industrial"],
+      "Diseño de Sistemas Mecatrónicos": ["Electrónica General y de Potencia"],
+      "Procesamiento de Señales": ["Electrónica General y de Potencia"],
+      "Fundamentos de Robótica": ["Diseño de Sistemas Mecatrónicos"],
+      "Instrumentación Industrial y Mediciones": ["Tecnología de Fabricación", "Máquinas e Instalaciones Eléctricas"],
+      "Redes de Comunicación Industriales": ["Procesamiento de Señales"],
+      "Laboratorio y Taller de Material Rodante e Infraestructura": [],
+      "Legislación y Ejercicio Profesional Ferroviario": ["Introducción a la Ingeniería"],
+      "Infraestructura Ferroviaria I": ["Introducción a la Ingeniería", "Medios de Representación Gráfica I"],
+      "Informática Aplicada a la Planificación y Programación Ferroviaria": ["Fundamentos de Programación Informática", "Laboratorio y Taller de Material Rodante e Infraestructura"],
+      "Gestión de la Calidad Ferroviaria": ["Introducción a la Ingeniería"],
+      "Transporte Ferroviario": ["Introducción a la Ingeniería", "Informática Aplicada a la Planificación y Programación Ferroviaria"],
+      "Introducción a la Gestión de la Innovación y la Tecnología Ferroviaria": ["Introducción a la Ingeniería", "Inglés"],
+      "Infraestructura Ferroviaria II": ["Infraestructura Ferroviaria I", "Matemática I"],
+      "Ingeniería Ambiental Ferroviaria": ["Probabilidad y Estadística"],
+      "Material Rodante": ["Laboratorio y Taller de Material Rodante e Infraestructura", "Termodinámica", "Transporte Ferroviario"],
+      "Mecánica de la Tracción": ["Material Rodante"],
+      "Máquinas Eléctricas e Instalaciones de Electrificación": ["Electrotecnia"],
+      "Diseño de Componentes Ferroviarios y Tecnologías de Fabricación": ["Material Rodante", "Medios de Representación Gráfica II", "Cálculo II"],
+      "Modelado y Dinámica de Sistemas Ferroviarios": ["Mecánica de los Materiales", "Mecánica de la Tracción"],
+      "Operación Ferroviaria": ["Informática Aplicada a la Planificación y Programación Ferroviaria", "Organización y Gestión Industrial"],
+      "Mantenimiento Ferroviario": ["Infraestructura Ferroviaria II", "Material Rodante"],
+      "Automatización y Sistemas de Control Ferroviario": ["Fundamentos de Electrónica", "Mecánica de los Fluidos", "Operación Ferroviaria"],
+      "Evaluación Económica de Inversiones Ferroviarias": ["Mantenimiento Ferroviario", "Fundamentos de Electrónica"],
+      "Señalamiento y Comunicaciones": ["Operación Ferroviaria", "Modelado y Dinámica de Sistemas Ferroviarios"],
+      "Proyecto en Ingeniería Ferroviaria": ["Mantenimiento Ferroviario", "Ingeniería Ambiental Ferroviaria", "Operación Ferroviaria", "Diseño de Componentes Ferroviarios y Tecnologías de Fabricación"]
+    };
+    function fiSubject(name, order) {
+      const id = FI_SUBJECT_NAMES[name];
+      if (!id) throw new Error("Materia de Ingeniería sin ID: " + name);
+      return { id, order, prereq: (FI_PREREQS_BY_NAME[name] || []).map(n => FI_SUBJECT_NAMES[n]).filter(Boolean) };
+    }
+    function fiCycles(rows) {
+      return rows.map(([title, names]) => ({ title, subjects: names.map(fiSubject) }));
+    }
+    const FI_INDUSTRIAL_CAREER = {
+      id: "fi_ingenieria_industrial", name: "Ingeniería Industrial", type: "Grado", faculty: "Ingeniería",
+      cycles: fiCycles([
+        ["1° Año · 1° Cuatrimestre", ["Medios de Representación Gráfica I", "Introducción a la Ingeniería", "Introducción a la Gestión del Medio Ambiente", "Inglés"]],
+        ["1° Año · 2° Cuatrimestre", ["Medios de Representación Gráfica II", "Higiene y Seguridad en el Trabajo I", "Fundamentos de Programación Informática", "Economía I", "Fundamentos de Química"]],
+        ["2° Año · 1° Cuatrimestre", ["Matemática I", "Introducción a la Gestión de la Innovación y la Tecnología", "Legislación y Ejercicio Profesional", "Sociología Organizacional", "Gestión de la Calidad"]],
+        ["2° Año · 2° Cuatrimestre", ["Física I", "Probabilidad y Estadística", "Recursos Humanos", "Matemática II"]],
+        ["3° Año · 1° Cuatrimestre", ["Cálculo I", "Termodinámica", "Física II", "Ingeniería de la Calidad"]],
+        ["3° Año · 2° Cuatrimestre", ["Estática y Resistencia de los Materiales", "Cálculo II", "Investigación Operativa", "Higiene y Seguridad en el Trabajo II"]],
+        ["4° Año · 1° Cuatrimestre", ["Organización Industrial I", "Ciencia y Tecnología de los Materiales", "Electrotecnia", "Mecánica de los Fluidos"]],
+        ["4° Año · 2° Cuatrimestre", ["Organización Industrial II", "Mecánica y Mecanismos", "Economía II", "Máquinas e Instalaciones Eléctricas", "Instalaciones Auxiliares", "Máquinas Térmicas"]],
+        ["5° Año · 1° Cuatrimestre", ["Formulación, Gestión y Evaluación de Proyectos", "Planificación, Control y Optimización de Procesos", "Comercialización", "Tecnología de Fabricación"]],
+        ["5° Año · 2° Cuatrimestre", ["Planeamiento Estratégico", "Vigilancia Tecnológica e Inteligencia Competitiva", "Logística", "Proyecto en Ingeniería Industrial"]]
+      ])
+    };
+    const FI_MECHANICAL_CAREER = {
+      id: "fi_ingenieria_mecanica", name: "Ingeniería Mecánica", type: "Grado", faculty: "Ingeniería",
+      cycles: fiCycles([
+        ["1° Año · 1° Cuatrimestre", ["Medios de Representación Gráfica I", "Introducción a la Ingeniería", "Inglés", "Taller de Informática General y Aplicada"]],
+        ["1° Año · 2° Cuatrimestre", ["Medios de Representación Gráfica II", "Fundamentos de Programación Informática", "Higiene y Seguridad en el Trabajo I", "Introducción a la Gestión del Medio Ambiente", "Economía I"]],
+        ["2° Año · 1° Cuatrimestre", ["Matemática I", "Introducción a la Gestión de la Innovación y la Tecnología", "Metrología", "Legislación y Ejercicio Profesional", "Gestión de la Calidad", "Economía II"]],
+        ["2° Año · 2° Cuatrimestre", ["Física I", "Organización y Gestión Industrial", "Fundamentos de Química", "Matemática II"]],
+        ["3° Año · 1° Cuatrimestre", ["Cálculo I", "Termodinámica", "Física II", "Probabilidad y Estadística"]],
+        ["3° Año · 2° Cuatrimestre", ["Estática", "Higiene y Seguridad en el Trabajo II", "Cálculo II", "Mecánica Teórica", "Fundamentos de Electrónica"]],
+        ["4° Año · 1° Cuatrimestre", ["Formulación, Gestión y Evaluación de Proyectos", "Mecánica de los Materiales", "Ciencia y Tecnología de los Materiales", "Electrotecnia", "Sistemas y Tecnologías para la Gestión Ambiental", "Mecanismos"]],
+        ["4° Año · 2° Cuatrimestre", ["Tecnología Mecánica", "Tecnología del Calor", "Mecánica de los Fluidos", "Máquinas e Instalaciones Eléctricas", "Modelado y Dinámica de Sistemas Mecánicos"]],
+        ["5° Año · 1° Cuatrimestre", ["Diseño de Componentes de Máquinas", "Máquinas Térmicas", "Vigilancia Tecnológica e Inteligencia Competitiva", "Instalaciones Auxiliares", "Automatización Industrial"]],
+        ["5° Año · 2° Cuatrimestre", ["Tecnología del Frío", "Gestión e Ingeniería del Mantenimiento", "Sistemas de Control", "Tecnología de la Soldadura", "Proyecto en Ingeniería Mecánica"]]
+      ])
+    };
+    const FI_MECHATRONICS_CAREER = {
+      id: "fi_ingenieria_mecatronica", name: "Ingeniería Mecatrónica", type: "Grado", faculty: "Ingeniería",
+      cycles: fiCycles([
+        ["1° Año · 1° Cuatrimestre", ["Medios de Representación Gráfica I", "Introducción a la Ingeniería", "Inglés", "Taller de Informática General y Aplicada"]],
+        ["1° Año · 2° Cuatrimestre", ["Medios de Representación Gráfica II", "Fundamentos de los Computadores Digitales", "Higiene y Seguridad en el Trabajo I", "Introducción a la Gestión del Medio Ambiente", "Economía I"]],
+        ["2° Año · 1° Cuatrimestre", ["Matemática I", "Introducción a la Gestión de la Innovación y la Tecnología", "Informática y Programación Industrial", "Legislación y Ejercicio Profesional", "Gestión de la Calidad", "Economía II"]],
+        ["2° Año · 2° Cuatrimestre", ["Física I", "Organización y Gestión Industrial", "Fundamentos de Química", "Matemática II"]],
+        ["3° Año · 1° Cuatrimestre", ["Cálculo I", "Termodinámica", "Física II", "Probabilidad y Estadística"]],
+        ["3° Año · 2° Cuatrimestre", ["Estática", "Higiene y Seguridad en el Trabajo II", "Cálculo II", "Mecánica Teórica", "Electrónica General y de Potencia"]],
+        ["4° Año · 1° Cuatrimestre", ["Formulación, Gestión y Evaluación de Proyectos", "Mecánica de los Materiales", "Ciencia y Tecnología de los Materiales", "Electrotecnia", "Sistemas y Tecnologías para la Gestión Ambiental", "Mecanismos"]],
+        ["4° Año · 2° Cuatrimestre", ["Tecnología de Fabricación", "Tecnología del Calor", "Mecánica de los Fluidos", "Máquinas e Instalaciones Eléctricas", "Modelado y Dinámica de Sistemas Mecánicos"]],
+        ["5° Año · 1° Cuatrimestre", ["Diseño de Componentes de Máquinas", "Diseño de Sistemas Mecatrónicos", "Vigilancia Tecnológica e Inteligencia Competitiva", "Procesamiento de Señales", "Automatización Industrial"]],
+        ["5° Año · 2° Cuatrimestre", ["Fundamentos de Robótica", "Instrumentación Industrial y Mediciones", "Sistemas de Control", "Redes de Comunicación Industriales", "Proyecto en Ingeniería Mecatrónica"]]
+      ])
+    };
+    const FI_RAILWAY_CAREER = {
+      id: "fi_ingenieria_ferroviaria", name: "Ingeniería Ferroviaria", type: "Grado", faculty: "Ingeniería",
+      cycles: fiCycles([
+        ["1° Año · 1° Cuatrimestre", ["Medios de Representación Gráfica I", "Introducción a la Ingeniería", "Fundamentos de Programación Informática", "Laboratorio y Taller de Material Rodante e Infraestructura", "Inglés"]],
+        ["1° Año · 2° Cuatrimestre", ["Medios de Representación Gráfica II", "Legislación y Ejercicio Profesional Ferroviario", "Infraestructura Ferroviaria I", "Informática Aplicada a la Planificación y Programación Ferroviaria", "Economía I", "Gestión de la Calidad Ferroviaria"]],
+        ["2° Año · 1° Cuatrimestre", ["Matemática I", "Introducción a la Gestión de la Innovación y la Tecnología Ferroviaria", "Transporte Ferroviario", "Fundamentos de Química", "Organización y Gestión Industrial"]],
+        ["2° Año · 2° Cuatrimestre", ["Física I", "Probabilidad y Estadística", "Higiene y Seguridad en el Trabajo I", "Matemática II"]],
+        ["3° Año · 1° Cuatrimestre", ["Cálculo I", "Termodinámica", "Física II", "Higiene y Seguridad en el Trabajo II", "Vigilancia Tecnológica e Inteligencia Competitiva"]],
+        ["3° Año · 2° Cuatrimestre", ["Estática", "Cálculo II", "Ingeniería Ambiental Ferroviaria", "Infraestructura Ferroviaria II"]],
+        ["4° Año · 1° Cuatrimestre", ["Fundamentos de Electrónica", "Investigación Operativa", "Ciencia y Tecnología de los Materiales", "Electrotecnia", "Material Rodante"]],
+        ["4° Año · 2° Cuatrimestre", ["Mecánica de la Tracción", "Mecánica de los Fluidos", "Máquinas Eléctricas e Instalaciones de Electrificación", "Máquinas Térmicas", "Mecánica de los Materiales"]],
+        ["5° Año · 1° Cuatrimestre", ["Diseño de Componentes Ferroviarios y Tecnologías de Fabricación", "Modelado y Dinámica de Sistemas Ferroviarios", "Investigación Operativa Ferroviaria", "Operación Ferroviaria", "Mantenimiento Ferroviario"]],
+        ["5° Año · 2° Cuatrimestre", ["Automatización y Sistemas de Control Ferroviario", "Evaluación Económica de Inversiones Ferroviarias", "Señalamiento y Comunicaciones", "Proyecto en Ingeniería Ferroviaria", "Vigilancia Tecnológica e Inteligencia Competitiva"]]
+      ])
+    };
+
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -10560,7 +10820,10 @@
     function isEconomicasKey(k) {
       return ECONOMICAS_KEY_RE.test(String(k || ""));
     }
+    const INGENIERIA_KEY_RE = /^FI_;/;
+    function isIngenieriaKey(k) { return INGENIERIA_KEY_RE.test(String(k || "")); }
     function getFacultyGroupKey(k) {
+      if (isIngenieriaKey(k)) return "Ingeniería";
       if (isEconomicasKey(k)) return "Económicas";
       if (isDerechoKey(k)) return "Derecho";
       if (isUnqKey(k)) return "UNQ";
@@ -10569,7 +10832,7 @@
       return "Sociales";
     }
     Object.entries(SUBJECTS_DB).forEach(([k, meta]) => {
-      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isEconomicasKey(k)) return;
+      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isEconomicasKey(k) || isIngenieriaKey(k)) return;
       if (meta && isValidSiuCode(meta.code)) CODE_TO_SOC_KEY[String(meta.code).trim()] = k;
     });
 
@@ -12306,6 +12569,14 @@
   
     // === FUENTES OFICIALES POR CARRERA (URLS VERIFICADAS) ===
     const DEGREE_SOURCES = {
+      "fi_ingenieria_industrial": { label: "Ingeniería Industrial — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_industrial.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
+      "fi_ingenieria_ferroviaria": { label: "Ingeniería Ferroviaria — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_ferroviaria.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
+      "fi_ingenieria_mecanica": { label: "Ingeniería Mecánica — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_mecanica.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
+      "fi_ingenieria_mecatronica": { label: "Ingeniería Mecatrónica — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_mecatronica.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
+      "fi_ingenieria_industrial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l6 3V7l6 4V4h6v17z" fill="rgba(30,22,4,0.2)"/><path d="M7 15h2M13 15h2M18 9h1"/></svg>`,
+      "fi_ingenieria_ferroviaria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3" fill="rgba(30,22,4,0.2)"/><path d="M8 7h8M8 12h8M8 21l2-3m6 3-2-3M3 21h18"/></svg>`,
+      "fi_ingenieria_mecanica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="rgba(30,22,4,0.2)"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8m0-14.2-2.8 2.8m-8.6 8.6-2.8 2.8"/></svg>`,
+      "fi_ingenieria_mecatronica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" fill="rgba(30,22,4,0.2)"/><path d="M9 9h6v6H9zM2 9h2m16 0h2M2 15h2m16 0h2M9 2v2m6-2v2m-6 16v2m6-2v2"/></svg>`,
       "ce_contador_publico_lic": {
         label: "Contador Público — Plan de estudios y programas (FCE UNLZ)",
         inst: "Facultad de Ciencias Económicas, UNLZ",
