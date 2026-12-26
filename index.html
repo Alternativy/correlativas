@@ -1189,11 +1189,26 @@
 
     @media (max-width: 900px) {
       .civ-hud {
-        align-items: flex-start;
+        align-items: stretch;
         flex-direction: column;
       }
-      .hud-title-block { flex-basis: auto; }
+      .hud-title-block { flex-basis: auto; width: 100%; }
       .hud-stats { width: 100%; }
+      .hud-actions {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        visibility: visible;
+      }
+      .hud-actions .nav-action-btn {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+      }
       .civ-toolbar {
         align-items: flex-start;
         flex-direction: column;
@@ -1221,6 +1236,18 @@
       .hud-stats {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hud-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .hud-actions .nav-action-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 7px 6px;
+        font-size: 10px;
+        overflow-wrap: anywhere;
       }
       .stat-pill { min-width: 0; }
       .civ-toolbar {
