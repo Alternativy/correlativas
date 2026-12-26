@@ -133,12 +133,35 @@
     }
     .hud-title-block { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 100%; flex: 1 1 240px; }
     .crest {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #f5d87e, #9c7a2c 65%, #3d2e0c);
-      border: 2px solid #ffe7a3;
+      --progress-angle: 0deg;
+      position: relative;
+      width: 42px; height: 42px; padding: 3px;
+      border-radius: 50%; flex-shrink: 0;
       display: grid; place-items: center;
-      box-shadow: 0 0 12px rgba(242, 210, 114, 0.35);
-      flex-shrink: 0;
+      background: conic-gradient(from -90deg,
+        #d8f8ff 0deg,
+        #55caff calc(var(--progress-angle) * 0.72),
+        #168bd2 var(--progress-angle),
+        rgba(54, 76, 91, 0.58) var(--progress-angle),
+        rgba(54, 76, 91, 0.58) 360deg);
+      box-shadow: 0 0 7px rgba(50, 177, 255, 0.42),
+        0 0 15px rgba(37, 151, 231, 0.25);
+      transition: background 0.45s ease, box-shadow 0.45s ease;
+    }
+    .crest::before {
+      content: ""; position: absolute; inset: 3px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f5d87e, #9c7a2c 65%, #3d2e0c);
+      box-shadow: inset 0 0 0 1px rgba(255, 231, 163, 0.8);
+    }
+    .crest svg {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%; display: block;
+      border-radius: 50%;
+    }
+    .crest[style*="--progress-angle: 360deg"] {
+      box-shadow: 0 0 9px rgba(104, 218, 255, 0.8),
+        0 0 20px rgba(37, 151, 231, 0.55);
     }
     .hud-title {
       font-family: 'Cinzel', Georgia, serif;
@@ -2318,12 +2341,15 @@
         const licOnly = c.subjects.filter(s => s.cycle === "Licenciatura");
         const licPassed = licOnly.filter(isPassed).length;
         const idiPassed = c.subjects.filter(s => s.cycle === "Idioma" && isPassed(s)).length;
+        const careerPassed = c.subjects.filter(isPassed).length;
+        const careerPct = c.subjects.length ? Math.round((careerPassed / c.subjects.length) * 100) : 0;
+        setHudProgress(careerPassed, c.subjects.length);
 
         statsEl.innerHTML = `
           <div class="stat-pill"><div><div class="stat-label">Prom. Tecnicatura</div><div class="stat-sub">${tecGr.length} con nota · ${tecSum} pts</div></div><div class="stat-value">${tecAvg.toFixed(2).replace(".", ",")}</div></div>
           <div class="stat-pill lic"><div><div class="stat-label">Prom. Licenciatura</div><div class="stat-sub">${allGr.length} con nota · ${allSum} pts</div></div><div class="stat-value">${allAvg.toFixed(2).replace(".", ",")}</div></div>
           <div class="stat-pill"><div><div class="stat-label">Tecnicatura</div><div class="stat-sub">Título intermedio</div></div><div class="stat-value">${tecPassed}/${tecAll.length}</div></div>
-          <div class="stat-pill lic"><div><div class="stat-label">Ciclo Lic. + Idiomas</div><div class="stat-sub">Avance total</div></div><div class="stat-value">${licPassed + idiPassed}/${licOnly.length + 2}</div></div>
+          <div class="stat-pill lic"><div><div class="stat-label">Avance de carrera</div><div class="stat-sub">${careerPassed}/${c.subjects.length} materias</div></div><div class="stat-value">${careerPct}%</div></div>
         `;
       } else {
         const visSubs = getVisibleSubjects();
@@ -2342,12 +2368,14 @@
 
         const tecPassed = tecAll.filter(isPassed).length;
         const totalPassed = visSubs.filter(isPassed).length;
+        const careerPct = visSubs.length ? Math.round((totalPassed / visSubs.length) * 100) : 0;
+        setHudProgress(totalPassed, visSubs.length);
 
         statsEl.innerHTML = `
           <div class="stat-pill"><div><div class="stat-label">Prom. Tecnicatura</div><div class="stat-sub">${tecGr.length} con nota · ${tecSum} pts</div></div><div class="stat-value">${tecAvg.toFixed(2).replace(".", ",")}</div></div>
           <div class="stat-pill lic"><div><div class="stat-label">Prom. Licenciatura</div><div class="stat-sub">${allGr.length} con nota · ${allSum} pts</div></div><div class="stat-value">${allAvg.toFixed(2).replace(".", ",")}</div></div>
           <div class="stat-pill warn"><div><div class="stat-label">Con 3 aplazos</div><div class="stat-sub">${aplCnt} registros</div></div><div class="stat-value">${aplAvg.toFixed(2).replace(".", ",")}</div></div>
-          <div class="stat-pill lic"><div><div class="stat-label">Avance Plan</div><div class="stat-sub">Tec. ${tecPassed}/${tecAll.length}</div></div><div class="stat-value">${totalPassed}/${visSubs.length}</div></div>
+          <div class="stat-pill lic"><div><div class="stat-label">Avance de carrera</div><div class="stat-sub">Tec. ${tecPassed}/${tecAll.length}</div></div><div class="stat-value">${careerPct}%</div></div>
         `;
       }
 
@@ -7887,6 +7915,7 @@
       if (typeof updateFooterSource === 'function') updateFooterSource();
 
       const st = getSocCareerStats(career);
+      setHudProgress(st.approved, st.total);
       document.getElementById("hud-title").textContent = `${career.name}`;
       document.getElementById("hud-subtitle").textContent = `UNLZ Sociales`;
 
@@ -8861,6 +8890,18 @@
       if (!crestEl) return;
       const key = activeKey === "audiovision" ? "audiovision" : socCareerId;
       crestEl.innerHTML = CAREER_CREST_ICONS[key] || CAREER_CREST_ICONS.lic_publicidad;
+    }
+
+    function setHudProgress(approved, total) {
+      const crestEl = document.getElementById("hud-crest");
+      if (!crestEl) return;
+      const safeTotal = Math.max(0, Number(total) || 0);
+      const safeApproved = Math.max(0, Math.min(safeTotal, Number(approved) || 0));
+      const pct = safeTotal ? Math.round((safeApproved / safeTotal) * 100) : 0;
+      crestEl.style.setProperty("--progress-angle", (pct * 3.6) + "deg");
+      crestEl.title = `Avance de la carrera: ${pct}% (${safeApproved}/${safeTotal} materias)`;
+      crestEl.setAttribute("aria-label", crestEl.title);
+      crestEl.setAttribute("role", "img");
     }
 
 
