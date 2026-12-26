@@ -304,3 +304,50 @@ Se implementó un motor dinámico de **solo lectura** dentro de `getSocRecord()`
 * Se agregaron `canonical`, `robots`, `theme-color` y favicon en `privacidad.html` y `terminos.html`.
 
 * Se generaron **`sitemap.xml`** (`/`, `/terminos.html`, `/privacidad.html`) y **`robots.txt`** apuntando a `https://correlativa.netlify.app/sitemap.xml`.
+
+
+## 9. Actualizaciones del 26 de diciembre de 2026 (persistencia, cuenta y documentación legal)
+
+### Persistencia del progreso en Supabase
+
+* Se creó la tabla `public.student_progress` para almacenar el progreso académico asociado a cada usuario autenticado.
+* El registro guarda el progreso en formato JSON, la última carrera seleccionada y la fecha de actualización.
+* Se configuró una clave primaria vinculada a `auth.users`, con eliminación en cascada cuando se elimina la cuenta.
+* Se habilitó Row Level Security (RLS) y políticas para que cada usuario autenticado solo pueda consultar, insertar, actualizar y eliminar su propio registro.
+* Se otorgaron permisos de tabla al rol `authenticated` y se recargó el caché de esquema de PostgREST.
+* Se agregó la migración versionada `supabase/migrations/20261226000000_create_student_progress.sql`.
+* Se corrigió el error de sincronización que aparecía cuando la tabla todavía no existía en el esquema público.
+
+### Eliminación de progreso y de cuenta
+
+Se diferenciaron dos operaciones desde **Mi cuenta**:
+
+* **Eliminar mis datos de progreso:** elimina el progreso sincronizado en la nube y los datos/resguardos locales del navegador actual, sin cerrar ni eliminar la cuenta.
+* **Eliminar mi cuenta:** permite solicitar desde la propia aplicación la eliminación permanente del usuario autenticado de Supabase Auth.
+* Se implementó la Edge Function `delete-account`, que valida el token de sesión y elimina exclusivamente al usuario correspondiente. La clave privilegiada permanece del lado del servidor.
+* Tras la eliminación confirmada, el cliente cierra la sesión, limpia los datos locales del navegador actual y recarga la aplicación.
+* La eliminación de la cuenta provoca también la eliminación en cascada del registro asociado en `student_progress`.
+* Se reemplazó el antiguo botón de solicitud por correo por la acción directa **Eliminar mi cuenta**, con una confirmación previa de carácter irreversible.
+* Se aclaró que eliminar la cuenta no elimina la cuenta de Google ni las copias locales almacenadas en otros dispositivos. Esas copias deben borrarse desde cada dispositivo.
+* Se documentó que un error durante el proceso no debe interpretarse como confirmación de eliminación.
+
+### Actualización de Términos y Condiciones y Política de Privacidad
+
+* Se actualizaron `terminos.html` y `privacidad.html` para reflejar el funcionamiento real de la sincronización y de las dos opciones de eliminación.
+* Los documentos distinguen entre los datos guardados localmente y el progreso asociado a una cuenta en la nube.
+* La Política de Privacidad detalla los datos tratados, el uso de Supabase, Google y Netlify, el almacenamiento local, la conservación y las limitaciones de eliminación en otros dispositivos.
+* Se incorporó información sobre los derechos de acceso, rectificación y supresión contemplados por la Ley 25.326, incluyendo los plazos legales correspondientes.
+* Se actualizaron las vías de contacto y se eliminó la descripción obsoleta que presentaba la eliminación como un trámite exclusivamente manual por correo.
+
+### Interfaz y recursos visuales
+
+* Se actualizaron los iconos asociados a carreras para evitar que los emblemas de las licenciaturas se confundan con controles de reproducción o volumen.
+* Se incorporó un control de volumen junto al título de la carrera y se retiró el antiguo icono independiente de sonido.
+* Se agregaron o ajustaron los iconos de herramientas y tecnologías en las secciones correspondientes de la interfaz.
+
+### Archivos técnicos relacionados
+
+* `supabase/migrations/20261226000000_create_student_progress.sql`: creación de la tabla de progreso y sus políticas.
+* `supabase/functions/delete-account/index.ts`: función de eliminación de la cuenta autenticada.
+* `terminos.html`: términos actualizados.
+* `privacidad.html`: política de privacidad actualizada.
