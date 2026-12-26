@@ -1461,12 +1461,13 @@
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (77)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (88)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (12)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ Artes">UNQ · Artes (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ Sociales">UNQ · Ciencias Sociales (12)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ Economía y Administración">UNQ · Economía y Administración (11)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
@@ -11864,7 +11865,118 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       ];
     })();
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
+
+    // === UNQ · Departamento de Economía y Administración ===
+    // Los ciclos y núcleos reflejan la organización publicada por la UNQ.
+    // Los cursos electivos se muestran como opciones y no generan correlatividades.
+    const UNQ_ECONOMIA_ADMIN_NEW_CAREERS = (() => {
+      const make = (id, name, type, url, cycles) => {
+        let order = 1;
+        const normalized = cycles.map(cycle => ({
+          title: cycle.title,
+          subjects: cycle.subjects.map(item => {
+            const sid = "UNQ_EA_" + id.toUpperCase() + "_" + String(order).padStart(3,"0");
+            SUBJECTS_DB[sid] = {
+              code:"—", name:typeof item === "string" ? item : item.name,
+              regime:(typeof item === "string" ? "" : item.regime) || "Cuatrimestral",
+              ...((typeof item === "object" && item.credits != null) ? {credits:item.credits} : {}),
+              ...((typeof item === "object" && item.weeklyHours != null) ? {weeklyHours:item.weeklyHours} : {}),
+              ...((typeof item === "object" && item.totalHours != null) ? {totalHours:item.totalHours} : {})
+            };
+            return { id:sid, order:order++, prereq:[], hidden:!!(typeof item === "object" && item.hidden) };
+          })
+        }));
+        return { id:"unq_ea_" + id, name, type, faculty:"UNQ", facultyGroup:"UNQ Economía y Administración", cycles:normalized, sourceUrl:url };
+      };
+      const intro = ["Lectura y escritura académica","Matemáticas para economía y administración","Textos de Economía y Administración"];
+      const diploma = ["Historia Social General","Introducción al Pensamiento Social","Historia Argentina","Introducción a la Economía","Estadística Básica para Economía y Administración","Álgebra"];
+      const commonDiploma = () => [
+        {title:"Ciclo Introductorio",subjects:intro},
+        {title:"Ciclo Inicial · Núcleo de cursos básicos",subjects:diploma}
+      ];
+      const sharedVirtualCore = ["Contabilidad I: Básica","Actuación Tributaria","Economía I: Introducción a la Economía","Economía II: Microeconomía","Administración I: Organización y Administración de Empresas","Economía y Administración en la Sociedad de la Información","Introducción al Derecho","Actuación Laboral","Matemáticas","Estadística","Historia Social General","Teoría Sociológica"];
+      return [
+        make("contador_publico","Contador Público","Licenciatura","https://www.unq.edu.ar/carrera/contador-publico/",[
+          {title:"Ciclo Básico Obligatorio",subjects:["Contabilidad I: Básica","Actuación Tributaria","Economía I: Introducción a la Economía","Economía II: Microeconomía","Administración I: Organización y Administración de Empresas","Economía y Administración en la Sociedad de la Información","Introducción al Derecho","Actuación Laboral","Matemáticas","Estadística","Transformaciones del mundo del trabajo y la producción","Introducción al estudio de las ciencias sociales: conceptos y metodologías"]},
+          {title:"Ciclo Profesional Obligatorio",subjects:["Contabilidad II: Intermedia","Costos I","Economía III: Macroeconomía","Administración II: Sistemas Administrativos","Contabilidad III: Superior","Finanzas Públicas","Instituciones de Derecho Público","Actuación Societaria","Matemática Financiera","Impuestos I","Contabilidad IV: Avanzada","Costos II","Impuestos II","Dirección Financiera","Actuación en Concursos y Quiebras","Auditoría I","Auditoría II","Gestión y control del sector público","Actuación Profesional Jurídico Contable"]},
+          {title:"Ciclo Profesional Electivo · elegir 2",subjects:["Gestión de Pymes","Administración de Cooperativas","Dirección de Recursos Humanos","Dirección Estratégica","Evaluación de Proyectos de Inversión","Ética y ejercicio profesional"].map(name=>({name}))},
+          {title:"Prácticas Profesionales Supervisadas",subjects:["Prácticas Profesionales Supervisadas"]}
+        ]),
+        make("lic_administracion_hotelera","Licenciatura en Administración Hotelera","Licenciatura","https://www.unq.edu.ar/carrera/carrera-licenciatura-en-administracion-hotelera/",[
+          ...commonDiploma(),
+          {title:"Ciclo Inicial · Núcleo de cursos orientados",subjects:["Administración General","Contabilidad General","Administración Estratégica","Costos","Matemática Financiera","Introducción al Turismo"]},
+          {title:"Ciclo Inicial · Núcleo de cursos electivos",subjects:["Curso electivo de Administración","Curso electivo de Organización Hotelera","Curso electivo de Derecho","Curso electivo de Economía","Curso electivo de Filosofía","Curso electivo de Historia","Curso electivo de Estudio del Lenguaje","Curso electivo de Psicología","Curso electivo de Sociología","Curso electivo de Contabilidad","Curso electivo de Turismo"]},
+          {title:"Otros requisitos curriculares",subjects:["Inglés I · Nivel de suficiencia","Informática"]},
+          {title:"Ciclo Superior · Formación específica",subjects:["Introducción a la Hotelería","Gestión de servicios hoteleros","Gestión de operaciones y servicios gastronómicos","Dirección de recursos humanos","Marketing","Derecho comercial"]},
+          {title:"Ciclo Superior · Formación aplicada",subjects:["Planificación y control de gestión","Información contable y de gestión para la actividad hotelera","Organización de eventos","Innovación y tecnología en turismo y hotelería","Gestión comercial","Evaluación de proyectos de inversión"]},
+          {title:"Ciclo Superior · Electivas y trabajo final",subjects:["Cursos electivos de formación específica","Trabajo final integrador"]}
+        ]),
+        make("lic_turismo_hoteleria","Licenciatura en Turismo y Hotelería","Licenciatura","https://www.unq.edu.ar/carrera/36-licenciatura-en-turismo-y-hoteleria/",[
+          {title:"Ciclo de Formación Inicial · Núcleo obligatorio",subjects:sharedVirtualCore},
+          {title:"Ciclo de Formación Inicial · Núcleo orientado",subjects:["Gestión de servicios de hospitalidad","Relaciones públicas","Marketing","Artes y estéticas de la historia de Occidente"]},
+          {title:"Ciclo de Especialización · Núcleo obligatorio",subjects:["Planeamiento turístico","Problemas turísticos contemporáneos","Servicios de transporte","Emprendimientos de servicios","Metodología de la investigación y estadística descriptiva","Calidad de servicios y satisfacción al cliente","Sistemas informáticos aplicados al turismo y la hotelería","Política y legislación turística y hotelera","Organización y gestión de empresas turísticas y hoteleras","Geografía, espacio y turismo"]},
+          {title:"Ciclo de Especialización · Núcleo electivo",subjects:["Cursos electivos de la oferta de Turismo y Hotelería","Trabajo de integración final"]}
+        ]),
+        make("lic_administracion","Licenciatura en Administración","Licenciatura","https://www.unq.edu.ar/carrera/35-licenciatura-en-administracion/",[
+          {title:"Núcleo Básico Obligatorio",subjects:sharedVirtualCore},
+          {title:"Núcleo Profesional Obligatorio · Nivel I",subjects:["Contabilidad II: Intermedia","Costos I","Economía III: Macroeconomía","Administración II: Sistemas Administrativos"]},
+          {title:"Núcleo Profesional Obligatorio · Nivel II",subjects:["Marketing","Dirección Financiera","Dirección Estratégica","Planificación y Control de Gestión","Matemática Financiera","Dirección de Recursos Humanos","Dirección de la Producción","Evaluación de Proyectos de Inversión","Contabilidad III: Superior"]},
+          {title:"Núcleo Profesional Electivo · elegir 4",subjects:["Impuestos I","Actuación Societaria","Investigación Operativa","Fundamentos de Comercio Electrónico","Presupuestación y Sistemas de Control","Gestión y control del sector público","Finanzas Públicas","Psicología organizacional","Instrumentos Financieros aplicados al Comercio Internacional","Introducción al Comercio Internacional","Metodología de la Investigación y Estadística Descriptiva","Cambios Contemporáneos en la Estructura Industrial Argentina","Ética y ejercicio profesional"].map(name=>({name}))},
+          {title:"Núcleo Profesional Orientado · elegir 2",subjects:["Emprendimientos de Servicios","Dirección de Organizaciones Sociales","Gestión de Pymes","Administración de Cooperativas","Gestión pública provincial y municipal","Administración de Entes Agropecuarios","Administración Pública"].map(name=>({name}))}
+        ]),
+        make("lic_comercio_internacional","Licenciatura en Comercio Internacional","Licenciatura","https://www.unq.edu.ar/carrera/40-licenciatura-en-comercio-internacional/",[
+          ...commonDiploma(),
+          {title:"Ciclo Inicial · Núcleo de cursos orientados",subjects:["Historia del Pensamiento Económico","Análisis Matemático aplicado a la Economía","Estructura Económica Argentina y Mundial","Macroeconomía","Microeconomía","Introducción al Comercio Internacional"]},
+          {title:"Ciclo Inicial · Núcleo de cursos electivos",subjects:["Cursos electivos del Diploma en Economía y Administración"]},
+          {title:"Ciclo Superior · Formación y desarrollo teórico",subjects:["Teoría de Comercio Internacional","Relaciones Económicas Internacionales","Integración Económica"]},
+          {title:"Ciclo Superior · Gestión Comercial",subjects:["Comercialización Internacional","Marketing Internacional","Operatoria del Comercio Exterior","Logística Internacional","Financiamiento del Comercio Internacional","Costos y precios de exportación","Gestión aduanera","Negocios internacionales","Política comercial","Taller de práctica profesional"]},
+          {title:"Requisitos curriculares",subjects:["Inglés I","Inglés II","Inglés III"]}
+        ]),
+        make("lic_gestion_comercio_internacional","Licenciatura en Gestión del Comercio Internacional","Licenciatura","https://www.unq.edu.ar/carrera/48-licenciatura-en-gestion-del-comercio-internacional/",[
+          {title:"Ciclo Básico · Núcleo obligatorio",subjects:sharedVirtualCore},
+          {title:"Ciclo Básico · Núcleo orientado",subjects:["Introducción al Comercio Internacional","Clasificación Arancelaria y Valoración Aduanera","Derecho y Legislación Aduanera","Operatoria y Práctica Aduanera del Comercio Internacional"]},
+          {title:"Ciclo Profesional · Núcleo obligatorio",subjects:["Comercialización y marketing internacional","Negociaciones en Comercio Internacional","Costos, precios y aspectos tributarios del comercio exterior","Instrumentos financieros aplicados al comercio internacional","Logística del comercio internacional","Relaciones económicas internacionales","Integración económica","Economía III: Macroeconomía","Teorías del comercio internacional","Normas de calidad y medio ambiente"]},
+          {title:"Ciclo Profesional · Núcleo electivo",subjects:["Fundamentos de comercio electrónico","Economía y administración en la sociedad de la información","Economía I: Introducción a la economía","Economía II: Microeconomía","Sector externo argentino","Cambios contemporáneos de la estructura industrial argentina","Dirección estratégica","Dirección de la producción","Gestión de pymes","Estadística","Matemática financiera","Evaluación de proyectos de inversión","Dirección financiera","Metodología de la investigación y estadística descriptiva","Ética y ejercicio profesional"].map(name=>({name}))},
+          {title:"Requisito curricular",subjects:["Inglés técnico"]}
+        ]),
+        make("lic_economia_desarrollo","Licenciatura en Economía del Desarrollo","Licenciatura","https://www.unq.edu.ar/carrera/67-licenciatura-en-economia-del-desarrollo/",[
+          ...commonDiploma(),
+          {title:"Ciclo Inicial · Núcleo de cursos orientados",subjects:["Historia del Pensamiento Económico","Estructura Económica Argentina y Mundial","Microeconomía","Macroeconomía","Análisis Matemático aplicado a la Economía","Generación y Análisis de Información"]},
+          {title:"Ciclo Inicial · Cursos electivos",subjects:["Cursos electivos del Diploma en Economía y Administración"]},
+          {title:"Ciclo Superior · Fundamentos teóricos",subjects:["Enfoques sobre Desarrollo Económico I","Enfoques sobre Desarrollo Económico II","Trayectorias Comparadas de Desarrollo","Economía Internacional","Macroeconomía para el Desarrollo","Teoría de la firma y del cambio tecnológico","Economía del Sector Público"]},
+          {title:"Ciclo Superior · Análisis aplicado",subjects:["Análisis económico de cadenas productivas de bienes y servicios","Análisis económico sobre infraestructura y energías","Planificación y programación del desarrollo","Diseño y evaluación de políticas públicas","Metodología y herramientas para la investigación"]},
+          {title:"Ciclo Superior · Cursos electivos",subjects:["Cursos electivos de Economía, Administración, Comercio Internacional, Historia, Sociología, Teoría Política o Metodología"]},
+          {title:"Seminario de Integración y requisitos",subjects:["Seminario de Integración","Inglés Comercial I","Inglés Comercial II"]}
+        ]),
+        make("lic_gestion_rrhh_relaciones_laborales","Licenciatura en Gestión de Recursos Humanos y Relaciones Laborales","Licenciatura","https://www.unq.edu.ar/carrera/78-licenciatura-en-gestion-de-recursos-humanos-y-relaciones-laborales/",[
+          ...commonDiploma(),
+          {title:"Ciclo Inicial · Núcleo de cursos orientados",subjects:["Administración General","Actuación Laboral","Ciencias Sociales del Trabajo","Economía Laboral","Administración Estratégica","Psicología de las Organizaciones"]},
+          {title:"Ciclo Inicial · Cursos electivos y requisitos",subjects:["Cursos electivos del Diploma en Economía y Administración","Inglés","Informática"]},
+          {title:"Ciclo Superior · Fundamentos teóricos",subjects:["Administración de Recursos Humanos","Relaciones del Trabajo","Presupuesto y Costos Laborales","Derecho del Trabajo","Análisis Organizacional"]},
+          {title:"Ciclo Superior · Análisis aplicado",subjects:["Condiciones y Medio Ambiente del Trabajo","Políticas Públicas Laborales","Gestión de la Capacitación","Calificaciones, Formación Profesional y Competencias","Planeamiento y Desarrollo de Recursos Humanos","Remuneraciones y Beneficios"]},
+          {title:"Ciclo Superior · Electivas y seminario",subjects:["Cursos electivos","Seminario de Integración y Aplicación","Inglés I","Inglés II"]}
+        ]),
+        make("tec_ciencias_empresariales","Tecnicatura Universitaria en Ciencias Empresariales","Tecnicatura","https://www.unq.edu.ar/carrera/42-tecnicatura-universitaria-en-ciencias-empresariales/",[
+          {title:"Núcleo de Asignaturas Obligatorias",subjects:sharedVirtualCore},
+          {title:"Núcleo de Asignaturas Electivas · elegir 4",subjects:["Contabilidad II: Intermedia","Costos I","Economía III: Macroeconomía","Administración II: Sistemas Administrativos","Relaciones Públicas","Artes y Estéticas de la Historia de Occidente","Gestión de Servicios de Hospitalidad","Marketing","Introducción al Comercio Internacional","Clasificación Arancelaria y Valoración Aduanera","Derecho y Legislación Aduanera","Operatoria y Práctica Aduanera del Comercio Internacional"].map(name=>({name}))},
+          {title:"Requisito curricular",subjects:["Inglés técnico"]}
+        ]),
+        make("tec_economia_social_solidaria","Tecnicatura Universitaria en Economía Social y Solidaria","Tecnicatura","https://www.unq.edu.ar/carrera/41-tecnicatura-universitaria-en-economia-social-y-solidaria/",[
+          {title:"Ciclo Introductorio",subjects:intro},
+          {title:"Campo de formación general",subjects:["Trabajo y sociedad","Estado y sociedad","Cultura y sociedad","Asignatura electiva · Economía y sociedad"]},
+          {title:"Campo de formación de fundamentos",subjects:["Grupos, organización y equipos de trabajo","Tecnologías de la información y comunicación (TICs)","Desarrollo local: gestión estratégica y políticas públicas","Economía","Metodologías para la investigación y acción social","Asignatura electiva · Historia del pensamiento económico"]},
+          {title:"Campo de formación específica",subjects:["Economía social y solidaria","Gestión de organizaciones de la economía social y solidaria","Políticas públicas para la economía social","Comercialización y mercados solidarios","Finanzas solidarias","Marco jurídico de la economía social","Cooperativismo y asociativismo","Formulación y evaluación de proyectos socioeconómicos"]},
+          {title:"Campo de práctica profesionalizante",subjects:["Taller de prácticas profesionalizantes I","Taller de prácticas profesionalizantes II","Práctica profesionalizante integradora"]}
+        ]),
+        make("tec_gestion_pymes","Tecnicatura Universitaria en Gestión de Pequeñas y Medianas Empresas","Tecnicatura","https://www.unq.edu.ar/carrera/87-tecnicatura-universitaria-en-gestion-de-pequenas-y-medianas-empresas/",[
+          {title:"Ciclo Introductorio",subjects:intro},
+          {title:"Núcleo de Formación Básica",subjects:["Administración General","Contabilidad General","Introducción a la Economía","Costos","Estadística Básica para Economía y Administración","Introducción a las PyMEs, características y problemáticas","Microeconomía","Organización de la Producción","Logística y Gestión de Abastecimientos","Sistemas Administrativos","Formulación y Evaluación de Proyectos de Inversión","Gestión y Dirección de Recursos Humanos","Fundamentos de Comercio Electrónico","Actuación Tributaria","Marketing","Actuación Laboral","Inglés Introductorio","Introducción a la Informática"]},
+          {title:"Núcleo de Formación Complementaria · completar 40 créditos",subjects:["Administración Estratégica","Matemática Financiera","Innovación y Tecnología en las PyMEs","Introducción al Comercio Internacional","Planificación y Control de Gestión","Estrategias de Gestión de Organizaciones de Servicio","Estrategias de Financiamiento y Promoción de las PyMEs","Emprendedorismo y Plan de Negocios","Gestión Comercial","Innovación y Gestión del Conocimiento","Mecanismos y Estrategias de Internacionalización de la PyME","Gestión de la Calidad"].map(name=>({name}))}
+        ])
+      ];
+    })();
+
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, ...UNQ_ECONOMIA_ADMIN_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -13703,6 +13815,18 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       "unq_soc_prof_educacion": { label:"Profesorado de Educación — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/31-profesorado-de-educacion/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/31-profesorado-de-educacion/" },
       "unq_soc_tec_gestion_medios_comunitarios": { label:"Tecnicatura Universitaria en Gestión de Medios Comunitarios — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/44-tecnicatura-en-gestion-de-medios-comunitarios/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/44-tecnicatura-en-gestion-de-medios-comunitarios/" },
       "unq_soc_tec_acompanamiento_persona_mayor": { label:"Tecnicatura Universitaria en el Acompañamiento y Cuidado de la persona mayor — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/116-tecnicatura-universitaria-en-el-acompanamiento-y-cuidado-de-la-persona-mayor/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/116-tecnicatura-universitaria-en-el-acompanamiento-y-cuidado-de-la-persona-mayor/" },
+
+      "unq_ea_contador_publico": { label:"Contador Público — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/contador-publico/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/contador-publico/" },
+      "unq_ea_lic_administracion_hotelera": { label:"Licenciatura en Administración Hotelera — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/carrera-licenciatura-en-administracion-hotelera/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/carrera-licenciatura-en-administracion-hotelera/" },
+      "unq_ea_lic_turismo_hoteleria": { label:"Licenciatura en Turismo y Hotelería — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/36-licenciatura-en-turismo-y-hoteleria/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/36-licenciatura-en-turismo-y-hoteleria/" },
+      "unq_ea_lic_administracion": { label:"Licenciatura en Administración — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/35-licenciatura-en-administracion/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/35-licenciatura-en-administracion/" },
+      "unq_ea_lic_comercio_internacional": { label:"Licenciatura en Comercio Internacional — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/40-licenciatura-en-comercio-internacional/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/40-licenciatura-en-comercio-internacional/" },
+      "unq_ea_lic_gestion_comercio_internacional": { label:"Licenciatura en Gestión del Comercio Internacional — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/48-licenciatura-en-gestion-del-comercio-internacional/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/48-licenciatura-en-gestion-del-comercio-internacional/" },
+      "unq_ea_lic_economia_desarrollo": { label:"Licenciatura en Economía del Desarrollo — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/67-licenciatura-en-economia-del-desarrollo/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/67-licenciatura-en-economia-del-desarrollo/" },
+      "unq_ea_lic_gestion_rrhh_relaciones_laborales": { label:"Licenciatura en Gestión de Recursos Humanos y Relaciones Laborales — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/78-licenciatura-en-gestion-de-recursos-humanos-y-relaciones-laborales/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/78-licenciatura-en-gestion-de-recursos-humanos-y-relaciones-laborales/" },
+      "unq_ea_tec_ciencias_empresariales": { label:"Tecnicatura Universitaria en Ciencias Empresariales — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/42-tecnicatura-universitaria-en-ciencias-empresariales/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/42-tecnicatura-universitaria-en-ciencias-empresariales/" },
+      "unq_ea_tec_economia_social_solidaria": { label:"Tecnicatura Universitaria en Economía Social y Solidaria — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/41-tecnicatura-universitaria-en-economia-social-y-solidaria/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/41-tecnicatura-universitaria-en-economia-social-y-solidaria/" },
+      "unq_ea_tec_gestion_pymes": { label:"Tecnicatura Universitaria en Gestión de Pequeñas y Medianas Empresas — Plan de estudios", inst:"Departamento de Economía y Administración, UNQ", url:"https://www.unq.edu.ar/carrera/87-tecnicatura-universitaria-en-gestion-de-pequenas-y-medianas-empresas/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/87-tecnicatura-universitaria-en-gestion-de-pequenas-y-medianas-empresas/" },
 
       "ag_ingenieria_agronomica": { label:"Ingeniería Agronómica — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Agronomia-031-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
       "ag_ingenieria_zootecnista": { label:"Ingeniería Zootecnista — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Zootecnia-032-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
