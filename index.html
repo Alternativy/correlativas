@@ -1461,13 +1461,13 @@
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (33)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (35)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (3)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (2)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
       </div>
 
       <div class="picker-controls">
@@ -3163,6 +3163,13 @@
       "CE_P34": { code: "P34", name: "Seminario de Actuación Profesional en el Ámbito Administrativo Contable", regime: "Cuatrimestral" },
       "CE_P35": { code: "P35", name: "Seminario de Actuación Profesional en el Ámbito Jurídico", regime: "Cuatrimestral" },
       "CE_P36": { code: "P36", name: "Práctica Profesional Supervisada (P.P.S.)", regime: "Cuatrimestral" },
+      "CE_ADM_01": { code: "ADM01", name: "Administración Estratégica", regime: "Cuatrimestral" },
+      "CE_ADM_02": { code: "ADM02", name: "Procedimientos Administrativos", regime: "Cuatrimestral" },
+      "CE_ADM_03": { code: "ADM03", name: "Administración de Recursos Humanos", regime: "Cuatrimestral" },
+      "CE_ADM_04": { code: "ADM04", name: "Investigación Operativa", regime: "Cuatrimestral" },
+      "CE_ADM_05": { code: "ADM05", name: "Administración de la Producción", regime: "Cuatrimestral" },
+      "CE_ADM_06": { code: "ADM06", name: "Seminario de Planeamiento y Evaluación de Proyectos", regime: "Cuatrimestral" },
+      "CE_ADM_07": { code: "ADM07", name: "Seminario de Dirección General", regime: "Cuatrimestral" },
       // Tronco Común y Materias Transversales de Ciencias Sociales UNLZ
       "IPC":   { code: "30",  name: "Introducción a la Comunicación / Problemática Contemporánea", regime: "Cuatrimestral", aliases: ["introduccion a la comunicacion", "introduccion a la problematica contemporanea", "problematica contemporanea", "ipc"] },
       "SOC":   { code: "15",  name: "Introducción a la Sociología", regime: "Cuatrimestral", aliases: ["introduccion a la sociologia", "sociologia", "sociologia general"] },
@@ -10454,7 +10461,38 @@
         }
       ]
     };
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER];
+    // Administración UNLZ Económicas: las materias del título intermedio se comparten
+    // con la Licenciatura para mantener un único progreso por asignatura.
+    const CE_ADMIN_CYCLES = [
+      { title: "1° Año · 1° Cuatrimestre", subjects: ["CE_P01", "CE_P02", "CE_P03"] },
+      { title: "1° Año · 2° Cuatrimestre", subjects: ["CE_P04", "CE_P05", "CE_P06"] },
+      { title: "2° Año · 1° Cuatrimestre", subjects: ["CE_P07", "CE_P08", "CE_P09", "CE_P10"] },
+      { title: "2° Año · 2° Cuatrimestre", subjects: ["CE_P11", "CE_P12", "CE_P13", "CE_P14"] },
+      { title: "3° Año · 1° Cuatrimestre", subjects: ["CE_P20", "CE_P16", "CE_P17", "CE_ADM_02"] },
+      { title: "3° Año · 2° Cuatrimestre", subjects: ["CE_ADM_01", "CE_P25", "CE_P15"] },
+      { title: "4° Año · 1° Cuatrimestre", subjects: ["CE_P21", "CE_ADM_03"] },
+      { title: "4° Año · 2° Cuatrimestre", subjects: ["CE_P19", "CE_P26", "CE_P23", "CE_ADM_04"] },
+      { title: "5° Año · 1° Cuatrimestre", subjects: ["CE_P24", "CE_ADM_05", "CE_P31", "CE_P32"] },
+      { title: "5° Año · 2° Cuatrimestre", subjects: ["CE_ADM_06", "CE_ADM_07", "CE_P29", "CE_P36"] }
+    ].map(cycle => ({
+      title: cycle.title,
+      subjects: cycle.subjects.map((id, index) => ({ id, order: index + 1, prereq: [] }))
+    }));
+    const CE_TEC_ADMIN_CAREER = {
+      id: "ce_tec_admin_gestion",
+      name: "Tecnicatura Universitaria en Administración y Gestión",
+      type: "Tecnicatura",
+      faculty: "Económicas",
+      cycles: CE_ADMIN_CYCLES.slice(0, 7)
+    };
+    const CE_LIC_ADMIN_CAREER = {
+      id: "ce_lic_administracion",
+      name: "Licenciatura en Administración",
+      type: "Licenciatura",
+      faculty: "Económicas",
+      cycles: CE_ADMIN_CYCLES
+    };
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -11701,6 +11739,13 @@
       "CE_P34": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_684-21_Aprueba-prog-SEM-DE-ACT-PROF-EN-EL-AMBITO-ADM-CONTABLE.pdf",
       "CE_P35": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE397-18ProgSEMINARIODEACTUACIONPROFESIONALENELAMBITOJURIDICO.pdf",
       "CE_P36": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE171-18ReglPPS.pdf",
+      "CE_ADM_01": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_662-21_Aprueba-prog-ADM-ESTRATEGICA.pdf",
+      "CE_ADM_02": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_683-21_Aprueba-prog-PROCEDIM-ADM.pdf",
+      "CE_ADM_03": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_661-21_Aprueba-prog-ADM-DE-RRHH.pdf",
+      "CE_ADM_04": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/7231-ResCAE406-18ProgInvestigacionOperativa.pdf",
+      "CE_ADM_05": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_663-21_Aprueba-prog-ADM-DE-LA-PRODUCCION.pdf",
+      "CE_ADM_06": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/7238-ResCAE376-18SeminariodePlaneamientoyEvaluaciondeProyectos.pdf",
+      "CE_ADM_07": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/7236-ResCAE375-18SeminariodeDireccionGeneral.pdf",
   "ABPSIC": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/26_ABORDAJE-PSICOANALITICO-EN-NINOS-Y-ADOLESCENTES.docx.pdf",
   "ADISC": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/25_Analisis-del-discurso.pdf",
   "ADMPERS": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/24_Administracion-de-personal.docx.pdf",
