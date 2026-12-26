@@ -9394,7 +9394,8 @@
         sbClient.auth.onAuthStateChange(async (_event, session) => {
           sbUser = session && session.user ? session.user : null;
           updateAuthUI();
-          if (sbUser && syncedUserId !== sbUser.id) await pullProgressFromCloud(true);\n          if (!sbUser) { syncedUserId = null; pendingProgressMerge = null; }
+          if (sbUser && syncedUserId !== sbUser.id) await pullProgressFromCloud(true);
+          if (!sbUser) { syncedUserId = null; pendingProgressMerge = null; }
         });
         sbClient.auth.getSession().then(({ data }) => {
           sbUser = data && data.session ? data.session.user : null;
