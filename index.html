@@ -8009,11 +8009,9 @@
       document.getElementById("hud-title").textContent = `${career.name}`;
       document.getElementById("hud-subtitle").textContent = `UNLZ Sociales`;
 
-      const sharedCnt = socLayout.orderedIds.filter(id => (SOC_SUBJ_TO_CAREERS[id] || []).length > 1).length;
       document.getElementById("hud-stats").innerHTML = `
         <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${st.avg !== null ? st.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
         <div class="stat-pill"><span class="stat-label">Avance</span><span class="stat-value">${st.approved} / ${st.total} (${st.pct}%)</span></div>
-        <div class="stat-pill cyan"><span class="stat-label">Equivalencias</span><span class="stat-value">${sharedCnt} comp.</span></div>
       `;
 
       document.getElementById("orient-switch").style.display = "none";
