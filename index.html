@@ -1461,10 +1461,11 @@
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (59)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (65)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (12)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ Artes">UNQ · Artes (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
@@ -11504,7 +11505,217 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       ])
     };
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNQ_CYT_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
+    // === UNQ · Escuela Universitaria de Artes ===
+    // Se cargan los planes publicados por la UNQ. Solo se crean enlaces de correlatividad
+    // cuando el plan los define expresamente; los requisitos sugeridos quedan sin flechas.
+    const UNQ_ARTES_NEW_CAREERS = (() => {
+      const make = (id, name, type, url, cycles) => {
+        let order = 1;
+        const normalized = cycles.map(cycle => ({
+          title: cycle.title,
+          subjects: cycle.subjects.map(item => {
+            const sid = "UNQ_ARTES_" + id.toUpperCase() + "_" + String(order).padStart(3,"0");
+            SUBJECTS_DB[sid] = { code:"—", name:item.name, regime:item.annual ? "Anual" : "Cuatrimestral" };
+            return { id:sid, order:order++, prereq:(item.prereq || []).map(n => n).filter(Boolean), hidden:!!item.hidden };
+          })
+        }));
+        const byName = {};
+        normalized.forEach(c => c.subjects.forEach(s => { byName[SUBJECTS_DB[s.id].name] = s.id; }));
+        cycles.forEach((cycle, ci) => cycle.subjects.forEach((item, si) => {
+          if (item.prereq) normalized[ci].subjects[si].prereq = item.prereq.map(n => byName[n]).filter(Boolean);
+        }));
+        return { id:"unq_artes_" + id, name, type, faculty:"UNQ", facultyGroup:"UNQ Artes", cycles:normalized, sourceUrl:url };
+      };
+      const artsIntro = [
+        "Lectura y escritura académica",
+        "Comprensión y producción de textos en artes",
+        "Introducción al conocimiento en Ciencias Sociales"
+      ];
+      const musicIntro = [
+        "Lectura y escritura académica",
+        "Comprensión y producción de textos en artes",
+        "Matemática"
+      ];
+      return [
+        make("artes_digitales","Licenciatura en Artes Digitales","Licenciatura","https://www.unq.edu.ar/carrera/81-licenciatura-en-artes-digitales/",[
+          {title:"Ciclo Introductorio",subjects:artsIntro.map(name=>({name}))},
+          {title:"Ciclo Inicial · Núcleo General de Formación Básica",subjects:[
+            {name:"Historia de los Medios de comunicación"},{name:"Sonido en la producción audiovisual"},
+            {name:"Taller de Introducción al Lenguaje Audiovisual"},{name:"Taller de Análisis, Producción y Realización en Video"},
+            {name:"Tecnologías audiovisuales digitales"},{name:"Taller de Introducción al Lenguaje multimedial"}
+          ]},
+          {title:"Ciclo Inicial · Núcleo de Formación Electivo (seleccionar créditos)",subjects:[
+            {name:"Lenguaje fotográfico"},{name:"Cámara e iluminación"},{name:"Software para televisión digital"},
+            {name:"Producción audiovisual para Redes sociales"},{name:"Comunicación Audiovisual Comunitaria"},
+            {name:"Gestión de medios de comunicación"},{name:"Técnicas expresivas para el cuerpo y la voz en escena"},
+            {name:"Narrativas transmedia"},{name:"Diseño de arte sonoro"},{name:"Introducción a la programación (electiva)"},
+            {name:"Teorías de la opinión pública y de construcción de agenda"},{name:"Seminarios de actualización"}
+          ]},
+          {title:"Ciclo Inicial · Núcleo para la Elaboración del Trabajo Final (título intermedio optativo)",subjects:[
+            {name:"Trabajo Final Integrador",annual:true}
+          ]},
+          {title:"Otros requisitos curriculares",subjects:[{name:"Inglés",annual:true},{name:"Informática"}]},
+          {title:"Ciclo Superior · Cursos Obligatorios",subjects:[
+            {name:"Introducción a la programación"},{name:"Interfaces y diseño de interacciones para la práctica artística"},
+            {name:"Técnicas de imagen sintética"},{name:"Narrativa audiovisual en contextos digitales"},
+            {name:"Sociología de la cultura digital"},{name:"Estructuras: composición y contenido"},{name:"Sonido digital I"}
+          ]},
+          {title:"Ciclo Superior · Cursos Electivos",subjects:[
+            {name:"Dirección de actores aplicada a la experimentación artística"},{name:"Semiótica de la imagen digital"},
+            {name:"Nuevas pantallas y nuevos escenarios"},{name:"Recursos industriales"},{name:"Semiótica de la música"},
+            {name:"Metodología de la investigación social"},{name:"Taller de medios alternativos"},
+            {name:"Introducción a la electrónica"},{name:"Comunicación, arte y tecnología"},
+            {name:"Escritura dramatúrgica para medios audiovisuales"},{name:"Elementos de comunicación"},{name:"Morfología y tipografía"}
+          ]},
+          {title:"Ciclo Superior · Orientación Generación de Entornos",subjects:[
+            {name:"Programación orientada al arte multimedial I"},{name:"Programación orientada al arte multimedial II"},
+            {name:"Sistemas interactivos en el arte"},{name:"Arte digital aplicado"},
+            {name:"Taller proyectual de obra final (Generación de Entornos)"}
+          ]},
+          {title:"Ciclo Superior · Orientación Audiovisuales",subjects:[
+            {name:"Imagen y representación digital"},{name:"Sonido digital II"},{name:"Producción para múltiples escenarios"},
+            {name:"Tecnología de la imagen"},{name:"Taller proyectual de obra final (Audiovisuales)"}
+          ]},
+          {title:"Ciclo Superior · Orientación Crítica de Arte",subjects:[
+            {name:"Taller de escritura orientado a la crítica y al análisis"},{name:"Análisis y crítica de arte mediático"},
+            {name:"Epistemología del arte y la tecnología"},{name:"Artes y estéticas en el siglo XXI"},
+            {name:"Taller proyectual de obra final (Crítica de Arte)"}
+          ]}
+        ]),
+        make("composicion_electroacustica","Licenciatura en Composición con Medios Electroacústicos","Licenciatura","https://www.unq.edu.ar/carrera/25-licenciatura-en-composicion-con-medios-electroacusticos/",[
+          {title:"Ciclo Introductorio",subjects:musicIntro.map(name=>({name}))},
+          {title:"Diploma en Música y Tecnología · Primer Año",subjects:[
+            {name:"Audioperceptiva I"},{name:"Historia de la Música I"},{name:"Acústica y Psicoacústica"},
+            {name:"Taller de Instrumental y Equipos I"},{name:"Computación Aplicada a la Música I"}
+          ]},
+          {title:"Ciclo Superior · Segundo Año",subjects:[
+            {name:"Audioperceptiva II",prereq:["Audioperceptiva I"]},{name:"Historia de la Música II",prereq:["Historia de la Música I"]},
+            {name:"Armonía I"},{name:"Taller de Instrumental y Equipos II",prereq:["Taller de Instrumental y Equipos I"]},
+            {name:"Computación Aplicada a la Música II",prereq:["Computación Aplicada a la Música I"]},
+            {name:"Audioperceptiva III",prereq:["Audioperceptiva II"]},{name:"Contrapunto"},
+            {name:"Armonía II",prereq:["Armonía I"]},
+            {name:"Taller de Instrumental y Equipos III",prereq:["Taller de Instrumental y Equipos II"]},
+            {name:"Computación Aplicada a la Música III",prereq:["Computación Aplicada a la Música II"]}
+          ]},
+          {title:"Ciclo Superior · Tercer Año",subjects:[
+            {name:"Instrumentación y Orquestación I"},{name:"Historia de la Música III",prereq:["Historia de la Música II"]},
+            {name:"Composición en Estilo I"},{name:"Taller de Instrumental y Equipos IV",prereq:["Taller de Instrumental y Equipos III"]},
+            {name:"Computación Aplicada a la Música IV",prereq:["Computación Aplicada a la Música III"]},
+            {name:"Taller de Improvisación"},{name:"Instrumentación y Orquestación II",prereq:["Instrumentación y Orquestación I"]},
+            {name:"Composición en Estilo II",prereq:["Composición en Estilo I"]},{name:"Análisis Musical I"},
+            {name:"Créditos en cursos sobre Comunicación"}
+          ]},
+          {title:"Ciclo Superior · Cuarto Año",subjects:[
+            {name:"Créditos en cursos sobre Historia del Arte y/o Estética"},
+            {name:"Composición en Estilo III",prereq:["Composición en Estilo II"]},
+            {name:"Análisis Musical II",prereq:["Análisis Musical I"]},
+            {name:"Composición Acústica y Electroacústica I"},
+            {name:"Composición Acústica y Electroacústica II",prereq:["Composición Acústica y Electroacústica I"]},
+            {name:"Audiovisión"},
+            {name:"Instrumentación y Orquestación III",prereq:["Instrumentación y Orquestación II"]},
+            {name:"Créditos en cursos sobre Literatura"}
+          ]},
+          {title:"Ciclo Superior · Quinto Año y requisitos",subjects:[
+            {name:"Composición Acústica y Electroacústica III",prereq:["Composición Acústica y Electroacústica II"]},
+            {name:"Música y Drama"},{name:"Taller de Tesis"},{name:"Créditos en Seminarios de Composición"},
+            {name:"Inglés I",annual:true},{name:"Inglés II",prereq:["Inglés I"]},{name:"Tesis de Licenciatura"}
+          ]}
+        ]),
+        make("musica_tecnologia","Licenciatura en Música y Tecnología","Licenciatura","https://www.unq.edu.ar/carrera/27-licenciatura-en-musica-y-tecnologia/",[
+          {title:"Ciclo Introductorio",subjects:musicIntro.map(name=>({name}))},
+          {title:"Diploma en Música y Tecnología · Primer Año",subjects:[
+            {name:"Audioperceptiva I"},{name:"Historia de la Música I"},{name:"Acústica y Psicoacústica"},
+            {name:"Taller de Instrumental y Equipos I"},{name:"Computación Aplicada a la Música I"}
+          ]},
+          {title:"Ciclo Superior · Segundo Año",subjects:[
+            {name:"Audioperceptiva II"},{name:"Historia de la Música II"},{name:"Armonía I"},
+            {name:"Taller de Instrumental y Equipos II"},{name:"Computación Aplicada a la Música II"},
+            {name:"Audioperceptiva III"},{name:"Contrapunto"},{name:"Armonía II"},
+            {name:"Taller de Instrumental y Equipos III"},{name:"Computación Aplicada a la Música III"}
+          ]},
+          {title:"Ciclo Superior · Tercer Año",subjects:[
+            {name:"Instrumentación y Orquestación I"},{name:"Historia de la Música III"},
+            {name:"Composición en Estilo I"},{name:"Taller de Instrumental y Equipos IV"},
+            {name:"Computación Aplicada a la Música IV"},{name:"Taller de Instrumental y Equipos V"},
+            {name:"Matemática Aplicada a la Música"},{name:"Análisis Musical I"},
+            {name:"Cursos correspondientes a las Áreas de Comunicación, Historia o Filosofía"},
+            {name:"Cursos ofrecidos por el Área de Imagen y Sonido"}
+          ]},
+          {title:"Ciclo Superior · Cuarto Año",subjects:[
+            {name:"Taller de Improvisación"},{name:"Técnicas de Escritura del Lenguaje Tonal y Postonal"},
+            {name:"Acústica y Psicoacústica Aplicada"},{name:"Cursos ofrecidos por el Área de Comunicación"},
+            {name:"Seminarios de Actualización en Sonido, Ciencia y Tecnología I"},{name:"Audiovisión"},
+            {name:"Técnicas de Realización Electroacústica"},{name:"Cursos ofrecidos por el Área de Estudios del Lenguaje"}
+          ]},
+          {title:"Ciclo Superior · Quinto Año y requisitos",subjects:[
+            {name:"Taller de Integración de Tecnologías Generativas de Imagen y Sonido"},
+            {name:"Música y Drama"},{name:"Taller de Tesis"},
+            {name:"Seminarios de Actualización en Sonido, Ciencia y Tecnología II"},
+            {name:"Inglés I",annual:true},{name:"Inglés II"},{name:"Tesis de Licenciatura"}
+          ]}
+        ]),
+        make("creacion_musical","Tecnicatura Universitaria en Creación Musical","Tecnicatura","https://www.unq.edu.ar/carrera/100-tecnicatura-universitaria-en-creacion-musical/",[
+          {title:"Ciclo Introductorio",subjects:[
+            {name:"Lectura y escritura académica"},{name:"Comprensión y producción de textos en artes"},{name:"Introducción al lenguaje musical"}
+          ]},
+          {title:"Núcleo Básico Obligatorio",subjects:[
+            {name:"Acústica y Psicoacústica"},{name:"Audio Digital y Códigos de Control"},{name:"Elementos del lenguaje musical 1"},
+            {name:"Historia de la Música y la Tecnología"},{name:"Taller de Improvisación"},{name:"Audioperceptiva 1"},
+            {name:"Introducción a la creación musical"},{name:"Créditos en Historia de la Música"}
+          ]},
+          {title:"Núcleo Avanzado Obligatorio",subjects:[
+            {name:"Audioperceptiva 2"},{name:"Créditos en Práctica Musical"},{name:"Elementos del lenguaje musical 2"},
+            {name:"Taller de Creación Musical y Sonora"},{name:"Mezcla y Mastering"},
+            {name:"Instrumentación y Organización Sonora"},{name:"Análisis y Escritura Musical"}
+          ]},
+          {title:"Núcleo Avanzado Electivo (seleccionar 5 asignaturas)",subjects:[
+            {name:"Seminario de Actualización"},{name:"Créditos en Historia de la Música (electivo)"},
+            {name:"Créditos en arreglos musicales"},{name:"Créditos en creación acústica y electroacústica"},
+            {name:"Créditos en Procesamiento de Sonido en Tiempo Real"},{name:"Arte Sonoro y Nuevas Prácticas Musicales"},
+            {name:"Grabación y Edición"}
+          ]}
+        ]),
+        make("produccion_musical","Tecnicatura Universitaria en Producción Musical y Nuevas Tecnologías","Tecnicatura","https://www.unq.edu.ar/carrera/101-tecnicatura-universitaria-en-produccion-musical-y-nuevas-tecnologias/",[
+          {title:"Ciclo Introductorio",subjects:[
+            {name:"Lectura y escritura académica"},{name:"Comprensión y producción de textos en artes"},{name:"Introducción al lenguaje musical"}
+          ]},
+          {title:"Núcleo Básico Obligatorio",subjects:[
+            {name:"Acústica y Psicoacústica"},{name:"Audio Digital y Códigos de Control"},{name:"Elementos del lenguaje musical 1"},
+            {name:"Historia de la Música y la Tecnología"},{name:"Taller de Improvisación"},{name:"Entrenamiento Auditivo"},
+            {name:"Matemática aplicada al sonido"},{name:"Créditos en Historia de la Música"}
+          ]},
+          {title:"Núcleo Avanzado Obligatorio",subjects:[
+            {name:"Grabación y Edición"},{name:"Créditos en Práctica Musical"},{name:"Elementos del lenguaje musical 2"},
+            {name:"Taller Inicial de Electricidad y Electrónica Orientado al Audio"},{name:"Mezcla y Mastering"},
+            {name:"Instrumentación y Organización Sonora"},{name:"Producción Musical"}
+          ]},
+          {title:"Núcleo Avanzado Electivo (seleccionar 5 asignaturas)",subjects:[
+            {name:"Introducción a la programación aplicada al sonido"},{name:"Seminario de Actualización"},
+            {name:"Taller de Electrónica Aplicada al Audio"},{name:"Créditos en Historia de la Música (electivo)"},
+            {name:"Introducción a la creación musical"},{name:"Créditos en Procesamiento de sonido en Tiempo Real"},
+            {name:"Arte sonoro y nuevas prácticas musicales"}
+          ]}
+        ]),
+        make("produccion_digital","Tecnicatura Universitaria en Producción Digital","Tecnicatura","https://www.unq.edu.ar/carrera/69-tecnicatura-universitaria-en-produccion-digital/",[
+          {title:"Ciclo Introductorio",subjects:artsIntro.map(name=>({name}))},
+          {title:"Núcleo de Formación General Básica",subjects:[
+            {name:"Historia de los Medios de comunicación"},{name:"Sonido en la producción audiovisual"},
+            {name:"Taller de Introducción al Lenguaje Audiovisual"},{name:"Taller de Análisis, Producción y Realización en Video"},
+            {name:"Tecnologías audiovisuales digitales"},{name:"Taller de Introducción al Lenguaje multimedial"}
+          ]},
+          {title:"Núcleo de Formación Electivo (seleccionar 8 asignaturas)",subjects:[
+            {name:"Lenguaje fotográfico"},{name:"Cámara e iluminación"},{name:"Software para televisión digital"},
+            {name:"Producción audiovisual para Redes sociales"},{name:"Comunicación Audiovisual Comunitaria"},
+            {name:"Gestión de medios de comunicación"},{name:"Técnicas expresivas para el cuerpo y la voz en escena"},
+            {name:"Narrativas transmedia"},{name:"Diseño de arte sonoro"},{name:"Introducción a la programación"},
+            {name:"Teorías de la opinión pública y de construcción de agenda"},{name:"Seminarios de actualización"}
+          ]},
+          {title:"Núcleo para la Elaboración del Trabajo Final",subjects:[{name:"Trabajo Final Integrador",annual:true}]}
+        ])
+      ];
+    })();
+
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -12280,7 +12491,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
 
     function buildSocLayout(career) {
       if (career && (career.id === "audiovision_unla" || career.id === "tec_audiovision_unla")) return buildAudiovisionLayout(career);
-      if (career && (career.faculty === "Derecho" || career.faculty === "UNQ" || career.faculty === "UNLP" || career.faculty === "UNLa" || career.faculty === "Económicas")) return buildDerechoLayout(career);
+      if (career && (career.faculty === "Derecho" || career.faculty === "UNQ" || career.faculty === "UNQ Artes" || career.faculty === "UNLP" || career.faculty === "UNLa" || career.faculty === "Económicas")) return buildDerechoLayout(career);
       const nodeMap = {};
       const orderedIds = [];
       const licCycleIndex = career.cycles.findIndex(cy => /licenciatura/i.test(cy.title || ""));
@@ -12454,7 +12665,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         }
       }
       document.getElementById("hud-title").textContent = `${career.name}`;
-      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ · Derecho" : (career.faculty === "Agrarias" ? "UNLZ · Ciencias Agrarias" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? "UNLa · Audiovisión" : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : (career.faculty === "Ingeniería" ? "UNLZ · Ingeniería" : "UNLZ · Ciencias Sociales"))))));
+      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ · Derecho" : (career.faculty === "Agrarias" ? "UNLZ · Ciencias Agrarias" : (career.facultyGroup === "UNQ Artes" ? "UNQ · Escuela Universitaria de Artes" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? "UNLa · Audiovisión" : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : (career.faculty === "Ingeniería" ? "UNLZ · Ingeniería" : "UNLZ · Ciencias Sociales")))))));
 
       document.getElementById("hud-stats").innerHTML = audMs
         ? `
@@ -14993,7 +15204,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       const q = pickerSearchQuery.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       const list = SOC_OTHER_CAREERS.filter(c => {
         const fac = c.faculty || "Sociales";
-        if (pickerFacultyFilter !== "Todas" && fac !== pickerFacultyFilter) return false;
+        const group = c.facultyGroup || fac;
+        if (pickerFacultyFilter !== "Todas" && group !== pickerFacultyFilter) return false;
         if (pickerTypeFilter !== "Todas" && c.type !== pickerTypeFilter) return false;
         if (q) {
           const nm = c.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
