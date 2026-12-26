@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visualizador de correlativas</title>
+  <title>Correlativas — El mapa de tu carrera</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -777,9 +777,42 @@
       border-bottom: 1px solid rgba(214, 178, 86, 0.28);
     }
     .land-brand {
-      display: flex; align-items: center; gap: 11px;
-      font-family: 'Cinzel', Georgia, serif; font-weight: 700;
-      font-size: 15px; letter-spacing: 0.06em; color: var(--gold-bright);
+      display: flex; align-items: center;
+    }
+    .logo-lockup {
+      flex-direction: column;
+      align-items: stretch;
+      width: fit-content;
+      background: #0c1013;
+    }
+    .logo-lockup .logo-word {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: #eef2f4;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid #ffe7a3;
+      white-space: nowrap;
+    }
+    .logo-lockup .logo-dropcap {
+      font-size: 1.24em;
+      vertical-align: -0.02em;
+      margin-right: 0.5px;
+      color: #ffe7a3;
+    }
+    .logo-lockup .logo-tagline {
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.055em;
+      line-height: 1.1;
+      color: #cbd5e1;
+      margin-top: 2px;
+      text-align: justify;
+      text-align-last: justify;
+      white-space: nowrap;
     }
     .land-crest {
       width: 34px; height: 34px; border-radius: 50%;
@@ -1237,10 +1270,11 @@
 </head>
 <body>
   <!-- === Landing Page (Civ V: Brave New World Aesthetic) === -->
-  <section id="landing-view" aria-label="Presentación de Visualizador de correlativas">
+  <section id="landing-view" aria-label="Presentación de Correlativas">
     <nav class="land-nav">
-      <div class="land-brand">
-        <span><span class="land-dropcap">V</span>isualizador de correlativas</span>
+      <div class="land-brand logo-lockup">
+        <div class="logo-word"><span class="logo-dropcap">C</span>orrelativas</div>
+        <div class="logo-tagline">El mapa de tu carrera</div>
       </div>
     </nav>
 
@@ -1288,7 +1322,7 @@
     <!-- Top Bar -->
     <nav class="civ-switcher" aria-label="Acciones principales">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div class="switcher-brand" id="btn-back-landing" title="Volver a la página de inicio">Visualizador de correlativas</div>
+        <div class="switcher-brand" id="btn-back-landing" title="Volver a la página de inicio">Correlativas</div>
         <button class="civ-btn" id="btn-open-picker" type="button" title="Cambiar de carrera" style="padding:4px 10px;font-size:11px;">☰ Carreras</button>
       </div>
       <div class="career-tabs" style="display:none;" aria-hidden="true">
