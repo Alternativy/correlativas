@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visualizador de correlativas</title>
+  <title>Correlativas — El mapa de tu carrera</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -133,12 +133,34 @@
     }
     .hud-title-block { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 100%; flex: 1 1 240px; }
     .crest {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #f5d87e, #9c7a2c 65%, #3d2e0c);
-      border: 2px solid #ffe7a3;
+      --progress-angle: 0deg;
+      position: relative;
+      width: 38px; height: 38px; padding: 3px;
+      border-radius: 50%; flex-shrink: 0;
       display: grid; place-items: center;
-      box-shadow: 0 0 12px rgba(242, 210, 114, 0.35);
-      flex-shrink: 0;
+      background: conic-gradient(from -90deg,
+        #d8f8ff 0deg,
+        #168bd2 var(--progress-angle),
+        rgba(54, 76, 91, 0.58) var(--progress-angle),
+        rgba(54, 76, 91, 0.58) 360deg);
+      box-shadow: 0 0 7px rgba(50, 177, 255, 0.42),
+        0 0 15px rgba(37, 151, 231, 0.25);
+      transition: background 0.45s ease, box-shadow 0.45s ease;
+    }
+    .crest::before {
+      content: ""; position: absolute; inset: 3px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f5d87e, #9c7a2c 65%, #3d2e0c);
+      box-shadow: inset 0 0 0 1px rgba(255, 231, 163, 0.8);
+    }
+    .crest svg {
+      position: relative; z-index: 1;
+      width: 22px; height: 22px; display: block;
+      border-radius: 50%;
+    }
+    .crest[style*="--progress-angle: 360deg"] {
+      box-shadow: 0 0 9px rgba(104, 218, 255, 0.8),
+        0 0 20px rgba(37, 151, 231, 0.55);
     }
     .hud-title {
       font-family: 'Cinzel', Georgia, serif;
@@ -755,9 +777,42 @@
       border-bottom: 1px solid rgba(214, 178, 86, 0.28);
     }
     .land-brand {
-      display: flex; align-items: center; gap: 11px;
-      font-family: 'Cinzel', Georgia, serif; font-weight: 700;
-      font-size: 15px; letter-spacing: 0.06em; color: var(--gold-bright);
+      display: flex; align-items: center;
+    }
+    .logo-lockup {
+      flex-direction: column;
+      align-items: stretch;
+      width: fit-content;
+      background: #0c1013;
+    }
+    .logo-lockup .logo-word {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: #eef2f4;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid #ffe7a3;
+      white-space: nowrap;
+    }
+    .logo-lockup .logo-dropcap {
+      font-size: 1.24em;
+      vertical-align: -0.02em;
+      margin-right: 0.5px;
+      color: #ffe7a3;
+    }
+    .logo-lockup .logo-tagline {
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.055em;
+      line-height: 1.1;
+      color: #cbd5e1;
+      margin-top: 2px;
+      text-align: justify;
+      text-align-last: justify;
+      white-space: nowrap;
     }
     .land-crest {
       width: 34px; height: 34px; border-radius: 50%;
@@ -995,6 +1050,10 @@
     .land-footer a:hover { color: var(--gold-bright); text-decoration: underline; }
     .switcher-brand { cursor: pointer; }
     .switcher-brand:hover { color: #fff4c8; }
+    .app-logo-lockup { cursor: pointer; }
+    .app-logo-lockup .logo-word { font-size: 18px; }
+    .app-logo-lockup .logo-tagline { font-size: 9px; }
+    .app-logo-lockup:hover .logo-word { color: #fff4c8; }
 
     /* === Career Selection Screen (#career-picker-view) === */
     #career-picker-view {
@@ -1074,7 +1133,7 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 16px rgba(242, 210, 114, 0.18);
     }
     .picker-orb {
-      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
       background: radial-gradient(circle at 35% 30%, #f5d87e, #9c7a2c 65%, #3d2e0c);
       border: 2px solid #ffe7a3;
       display: grid; place-items: center;
@@ -1215,10 +1274,11 @@
 </head>
 <body>
   <!-- === Landing Page (Civ V: Brave New World Aesthetic) === -->
-  <section id="landing-view" aria-label="Presentación de Visualizador de correlativas">
+  <section id="landing-view" aria-label="Presentación de Correlativas">
     <nav class="land-nav">
-      <div class="land-brand">
-        <span><span class="land-dropcap">V</span>isualizador de correlativas</span>
+      <div class="land-brand logo-lockup">
+        <div class="logo-word"><span class="logo-dropcap">C</span>orrelativas</div>
+        <div class="logo-tagline">El mapa de tu carrera</div>
       </div>
     </nav>
 
@@ -1238,8 +1298,9 @@
   <!-- === Career Selection Screen === -->
   <section id="career-picker-view" class="is-hidden" aria-label="Selección de carrera">
     <nav class="land-nav">
-      <div class="land-brand" style="cursor:pointer;" id="picker-brand-back" title="Volver al inicio">
-        <span><span class="land-dropcap">V</span>isualizador de correlativas</span>
+      <div class="land-brand logo-lockup" style="cursor:pointer;" id="picker-brand-back" title="Volver al inicio" aria-label="Correlativas — El mapa de tu carrera">
+        <div class="logo-word"><span class="logo-dropcap">C</span>orrelativas</div>
+        <div class="logo-tagline">El mapa de tu carrera</div>
       </div>
       <button class="nav-action-btn" type="button" id="btn-picker-back-landing">← Inicio</button>
     </nav>
@@ -1266,8 +1327,11 @@
     <!-- Top Bar -->
     <nav class="civ-switcher" aria-label="Acciones principales">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div class="switcher-brand" id="btn-back-landing" title="Volver a la página de inicio">Visualizador de correlativas</div>
-        <button class="civ-btn" id="btn-open-picker" type="button" title="Cambiar de carrera" style="padding:4px 10px;font-size:11px;">☰ Carreras</button>
+        <div class="land-brand logo-lockup app-logo-lockup" id="btn-back-landing" title="Volver a la página de inicio" aria-label="Correlativas — El mapa de tu carrera">
+          <div class="logo-word"><span class="logo-dropcap">C</span>orrelativas</div>
+          <div class="logo-tagline">El mapa de tu carrera</div>
+        </div>
+
       </div>
       <div class="career-tabs" style="display:none;" aria-hidden="true">
         <button class="career-tab active" data-career="sociales" id="tab-sociales"><span>UNLZ Sociales (18)</span></button>
@@ -1287,7 +1351,7 @@
     <!-- HUD -->
     <header class="civ-hud">
       <div class="hud-title-block">
-        <div class="crest" id="hud-crest" aria-hidden="true"></div>
+        <div class="crest" id="hud-crest" role="img" aria-label="Avance de carrera: 0%" title="Avance de carrera: 0%"></div>
         <div>
           <h1 class="hud-title" id="hud-title" role="button" tabindex="0" title="Cambiar de carrera">Publicidad UNLZ</h1>
           <div class="hud-subtitle" id="hud-subtitle">UNLZ Sociales · Cargá tus materias aprobadas o marcálas haciendo clic</div>
@@ -2318,12 +2382,15 @@
         const licOnly = c.subjects.filter(s => s.cycle === "Licenciatura");
         const licPassed = licOnly.filter(isPassed).length;
         const idiPassed = c.subjects.filter(s => s.cycle === "Idioma" && isPassed(s)).length;
+        const careerPassed = c.subjects.filter(isPassed).length;
+        const careerPct = c.subjects.length ? Math.round((careerPassed / c.subjects.length) * 100) : 0;
+        setHudProgress(careerPassed, c.subjects.length);
 
         statsEl.innerHTML = `
           <div class="stat-pill"><div><div class="stat-label">Prom. Tecnicatura</div><div class="stat-sub">${tecGr.length} con nota · ${tecSum} pts</div></div><div class="stat-value">${tecAvg.toFixed(2).replace(".", ",")}</div></div>
           <div class="stat-pill lic"><div><div class="stat-label">Prom. Licenciatura</div><div class="stat-sub">${allGr.length} con nota · ${allSum} pts</div></div><div class="stat-value">${allAvg.toFixed(2).replace(".", ",")}</div></div>
           <div class="stat-pill"><div><div class="stat-label">Tecnicatura</div><div class="stat-sub">Título intermedio</div></div><div class="stat-value">${tecPassed}/${tecAll.length}</div></div>
-          <div class="stat-pill lic"><div><div class="stat-label">Ciclo Lic. + Idiomas</div><div class="stat-sub">Avance total</div></div><div class="stat-value">${licPassed + idiPassed}/${licOnly.length + 2}</div></div>
+          <div class="stat-pill lic"><div><div class="stat-label">Avance de carrera</div><div class="stat-sub">${careerPassed}/${c.subjects.length} materias</div></div><div class="stat-value">${careerPct}%</div></div>
         `;
       } else {
         const visSubs = getVisibleSubjects();
@@ -2342,12 +2409,14 @@
 
         const tecPassed = tecAll.filter(isPassed).length;
         const totalPassed = visSubs.filter(isPassed).length;
+        const careerPct = visSubs.length ? Math.round((totalPassed / visSubs.length) * 100) : 0;
+        setHudProgress(totalPassed, visSubs.length);
 
         statsEl.innerHTML = `
           <div class="stat-pill"><div><div class="stat-label">Prom. Tecnicatura</div><div class="stat-sub">${tecGr.length} con nota · ${tecSum} pts</div></div><div class="stat-value">${tecAvg.toFixed(2).replace(".", ",")}</div></div>
           <div class="stat-pill lic"><div><div class="stat-label">Prom. Licenciatura</div><div class="stat-sub">${allGr.length} con nota · ${allSum} pts</div></div><div class="stat-value">${allAvg.toFixed(2).replace(".", ",")}</div></div>
           <div class="stat-pill warn"><div><div class="stat-label">Con 3 aplazos</div><div class="stat-sub">${aplCnt} registros</div></div><div class="stat-value">${aplAvg.toFixed(2).replace(".", ",")}</div></div>
-          <div class="stat-pill lic"><div><div class="stat-label">Avance Plan</div><div class="stat-sub">Tec. ${tecPassed}/${tecAll.length}</div></div><div class="stat-value">${totalPassed}/${visSubs.length}</div></div>
+          <div class="stat-pill lic"><div><div class="stat-label">Avance de carrera</div><div class="stat-sub">Tec. ${tecPassed}/${tecAll.length}</div></div><div class="stat-value">${careerPct}%</div></div>
         `;
       }
 
@@ -7887,6 +7956,7 @@
       if (typeof updateFooterSource === 'function') updateFooterSource();
 
       const st = getSocCareerStats(career);
+      setHudProgress(st.approved, st.total);
       document.getElementById("hud-title").textContent = `${career.name}`;
       document.getElementById("hud-subtitle").textContent = `UNLZ Sociales`;
 
@@ -8861,6 +8931,18 @@
       if (!crestEl) return;
       const key = activeKey === "audiovision" ? "audiovision" : socCareerId;
       crestEl.innerHTML = CAREER_CREST_ICONS[key] || CAREER_CREST_ICONS.lic_publicidad;
+    }
+
+    function setHudProgress(approved, total) {
+      const crestEl = document.getElementById("hud-crest");
+      if (!crestEl) return;
+      const safeTotal = Math.max(0, Number(total) || 0);
+      const safeApproved = Math.max(0, Math.min(safeTotal, Number(approved) || 0));
+      const pct = safeTotal ? Math.round((safeApproved / safeTotal) * 100) : 0;
+      crestEl.style.setProperty("--progress-angle", (pct * 3.6) + "deg");
+      crestEl.title = `Avance de la carrera: ${pct}% (${safeApproved}/${safeTotal} materias)`;
+      crestEl.setAttribute("aria-label", crestEl.title);
+      crestEl.setAttribute("role", "img");
     }
 
 
