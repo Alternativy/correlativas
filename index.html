@@ -1468,7 +1468,8 @@
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>\n        <button class="picker-faculty-btn" type="button" data-pfaculty="Agrarias">UNLZ · Ciencias Agrarias (11)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Agrarias">UNLZ · Ciencias Agrarias (11)</button>
       </div>
 
       <div class="picker-controls">
@@ -11154,10 +11155,12 @@
     function isEconomicasKey(k) {
       return ECONOMICAS_KEY_RE.test(String(k || ""));
     }
-    const INGENIERIA_KEY_RE = /^FI_/;\n    const AGRARIAS_KEY_RE = /^AG_/;\n    function isAgrariasKey(k) { return AGRARIAS_KEY_RE.test(String(k || "")); }
+    const INGENIERIA_KEY_RE = /^FI_/;
+    const AGRARIAS_KEY_RE = /^AG_/;\n    function isAgrariasKey(k) { return AGRARIAS_KEY_RE.test(String(k || "")); }
     function isIngenieriaKey(k) { return INGENIERIA_KEY_RE.test(String(k || "")); }
     function getFacultyGroupKey(k) {
-      if (isIngenieriaKey(k)) return "Ingeniería";\n      if (isAgrariasKey(k)) return "Agrarias";
+      if (isIngenieriaKey(k)) return "Ingeniería";
+      if (isAgrariasKey(k)) return "Agrarias";
       if (isEconomicasKey(k)) return "Económicas";
       if (isDerechoKey(k)) return "Derecho";
       if (isUnqKey(k)) return "UNQ";
