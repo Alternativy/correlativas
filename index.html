@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP y UNLa</title>
-  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 39 carreras: Ciencias Sociales, Derecho, Económicas e Ingeniería (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y Audiovisión (UNLa). Gratis, rápido y con importador de SIU." />
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 50 carreras: Ciencias Sociales, Derecho, Económicas, Ingeniería y Agrarias (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y Audiovisión (UNLa). Gratis, rápido y con importador de SIU." />
   <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
   <meta name="author" content="Iván González" />
   <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://correlativa.netlify.app/" />
   <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
-  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 39 carreras de UNLZ (Sociales, Derecho, Económicas e Ingeniería), UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 50 carreras de UNLZ (Sociales, Derecho, Económicas, Ingeniería y Agrarias), UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
   <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -1461,14 +1461,14 @@
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (39)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (50)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (3)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>\n        <button class="picker-faculty-btn" type="button" data-pfaculty="Agrarias">UNLZ · Ciencias Agrarias (11)</button>
       </div>
 
       <div class="picker-controls">
@@ -10599,6 +10599,148 @@
       cycles: CE_ADMIN_CYCLES
     };
 
+    // ── Ciencias Agrarias UNLZ: materias normalizadas y compartidas entre sus carreras ──
+    const AG_COURSE_NAMES = [
+  "Ambientación Universitaria",
+  "Matemática I",
+  "Química General e Inorgánica",
+  "Botánica Morfológica",
+  "Matemática II",
+  "Química Orgánica y Biológica",
+  "Física",
+  "Introducción a la Realidad Agropecuaria",
+  "Zoología",
+  "Biometría",
+  "Microbiología",
+  "Botánica Sistemática",
+  "Ecología y Fitogeografía",
+  "Genética",
+  "Anatomía y Fisiología Animal",
+  "Agrometeorología",
+  "Problemática de los Sistemas de Producción",
+  "Zootecnia General",
+  "Mejoramiento Genético",
+  "Edafología",
+  "Fisiología Vegetal",
+  "Química Analítica",
+  "Fitopatología",
+  "Maquinaria Agrícola",
+  "Forrajicultura y Manejo de Recursos Forrajeros",
+  "Taller de Investigación Aplicada",
+  "Taller de Prácticas en Sistemas Ganaderos Extensivos y Semi-intensivos",
+  "Producción Animal I",
+  "Oleaginosas",
+  "Cerealicultura",
+  "Manejo y Conservación de Suelos",
+  "Manejo de Agua",
+  "Protección Vegetal",
+  "Producción Animal II",
+  "Silvicultura",
+  "Planificación del Uso de la Tierra",
+  "Taller de Prácticas en Sistemas Agrícolas",
+  "Horticultura y Floricultura",
+  "Fruticultura",
+  "Economía Agropecuaria",
+  "Administración Agropecuaria",
+  "Industrias Agropecuarias",
+  "Sociología y Extensión",
+  "Comercialización de la Producción",
+  "Planificación de Espacios Verdes",
+  "Taller de Integración Práctica a Nivel Socioeconómico",
+  "Espacio de Prácticas Profesionales",
+  "Anatomía Animal",
+  "Fisiología Animal",
+  "Nutrición Animal",
+  "Reproducción Animal",
+  "Sanidad Animal",
+  "Alimentos y Alimentación Animal",
+  "Manejo de Suelos y Agua",
+  "Bromatología y Legislación Sanitaria",
+  "Manejo de Recursos Forrajeros",
+  "Porcinotecnia",
+  "Avicultura",
+  "Rumiantes Menores",
+  "Producción de Animales de Granja y Fauna",
+  "Acuicultura",
+  "Taller de Prácticas en Sistemas Ganaderos Intensivos",
+  "Producción de Bovinos de Carne",
+  "Equinotecnia",
+  "Producción Lechera",
+  "Tecnología de la Producción de Carne",
+  "Trabajo Final",
+  "Matemática",
+  "Química",
+  "Botánica y Fisiología Vegetal",
+  "Bases de Agroecología",
+  "Problemática Ambiental",
+  "Sistemas Agroecológicos de Producción",
+  "Tecnologías Sustentables",
+  "Economía",
+  "Diseño, Manejo y Evaluación de Agroecosistemas",
+  "Botánica",
+  "Ecología",
+  "Jardinería",
+  "Arboricultura",
+  "Sanidad Vegetal",
+  "Dibujo y Construcciones",
+  "Vivericultura",
+  "Clima y Suelo",
+  "Frutales y Forestales",
+  "Diseño y Planificación de Espacios Verdes",
+  "Arquitectura Paisajística",
+  "Elementos de Matemática",
+  "Biología",
+  "Estadística Aplicada",
+  "Gestión Ambiental",
+  "Fundamentos de Economía",
+  "Conservación de Alimentos",
+  "Control y Gestión de la Calidad Agroalimentaria",
+  "Formulación y Evaluación Estratégica de Proyectos Agroindustriales",
+  "Industrias de la Cadena de Cereales y Oleaginosas",
+  "Industrias de la Cadena de Productos Agrarios",
+  "Industrias de la Cadena de Bebidas",
+  "Industrias de la Cadena de la Carne",
+  "Industrias de la Cadena de la Leche",
+  "Industrias de la Cadena Frutihortícola",
+  "Trabajo y Sociedad",
+  "Introducción al Derecho",
+  "Contabilidad e Impuestos en Entidades sin fines de Lucro",
+  "Recursos Humanos",
+  "Cooperativas",
+  "Mutuales, Asociaciones y ONG",
+  "Economía Mixta",
+  "Teorías del Desarrollo Social",
+  "Historia Social, Económica y Política Argentina",
+  "Biología Molecular",
+  "Introducción al Conocimiento Científico",
+  "Teoría de la Enseñanza",
+  "Epistemología de las Ciencias Biológicas",
+  "Teoría y Diseño Curricular",
+  "Ecología y Sistemas",
+  "Métodos y Procedimientos en el Estudio de las Ciencias Biológicas",
+  "Enfoques Actuales de la Didáctica de las Ciencias Biológicas",
+  "Morfogénesis y Evolución",
+  "Seminario de Trabajo Final de Grado",
+  "Práctica de la Enseñanza Universitaria",
+  "Trabajo Final de Grado",
+  "Química de los Alimentos",
+  "Problemática Sanitaria de los Alimentos",
+  "Gestión del Conocimiento",
+  "Sistemas de Gestión de la Calidad",
+  "Bromatología",
+  "Derecho Alimentario",
+  "Toxicología",
+  "Seminario de Tesis",
+  "Práctica Profesional en Calidad e Inocuidad"
+];
+    const AG_ANNUAL_NAMES = new Set(["Problemática de los Sistemas de Producción","Taller de Prácticas en Sistemas Ganaderos Extensivos y Semi-intensivos","Taller de Prácticas en Sistemas Agrícolas","Taller de Prácticas en Sistemas Ganaderos Intensivos","Espacio de Prácticas Profesionales","Botánica","Ecología","Jardinería","Arboricultura","Sanidad Vegetal","Dibujo y Construcciones","Vivericultura","Clima y Suelo","Frutales y Forestales","Diseño y Planificación de Espacios Verdes","Arquitectura Paisajística"]);
+    const AG_SUBJECT_IDS = {};
+    AG_COURSE_NAMES.forEach((name, index) => {
+      const id = "AG_" + String(index + 1).padStart(3, "0");
+      AG_SUBJECT_IDS[name] = id;
+      SUBJECTS_DB[id] = { code: "AG" + String(index + 1).padStart(3, "0"), name, regime: AG_ANNUAL_NAMES.has(name) ? "Anual" : "Cuatrimestral" };
+    });
+
     // Ingeniería UNLZ: los ciclos se transcriben de los planes oficiales publicados por la Facultad.
     const FI_SUBJECT_NAMES = Object.fromEntries(Object.entries(SUBJECTS_DB).filter(([id]) => id.startsWith("FI_")).map(([id, meta]) => [meta.name, id]));
     const FI_PREREQS_BY_NAME = {
@@ -10758,7 +10900,181 @@
       ])
     };
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER];
+
+    // Ciencias Agrarias UNLZ: materias, ubicación por año y correlatividades oficiales.
+    // En los planes que separan 1° grado (regularizada) y 2° grado (aprobada),
+    // el visualizador representa el requisito de 2° grado para no convertir correlativas de cursada en requisitos de aprobación.
+    const AG_APPROVED_PREREQS = {
+      "Matemática II":["Matemática I"],"Química Orgánica y Biológica":["Química General e Inorgánica"],"Física":["Matemática I"],
+      "Zoología":["Botánica Morfológica"],"Biometría":["Matemática II"],"Microbiología":["Química Orgánica y Biológica"],
+      "Botánica Sistemática":["Botánica Morfológica"],"Ecología y Fitogeografía":["Botánica Morfológica"],"Genética":["Matemática II"],
+      "Anatomía y Fisiología Animal":["Química Orgánica y Biológica"],"Agrometeorología":["Matemática I"],"Problemática de los Sistemas de Producción":["Introducción a la Realidad Agropecuaria"],
+      "Zootecnia General":["Química Orgánica y Biológica"],"Mejoramiento Genético":["Química Orgánica y Biológica","Biometría"],
+      "Edafología":["Química General e Inorgánica","Física"],"Fisiología Vegetal":["Botánica Morfológica"],"Química Analítica":["Química General e Inorgánica"],
+      "Fitopatología":["Botánica Morfológica"],"Maquinaria Agrícola":[],"Forrajicultura y Manejo de Recursos Forrajeros":["Botánica Sistemática","Ecología y Fitogeografía","Genética"],
+      "Taller de Investigación Aplicada":[],"Taller de Prácticas en Sistemas Ganaderos Extensivos y Semi-intensivos":["Ambientación Universitaria","Introducción a la Realidad Agropecuaria"],
+      "Producción Animal I":["Anatomía y Fisiología Animal"],"Oleaginosas":["Botánica Sistemática","Ecología y Fitogeografía","Genética"],
+      "Cerealicultura":["Botánica Sistemática","Ecología y Fitogeografía","Genética"],"Manejo y Conservación de Suelos":["Agrometeorología"],
+      "Manejo de Agua":["Agrometeorología"],"Protección Vegetal":["Zoología","Botánica Sistemática","Ecología y Fitogeografía"],
+      "Producción Animal II":["Anatomía y Fisiología Animal"],"Silvicultura":["Botánica Sistemática","Ecología y Fitogeografía","Genética"],
+      "Planificación del Uso de la Tierra":["Edafología"],"Taller de Prácticas en Sistemas Agrícolas":["Problemática de los Sistemas de Producción"],
+      "Horticultura y Floricultura":["Botánica Sistemática","Ecología y Fitogeografía","Genética"],"Fruticultura":["Botánica Sistemática","Ecología y Fitogeografía","Genética"],
+      "Economía Agropecuaria":["Problemática de los Sistemas de Producción"],"Administración Agropecuaria":["Forrajicultura y Manejo de Recursos Forrajeros"],
+      "Industrias Agropecuarias":["Zootecnia General","Maquinaria Agrícola","Forrajicultura y Manejo de Recursos Forrajeros"],
+      "Sociología y Extensión":["Zootecnia General","Maquinaria Agrícola","Forrajicultura y Manejo de Recursos Forrajeros"],
+      "Comercialización de la Producción":["Zootecnia General","Maquinaria Agrícola","Forrajicultura y Manejo de Recursos Forrajeros"],
+      "Planificación de Espacios Verdes":["Maquinaria Agrícola","Forrajicultura y Manejo de Recursos Forrajeros"],
+      "Taller de Integración Práctica a Nivel Socioeconómico":["Taller de Prácticas en Sistemas Agrícolas"],
+      "Nutrición Animal":["Fisiología Animal"],"Reproducción Animal":["Fisiología Animal"],"Sanidad Animal":["Fisiología Animal","Microbiología"],
+      "Alimentos y Alimentación Animal":["Nutrición Animal"],"Manejo de Suelos y Agua":["Agrometeorología"],
+      "Bromatología y Legislación Sanitaria":["Fisiología Animal"],"Manejo de Recursos Forrajeros":["Forrajicultura"],
+      "Porcinotecnia":["Mejora y Conservación de Recursos Genéticos","Reproducción Animal","Sanidad Animal","Nutrición Animal"],
+      "Avicultura":["Mejora y Conservación de Recursos Genéticos","Reproducción Animal","Sanidad Animal","Nutrición Animal"],
+      "Rumiantes Menores":["Mejora y Conservación de Recursos Genéticos","Reproducción Animal","Sanidad Animal","Nutrición Animal","Forrajicultura"],
+      "Producción de Animales de Granja y Fauna":["Mejora y Conservación de Recursos Genéticos","Reproducción Animal","Sanidad Animal","Nutrición Animal"],
+      "Acuicultura":["Mejora y Conservación de Recursos Genéticos","Reproducción Animal","Sanidad Animal","Nutrición Animal"],
+      "Taller de Prácticas en Sistemas Ganaderos Intensivos":["Taller de Prácticas en Sistemas Ganaderos Extensivos y Semi-intensivos"],
+      "Producción de Bovinos de Carne":["Mejora y Conservación de Recursos Genéticos","Reproducción Animal","Sanidad Animal","Nutrición Animal","Forrajicultura"],
+      "Equinotecnia":["Mejora y Conservación de Recursos Genéticos","Reproducción Animal","Sanidad Animal","Nutrición Animal","Forrajicultura"],
+      "Producción Lechera":["Mejora y Conservación de Recursos Genéticos","Reproducción Animal","Sanidad Animal","Alimentos y Alimentación Animal","Forrajicultura"],
+      "Tecnología de la Producción de Carne":["Porcinotecnia","Avicultura","Rumiantes Menores","Producción de Bovinos de Carne","Bromatología y Legislación Sanitaria"],
+      "Bases de Agroecología":["Botánica y Fisiología Vegetal","Anatomía y Fisiología Animal"],"Agrometeorología":["Matemática"],
+      "Ecología y Fitogeografía":["Botánica y Fisiología Vegetal"],"Microbiología":["Química"],"Zoología":["Botánica y Fisiología Vegetal"],
+      "Fitopatología":["Microbiología"],"Problemática Ambiental":["Bases de Agroecología","Ecología y Fitogeografía"],"Edafología":["Agrometeorología","Ecología y Fitogeografía"],
+      "Forrajicultura y Manejo de Recursos Forrajeros":["Agrometeorología","Ecología y Fitogeografía"],"Maquinaria Agrícola":["Edafología"],
+      "Manejo de Suelos y Agua":["Edafología"],"Sistemas Agroecológicos de Producción":["Zoología","Fitopatología","Problemática Ambiental"],
+      "Tecnologías Sustentables":["Maquinaria Agrícola"],"Economía":["Maquinaria Agrícola"],"Sociología y Extensión":["Sistemas Agroecológicos de Producción"],
+      "Diseño, Manejo y Evaluación de Agroecosistemas":["Sistemas Agroecológicos de Producción"],
+      "Arboricultura":["Botánica"],"Sanidad Vegetal":["Botánica","Ecología"],"Dibujo y Construcciones":["Botánica","Jardinería"],
+      "Vivericultura":["Arboricultura","Sanidad Vegetal"],"Clima y Suelo":["Arboricultura","Sanidad Vegetal"],
+      "Frutales y Forestales":["Arboricultura","Dibujo y Construcciones"],
+      "Diseño y Planificación de Espacios Verdes":["Arboricultura","Sanidad Vegetal"],
+      "Arquitectura Paisajística":["Arboricultura","Dibujo y Construcciones"],
+      "Conservación de Alimentos":["Química Orgánica y Biológica","Física"],"Microbiología":["Química Orgánica y Biológica","Biología"],
+      "Química Analítica":["Estadística Aplicada","Química General e Inorgánica"],"Control y Gestión de la Calidad Agroalimentaria":["Fundamentos de Economía","Elementos de Matemática"],
+      "Formulación y Evaluación Estratégica de Proyectos Agroindustriales":["Química Analítica","Control y Gestión de la Calidad Agroalimentaria","Gestión Ambiental","Fundamentos de Economía"],
+      "Bromatología y Legislación Sanitaria":["Microbiología","Química Analítica","Química Orgánica y Biológica","Estadística Aplicada"],
+      "Industrias de la Cadena de Cereales y Oleaginosas":["Conservación de Alimentos","Química Analítica","Química Orgánica y Biológica","Gestión Ambiental"],
+      "Industrias de la Cadena de Productos Agrarios":["Conservación de Alimentos","Química Analítica","Química Orgánica y Biológica","Gestión Ambiental"],
+      "Industrias de la Cadena de Bebidas":["Formulación y Evaluación Estratégica de Proyectos Agroindustriales","Bromatología y Legislación Sanitaria"],
+      "Industrias de la Cadena de la Carne":["Formulación y Evaluación Estratégica de Proyectos Agroindustriales","Bromatología y Legislación Sanitaria"],
+      "Industrias de la Cadena de la Leche":["Formulación y Evaluación Estratégica de Proyectos Agroindustriales","Bromatología y Legislación Sanitaria"],
+      "Industrias de la Cadena Frutihortícola":["Formulación y Evaluación Estratégica de Proyectos Agroindustriales","Bromatología y Legislación Sanitaria"],
+      "Recursos Humanos":["Trabajo y Sociedad"],"Cooperativas":["Introducción al Derecho"],"Mutuales, Asociaciones y ONG":["Introducción al Derecho"],
+      "Economía Mixta":["Contabilidad e Impuestos en Entidades sin fines de Lucro","Comercialización de la Producción"],
+      "Teorías del Desarrollo Social":["Recursos Humanos","Economía Mixta"],"Historia Social, Económica y Política Argentina":["Economía Mixta"],
+      "Genética":["Biología Molecular"],"Epistemología de las Ciencias Biológicas":["Introducción al Conocimiento Científico"],
+      "Teoría y Diseño Curricular":["Teoría de la Enseñanza"],"Ecología y Sistemas":["Genética"],
+      "Métodos y Procedimientos en el Estudio de las Ciencias Biológicas":["Genética","Epistemología de las Ciencias Biológicas"],
+      "Enfoques Actuales de la Didáctica de las Ciencias Biológicas":["Epistemología de las Ciencias Biológicas","Teoría y Diseño Curricular"],
+      "Morfogénesis y Evolución":["Ecología y Sistemas"],
+      "Seminario de Trabajo Final de Grado":["Ecología y Sistemas","Métodos y Procedimientos en el Estudio de las Ciencias Biológicas","Enfoques Actuales de la Didáctica de las Ciencias Biológicas"],
+      "Práctica de la Enseñanza Universitaria":["Ecología y Sistemas","Métodos y Procedimientos en el Estudio de las Ciencias Biológicas","Enfoques Actuales de la Didáctica de las Ciencias Biológicas"],
+      "Trabajo Final de Grado":["Biología Molecular","Introducción al Conocimiento Científico","Teoría de la Enseñanza","Genética","Epistemología de las Ciencias Biológicas","Teoría y Diseño Curricular","Ecología y Sistemas","Métodos y Procedimientos en el Estudio de las Ciencias Biológicas","Enfoques Actuales de la Didáctica de las Ciencias Biológicas","Morfogénesis y Evolución","Seminario de Trabajo Final de Grado","Práctica de la Enseñanza Universitaria"],
+      "Bromatología":["Química de los Alimentos"],"Conservación de los Alimentos":["Química de los Alimentos"],
+      "Derecho Alimentario":["Problemática Sanitaria de los Alimentos"],"Seminario de Tesis":["Bromatología","Conservación de los Alimentos","Derecho Alimentario","Toxicología"],
+      "Práctica Profesional en Calidad e Inocuidad":["Bromatología","Conservación de los Alimentos","Derecho Alimentario","Toxicología"]
+    };
+    function agSubject(name, order) {
+      const id = AG_SUBJECT_IDS[name];
+      if (!id) throw new Error("Materia de Agrarias sin ID: " + name);
+      return { id, order, prereq: (AG_APPROVED_PREREQS[name] || []).map(n => AG_SUBJECT_IDS[n]).filter(Boolean) };
+    }
+    function agCycles(rows) {
+      return rows.map(([title, names]) => ({ title, subjects: names.map(agSubject) }));
+    }
+    const AG_AGRONOMIA = {
+      id:"ag_ingenieria_agronomica", name:"Ingeniería Agronómica", type:"Grado", faculty:"Agrarias",
+      cycles:agCycles([
+        ["1° Año",["Ambientación Universitaria","Matemática I","Química General e Inorgánica","Botánica Morfológica","Matemática II","Química Orgánica y Biológica","Física","Introducción a la Realidad Agropecuaria"]],
+        ["2° Año",["Zoología","Biometría","Microbiología","Botánica Sistemática","Ecología y Fitogeografía","Genética","Anatomía y Fisiología Animal","Agrometeorología","Problemática de los Sistemas de Producción"]],
+        ["3° Año",["Zootecnia General","Mejoramiento Genético","Edafología","Fisiología Vegetal","Química Analítica","Fitopatología","Maquinaria Agrícola","Forrajicultura y Manejo de Recursos Forrajeros","Taller de Investigación Aplicada","Taller de Prácticas en Sistemas Ganaderos Extensivos y Semi-intensivos"]],
+        ["4° Año",["Producción Animal I","Oleaginosas","Cerealicultura","Manejo y Conservación de Suelos","Manejo de Agua","Protección Vegetal","Producción Animal II","Silvicultura","Planificación del Uso de la Tierra","Taller de Prácticas en Sistemas Agrícolas"]],
+        ["5° Año",["Horticultura y Floricultura","Fruticultura","Economía Agropecuaria","Administración Agropecuaria","Industrias Agropecuarias","Sociología y Extensión","Comercialización de la Producción","Planificación de Espacios Verdes","Taller de Integración Práctica a Nivel Socioeconómico","Espacio de Prácticas Profesionales"]]
+      ])
+    };
+    const AG_ZOOTECNIA = {
+      id:"ag_ingenieria_zootecnista", name:"Ingeniería Zootecnista", type:"Grado", faculty:"Agrarias",
+      cycles:agCycles([
+        ["1° Año",["Ambientación Universitaria","Matemática I","Química General e Inorgánica","Botánica Morfológica","Matemática II","Química Orgánica y Biológica","Física","Introducción a la Realidad Agropecuaria"]],
+        ["2° Año",["Zoología","Biometría","Microbiología","Anatomía Animal","Ecología y Fitogeografía","Genética","Fisiología Animal","Agrometeorología","Problemática de los Sistemas de Producción"]],
+        ["3° Año",["Nutrición Animal","Mejora y Conservación de Recursos Genéticos","Edafología","Fisiología Vegetal","Reproducción Animal","Sanidad Animal","Maquinaria Agrícola","Forrajicultura","Taller de Investigación Aplicada","Taller de Prácticas en Sistemas Ganaderos Extensivos y Semi-intensivos"]],
+        ["4° Año",["Alimentos y Alimentación Animal","Manejo de Suelos y Agua","Bromatología y Legislación Sanitaria","Manejo de Recursos Forrajeros","Porcinotecnia","Avicultura","Rumiantes Menores","Producción de Animales de Granja y Fauna","Acuicultura","Taller de Prácticas en Sistemas Ganaderos Intensivos"]],
+        ["5° Año",["Producción de Bovinos de Carne","Equinotecnia","Economía Agropecuaria","Administración Agropecuaria","Producción Lechera","Sociología y Extensión","Comercialización de la Producción","Tecnología de la Producción de Carne","Taller de Integración Práctica a Nivel Socioeconómico","Espacio de Prácticas Profesionales"]]
+      ])
+    };
+    const AG_LIC_ECONOMIA = {
+      id:"ag_lic_economia_social", name:"Licenciatura en Economía Social", type:"Licenciatura", faculty:"Agrarias",
+      cycles:agCycles([
+        ["1° Año",["Trabajo y Sociedad","Introducción al Derecho","Contabilidad e Impuestos en Entidades sin fines de Lucro","Comercialización de la Producción","Recursos Humanos","Cooperativas","Mutuales, Asociaciones y ONG","Economía Mixta"]],
+        ["2° Año",["Teorías del Desarrollo Social","Historia Social, Económica y Política Argentina","Trabajo Final"]]
+      ])
+    };
+    const AG_LIC_BIOLOGICAS = {
+      id:"ag_lic_ensenanza_ciencias_biologicas", name:"Licenciatura en Enseñanza de las Ciencias Biológicas", type:"Licenciatura", faculty:"Agrarias",
+      cycles:agCycles([
+        ["Ciclo de Complementación Curricular",["Biología Molecular","Introducción al Conocimiento Científico","Teoría de la Enseñanza","Genética","Epistemología de las Ciencias Biológicas","Teoría y Diseño Curricular","Ecología y Sistemas","Métodos y Procedimientos en el Estudio de las Ciencias Biológicas","Enfoques Actuales de la Didáctica de las Ciencias Biológicas","Morfogénesis y Evolución","Seminario de Trabajo Final de Grado","Práctica de la Enseñanza Universitaria","Trabajo Final de Grado"]]
+      ])
+    };
+    const AG_TEC_AGROECOLOGIA = {
+      id:"ag_tec_agroecologia", name:"Tecnicatura Universitaria en Agroecología", type:"Tecnicatura", faculty:"Agrarias",
+      cycles:agCycles([
+        ["1° Año · 1° Cuatrimestre",["Matemática","Química","Botánica y Fisiología Vegetal","Anatomía y Fisiología Animal"]],
+        ["1° Año · 2° Cuatrimestre",["Bases de Agroecología","Agrometeorología","Ecología y Fitogeografía","Microbiología"]],
+        ["2° Año · 1° Cuatrimestre",["Zoología","Fitopatología","Problemática Ambiental","Edafología"]],
+        ["2° Año · 2° Cuatrimestre",["Forrajicultura y Manejo de Recursos Forrajeros","Maquinaria Agrícola","Manejo de Suelos y Agua","Sistemas Agroecológicos de Producción"]],
+        ["3° Año · 1° Cuatrimestre",["Tecnologías Sustentables","Economía","Sociología y Extensión","Diseño, Manejo y Evaluación de Agroecosistemas"]],
+        ["3° Año · 2° Cuatrimestre",["Trabajo Final"]]
+      ])
+    };
+    const AG_TEC_ARBOL = {
+      id:"ag_tec_arboricultura_vivericultura", name:"Tecnicatura Universitaria en Arboricultura y Vivericultura", type:"Tecnicatura", faculty:"Agrarias",
+      cycles:agCycles([
+        ["1° Año",["Botánica","Ecología","Jardinería"]],
+        ["2° Año",["Arboricultura","Sanidad Vegetal","Dibujo y Construcciones"]],
+        ["3° Año",["Vivericultura","Clima y Suelo","Frutales y Forestales","Trabajo Final"]]
+      ])
+    };
+    const AG_TEC_ANIMAL = {
+      id:"ag_tec_produccion_animal", name:"Tecnicatura Universitaria en Producción Animal", type:"Tecnicatura", faculty:"Agrarias",
+      cycles:agCycles([
+        ["1° Año",["Matemática","Química General e Inorgánica","Botánica Morfológica","Anatomía Animal","Química Orgánica y Biológica","Biometría","Ecología y Fitogeografía","Fisiología Animal"]],
+        ["2° Año",["Agrometeorología","Genética","Nutrición Animal","Reproducción Animal","Sanidad Animal","Alimentos y Alimentación Animal","Maquinaria Agrícola","Forrajicultura y Manejo de Recursos Forrajeros","Bromatología y Legislación Sanitaria"]],
+        ["3° Año · Orientaciones extensiva e intensiva",["Rumiantes Menores","Producción de Bovinos de Carne","Equinotecnia","Producción Lechera","Avicultura","Producción de Animales de Granja y Fauna","Acuicultura","Porcinotecnia","Trabajo Final"]]
+      ])
+    };
+    const AG_TEC_VEGETAL = {
+      id:"ag_tec_produccion_vegetal", name:"Tecnicatura Universitaria en Producción Vegetal", type:"Tecnicatura", faculty:"Agrarias",
+      cycles:agCycles([
+        ["1° Año",["Matemática","Química General e Inorgánica","Botánica Morfológica","Física","Zoología","Biometría","Ecología y Fitogeografía","Botánica Sistemática"]],
+        ["2° Año",["Agrometeorología","Genética","Edafología","Fisiología Vegetal","Fitopatología","Manejo y Conservación de Suelos","Maquinaria Agrícola","Silvicultura","Manejo de Agua"]],
+        ["3° Año · Orientaciones extensiva e intensiva",["Protección Vegetal","Planificación del Uso de la Tierra","Oleaginosas","Cerealicultura","Horticultura y Floricultura","Fruticultura","Trabajo Final"]]
+      ])
+    };
+    const AG_TEC_ESPACIOS_VERDES = {
+      id:"ag_tec_diseno_espacios_verdes", name:"Tecnicatura Universitaria en Diseño y Mantenimiento de Espacios Verdes", type:"Tecnicatura", faculty:"Agrarias",
+      cycles:agCycles([
+        ["1° Año",["Botánica","Ecología","Jardinería"]],
+        ["2° Año",["Arboricultura","Sanidad Vegetal","Dibujo y Construcciones"]],
+        ["3° Año",["Diseño y Planificación de Espacios Verdes","Clima y Suelo","Arquitectura Paisajística","Trabajo Final"]]
+      ])
+    };
+    const AG_TEC_AGROALIMENTARIO = {
+      id:"ag_tec_procesamiento_agroalimentario", name:"Tecnicatura Universitaria en Procesamiento Agroalimentario", type:"Tecnicatura", faculty:"Agrarias",
+      cycles:agCycles([
+        ["1° Año",["Elementos de Matemática","Química General e Inorgánica","Biología","Física","Química Orgánica y Biológica","Estadística Aplicada","Gestión Ambiental","Fundamentos de Economía"]],
+        ["2° Año",["Microbiología","Conservación de Alimentos","Química Analítica","Control y Gestión de la Calidad Agroalimentaria","Formulación y Evaluación Estratégica de Proyectos Agroindustriales","Bromatología y Legislación Sanitaria","Industrias de la Cadena de Cereales y Oleaginosas","Industrias de la Cadena de Productos Agrarios"]],
+        ["3° Año",["Industrias de la Cadena de Bebidas","Industrias de la Cadena de la Carne","Industrias de la Cadena de la Leche","Industrias de la Cadena Frutihortícola","Trabajo Final"]]
+      ])
+    };
+    const AG_LIC_CALIDAD = {
+      id:"ag_lic_gestion_calidad_inocuidad", name:"Licenciatura en Gestión de la Calidad e Inocuidad de los Alimentos", type:"Licenciatura", faculty:"Agrarias",
+      cycles:agCycles([
+        ["Ciclo de Complementación Curricular",["Química de los Alimentos","Problemática Sanitaria de los Alimentos","Gestión del Conocimiento","Sistemas de Gestión de la Calidad","Bromatología","Conservación de los Alimentos","Derecho Alimentario","Toxicología","Seminario de Tesis","Práctica Profesional en Calidad e Inocuidad"]]
+      ])
+    };
+
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -10822,10 +11138,10 @@
     function isEconomicasKey(k) {
       return ECONOMICAS_KEY_RE.test(String(k || ""));
     }
-    const INGENIERIA_KEY_RE = /^FI_/;
+    const INGENIERIA_KEY_RE = /^FI_/;\n    const AGRARIAS_KEY_RE = /^AG_/;\n    function isAgrariasKey(k) { return AGRARIAS_KEY_RE.test(String(k || "")); }
     function isIngenieriaKey(k) { return INGENIERIA_KEY_RE.test(String(k || "")); }
     function getFacultyGroupKey(k) {
-      if (isIngenieriaKey(k)) return "Ingeniería";
+      if (isIngenieriaKey(k)) return "Ingeniería";\n      if (isAgrariasKey(k)) return "Agrarias";
       if (isEconomicasKey(k)) return "Económicas";
       if (isDerechoKey(k)) return "Derecho";
       if (isUnqKey(k)) return "UNQ";
@@ -10834,7 +11150,7 @@
       return "Sociales";
     }
     Object.entries(SUBJECTS_DB).forEach(([k, meta]) => {
-      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isEconomicasKey(k) || isIngenieriaKey(k)) return;
+      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isEconomicasKey(k) || isIngenieriaKey(k) || isAgrariasKey(k)) return;
       if (meta && isValidSiuCode(meta.code)) CODE_TO_SOC_KEY[String(meta.code).trim()] = k;
     });
 
@@ -12571,10 +12887,34 @@
   
     // === FUENTES OFICIALES POR CARRERA (URLS VERIFICADAS) ===
     const DEGREE_SOURCES = {
+
+      "ag_ingenieria_agronomica": { label:"Ingeniería Agronómica — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Agronomia-031-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_ingenieria_zootecnista": { label:"Ingeniería Zootecnista — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Zootecnia-032-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_lic_economia_social": { label:"Licenciatura en Economía Social — Plan de estudios (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2023/09/LICENCIATURA-EN-ECONOMIA-SOCIAL-Nuevo.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_lic_ensenanza_ciencias_biologicas": { label:"Licenciatura en Enseñanza de las Ciencias Biológicas — Plan de estudios (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2025/10/L-E-C-B-FCA-UNLZ2.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_tec_agroecologia": { label:"Tecnicatura Universitaria en Agroecología — Plan de estudios (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/DOCS/OFERTA%20ACADEMICA/GRADO/TECNICATURA%20UNIVERSITARIA%20EN%20AGROECOLOGIA%20%20FCA%20UNLZ%202%20%281%29.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_tec_arboricultura_vivericultura": { label:"Tecnicatura Universitaria en Arboricultura y Vivericultura — Plan de estudios (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/DOCS/OFERTA%20ACADEMICA/GRADO/TUA%20y%20V%20%20%20FCA%20UNLZ%20%281%29.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_tec_produccion_animal": { label:"Tecnicatura Universitaria en Producción Animal — Plan de estudios y orientaciones (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/DOCS/OFERTA%20ACADEMICA/GRADO/TECNICATURA%20UNIVERSITARIA%20EN%20PRODUCCION%20ANIMAL%20FCA%20UNLZ.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_tec_produccion_vegetal": { label:"Tecnicatura Universitaria en Producción Vegetal — Plan de estudios y orientaciones (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/DOCS/OFERTA%20ACADEMICA/GRADO/TECNICATURA%20UNIVERSITARIA%20EN%20%20PRODUCCION%20VEGETAL%20FCA%20UNLZ.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_tec_diseno_espacios_verdes": { label:"Tecnicatura Universitaria en Diseño y Mantenimiento de Espacios Verdes — Plan de estudios (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/DOCS/OFERTA%20ACADEMICA/GRADO/Tecnicatura%20Universitaria%20en%20Diseno%20y%20Mantenimiento%20de%20Espacios%20Verdes%20FCA%20UNLZ.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_tec_procesamiento_agroalimentario": { label:"Tecnicatura Universitaria en Procesamiento Agroalimentario — Plan de estudios (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/DOCS/OFERTA%20ACADEMICA/GRADO/Tecnicatura%20Universitaria%20en%20Procesamiento%20Agroalimentario%20FCA%20UNLZ.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
+      "ag_lic_gestion_calidad_inocuidad": { label:"Licenciatura en Gestión de la Calidad e Inocuidad de los Alimentos — Plan de estudios (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2023/12/Lic.en-Gestion-de-la-Calidad-e-Inoc.de-los-Alimentos.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
       "fi_ingenieria_industrial": { label: "Ingeniería Industrial — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_industrial.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
       "fi_ingenieria_ferroviaria": { label: "Ingeniería Ferroviaria — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_ferroviaria.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
       "fi_ingenieria_mecanica": { label: "Ingeniería Mecánica — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_mecanica.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
       "fi_ingenieria_mecatronica": { label: "Ingeniería Mecatrónica — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_mecatronica.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
+
+      "ag_ingenieria_agronomica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
+      "ag_ingenieria_zootecnista": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13c-2-2-2-5 0-7 2-2 4 0 5 2 1-2 3-4 5-2 2 2 2 5 0 7l-5 7z" fill="rgba(30,22,4,0.18)"/><path d="M9 11h.01M15 11h.01"/></svg>`,
+      "ag_lic_economia_social": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="rgba(30,22,4,0.14)"/><path d="M16 8c-1-2-7-2-7 1 0 4 7 1 7 5 0 3-6 4-8 1m4-9v12"/></svg>`,
+      "ag_lic_ensenanza_ciencias_biologicas": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z" fill="rgba(30,22,4,0.14)"/><path d="M8 21h8m-4-4v4M8 9h8m-8 4h5"/></svg>`,
+      "ag_tec_agroecologia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
+      "ag_tec_arboricultura_vivericultura": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m0 5C8 9 6 7 6 4c4 0 6 2 6 5m0 4c4 0 6-2 6-5-4 0-6 2-6 5" fill="rgba(30,22,4,0.18)"/><path d="M7 21h10"/></svg>`,
+      "ag_tec_produccion_animal": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10c0-3 3-5 7-5s7 2 7 5v6c0 2-3 4-7 4s-7-2-7-4z" fill="rgba(30,22,4,0.14)"/><path d="M9 12h.01M15 12h.01M9 16c2 1 4 1 6 0"/></svg>`,
+      "ag_tec_produccion_vegetal": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
+      "ag_tec_diseno_espacios_verdes": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11" fill="rgba(30,22,4,0.12)"/><path d="M9 20v-6h6v6M12 4v5"/></svg>`,
+      "ag_tec_procesamiento_agroalimentario": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v4H7zM6 7h12v14H6z" fill="rgba(30,22,4,0.14)"/><path d="M9 12h6m-6 4h6"/></svg>`,
+      "ag_lic_gestion_calidad_inocuidad": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-4 8-8 10-4-2-8-5-8-10V6z" fill="rgba(30,22,4,0.14)"/><path d="m8 12 3 3 5-6"/></svg>`,
       "fi_ingenieria_industrial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l6 3V7l6 4V4h6v17z" fill="rgba(30,22,4,0.2)"/><path d="M7 15h2M13 15h2M18 9h1"/></svg>`,
       "fi_ingenieria_ferroviaria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3" fill="rgba(30,22,4,0.2)"/><path d="M8 7h8M8 12h8M8 21l2-3m6 3-2-3M3 21h18"/></svg>`,
       "fi_ingenieria_mecanica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="rgba(30,22,4,0.2)"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8m0-14.2-2.8 2.8m-8.6 8.6-2.8 2.8"/></svg>`,
