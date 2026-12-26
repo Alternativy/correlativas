@@ -11976,16 +11976,15 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       const yearGroups = [];
       const yearMap = {};
       career.cycles.forEach(cy => {
+        const visibleNodes = cy.subjects.map(s => nodeMap[s.id]).filter(n => n && !n.hidden);
+        if (!visibleNodes.length) return;
         const m = String(cy.title || "").match(/^(\d+°\s*Año)/i);
         const yearLabel = m ? m[1] : cy.title;
         if (!yearMap[yearLabel]) {
           yearMap[yearLabel] = { label: yearLabel, subGroups: [] };
           yearGroups.push(yearMap[yearLabel]);
         }
-        yearMap[yearLabel].subGroups.push({
-          title: cy.title,
-          nodes: cy.subjects.map(s => nodeMap[s.id]).filter(n => n && !n.hidden)
-        });
+        yearMap[yearLabel].subGroups.push({ title: cy.title, nodes: visibleNodes });
       });
 
       const eras = [];
