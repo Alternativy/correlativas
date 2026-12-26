@@ -10116,6 +10116,106 @@
       pickerSearchQuery = e.target.value || "";
       renderCareerPicker();
     });
+
+    // === Diseño sonoro de interfaz ===
+    (() => {
+      const toggle = document.getElementById("sound-toggle");
+      const preferenceKey = "correlativas_ui_sound_enabled_v1";
+      let soundEnabled = true;
+      try {
+        const saved = localStorage.getItem(preferenceKey);
+        if (saved !== null) soundEnabled = saved === "true";
+      } catch (_) {}
+      let audioContext = null;
+      let audioUnlocked = false;
+      let lastHoverAt = 0;
+      const interactiveSelector = [
+        "button:not(:disabled)", "a[href]", "[role='button']", ".tech-node",
+        ".picker-card", ".account-action", ".sync-conflict-choice",
+        "#btn-back-landing", "#picker-brand-back"
+      ].join(",");
+
+      function updateToggle() {
+        if (!toggle) return;
+        toggle.setAttribute("aria-pressed", String(soundEnabled));
+        toggle.setAttribute("aria-label", soundEnabled ? "Desactivar sonidos de interfaz" : "Activar sonidos de interfaz");
+        toggle.querySelector(".sound-icon").textContent = soundEnabled ? "♫" : "♪";
+        toggle.querySelector(".sound-label").textContent = soundEnabled ? "Sonido activado" : "Sonido desactivado";
+      }
+      function getContext() {
+        if (!audioContext) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          audioContext = new AudioContextClass();
+        }
+        if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+        return audioContext;
+      }
+      function tone(frequency, endFrequency, duration, volume, type = "sine", delay = 0) {
+        const ctx = getContext();
+        if (!ctx || ctx.state !== "running") return;
+        const start = ctx.currentTime + delay;
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(frequency, start);
+        if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + Math.min(0.012, duration * 0.22));
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start(start);
+        oscillator.stop(start + duration + 0.01);
+      }
+      function hoverSound() {
+        if (!soundEnabled) return;
+        const now = performance.now();
+        if (now - lastHoverAt < 65) return;
+        lastHoverAt = now;
+        tone(1040, 790, 0.055, 0.012, "sine");
+      }
+      function clickSound(target) {
+        if (!soundEnabled) return;
+        if (target.closest(".tech-node")) {
+          tone(520, 390, 0.105, 0.035, "triangle");
+          tone(780, 620, 0.09, 0.014, "sine", 0.025);
+        } else if (target.closest(".picker-card")) {
+          tone(440, 660, 0.13, 0.026, "sine");
+          tone(880, 990, 0.09, 0.012, "sine", 0.045);
+        } else {
+          tone(690, 470, 0.085, 0.022, "triangle");
+        }
+      }
+
+      // El primer gesto habilita el audio en navegadores que bloquean autoplay.
+      document.addEventListener("pointerdown", () => {
+        if (!audioUnlocked) { audioUnlocked = true; getContext(); }
+      }, { once: true, capture: true });
+      document.addEventListener("keydown", event => {
+        if (!audioUnlocked && (event.key === "Enter" || event.key === " ")) {
+          audioUnlocked = true;
+          getContext();
+        }
+      }, { once: true, capture: true });
+      document.addEventListener("pointerover", event => {
+        if (event.pointerType === "touch") return;
+        const target = event.target instanceof Element ? event.target.closest(interactiveSelector) : null;
+        if (!target || (event.relatedTarget instanceof Node && target.contains(event.relatedTarget))) return;
+        hoverSound();
+      }, true);
+      document.addEventListener("click", event => {
+        const target = event.target instanceof Element ? event.target.closest(interactiveSelector) : null;
+        if (target && target !== toggle) clickSound(target);
+      }, true);
+      toggle?.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem(preferenceKey, String(soundEnabled)); } catch (_) {}
+        updateToggle();
+        if (soundEnabled) clickSound(toggle);
+      });
+      updateToggle();
+    })();
   </script>
   <script src="https://accounts.google.com/gsi/client" defer onload="initializeGoogleIdentity()"></script>
 </body>
