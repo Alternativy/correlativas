@@ -10028,7 +10028,7 @@
 // Se conservan sin cambios las tres carreras UNQ que ya estaban cargadas.
 // Los prerrequisitos se completan únicamente cuando aparecen explícitos en el plan oficial.
 const UNQ_CYT_NEW_CAREERS = (() => {
-  const slug = value => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const slug = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "");
   const make = (id, name, type, cycles, url) => {
     const lookup = {};
     let order = 1;
