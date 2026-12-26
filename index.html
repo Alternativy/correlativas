@@ -11984,7 +11984,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         }
         yearMap[yearLabel].subGroups.push({
           title: cy.title,
-          nodes: cy.subjects.map(s => nodeMap[s.id]).filter(Boolean)
+          nodes: cy.subjects.map(s => nodeMap[s.id]).filter(n => n && !n.hidden)
         });
       });
 
