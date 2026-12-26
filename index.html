@@ -287,6 +287,12 @@
     .tree-sizer { position: relative; flex-shrink: 0; overflow: hidden; }
     .tree-stage { position: absolute; top: 0; left: 0; transform-origin: top left; transition: transform 0.15s ease-out; }
     .era-backdrop { position: absolute; top: 0; bottom: 0; border-right: 1px solid rgba(200, 162, 74, 0.2); pointer-events: none; }
+    .cycle-separator {
+      position: absolute; top: 50px; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, rgba(142, 230, 255, 0.35), #55c9f2 12%, #55c9f2 88%, rgba(142, 230, 255, 0.35));
+      box-shadow: 0 0 8px rgba(85, 201, 242, 0.5), 0 0 16px rgba(85, 201, 242, 0.2);
+      pointer-events: none; z-index: 3;
+    }
     .era-header {
       position: absolute; top: 0; height: 50px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -1050,10 +1056,26 @@
     .land-footer a:hover { color: var(--gold-bright); text-decoration: underline; }
     .switcher-brand { cursor: pointer; }
     .switcher-brand:hover { color: #fff4c8; }
-    .app-logo-lockup { cursor: pointer; }
+    .app-logo-lockup { cursor: pointer; flex: 0 0 auto; margin-right: 2px; }
     .app-logo-lockup .logo-word { font-size: 18px; }
     .app-logo-lockup .logo-tagline { font-size: 9px; }
     .app-logo-lockup:hover .logo-word { color: #fff4c8; }
+    .hud-career-copy { min-width: 0; }
+    .hud-actions { flex: 0 0 auto; justify-content: flex-end; }
+    .civ-hud { justify-content: flex-start; }
+    .hud-stats { margin-left: auto; }
+    @media (max-width: 900px) {
+      .hud-stats { margin-left: 0; }
+      .hud-actions { margin-left: auto; }
+    }
+    @media (max-width: 620px) {
+      .civ-hud { align-items: flex-start; }
+      .hud-title-block { flex: 1 1 100%; flex-wrap: wrap; }
+      .hud-stats { flex: 1 1 auto; }
+      .hud-actions { margin-left: 0; }
+      .app-logo-lockup .logo-word { font-size: 16px; }
+      .app-logo-lockup .logo-tagline { font-size: 8px; }
+    }
 
     /* === Career Selection Screen (#career-picker-view) === */
     #career-picker-view {
@@ -1324,20 +1346,21 @@
   </section>
 
   <div class="app-shell">
-    <!-- Top Bar -->
-    <nav class="civ-switcher" aria-label="Acciones principales">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <!-- HUD -->
+    <header class="civ-hud">
+      <div class="hud-title-block">
         <div class="land-brand logo-lockup app-logo-lockup" id="btn-back-landing" title="Volver a la página de inicio" aria-label="Correlativas — El mapa de tu carrera">
           <div class="logo-word"><span class="logo-dropcap">C</span>orrelativas</div>
           <div class="logo-tagline">El mapa de tu carrera</div>
         </div>
-
+        <div class="crest" id="hud-crest" role="img" aria-label="Avance de carrera: 0%" title="Avance de carrera: 0%"></div>
+        <div class="hud-career-copy">
+          <h1 class="hud-title" id="hud-title" role="button" tabindex="0" title="Cambiar de carrera">Publicidad UNLZ</h1>
+          <div class="hud-subtitle" id="hud-subtitle">UNLZ Sociales · Cargá tus materias aprobadas o marcálas haciendo clic</div>
+        </div>
       </div>
-      <div class="career-tabs" style="display:none;" aria-hidden="true">
-        <button class="career-tab active" data-career="sociales" id="tab-sociales"><span>UNLZ Sociales (18)</span></button>
-        <button class="career-tab" data-career="audiovision" id="tab-audiovision"><span>Audiovisión · UNLa</span><span class="tab-badge" id="tab-badge-aud">—</span></button>
-      </div>
-      <div class="switcher-actions">
+      <div class="hud-stats" id="hud-stats"></div>
+      <div class="switcher-actions hud-actions">
         <button class="nav-action-btn primary" id="btn-open-import" title="Subir PDF, Excel o CSV con tus materias aprobadas">
           <span>📄 Importar PDF / Excel</span>
         </button>
@@ -1346,18 +1369,6 @@
           <span id="auth-btn-label">Iniciar sesión</span>
         </button>
       </div>
-    </nav>
-
-    <!-- HUD -->
-    <header class="civ-hud">
-      <div class="hud-title-block">
-        <div class="crest" id="hud-crest" role="img" aria-label="Avance de carrera: 0%" title="Avance de carrera: 0%"></div>
-        <div>
-          <h1 class="hud-title" id="hud-title" role="button" tabindex="0" title="Cambiar de carrera">Publicidad UNLZ</h1>
-          <div class="hud-subtitle" id="hud-subtitle">UNLZ Sociales · Cargá tus materias aprobadas o marcálas haciendo clic</div>
-        </div>
-      </div>
-      <div class="hud-stats" id="hud-stats"></div>
     </header>
 
     <!-- Toolbar -->
@@ -2167,7 +2178,7 @@
       // Era 2 - 3° Año (Tecnicatura)
       { id: 21, name: "Opinión Pública", code: "429", era: 4, row: 2, cycle: "Tecnicatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "10/12/2025", grade: 8, regReqs: [], finalReqs: [14], icon: "users", obs: "" },
       { id: 19, name: "Comunicación II", code: "324", era: 4, row: 1, cycle: "Tecnicatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "13/05/2025", grade: 7, regReqs: [], finalReqs: [15], icon: "radio", obs: "" },
-      { id: 23, name: "Comunicación III", code: "332", era: 5, row: 2, cycle: "Tecnicatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "21/07/2025", grade: 9, regReqs: [19], finalReqs: [15], icon: "compass", obs: "" },
+      { id: 23, name: "Comunicación III", code: "332", era: 4, row: 2, cycle: "Tecnicatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "21/07/2025", grade: 9, regReqs: [19], finalReqs: [15], icon: "compass", obs: "" },
       { id: 17, name: "Redacción Publicitaria", code: "422", era: 3, row: 4, cycle: "Tecnicatura", hours: "64 hs", status: "Aprobado", type: "Examen", date: "17/12/2026", grade: 8, regReqs: [], finalReqs: [10], icon: "feather", obs: "" },
       { id: 22, name: "Marketing II", code: "419", era: 5, row: 1, cycle: "Tecnicatura", hours: "64 hs", status: "Aprobado", type: "Examen", date: "11/12/2023", grade: 6, regReqs: [], finalReqs: [12], icon: "chart", obs: "" },
       { id: 16, name: "Medios de Comunicación Publicitaria", code: "413", era: 2, row: 2, cycle: "Tecnicatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "23/10/2024", grade: 6, regReqs: [12], finalReqs: [8], icon: "tv", obs: "" },
@@ -2179,9 +2190,9 @@
       { id: 28, name: "Prensa y Comunicación Institucional", code: "426", era: 6, row: 1, cycle: "Licenciatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "09/12/2025", grade: 8, regReqs: [19], finalReqs: [9], icon: "newspaper", obs: "" },
       { id: 24, name: "Semiología", code: "—", era: 5, row: 3, cycle: "Licenciatura", hours: "64 hs", status: "Pendiente", type: "—", date: "—", grade: null, regReqs: [17], finalReqs: [10], icon: "book", obs: "No figura aún en la historia académica." },
       { id: 29, name: "Política de los Medios de Comunicación Social", code: "322", era: 6, row: 2, cycle: "Licenciatura", hours: "64 hs", status: "Pendiente", type: "Regularidad ausente", date: "02/07/2026", grade: null, regReqs: [], finalReqs: [15, 16], icon: "scale", obs: "Ausente en regularidad el 02/07/2026." },
-      { id: 25, name: "Organización y Adm. de la Empresa Publicitaria", code: "417", era: 4, row: 3, cycle: "Licenciatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "23/07/2026", grade: 7, regReqs: [20], finalReqs: [16], icon: "briefcase", obs: "" },
+      { id: 25, name: "Organización y Adm. de la Empresa Publicitaria", code: "417", era: 5, row: 3, cycle: "Licenciatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "23/07/2026", grade: 7, regReqs: [20], finalReqs: [16], icon: "briefcase", obs: "" },
       { id: 30, name: "Práctica Publicitaria", code: "430", era: 6, row: 3, cycle: "Licenciatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "18/12/2026", grade: 6, regReqs: [20, 25], finalReqs: [16], icon: "award", obs: "" },
-      { id: 26, name: "Diseño Multimedial", code: "428", era: 4, row: 4, cycle: "Licenciatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "14/12/2026", grade: 8, regReqs: [18], finalReqs: [13], icon: "monitor", obs: "" },
+      { id: 26, name: "Diseño Multimedial", code: "428", era: 5, row: 4, cycle: "Licenciatura", hours: "96 hs", status: "Aprobado", type: "Examen", date: "14/12/2026", grade: 8, regReqs: [18], finalReqs: [13], icon: "monitor", obs: "" },
       { id: 31, name: "Creatividad en Publicidad", code: "—", era: 6, row: 4, cycle: "Licenciatura", hours: "64 hs", status: "Pendiente", type: "—", date: "—", grade: null, regReqs: [26], finalReqs: [18], icon: "sparkles", obs: "No figura aún en la historia académica." },
 
       // Era 4 - Idiomas (Requisito de Licenciatura)
@@ -2358,7 +2369,8 @@
 
       const audGr = CAREERS.audiovision.subjects.filter(s => s.status === "Aprobado" && typeof s.grade === "number");
       const audAvg = audGr.length ? audGr.reduce((a, b) => a + b.grade, 0) / audGr.length : 0;
-      document.getElementById("tab-badge-aud").textContent = audAvg.toFixed(2).replace(".", ",");
+      const audBadge = document.getElementById("tab-badge-aud");
+      if (audBadge) audBadge.textContent = audAvg.toFixed(2).replace(".", ",");
     }
 
     function renderHUDAndControls() {
@@ -2555,7 +2567,7 @@
       stage.style.transform = `scale(${c.zoom})`;
       if (typeof syncTreeSizer === 'function') syncTreeSizer(c.zoom);
 
-      stage.querySelectorAll(".era-backdrop, .era-header, .tech-node").forEach(el => el.remove());
+      stage.querySelectorAll(".era-backdrop, .era-header, .tech-node, .cycle-separator").forEach(el => el.remove());
 
       c.eras.forEach((era, i) => {
         const bx = c.leftPad + i * c.colWidth - 34;
@@ -2604,6 +2616,17 @@
           stage.appendChild(hd);
         }
       });
+
+      if (c.key === "publicidad" &&
+          c.subjects.some(s => s.cycle === "Tecnicatura") &&
+          c.subjects.some(s => s.cycle === "Licenciatura")) {
+        const separator = document.createElement("div");
+        separator.className = "cycle-separator";
+        separator.style.left = (c.leftPad + 5 * c.colWidth - 34) + "px";
+        separator.style.height = (totalH - 50) + "px";
+        separator.title = "Fin de la Tecnicatura · Inicio de la Licenciatura";
+        stage.appendChild(separator);
+      }
 
       const focusId = hoveredId || selectedId;
       const { prereqs, unlocks } = getChain(focusId);
@@ -7823,6 +7846,13 @@
     function buildSocLayout(career) {
       const nodeMap = {};
       const orderedIds = [];
+      const licCycleIndex = career.cycles.findIndex(cy => /licenciatura/i.test(cy.title || ""));
+      const langIdSet = new Set(["ING1", "ING2", "POR1", "POR2"]);
+      const preLicSubjectCount = licCycleIndex > 0
+        ? career.cycles.slice(0, licCycleIndex).reduce((sum, cy) =>
+            sum + cy.subjects.filter(subject => !langIdSet.has(subject.id)).length, 0)
+        : 0;
+      const hasThreeYearLicSplit = licCycleIndex > 0 && preLicSubjectCount <= 23;
       career.cycles.forEach((cy, cyIdx) => {
         cy.subjects.forEach(s => {
           if (!nodeMap[s.id]) {
@@ -7860,11 +7890,23 @@
       while (remaining.length > 0 && colIdx < 24) {
         const cap = colIdx === 0 ? TRONCO_SIZE : CUATRI_SIZE;
         let eligible = remaining.filter(id =>
+          (!hasThreeYearLicSplit || nodeMap[id].cycleIdx !== licCycleIndex || colIdx >= 5) &&
           nodeMap[id].prereq.every(pid => placed[pid] !== undefined && placed[pid] < colIdx)
         );
-        // Resguardo ante eventuales ciclos de correlativas en datos
+        // Resguardo ante ciclos de correlativas. En planes 3+1, Licenciatura comienza en el 4.º año.
         if (eligible.length === 0) {
-          eligible = [remaining[0]];
+          const preLicFallback = remaining.find(id =>
+            !hasThreeYearLicSplit || nodeMap[id].cycleIdx !== licCycleIndex
+          );
+          if (preLicFallback) {
+            eligible = [preLicFallback];
+          } else if (hasThreeYearLicSplit && colIdx < 5) {
+            eras.push([]);
+            colIdx++;
+            continue;
+          } else {
+            eligible = [remaining[0]];
+          }
         }
         const heightMemo = {};
         const hVisit = new Set();
@@ -7919,7 +7961,10 @@
           n.x = x; n.y = startY + rIdx * (nodeH + rowGap); n.w = nodeW; n.h = nodeH;
         });
       });
-      return { career, nodeMap, orderedIds, eras, totalW, totalH, colW, leftPad, nodeW, nodeH };
+      return {
+        career, nodeMap, orderedIds, eras, totalW, totalH, colW, leftPad, nodeW, nodeH,
+        licStartCol: hasThreeYearLicSplit ? 5 : null
+      };
     }
 
     function isSocPassed(id) {
@@ -7964,11 +8009,9 @@
       document.getElementById("hud-title").textContent = `${career.name}`;
       document.getElementById("hud-subtitle").textContent = `UNLZ Sociales`;
 
-      const sharedCnt = socLayout.orderedIds.filter(id => (SOC_SUBJ_TO_CAREERS[id] || []).length > 1).length;
       document.getElementById("hud-stats").innerHTML = `
         <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${st.avg !== null ? st.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
         <div class="stat-pill"><span class="stat-label">Avance</span><span class="stat-value">${st.approved} / ${st.total} (${st.pct}%)</span></div>
-        <div class="stat-pill cyan"><span class="stat-label">Equivalencias</span><span class="stat-value">${sharedCnt} comp.</span></div>
       `;
 
       document.getElementById("orient-switch").style.display = "none";
@@ -7984,7 +8027,7 @@
       `;
 
       // Limpiar stage y dibujar eras/nodos/cables
-      stage.querySelectorAll(".era-backdrop, .era-band, .era-header, .tech-node").forEach(el => el.remove());
+      stage.querySelectorAll(".era-backdrop, .era-band, .era-header, .tech-node, .cycle-separator").forEach(el => el.remove());
       stage.style.width = socLayout.totalW + "px";
       stage.style.height = socLayout.totalH + "px";
       svg.setAttribute("width", socLayout.totalW);
@@ -8042,6 +8085,15 @@
         }
       });
 
+      if (socLayout.licStartCol !== null) {
+        const separator = document.createElement("div");
+        separator.className = "cycle-separator";
+        separator.style.left = (socLayout.leftPad + socLayout.licStartCol * socLayout.colW - 40) + "px";
+        separator.style.height = (socLayout.totalH - 50) + "px";
+        separator.title = "Fin de la etapa técnica · Inicio del ciclo de Licenciatura";
+        stage.appendChild(separator);
+      }
+
       const svgNS = "http://www.w3.org/2000/svg";
       socLayout.orderedIds.forEach(id => {
         const target = socLayout.nodeMap[id];
@@ -8073,7 +8125,6 @@
         const n = socLayout.nodeMap[id];
         const status = socNodeStatus(n);
         const rec = getSocRecord(id);
-        const sharedCount = (SOC_SUBJ_TO_CAREERS[id] || []).length;
         const iconKey = pickSocIcon(id);
 
         const node = document.createElement("div");
@@ -8094,8 +8145,6 @@
         else if (status === "encurso") badge = "En curso";
         else if (status === "disponible") badge = "Disponible";
 
-        const sharedBadge = sharedCount > 1 ? `<span class="shared-chip-inline">${sharedCount}c</span>` : "";
-
         node.innerHTML = `
           <div class="tech-icon">${renderSocMedallion(iconKey, `soc-${career.id}-${idx}`)}</div>
           <div class="tech-body">
@@ -8103,7 +8152,6 @@
             <div class="tech-meta">
               <span class="tech-badge">${badge}</span>
               <span>N° ${n.order}</span>
-              ${sharedBadge}
             </div>
           </div>
         `;
@@ -9356,7 +9404,7 @@
     // Pegá aquí las credenciales públicas de tu proyecto Supabase para dejarlo activo por defecto:
     const GOOGLE_CLIENT_ID = "910487804287-829u6enc9951ro7hvjaqmna5vdjgn565.apps.googleusercontent.com";
     let googleNonceRaw = null;
-    let googleButtonRendered = false;
+    var googleButtonRendered = false;
 
     async function initializeGoogleIdentity() {
       if (!window.google?.accounts?.id || googleButtonRendered) return;
@@ -10029,6 +10077,6 @@
       renderCareerPicker();
     });
   </script>
-  <script src="https://accounts.google.com/gsi/client" async onload="initializeGoogleIdentity()"></script>
+  <script src="https://accounts.google.com/gsi/client" defer onload="initializeGoogleIdentity()"></script>
 </body>
 </html>
