@@ -497,6 +497,7 @@
     .info-box-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #8fa0a8; }
     .info-box-val { font-size: 12.5px; font-weight: 600; color: #f0e8d2; margin-top: 2px; }
     .section-title { font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; letter-spacing: 0.08em; color: var(--gold-bright); border-bottom: 1px solid rgba(200, 162, 74, 0.28); padding-bottom: 4px; margin: 0 0 8px; text-transform: uppercase; }
+    .rel-caption { margin: 8px 0 0; color: #a9b6bd; font-size: 10.5px; line-height: 1.5; font-style: italic; }
     .rel-list { display: flex; flex-direction: column; gap: 6px; }
     .rel-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 4px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; cursor: pointer; transition: all 0.15s ease; }
     .rel-item:hover { border-color: var(--gold-mid); background: rgba(200, 162, 74, 0.1); }
@@ -1602,6 +1603,7 @@
       <div>
         <h3 class="section-title">Correlativas Requeridas</h3>
         <div class="rel-list" id="d-prereqs"></div>
+        <p id="d-prereq-caption" class="rel-caption" style="display:none;"></p>
       </div>
       <div>
         <h3 class="section-title">Desbloquea</h3>
@@ -10508,6 +10510,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     const AUD_UNLA_ICON_BY_ID = {};
     const AUD_UNLA_GROUP_BY_ID = {};
     let audSocOrient = "ambos"; // "imagen" | "sonido" | "ambos"
+    let industrialSocOrient = "todo"; // "transportes" | "indumentaria" | "maquinas" | "todo"
     const AUD_CAREER_PUBLIC = {
       id: "audiovision_unla",
       name: "Licenciatura en Audiovisión",
@@ -12036,6 +12039,121 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           }));
           if(notes.length) career.planNotes=notes;
         };
+        if(id==="diseno_industrial"){
+          const shared=[
+            ["01","Taller de Diseño Industrial I (Formación Básica)",1,256,"Anual",[]],
+            ["02","Tecnología, Materiales y Procesos I (Formación Básica)",1,128,"Anual",[]],
+            ["03","Desarrollos Visuales",1,128,"Anual",[]],
+            ["04","Dibujo Técnico",1,64,"Cuatrimestral",[]],
+            ["07","Morfología",2,64,"Cuatrimestral",["03"]],
+            ["08","Representación Digital",2,64,"Cuatrimestral",["07"]],
+            ["10","Métodos del Diseño",2,64,"Cuatrimestral",["01"]],
+            ["14","Ciencia Aplicada al Diseño Industrial",3,64,"Cuatrimestral",[]],
+            ["15","Historia Social del Diseño I",3,64,"Cuatrimestral",["10"]],
+            ["16","Taller de Práctica Pre Profesional",3,64,"Cuatrimestral",["10","11","12","13","14"]],
+            ["17","Idioma Extranjero Nivel I",4,64,"Cuatrimestral",[]],
+            ["18","Seminario de Justicia y Derechos Humanos",4,64,"Cuatrimestral",[]],
+            ["19","Seminario de Pensamiento Nacional y Latinoamericano",4,64,"Cuatrimestral",[]],
+            ["22","Semiótica Aplicada al Diseño Industrial",5,64,"Cuatrimestral",["08","15"]],
+            ["24","Historia Social del Diseño II",5,64,"Cuatrimestral",["15"]],
+            ["26","Desarrollo científico y tecnológico",6,64,"Cuatrimestral",["21"]],
+            ["27","Metodología de la Investigación",6,32,"Cuatrimestral",["10"]],
+            ["28","Diseño Sustentable",6,64,"Cuatrimestral",[]],
+            ["29","Ética y Legislación Profesional",6,64,"Cuatrimestral",[]],
+            ["30","Taller de Trabajo Integrador Final",6,64,"Cuatrimestral",["21","23","25","26","27","28"]],
+            ["31","Idioma Extranjero Nivel II",6,64,"Cuatrimestral",["17"]],
+            ["32","Optativa 1",6,64,"Cuatrimestral",[]]
+          ];
+          const branches={
+            transportes:{label:"Transportes",hoursTechnical:1856,hoursTotal:2912,rows:[
+              ["05","Taller de Diseño Industrial II (Orientación maquinaria, equipos y vehículos)",2,256,"Anual",["01","02"]],
+              ["06","Tecnología, Materiales y Procesos II (Orientación maquinaria, equipos y vehículos)",2,128,"Anual",["02"]],
+              ["09","Taller de Lectura y Escritura Profesional",2,64,"Cuatrimestral",[]],
+              ["11","Taller de Diseño Industrial III (Orientación maquinaria, equipos y vehículos)",3,128,"Cuatrimestral",["05","06"]],
+              ["12","Tecnología, Materiales y Procesos III (Orientación maquinaria, equipos y vehículos)",3,64,"Cuatrimestral",["06"]],
+              ["13","Modelado Digital (Orientación maquinaria, equipos y vehículos)",3,64,"Cuatrimestral",["04"]],
+              ["20","Taller de Diseño Industrial IV (Orientación Transportes)",5,256,"Anual",["11","12"]],
+              ["21","Tecnología, Materiales y Procesos IV (Orientación Transportes)",5,128,"Anual",["12"]],
+              ["23","Manufactura Digital (Orientación Transportes)",5,64,"Cuatrimestral",["13"]],
+              ["25","Taller de Diseño Industrial V (Orientación Transportes)",6,64,"Cuatrimestral",["20","21"]]
+            ]},
+            indumentaria:{label:"Indumentaria",hoursTechnical:1824,hoursTotal:2880,rows:[
+              ["05","Taller de Diseño Industrial II (Orientación textil)",2,256,"Anual",["01","02"]],
+              ["06","Tecnología, Materiales y Procesos II (Orientación textil)",2,128,"Anual",["02"]],
+              ["09","Taller de Lectura y Escritura Profesional",2,32,"Cuatrimestral",[]],
+              ["11","Taller de Diseño Industrial III (Orientación textil)",3,128,"Cuatrimestral",["05","06"]],
+              ["12","Tecnología, Materiales y Procesos III (Orientación textil)",3,64,"Cuatrimestral",["06"]],
+              ["13","Modelado Digital (Orientación textil)",3,64,"Cuatrimestral",["04"]],
+              ["20","Taller de Diseño Industrial IV (Orientación Indumentaria)",5,256,"Anual",["11","12"]],
+              ["21","Tecnología, Materiales y Procesos IV (Orientación Indumentaria)",5,128,"Anual",["12"]],
+              ["23","Manufactura Digital (Orientación Indumentaria)",5,64,"Cuatrimestral",["13"]],
+              ["25","Taller de Diseño Industrial V (Orientación Indumentaria)",6,64,"Cuatrimestral",["20","21"]]
+            ]},
+            maquinas:{label:"Máquinas y Herramientas",hoursTechnical:1856,hoursTotal:2912,rows:[
+              ["05","Taller de Diseño Industrial II (Orientación Metales básicos y productos de metal)",2,256,"Anual",["01","02"]],
+              ["06","Tecnología, Materiales y Procesos II (Orientación Metales básicos y productos de metal)",2,128,"Anual",["02"]],
+              ["09","Taller de Lectura y Escritura Profesional",2,64,"Cuatrimestral",[]],
+              ["11","Taller de Diseño Industrial III (Orientación Metales básicos y productos de metal)",3,128,"Cuatrimestral",["05","06"]],
+              ["12","Tecnología, Materiales y Procesos III (Orientación Metales básicos y productos de metal)",3,64,"Cuatrimestral",["06"]],
+              ["13","Modelado Digital (Orientación Metales básicos y productos de metal)",3,64,"Cuatrimestral",["04"]],
+              ["20","Taller de Diseño Industrial IV (Orientación Máquinas y Herramientas)",5,256,"Anual",["11","12"]],
+              ["21","Tecnología, Materiales y Procesos IV (Orientación Máquinas y Herramientas)",5,128,"Anual",["12"]],
+              ["23","Manufactura Digital (Orientación Máquinas y Herramientas)",5,64,"Cuatrimestral",["13"]],
+              ["25","Taller de Diseño Industrial V (Orientación Máquinas y Herramientas)",6,64,"Cuatrimestral",["20","21"]]
+            ]}
+          };
+          const sharedCodes=new Set(shared.map(row=>row[0]));
+          const makeId=(code,orient)=>"UNLA_DISENO_INDUSTRIAL_"+code+(orient?"_"+orient.toUpperCase():"");
+          const plans={};
+          Object.entries(branches).forEach(([orient,branch])=>{
+            const rows=shared.concat(branch.rows).sort((a,b)=>Number(a[0])-Number(b[0]));
+            const ids={};
+            rows.forEach(row=>{
+              const code=row[0],isVariant=!sharedCodes.has(code);
+              const sid=makeId(code,isVariant?orient:null);
+              ids[code]=sid;
+              SUBJECTS_DB[sid]={code,name:row[1],regime:row[4]+" · "+row[3]+" hs"};
+            });
+            const groups=[
+              {title:"Primer Año",codes:["01","02","03","04"]},
+              {title:"Segundo Año",codes:["05","06","07","08","09","10"]},
+              {title:"Tercer Año · Título intermedio: Técnico/a en Diseño Industrial",codes:["11","12","13","14","15","16"]},
+              {title:"Otros requisitos · Título intermedio",codes:["17","18","19"]},
+              {title:"Cuarto Año · "+branch.label,codes:["20","21","22","23","24"]},
+              {title:"Quinto Año · "+branch.label+" · Licenciatura",codes:["25","26","27","28","29","30","31","32"]}
+            ];
+            const cycles=groups.map(group=>({
+              title:group.title,
+              subjects:group.codes.map(code=>{
+                const row=rows.find(r=>r[0]===code);
+                return {id:ids[code],order:Number(code),prereq:row[5].map(p=>ids[p]).filter(Boolean)};
+              })
+            }));
+            plans[orient]={label:branch.label,hoursTechnical:branch.hoursTechnical,hoursTotal:branch.hoursTotal,cycles};
+          });
+          const mergeCycle=(cycleIdx,codes)=>{
+            const out=[],seen=new Set();
+            codes.forEach(code=>Object.values(plans).forEach(plan=>{
+              const subject=plan.cycles[cycleIdx].subjects.find(x=>x.order===Number(code));
+              if(subject&&!seen.has(subject.id)){seen.add(subject.id);out.push(subject);}
+            }));
+            return out;
+          };
+          career.orientationPlans=plans;
+          career.cycles=[
+            {title:"Primer Año",subjects:plans.transportes.cycles[0].subjects},
+            {title:"Segundo Año",subjects:mergeCycle(1,["05","06","07","08","09","10"])},
+            {title:"Tercer Año",subjects:mergeCycle(2,["11","12","13","14","15","16"])},
+            {title:"Otros requisitos",subjects:plans.transportes.cycles[3].subjects},
+            {title:"Cuarto Año",subjects:mergeCycle(4,["20","21","22","23","24"])},
+            {title:"Quinto Año",subjects:mergeCycle(5,["25","26","27","28","29","30","31","32"])}
+          ];
+          career.titleMilestones=[
+            {title:"Técnico/a en Diseño Industrial",hoursByOrientation:{transportes:1856,indumentaria:1824,maquinas:1856}},
+            {title:"Licenciado/a en Diseño Industrial",hoursByOrientation:{transportes:2912,indumentaria:2880,maquinas:2912}}
+          ];
+          career.planNotes=["El plan tiene un tramo inicial compartido y tres orientaciones posibles. Los recorridos de 4.º y 5.º año no se cursan simultáneamente: se elige una orientación. El título intermedio de Técnico/a en Diseño Industrial requiere completar las materias del tramo inicial y los otros requisitos."];
+        }
         if(id==="diseno_comunicacion_visual"){
           const rows=[
             ["01","Taller de Diseño I",1,128,"Cuatrimestral",[]],["02","Geometría descriptiva aplicada",1,64,"Cuatrimestral",[]],["03","Medios Expresivos I",1,96,"Cuatrimestral",[]],["04","Espacio Tipográfico I",1,96,"Cuatrimestral",[]],["05","Teoría del Diseño I",1,64,"Cuatrimestral",[]],["06","Lectura y Escritura Profesional",1,64,"Cuatrimestral",[]],
@@ -12937,7 +13055,37 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       return { img, son, best, avg: gCntAll ? gSumAll / gCntAll : null };
     }
 
+    function getIndustrialOrientationStats(career) {
+      const stats={};
+      Object.entries(career.orientationPlans||{}).forEach(([key,plan])=>{
+        const seen=new Set();let total=0,approved=0,gSum=0,gCnt=0;
+        plan.cycles.forEach(cycle=>cycle.subjects.forEach(subject=>{
+          if(seen.has(subject.id)) return;
+          seen.add(subject.id);total++;
+          const record=getSocRecord(subject.id);
+          if(record&&(record.status==="aprobado"||record.status==="equivalencia")){
+            approved++;
+            if(record.status==="aprobado"&&typeof record.grade==="number"&&!Number.isNaN(record.grade)){gSum+=record.grade;gCnt++;}
+          }
+        }));
+        stats[key]={label:plan.label,total,approved,pct:total?Math.round(approved/total*100):0,avg:gCnt?gSum/gCnt:null,hoursTotal:plan.hoursTotal};
+      });
+      let allSum=0,allCount=0;const allSeen=new Set();
+      Object.values(career.orientationPlans||{}).forEach(plan=>plan.cycles.forEach(cycle=>cycle.subjects.forEach(subject=>{
+        if(allSeen.has(subject.id)) return;
+        allSeen.add(subject.id);
+        const record=getSocRecord(subject.id);
+        if(record&&record.status==="aprobado"&&typeof record.grade==="number"&&!Number.isNaN(record.grade)){allSum+=record.grade;allCount++;}
+      })));
+      const best=Object.entries(stats).sort((a,b)=>b[1].pct-a[1].pct||b[1].approved-a[1].approved)[0];
+      return {transportes:stats.transportes,indumentaria:stats.indumentaria,maquinas:stats.maquinas,best:{...stats[best[0]],key:best[0]},avg:allCount?allSum/allCount:null};
+    }
+
     function getSocCareerStats(career) {
+      if (career && career.id === "unla_diseno_industrial") {
+        const di=getIndustrialOrientationStats(career);
+        return {total:di.best.total,approved:di.best.approved,pct:di.best.pct,avg:di.avg};
+      }
       if (career && career.id === "audiovision_unla") {
         const ms = getAudiovisionMentionStats();
         return { total: ms.best.total, approved: ms.best.approved, pct: ms.best.pct, avg: ms.avg };
@@ -13209,7 +13357,58 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       };
     }
 
+    function buildUnlaIndustrialLayout(career) {
+      const plans=career.orientationPlans;
+      const selected=industrialSocOrient==="todo"?Object.keys(plans):[industrialSocOrient];
+      const nodeMap={},orderedIds=[],eras=[],customYears=[];
+      const addColumn=(title,subjects,cycleIdx)=>{
+        const col=[];
+        subjects.forEach(subject=>{
+          if(nodeMap[subject.id]) return;
+          const meta=SUBJECTS_DB[subject.id]||{code:"—",name:subject.id,regime:"Cuatrimestral"};
+          const node={id:subject.id,meta,cycleTitle:title,cycleIdx,order:subject.order,origIdx:orderedIds.length,prereq:(subject.prereq||[]).filter(p=>p!==subject.id),unlocks:[],col:eras.length};
+          nodeMap[node.id]=node;orderedIds.push(node.id);col.push(node);
+        });
+        col._subLabel=title;
+        col.forEach(node=>{node.era=eras.length;});
+        eras.push(col);
+      };
+      const base=plans.transportes;
+      for(let idx=0;idx<4;idx++){
+        let subjects=[];
+        if(idx===0||idx===3) subjects=base.cycles[idx].subjects.slice();
+        else selected.forEach(key=>{subjects=subjects.concat(plans[key].cycles[idx].subjects);});
+        const seen=new Set();
+        subjects=subjects.filter(subject=>!seen.has(subject.id)&&seen.add(subject.id));
+        const title=["Primer Año","Segundo Año","Tercer Año","Otros requisitos · título intermedio"][idx];
+        addColumn(title,subjects,idx);
+        customYears.push({label:title,startCol:eras.length-1,spanCols:1});
+      }
+      const branchKeys=industrialSocOrient==="todo"?["transportes","indumentaria","maquinas"]:[industrialSocOrient];
+      branchKeys.forEach(key=>{
+        const plan=plans[key],start=eras.length;
+        addColumn("Cuarto Año · "+plan.label,plan.cycles[4].subjects,4);
+        addColumn("Quinto Año · "+plan.label,plan.cycles[5].subjects,5);
+        customYears.push({label:"Licenciatura · "+plan.label,startCol:start,spanCols:2});
+      });
+      orderedIds.forEach(id=>{
+        nodeMap[id].prereq=nodeMap[id].prereq.filter(pid=>!!nodeMap[pid]);
+        nodeMap[id].prereq.forEach(pid=>nodeMap[pid].unlocks.push(id));
+      });
+      const nodeW=250,nodeH=68,colW=322,rowGap=18,topPad=72,leftPad=40;
+      const maxRows=Math.max(1,...eras.map(col=>col.length));
+      const totalH=topPad+maxRows*(nodeH+rowGap)+44;
+      eras.forEach((col,colIdx)=>{
+        const colH=col.length*nodeH+(col.length-1)*rowGap;
+        const availH=maxRows*nodeH+(maxRows-1)*rowGap;
+        const startY=topPad+Math.max(0,Math.round((availH-colH)/2));
+        col.forEach((node,rowIdx)=>{node.x=leftPad+colIdx*colW;node.y=startY+rowIdx*(nodeH+rowGap);node.w=nodeW;node.h=nodeH;});
+      });
+      return {career,nodeMap,orderedIds,eras,customYears,totalW:leftPad*2+eras.length*colW-(colW-nodeW),totalH,colW,leftPad,nodeW,nodeH,licStartCol:4};
+    }
+
     function buildSocLayout(career) {
+      if (career && career.id === "unla_diseno_industrial") return buildUnlaIndustrialLayout(career);
       if (career && (career.id === "audiovision_unla" || career.id === "tec_audiovision_unla")) return buildAudiovisionLayout(career);
       if (career && (career.faculty === "Derecho" || career.faculty === "UNQ" || career.faculty === "UNQ Artes" || career.faculty === "UNLP" || career.faculty === "UNLa" || career.faculty === "Económicas")) return buildDerechoLayout(career);
       const nodeMap = {};
@@ -13373,54 +13572,56 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (typeof updateFooterSource === 'function') updateFooterSource();
 
       const audMs = career.id === "audiovision_unla" ? getAudiovisionMentionStats() : null;
+      const diMs = career.id === "unla_diseno_industrial" ? getIndustrialOrientationStats(career) : null;
       const st = audMs
         ? { approved: audMs.best.approved, total: audMs.best.total, pct: audMs.best.pct, avg: audMs.avg }
-        : getSocCareerStats(career);
+        : (diMs ? {approved:diMs.best.approved,total:diMs.best.total,pct:diMs.best.pct,avg:diMs.avg} : getSocCareerStats(career));
       setHudProgress(st.approved, st.total);
-      if (audMs) {
+      if (audMs || diMs) {
         const crestEl = document.getElementById("hud-crest");
+        const best=audMs?audMs.best:diMs.best;
+        const bestLabel=audMs?("Mención "+best.mention):best.label;
         if (crestEl) {
-          crestEl.title = `Avance más cercano (Mención ${audMs.best.mention}): ${audMs.best.pct}% (${audMs.best.approved}/${audMs.best.total})`;
+          crestEl.title = "Avance más cercano ("+bestLabel+"): "+best.pct+"% ("+best.approved+"/"+best.total+")";
           crestEl.setAttribute("aria-label", crestEl.title);
         }
       }
       document.getElementById("hud-title").textContent = `${career.name}`;
-      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ · Derecho" : (career.faculty === "Agrarias" ? "UNLZ · Ciencias Agrarias" : (career.facultyGroup === "UNQ Artes" ? "UNQ · Escuela Universitaria de Artes" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? "UNLa · Audiovisión" : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : (career.faculty === "Ingeniería" ? "UNLZ · Ingeniería" : "UNLZ · Ciencias Sociales")))))));
+      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ · Derecho" : (career.faculty === "Agrarias" ? "UNLZ · Ciencias Agrarias" : (career.facultyGroup === "UNQ Artes" ? "UNQ · Escuela Universitaria de Artes" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? (career.id === "audiovision_unla" ? "UNLa · Audiovisión" : (career.id === "unla_diseno_industrial" ? "UNLa · Diseño Industrial" : "UNLa")) : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : (career.faculty === "Ingeniería" ? "UNLZ · Ingeniería" : "UNLZ · Ciencias Sociales")))))));
 
-      document.getElementById("hud-stats").innerHTML = audMs
-        ? `
-          <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${audMs.avg !== null ? audMs.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
-          <div class="stat-pill" title="Licenciatura Mención Imagen (${audMs.img.approved}/${audMs.img.total})"><span class="stat-label" style="color:#f6df96;">Imagen</span><span class="stat-value">${audMs.img.approved}/${audMs.img.total} (${audMs.img.pct}%)</span></div>
-          <div class="stat-pill" title="Licenciatura Mención Sonido (${audMs.son.approved}/${audMs.son.total})"><span class="stat-label" style="color:#9be8ff;">Sonido</span><span class="stat-value">${audMs.son.approved}/${audMs.son.total} (${audMs.son.pct}%)</span></div>
-        `
-        : `
-          <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${st.avg !== null ? st.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
-          <div class="stat-pill"><span class="stat-label">Avance</span><span class="stat-value">${st.approved} / ${st.total} (${st.pct}%)</span></div>
-        `;
+      const hudStats=document.getElementById("hud-stats");
+      if(audMs){
+        hudStats.innerHTML='<div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">'+(audMs.avg!==null?audMs.avg.toFixed(2).replace(".",","):"—")+'</span></div>'+
+          '<div class="stat-pill" title="Licenciatura Mención Imagen ('+audMs.img.approved+'/'+audMs.img.total+')"><span class="stat-label" style="color:#f6df96;">Imagen</span><span class="stat-value">'+audMs.img.approved+'/'+audMs.img.total+' ('+audMs.img.pct+'%)</span></div>'+
+          '<div class="stat-pill" title="Licenciatura Mención Sonido ('+audMs.son.approved+'/'+audMs.son.total+')"><span class="stat-label" style="color:#9be8ff;">Sonido</span><span class="stat-value">'+audMs.son.approved+'/'+audMs.son.total+' ('+audMs.son.pct+'%)</span></div>';
+      } else if(diMs){
+        hudStats.innerHTML='<div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">'+(diMs.avg!==null?diMs.avg.toFixed(2).replace(".",","):"—")+'</span></div>'+
+          '<div class="stat-pill" title="Orientación Transportes ('+diMs.transportes.approved+'/'+diMs.transportes.total+')"><span class="stat-label" style="color:#f6df96;">Transportes</span><span class="stat-value">'+diMs.transportes.approved+'/'+diMs.transportes.total+' ('+diMs.transportes.pct+'%)</span></div>'+
+          '<div class="stat-pill" title="Orientación Indumentaria ('+diMs.indumentaria.approved+'/'+diMs.indumentaria.total+')"><span class="stat-label" style="color:#9be8ff;">Indumentaria</span><span class="stat-value">'+diMs.indumentaria.approved+'/'+diMs.indumentaria.total+' ('+diMs.indumentaria.pct+'%)</span></div>'+
+          '<div class="stat-pill" title="Orientación Máquinas y Herramientas ('+diMs.maquinas.approved+'/'+diMs.maquinas.total+')"><span class="stat-label" style="color:#d6a8ff;">Máquinas</span><span class="stat-value">'+diMs.maquinas.approved+'/'+diMs.maquinas.total+' ('+diMs.maquinas.pct+'%)</span></div>';
+      } else {
+        hudStats.innerHTML='<div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">'+(st.avg!==null?st.avg.toFixed(2).replace(".",","):"—")+'</span></div>'+
+          '<div class="stat-pill"><span class="stat-label">Avance</span><span class="stat-value">'+st.approved+' / '+st.total+' ('+st.pct+'%)</span></div>';
+      }
 
-      const orientEl = document.getElementById("orient-switch");
-      if (career.id === "audiovision_unla") {
-        orientEl.style.display = "inline-flex";
-        const audOpts = [
-          { id: "imagen", label: "Imagen" },
-          { id: "sonido", label: "Sonido" },
-          { id: "ambos", label: "Todo" }
-        ];
-        orientEl.innerHTML = audOpts.map(o =>
-          `<button class="orient-btn${audSocOrient === o.id ? " active" : ""}" type="button" data-orient="${o.id}">${o.label}</button>`
-        ).join("");
-        orientEl.querySelectorAll("[data-orient]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const next = btn.dataset.orient;
-            if (next && next !== audSocOrient) {
-              audSocOrient = next;
-              renderSocialesView();
-              fitSocialesView();
-            }
+      const orientEl=document.getElementById("orient-switch");
+      if(career.id==="audiovision_unla"||career.id==="unla_diseno_industrial"){
+        orientEl.style.display="inline-flex";
+        const opts=career.id==="audiovision_unla"
+          ? [{id:"imagen",label:"Imagen"},{id:"sonido",label:"Sonido"},{id:"ambos",label:"Todo"}]
+          : [{id:"transportes",label:"Transportes"},{id:"indumentaria",label:"Indumentaria"},{id:"maquinas",label:"Máquinas y Herramientas"},{id:"todo",label:"Todo"}];
+        const activeOrient=career.id==="audiovision_unla"?audSocOrient:industrialSocOrient;
+        orientEl.setAttribute("aria-label",career.id==="audiovision_unla"?"Orientación Audiovisión":"Orientación Diseño Industrial");
+        orientEl.innerHTML=opts.map(o=>'<button class="orient-btn'+(activeOrient===o.id?' active':'')+'" type="button" data-orient="'+o.id+'">'+o.label+'</button>').join("");
+        orientEl.querySelectorAll("[data-orient]").forEach(btn=>{
+          btn.addEventListener("click",()=>{
+            const next=btn.dataset.orient;
+            if(career.id==="audiovision_unla"&&next&&next!==audSocOrient){audSocOrient=next;renderSocialesView();fitSocialesView();}
+            else if(career.id==="unla_diseno_industrial"&&next&&next!==industrialSocOrient){industrialSocOrient=next;renderSocialesView();fitSocialesView();}
           });
         });
       } else {
-        orientEl.style.display = "none";
+        orientEl.style.display="none";
       }
       document.getElementById("filter-group").style.display = "none";
       document.getElementById("soc-bar").classList.add("visible");
@@ -13929,6 +14130,13 @@ const UNQ_CYT_NEW_CAREERS = (() => {
             ? "Sincronizada en vivo con tu historia académica de Publicidad · UNLZ."
             : (isUnqSubj ? "Si la materia se comparte entre carreras de la UNQ, el cambio se sincroniza automáticamente." : (isDerechoSubj ? "Tus cambios se guardan en este dispositivo y se sincronizan con tu cuenta." : "Cualquier cambio se propaga automáticamente como equivalencia en UNLZ Sociales.")));
 
+      const prereqCaption=document.getElementById("d-prereq-caption");
+      if(prereqCaption){
+        prereqCaption.style.display=socLayout.career.id==="unla_diseno_industrial"?"block":"none";
+        prereqCaption.textContent=socLayout.career.id==="unla_diseno_industrial"
+          ? "Diseño Industrial comparte el tramo inicial y el título intermedio de Técnico/a en Diseño Industrial. Las materias de 4.º y 5.º año corresponden a una sola de las tres orientaciones; los porcentajes muestran el avance de cada recorrido por separado. La barra circular representa la orientación más cercana a completarse."
+          : "";
+      }
       const preWrap = document.getElementById("d-prereqs");
       preWrap.innerHTML = n.prereq.length
         ? ""
@@ -14254,6 +14462,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       "unla_ciencia_politica_gobierno": {label:"Licenciatura en Ciencia Política y Gobierno — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/ciencia-politica-y-gobierno",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
       "unla_ciencia_tecnologia_alimentos": {label:"Licenciatura en Ciencia y Tecnología de los Alimentos — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/ciencia-y-tecnologia-de-los-alimentos",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
       "unla_diseno_industrial": {label:"Licenciatura en Diseño Industrial — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/diseno-industrial",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
+      "unla_diseno_industrial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5l8-2 8 2v15M4 10h16M8 10v10M16 10v10M4 20h16"/><path d="M10 6h4"/></svg>`,
       "unla_diseno_comunicacion_visual": {label:"Licenciatura en Diseño y Comunicación Visual — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/diseno-y-comunicacion-visual",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
       "unla_economia_empresarial": {label:"Licenciatura en Economía Empresarial — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/economia-empresarial",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
       "unla_economia_politica": {label:"Licenciatura en Economía Política — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/economia-politica",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
