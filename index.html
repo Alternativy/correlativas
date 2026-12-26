@@ -2363,7 +2363,8 @@
 
       const audGr = CAREERS.audiovision.subjects.filter(s => s.status === "Aprobado" && typeof s.grade === "number");
       const audAvg = audGr.length ? audGr.reduce((a, b) => a + b.grade, 0) / audGr.length : 0;
-      document.getElementById("tab-badge-aud").textContent = audAvg.toFixed(2).replace(".", ",");
+      const audBadge = document.getElementById("tab-badge-aud");
+      if (audBadge) audBadge.textContent = audAvg.toFixed(2).replace(".", ",");
     }
 
     function renderHUDAndControls() {
@@ -9361,7 +9362,7 @@
     // Pegá aquí las credenciales públicas de tu proyecto Supabase para dejarlo activo por defecto:
     const GOOGLE_CLIENT_ID = "910487804287-829u6enc9951ro7hvjaqmna5vdjgn565.apps.googleusercontent.com";
     let googleNonceRaw = null;
-    let googleButtonRendered = false;
+    var googleButtonRendered = false;
 
     async function initializeGoogleIdentity() {
       if (!window.google?.accounts?.id || googleButtonRendered) return;
