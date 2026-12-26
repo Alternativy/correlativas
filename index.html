@@ -606,7 +606,7 @@
     .civ-modal-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
 
     /* Cuenta: estado conectado */
-    .account-view { gap: 16px; }
+    .account-view { display:flex; flex-direction:column; gap:16px; }
     .account-identity { display:flex; align-items:center; gap:12px; padding:4px 2px 2px; }
     .account-avatar { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; border-radius:50%; background:rgba(93,224,170,.1); border:1px solid rgba(93,224,170,.38); color:#8ce8bd; font-size:24px; }
     .account-identity-copy { min-width:0; display:flex; flex-direction:column; gap:4px; }
@@ -9271,7 +9271,7 @@
           nonce: googleNonceRaw
         });
         if (error) throw error;
-        showAuthMsg("Sesión iniciada correctamente.", "ok");
+        if (authMsg) authMsg.className = "modal-msg";
       } catch (err) {
         showAuthMsg("No se pudo iniciar sesión con Google: " + (err.message || err), "err");
       }
@@ -9331,7 +9331,7 @@
         dot.classList.add("online");
         lbl.textContent = sbUser.email ? sbUser.email.split("@")[0] : "Cuenta";
         formView.style.display = "none";
-        signedView.style.display = "block";
+        signedView.style.display = "flex";
         document.getElementById("auth-user-email").textContent = sbUser.email || "";
       } else {
         btn.classList.remove("signed-in");
