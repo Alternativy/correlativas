@@ -605,6 +605,37 @@
     .civ-modal-close:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
     .civ-modal-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
 
+    /* Cuenta: estado conectado */
+    .account-view { display:flex; flex-direction:column; gap:16px; }
+    .account-identity { display:flex; align-items:center; gap:12px; padding:4px 2px 2px; }
+    .account-avatar { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; border-radius:50%; background:rgba(93,224,170,.1); border:1px solid rgba(93,224,170,.38); color:#8ce8bd; font-size:24px; }
+    .account-identity-copy { min-width:0; display:flex; flex-direction:column; gap:4px; }
+    .account-eyebrow,.account-section-label { color:#9eabb2; font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .account-email { color:#f3e8c9; font-size:13px; line-height:1.35; overflow-wrap:anywhere; }
+    .account-sync-card { padding:12px 13px; border:1px solid rgba(93,224,170,.25); border-radius:7px; background:rgba(30,91,69,.13); }
+    .account-sync-heading { display:flex; align-items:center; gap:8px; color:#d9f8e9; font-size:11px; }
+    .account-sync-indicator { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:#5de0aa; box-shadow:0 0 7px rgba(93,224,170,.55); }
+    .account-sync-state { margin-left:auto; color:#8ce8bd; font-size:10px; font-weight:700; }
+    .account-sync-card p { margin:6px 0 0 15px; color:#aab9b7; font-size:10.5px; line-height:1.45; }
+    .account-data-section { display:flex; flex-direction:column; gap:7px; }
+    .account-section-label { margin:0 0 2px 1px; }
+    .account-action { width:100%; display:flex; align-items:center; gap:11px; padding:11px 12px; text-align:left; border:1px solid #3a454b; border-radius:6px; background:linear-gradient(180deg,#20292e,#151c20); color:#e5e9e8; cursor:pointer; transition:border-color .15s ease,background .15s ease; }
+    .account-action:hover { border-color:var(--gold-mid); background:linear-gradient(180deg,#293238,#192126); }
+    .account-action-primary { border-color:rgba(200,162,74,.58); }
+    .account-action-icon { width:30px; height:30px; flex:0 0 30px; display:grid; place-items:center; border-radius:5px; background:rgba(200,162,74,.13); color:var(--gold-bright); font-size:19px; }
+    .account-action-copy { min-width:0; display:flex; flex:1; flex-direction:column; gap:3px; }
+    .account-action-copy strong { font-size:11.5px; font-weight:600; }
+    .account-action-copy small { color:#9eabb2; font-size:9.5px; line-height:1.35; }
+    .account-action-chevron { color:#8b9aa1; font-size:21px; line-height:1; }
+    .account-logout { align-self:flex-start; padding:7px 0; border:0; background:transparent; color:#d58c83; font:600 10.5px 'Inter',sans-serif; cursor:pointer; }
+    .account-logout:hover { color:#ffb2a8; text-decoration:underline; }
+    @media (max-width:480px) {
+      .civ-modal-backdrop { padding:10px; }
+      .civ-modal.narrow { width:100%; }
+      .civ-modal-body { padding:14px; }
+      .account-action { padding:10px; }
+    }
+
     .modal-tabs {
       display: flex; gap: 4px; background: #0c1013; padding: 3px;
       border-radius: 6px; border: 1px solid #2c353b;
@@ -1161,7 +1192,22 @@
       }
     }
 
-  </style>
+
+    .sync-conflicts { margin: 12px 0; padding: 13px; border: 1px solid rgba(242,210,114,.45); border-radius: 9px; background: rgba(18,24,27,.92); }
+    .sync-conflicts-heading strong { color: var(--gold-bright); font-size: 13px; }
+    .sync-conflicts-heading p { margin: 5px 0 12px; color: #aebbc1; font-size: 11px; line-height: 1.45; }
+    .sync-conflict-item { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.1); }
+    .sync-conflict-category { display:block; color:#9baab1; font-size:9px; letter-spacing:.1em; margin-bottom:3px; }
+    .sync-conflict-name { display:block; color:#f0e6ca; font-size:12px; margin-bottom:8px; }
+    .sync-conflict-choices { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .sync-conflict-choice { display:flex; align-items:flex-start; gap:7px; min-width:0; padding:8px; border:1px solid #3e4a50; border-radius:6px; cursor:pointer; background:rgba(0,0,0,.18); }
+    .sync-conflict-choice:has(input:checked) { border-color:var(--gold-mid); background:rgba(200,162,74,.1); }
+    .sync-conflict-choice input { margin:2px 0 0; accent-color:var(--gold-bright); }
+    .sync-conflict-choice span { display:flex; flex-direction:column; gap:3px; min-width:0; }
+    .sync-conflict-choice strong { color:#e8e1d1; font-size:10px; }
+    .sync-conflict-choice small { color:#9baab1; font-size:9px; overflow-wrap:anywhere; }
+    @media (max-width:420px) { .sync-conflict-choices { grid-template-columns:1fr; } }
+\n  </style>
   <!-- Librerías cliente: SheetJS (Excel/CSV), PDF.js (PDF) y cliente de autenticación -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
@@ -1444,16 +1490,51 @@
           </form>
         </div>
 
-        <div id="auth-signed-view" style="display:none;">
-          <div class="modal-note">
-            Sesión iniciada como <strong style="color:var(--gold-bright);" id="auth-user-email"></strong>
-          </div>
-          <div class="modal-note" id="auth-sync-status" style="margin-top:4px;">Sincronización automática activa en la nube.</div>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-            <button class="nav-action-btn primary" id="btn-cloud-push" type="button" style="justify-content:center;">☁ Guardar datos actuales en la nube</button>
-            <button class="nav-action-btn" id="btn-cloud-pull" type="button" style="justify-content:center;">↓ Recuperar datos desde la nube</button>
-            <button class="civ-btn danger" id="btn-auth-logout" type="button" style="padding:8px;">Cerrar sesión</button>
-          </div>
+        <div id="auth-signed-view" class="account-view" style="display:none;">
+          <section class="account-identity" aria-label="Cuenta conectada">
+            <div class="account-avatar" aria-hidden="true">◎</div>
+            <div class="account-identity-copy">
+              <span class="account-eyebrow">Cuenta conectada</span>
+              <strong id="auth-user-email" class="account-email"></strong>
+            </div>
+          </section>
+
+          <section class="account-sync-card" aria-live="polite">
+            <div class="account-sync-heading">
+              <span class="account-sync-indicator" aria-hidden="true"></span>
+              <strong>Sincronización automática</strong>
+              <span class="account-sync-state">Activa</span>
+            </div>
+            <p id="auth-sync-status">Tus cambios se sincronizan con la nube.</p>
+          </section>
+
+
+          <section id="sync-conflicts" class="sync-conflicts" style="display:none;" aria-live="polite">
+            <div class="sync-conflicts-heading">
+              <strong>Hay diferencias en tu progreso</strong>
+              <p>Elegí qué versión conservar para cada materia. Las demás se combinarán automáticamente.</p>
+            </div>
+            <div id="sync-conflict-list"></div>
+            <button class="account-action account-action-primary" id="btn-resolve-sync-conflicts" type="button">
+              <span class="account-action-copy"><strong>Confirmar y sincronizar</strong></span>
+              <span class="account-action-chevron" aria-hidden="true">›</span>
+            </button>
+          </section>
+          <section class="account-data-section" aria-label="Gestión de datos">
+            <span class="account-section-label">DATOS Y RESPALDO</span>
+            <button class="account-action account-action-primary" id="btn-cloud-push" type="button">
+              <span class="account-action-icon" aria-hidden="true">↑</span>
+              <span class="account-action-copy"><strong>Guardar en la nube</strong><small>Actualizar el respaldo con tus datos actuales</small></span>
+              <span class="account-action-chevron" aria-hidden="true">›</span>
+            </button>
+            <button class="account-action" id="btn-cloud-pull" type="button">
+              <span class="account-action-icon" aria-hidden="true">↓</span>
+              <span class="account-action-copy"><strong>Recuperar desde la nube</strong><small>Cargar el respaldo de esta cuenta en este dispositivo</small></span>
+              <span class="account-action-chevron" aria-hidden="true">›</span>
+            </button>
+          </section>
+
+          <button class="account-logout" id="btn-auth-logout" type="button">Cerrar sesión</button>
         </div>
 
         <div class="modal-msg" id="auth-msg"></div>
@@ -8485,6 +8566,7 @@
           aud: CAREERS.audiovision.subjects.map(s => ({ id: s.id, status: s.status, grade: s.grade, eval: s.eval }))
         };
         localStorage.setItem(PA_STORAGE_KEY, JSON.stringify(payload));
+        if (typeof scheduleCloudSync === "function") scheduleCloudSync();
       } catch (e) {}
     }
     function loadPubAudState() {
@@ -8515,6 +8597,7 @@
     // Resetear estado inicial legacy de Publicidad/Audiovisión a 0 materias
     if (CAREERS.publicidad) CAREERS.publicidad.subjects.forEach(s => { s.status = "Pendiente"; s.grade = null; s.date = ""; });
     if (CAREERS.audiovision) CAREERS.audiovision.subjects.forEach(s => { s.status = "Pendiente"; s.grade = null; s.eval = "Pendiente"; });
+    loadPubAudState();
     updateSocTabBadge();
     if (activeKey !== 'sociales') { updateTabBadges(); renderHUDAndControls(); renderTree(); }
 
@@ -9132,7 +9215,7 @@
       renderImportPreview(parseLinesToRecords(raw.split(/\r?\n/)), "texto pegado");
     });
 
-    document.getElementById("btn-apply-import")?.addEventListener("click", () => {
+    document.getElementById("btn-apply-import")?.addEventListener("click", async () => {
       if (!pendingImportRecords.length) return;
       const mode = document.querySelector('input[name="imp-mode"]:checked')?.value || "merge";
       if (mode === "replace") socExtraRecords = {};
@@ -9147,6 +9230,12 @@
       renderSocialesView();
       fitSocialesView();
       importModal.classList.remove("open");
+
+      // Si hay una sesión activa, combinar y sincronizar el progreso importado con la cuenta.
+      // Sin sesión, el progreso queda guardado localmente como hasta ahora.
+      if (sbUser && sbClient) {
+        await pullProgressFromCloud(false);
+      }
     });
 
     document.getElementById("btn-download-template")?.addEventListener("click", () => {
@@ -9217,7 +9306,7 @@
           nonce: googleNonceRaw
         });
         if (error) throw error;
-        showAuthMsg("Sesión iniciada correctamente.", "ok");
+        if (authMsg) authMsg.className = "modal-msg";
       } catch (err) {
         showAuthMsg("No se pudo iniciar sesión con Google: " + (err.message || err), "err");
       }
@@ -9277,7 +9366,7 @@
         dot.classList.add("online");
         lbl.textContent = sbUser.email ? sbUser.email.split("@")[0] : "Cuenta";
         formView.style.display = "none";
-        signedView.style.display = "block";
+        signedView.style.display = "flex";
         document.getElementById("auth-user-email").textContent = sbUser.email || "";
       } else {
         btn.classList.remove("signed-in");
@@ -9311,12 +9400,13 @@
         sbClient.auth.onAuthStateChange(async (_event, session) => {
           sbUser = session && session.user ? session.user : null;
           updateAuthUI();
-          if (sbUser) await pullProgressFromCloud(true);
+          if (sbUser && syncedUserId !== sbUser.id) await pullProgressFromCloud(true);
+          if (!sbUser) { syncedUserId = null; pendingProgressMerge = null; }
         });
         sbClient.auth.getSession().then(({ data }) => {
           sbUser = data && data.session ? data.session.user : null;
           updateAuthUI();
-          if (sbUser) pullProgressFromCloud(true);
+          if (sbUser && syncedUserId !== sbUser.id) pullProgressFromCloud(true);
         });
         return true;
       } catch (err) {
@@ -9325,65 +9415,339 @@
       }
     }
 
+    const LOCAL_SYNC_BACKUP_KEY = "correlativas_sync_backups_v1";
+    let pendingProgressMerge = null;
+    let syncingUserId = null;
+    let syncedUserId = null;
+
+    function safeParseStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    function isMeaningfulSubjectRecord(record) {
+      return !!record && (
+        (record.status && record.status !== "Pendiente") ||
+        (record.grade !== null && record.grade !== undefined && record.grade !== "") ||
+        (record.eval && record.eval !== "Pendiente")
+      );
+    }
+
+    function getLocalProgressSnapshot() {
+      const pub = {};
+      const aud = {};
+      CAREERS.publicidad.subjects.forEach(subject => {
+        if (isMeaningfulSubjectRecord(subject)) {
+          pub[String(subject.id)] = {
+            id: subject.id, status: subject.status, grade: subject.grade, type: subject.type
+          };
+        }
+      });
+      CAREERS.audiovision.subjects.forEach(subject => {
+        if (isMeaningfulSubjectRecord(subject)) {
+          aud[String(subject.id)] = {
+            id: subject.id, status: subject.status, grade: subject.grade, eval: subject.eval
+          };
+        }
+      });
+      return {
+        version: 2,
+        sociales: JSON.parse(JSON.stringify(socExtraRecords || {})),
+        publicidad: pub,
+        audiovision: aud
+      };
+    }
+
+    function normalizeProgressSnapshot(value) {
+      if (value && typeof value === "object" &&
+          (value.version === 2 || value.sociales || value.publicidad || value.audiovision)) {
+        return {
+          version: 2,
+          sociales: value.sociales && typeof value.sociales === "object" ? value.sociales : {},
+          publicidad: value.publicidad && typeof value.publicidad === "object" ? value.publicidad : {},
+          audiovision: value.audiovision && typeof value.audiovision === "object" ? value.audiovision : {}
+        };
+      }
+      // Compatibilidad con respaldos anteriores, que contenían solamente Sociales.
+      return { version: 2, sociales: value && typeof value === "object" ? value : {}, publicidad: {}, audiovision: {} };
+    }
+
+    function stableRecord(record) {
+      if (record === undefined) return "";
+      if (record === null) return "null";
+      if (Array.isArray(record)) return JSON.stringify(record.map(stableRecord));
+      if (typeof record !== "object") return JSON.stringify(record);
+      return "{" + Object.keys(record).sort().map(key => JSON.stringify(key) + ":" + stableRecord(record[key])).join(",") + "}";
+    }
+
+    function subjectLabel(category, id) {
+      if (category === "sociales") {
+        const meta = SUBJECTS_DB[id];
+        return meta?.name || id;
+      }
+      const list = category === "publicidad" ? CAREERS.publicidad.subjects : CAREERS.audiovision.subjects;
+      return list.find(subject => String(subject.id) === String(id))?.name || id;
+    }
+
+    function buildProgressMerge(localValue, remoteValue) {
+      const local = normalizeProgressSnapshot(localValue);
+      const remote = normalizeProgressSnapshot(remoteValue);
+      const merged = { version: 2, sociales: {}, publicidad: {}, audiovision: {} };
+      const conflicts = [];
+
+      ["sociales", "publicidad", "audiovision"].forEach(category => {
+        const left = local[category] || {};
+        const right = remote[category] || {};
+        const ids = new Set([...Object.keys(left), ...Object.keys(right)]);
+        ids.forEach(id => {
+          const hasLocal = Object.prototype.hasOwnProperty.call(left, id);
+          const hasRemote = Object.prototype.hasOwnProperty.call(right, id);
+          const a = hasLocal ? left[id] : undefined;
+          const b = hasRemote ? right[id] : undefined;
+
+          if (!hasLocal) {
+            if (hasRemote) merged[category][id] = b;
+            return;
+          }
+          if (!hasRemote) {
+            merged[category][id] = a;
+            return;
+          }
+          if (stableRecord(a) === stableRecord(b)) {
+            merged[category][id] = a;
+            return;
+          }
+
+          const aActive = category === "sociales" ? !!a : isMeaningfulSubjectRecord(a);
+          const bActive = category === "sociales" ? !!b : isMeaningfulSubjectRecord(b);
+          if (!aActive && bActive) merged[category][id] = b;
+          else if (aActive && !bActive) merged[category][id] = a;
+          else if (!aActive && !bActive) merged[category][id] = a;
+          else {
+            merged[category][id] = a;
+            conflicts.push({ category, id, label: subjectLabel(category, id), local: a, remote: b });
+          }
+        });
+      });
+      return { merged, conflicts };
+    }
+
+    function renderProgressConflicts(conflicts) {
+      const panel = document.getElementById("sync-conflicts");
+      const list = document.getElementById("sync-conflict-list");
+      if (!panel || !list) return;
+      list.innerHTML = "";
+      conflicts.forEach((conflict, index) => {
+        const card = document.createElement("article");
+        card.className = "sync-conflict-item";
+        const heading = document.createElement("strong");
+        heading.className = "sync-conflict-name";
+        heading.textContent = conflict.label;
+        const category = document.createElement("span");
+        category.className = "sync-conflict-category";
+        category.textContent = conflict.category === "sociales" ? "SOCIALES" :
+          conflict.category === "publicidad" ? "PUBLICIDAD" : "AUDIOVISIÓN";
+        const choices = document.createElement("div");
+        choices.className = "sync-conflict-choices";
+        [
+          { value: "device", title: "Este dispositivo", detail: conflict.local },
+          { value: "account", title: "Tu cuenta", detail: conflict.remote }
+        ].forEach((choice, choiceIndex) => {
+          const label = document.createElement("label");
+          label.className = "sync-conflict-choice";
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "sync-conflict-" + index;
+          radio.value = choice.value;
+          radio.checked = choice.value === "device";
+          const copy = document.createElement("span");
+          const title = document.createElement("strong");
+          title.textContent = choice.title;
+          const detail = document.createElement("small");
+          const rec = choice.detail || {};
+          const status = rec.status || (rec.grade != null ? "Con nota" : "Sin estado");
+          const grade = rec.grade != null && rec.grade !== "" ? " · Nota: " + rec.grade : "";
+          detail.textContent = status + grade;
+          copy.append(title, detail);
+          label.append(radio, copy);
+          choices.appendChild(label);
+        });
+        card.append(category, heading, choices);
+        list.appendChild(card);
+      });
+      panel.style.display = conflicts.length ? "block" : "none";
+      const status = document.getElementById("auth-sync-status");
+      if (status) status.textContent = "Hay materias con datos diferentes. Elegí qué versión conservar en cada una.";
+    }
+
+    function saveProgressBackup(localSnapshot, remoteSnapshot) {
+      const backups = safeParseStorage(LOCAL_SYNC_BACKUP_KEY, []);
+      backups.unshift({
+        created_at: new Date().toISOString(),
+        device: localSnapshot,
+        account: remoteSnapshot || null
+      });
+      try { localStorage.setItem(LOCAL_SYNC_BACKUP_KEY, JSON.stringify(backups.slice(0, 10))); } catch (e) {}
+    }
+
+    function applyProgressSnapshot(snapshot) {
+      socExtraRecords = snapshot.sociales || {};
+      try { localStorage.setItem(SOC_STORAGE_KEY, JSON.stringify(socExtraRecords)); } catch (e) {}
+
+      CAREERS.publicidad.subjects.forEach(subject => {
+        subject.status = "Pendiente";
+        subject.grade = null;
+      });
+      CAREERS.audiovision.subjects.forEach(subject => {
+        subject.status = "Pendiente";
+        subject.grade = null;
+        subject.eval = "Pendiente";
+      });
+      Object.values(snapshot.publicidad || {}).forEach(record => {
+        const subject = CAREERS.publicidad.subjects.find(item => String(item.id) === String(record.id));
+        if (subject) {
+          subject.status = record.status || "Pendiente";
+          subject.grade = record.grade ?? null;
+          if (record.type) subject.type = record.type;
+        }
+      });
+      Object.values(snapshot.audiovision || {}).forEach(record => {
+        const subject = CAREERS.audiovision.subjects.find(item => String(item.id) === String(record.id));
+        if (subject) {
+          subject.status = record.status || "Pendiente";
+          subject.grade = record.grade ?? null;
+          subject.eval = record.eval || "Pendiente";
+        }
+      });
+
+      const paPayload = {
+        pub: CAREERS.publicidad.subjects.map(subject => ({
+          id: subject.id, status: subject.status, grade: subject.grade, type: subject.type
+        })),
+        aud: CAREERS.audiovision.subjects.map(subject => ({
+          id: subject.id, status: subject.status, grade: subject.grade, eval: subject.eval
+        }))
+      };
+      try { localStorage.setItem(PA_STORAGE_KEY, JSON.stringify(paPayload)); } catch (e) {}
+      updateSocTabBadge();
+      if (activeKey === "sociales") {
+        renderSocialesView();
+        fitSocialesView();
+      } else {
+        updateTabBadges();
+        renderHUDAndControls();
+        renderTree();
+      }
+    }
+
+    async function writeProgressToCloud(snapshot, silent = true) {
+      if (!sbUser || !sbClient) return false;
+      const { error } = await sbClient.from("student_progress").upsert({
+        user_id: sbUser.id,
+        progress: snapshot,
+        last_career_id: socCareerId,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (error) throw error;
+      const stEl = document.getElementById("auth-sync-status");
+      if (stEl) stEl.textContent = "Progreso sincronizado · " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+      if (!silent) showAuthMsg("Progreso guardado correctamente.", "ok");
+      return true;
+    }
+
     async function pushProgressToCloud(silent = false) {
       if (!sbUser || !sbClient) return;
       try {
-        const { error } = await sbClient
-          .from("student_progress")
-          .upsert({
-            user_id: sbUser.id,
-            progress: socExtraRecords,
-            last_career_id: socCareerId,
-            updated_at: new Date().toISOString()
-          }, { onConflict: "user_id" });
+        const localSnapshot = getLocalProgressSnapshot();
+        const { data, error } = await sbClient.from("student_progress")
+          .select("progress, last_career_id, updated_at")
+          .eq("user_id", sbUser.id).maybeSingle();
         if (error) throw error;
-        const stEl = document.getElementById("auth-sync-status");
-        if (stEl) stEl.textContent = `Último guardado en la nube: ${new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })}`;
-        if (!silent) showAuthMsg("Datos guardados correctamente.", "ok");
+        // La acción manual de guardar es explícita: respalda el dispositivo, pero conserva copia previa de ambos lados.
+        const remoteSnapshot = data ? normalizeProgressSnapshot(data.progress) : null;
+        saveProgressBackup(localSnapshot, remoteSnapshot);
+        await writeProgressToCloud(localSnapshot, silent);
       } catch (err) {
-        if (!silent) showAuthMsg("No se pudo guardar en la nube: " + (err.message || err), "err");
+        showAuthMsg("No se pudo guardar el progreso: " + (err.message || err), "err");
       }
     }
 
     function scheduleCloudSync() {
-      if (!sbUser || !sbClient) return;
+      if (!sbUser || !sbClient || pendingProgressMerge) return;
       clearTimeout(cloudSyncTimer);
-      cloudSyncTimer = setTimeout(() => pushProgressToCloud(true), 800);
+      cloudSyncTimer = setTimeout(() => pullProgressFromCloud(true), 800);
     }
 
     async function pullProgressFromCloud(silent = false) {
       if (!sbUser || !sbClient) return;
+      if (syncingUserId === sbUser.id) return;
+      syncingUserId = sbUser.id;
+      const status = document.getElementById("auth-sync-status");
+      if (status) status.textContent = "Comparando el progreso de este dispositivo y tu cuenta…";
       try {
-        const { data, error } = await sbClient
-          .from("student_progress")
+        const { data, error } = await sbClient.from("student_progress")
           .select("progress, last_career_id, updated_at")
-          .eq("user_id", sbUser.id)
-          .maybeSingle();
+          .eq("user_id", sbUser.id).maybeSingle();
         if (error) throw error;
-        if (data) {
-          if (data.progress && typeof data.progress === "object") {
-            socExtraRecords = data.progress;
-            try { localStorage.setItem(SOC_STORAGE_KEY, JSON.stringify(socExtraRecords)); } catch (e) {}
-            if (data.last_career_id && SOC_OTHER_CAREERS.some(c => c.id === data.last_career_id)) {
-              socCareerId = data.last_career_id;
-            }
-            updateSocTabBadge();
-            renderSocialesView();
-            fitSocialesView();
-          }
-          if (!silent) showAuthMsg("Datos recuperados correctamente.", "ok");
-        } else if (!silent) {
-          showAuthMsg("Todavía no hay datos guardados en la nube para esta cuenta.", "warn");
+
+        const localSnapshot = getLocalProgressSnapshot();
+        const remoteSnapshot = data ? normalizeProgressSnapshot(data.progress) : { version: 2, sociales: {}, publicidad: {}, audiovision: {} };
+        const plan = buildProgressMerge(localSnapshot, remoteSnapshot);
+        pendingProgressMerge = {
+          userId: sbUser.id,
+          merged: plan.merged,
+          conflicts: plan.conflicts,
+          local: localSnapshot,
+          remote: data ? remoteSnapshot : null
+        };
+
+        if (plan.conflicts.length) {
+          renderProgressConflicts(plan.conflicts);
+          if (!silent) showAuthMsg("Revisá las diferencias antes de sincronizar.", "warn");
+          return;
         }
+
+        saveProgressBackup(localSnapshot, data ? remoteSnapshot : null);
+        applyProgressSnapshot(plan.merged);
+        await writeProgressToCloud(plan.merged, true);
+        pendingProgressMerge = null;
+        syncedUserId = sbUser.id;
+        document.getElementById("sync-conflicts").style.display = "none";
+        if (!silent) showAuthMsg("El progreso del dispositivo y de la cuenta quedó combinado.", "ok");
       } catch (err) {
-        if (!silent) showAuthMsg("Error al recuperar datos: " + (err.message || err), "err");
+        if (status) status.textContent = "No se pudo completar la sincronización.";
+        showAuthMsg("Error al sincronizar el progreso: " + (err.message || err), "err");
+      } finally {
+        syncingUserId = null;
       }
     }
+
+    document.getElementById("btn-resolve-sync-conflicts")?.addEventListener("click", async () => {
+      if (!pendingProgressMerge || pendingProgressMerge.userId !== sbUser?.id) return;
+      const result = JSON.parse(JSON.stringify(pendingProgressMerge.merged));
+      pendingProgressMerge.conflicts.forEach((conflict, index) => {
+        const selected = document.querySelector('input[name="sync-conflict-' + index + '"]:checked')?.value || "device";
+        result[conflict.category][conflict.id] = selected === "account" ? conflict.remote : conflict.local;
+      });
+      try {
+        saveProgressBackup(pendingProgressMerge.local, pendingProgressMerge.remote);
+        applyProgressSnapshot(result);
+        await writeProgressToCloud(result, true);
+        pendingProgressMerge = null;
+        syncedUserId = sbUser.id;
+        document.getElementById("sync-conflicts").style.display = "none";
+        showAuthMsg("Diferencias resueltas. El progreso quedó sincronizado.", "ok");
+      } catch (err) {
+        showAuthMsg("No se pudieron guardar los cambios: " + (err.message || err), "err");
+      }
+    });
 
     // Eventos modal Cuenta
     document.getElementById("btn-open-auth")?.addEventListener("click", () => {
       if (authMsg) authMsg.className = "modal-msg";
-      document.getElementById("auth-modal-title").textContent = sbUser ? "Tu cuenta" : "Acceder o crear cuenta";
+      document.getElementById("auth-modal-title").textContent = sbUser ? "Mi cuenta" : "Acceder o crear cuenta";
       authModal.classList.add("open");
       if (!sbClient && !DEFAULT_SUPABASE_CONFIG.anonKey) {
         showAuthMsg("Conexión pendiente: falta completar la configuración de acceso.", "warn");
@@ -9414,7 +9778,7 @@
           if (data && data.session) {
             sbUser = data.user;
             updateAuthUI();
-            await pushProgressToCloud(true);
+            await pullProgressFromCloud(true);
             showAuthMsg("¡Cuenta creada! Tu progreso actual ya se sincronizó.", "ok");
           } else {
             showAuthMsg("¡Cuenta creada! Revisá tu correo para confirmar la dirección antes de iniciar sesión.", "ok");
@@ -9432,7 +9796,7 @@
     // El botón oficial de Google se renderiza mediante Google Identity Services.
     if (window.google?.accounts?.id) initializeGoogleIdentity();
 
-    document.getElementById("btn-cloud-push")?.addEventListener("click", () => pushProgressToCloud(false));
+    document.getElementById("btn-cloud-push")?.addEventListener("click", () => pullProgressFromCloud(false));
     document.getElementById("btn-cloud-pull")?.addEventListener("click", () => pullProgressFromCloud(false));
     document.getElementById("btn-auth-logout")?.addEventListener("click", async () => {
       if (sbClient) await sbClient.auth.signOut();
