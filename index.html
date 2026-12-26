@@ -13320,7 +13320,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
   
     // === FUENTES OFICIALES POR CARRERA (URLS VERIFICADAS) ===
     const DEGREE_SOURCES = {
-      "unq_lic_biotecnologia": { label:"Licenciatura en Biotecnología — Plan de estudios (PDF) y Resolución CS Nº 125/19", inst:"Departamento de Ciencia y Tecnología, UNQ", url:"https://www.unq.edu.ar/wp-content/uploads/migracion/documentos/5d2f7a7c4f96a.pdf", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/21-licenciatura-en-biotecnologia/" },
+      "unq_lic_biotecnologia": { label:"Plan de estudios — Estructura curricular (PDF)", inst:"Departamento de Ciencia y Tecnología, UNQ", url:"https://www.unq.edu.ar/wp-content/uploads/migracion/documentos/5d2f7a7c4f96a.pdf", extraLinks:[{label:"Resolución CS Nº 125/19",url:"https://nube.unq.edu.ar/s/rwDDBXZeqxnjgb4"}], portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/21-licenciatura-en-biotecnologia/" },
 
 
       "ag_ingenieria_agronomica": { label:"Ingeniería Agronómica — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Agronomia-031-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
@@ -13818,7 +13818,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
 
       const hasSpecific = activeKey === "sociales" ? !!DEGREE_SOURCES[socCareerId] : !!DEGREE_SOURCES[activeKey];
       const displayLabel = hasSpecific ? src.label : `${careerTitle}${src.label}`;
-      cit.innerHTML = `${src.inst}: <a href="${src.url}" target="_blank" rel="noopener noreferrer">${displayLabel} ↗</a>`;
+      cit.innerHTML = `${src.inst}: <a href="${src.url}" target="_blank" rel="noopener noreferrer">${displayLabel} ↗</a>${(src.extraLinks || []).map(link => ` · <a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label} ↗</a>`).join("")}`;
       if (typeof updateHudCrest === 'function') updateHudCrest();
 
       const pLabel = src.portalLabel || "sociales.unlz.edu.ar";
