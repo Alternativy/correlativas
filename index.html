@@ -10216,11 +10216,105 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       ]}
     ], "https://www.unq.edu.ar/carrera/73-licenciatura-en-bioinformatica/"),
     make("lic_biotecnologia", "Licenciatura en Biotecnología", "Licenciatura", [
-      {title:"Ciclo Inicial",subjects:[
-        {name:"Matemática"},{name:"Química General"},{name:"Física"},{name:"Biología General"},{name:"Química Orgánica"},{name:"Biología Celular"},{name:"Bioquímica"},{name:"Genética"}
+      {title:"Ciclo Introductorio",subjects:[
+        {name:"Lectura y Escritura Académica"},
+        {name:"Matemática"},
+        {name:"Introducción al Conocimiento de la Física y la Química"}
       ]},
-      {title:"Ciclo Superior",subjects:[
-        {name:"Biología Molecular"},{name:"Microbiología"},{name:"Inmunología"},{name:"Fisiología"},{name:"Bioprocesos"},{name:"Ingeniería Genética"},{name:"Tecnología de Productos Biotecnológicos"},{name:"Práctica Profesional"},{name:"Trabajo Final"}
+      {title:"Ciclo Inicial · Núcleo Obligatorio",subjects:[
+        {name:"Álgebra y Geometría Analítica",prereq:["Matemática"]},
+        {name:"Análisis Matemático I",prereq:["Matemática"]},
+        {name:"Análisis Matemático II",prereq:["Álgebra y Geometría Analítica","Análisis Matemático I"]},
+        {name:"Diseño Estadístico de Experimentos",prereq:["Análisis Matemático II"]},
+        {name:"Química I",prereq:["Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Química II",prereq:["Química I"]},
+        {name:"Química Orgánica I",prereq:["Química II"]},
+        {name:"Fisicoquímica",prereq:["Química II"]},
+        {name:"Técnicas Analíticas Instrumentales",prereq:["Química Orgánica I"]},
+        {name:"Física I",prereq:["Introducción al Conocimiento de la Física y la Química","Álgebra y Geometría Analítica","Análisis Matemático I"]},
+        {name:"Física II",prereq:["Física I","Análisis Matemático II"]},
+        {name:"Biología General",prereq:["Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Microbiología General",prereq:["Biología General"]},
+        {name:"Elementos de Higiene y Seguridad",prereq:["Biología General"]},
+        {name:"Bioquímica Celular y Molecular",prereq:["Biología General"]},
+        {name:"Bioquímica I",prereq:["Fisicoquímica","Química Orgánica I"]}
+      ]},
+      {title:"Ciclo Inicial · Núcleo Complementario Obligatorio (elegir una)",subjects:[
+        {name:"Taller de Trabajo Intelectual",prereq:["Lectura y Escritura Académica"]},
+        {name:"Problemas Actuales de Ciencia y Tecnología",prereq:["Lectura y Escritura Académica"]}
+      ]},
+      {title:"Ciclo Inicial · Requisitos curriculares",subjects:[
+        {name:"Inglés"},
+        {name:"Informática"}
+      ]},
+      {title:"Ciclo Inicial · Núcleo Complementario Adicional (sin créditos)",subjects:[
+        {name:"Análisis Matemático III",prereq:["Análisis Matemático II"]},
+        {name:"Probabilidad y Estadística",prereq:["Análisis Matemático II"]},
+        {name:"Taller de Química",prereq:["Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Física III",prereq:["Física II","Análisis Matemático III"]},
+        {name:"Algoritmos de Programación",prereq:["Matemática"]},
+        {name:"Introducción a la Biotecnología",prereq:["Biología General"]},
+        {name:"Taller de Trabajo Universitario",prereq:["Lectura y Escritura Académica"]}
+      ]},
+      {title:"Ciclo Superior · Núcleo Obligatorio",subjects:[
+        {name:"Bioquímica II",prereq:["Bioquímica I","Microbiología General","Bioquímica Celular y Molecular"]},
+        {name:"Genética Molecular",prereq:["Bioquímica Celular y Molecular"]},
+        {name:"Ingeniería Genética I",prereq:["Genética Molecular"]},
+        {name:"Bioinformática",prereq:["Genética Molecular"]},
+        {name:"Inmunología",prereq:["Genética Molecular"]},
+        {name:"Fisiología y Genética de Bacterias",prereq:["Ingeniería Genética I"]},
+        {name:"Bioprocesos I",prereq:["Bioquímica I","Microbiología General"]},
+        {name:"Recuperación y Purificación de Proteínas",prereq:["Bioquímica I"]},
+        {name:"Biodepuraciones y Biorremediación",prereq:["Bioprocesos I"]},
+        {name:"Ética y Legislación",prereq:["Genética Molecular"]}
+      ]},
+      {title:"Ciclo Superior · Núcleo Complementario Obligatorio",subjects:[
+        {name:"Formulación y Evaluación de Bioproyectos",prereq:["Bioprocesos I","Ingeniería Genética I"]},
+        {name:"Bioprocesos II",prereq:["Bioprocesos I"]},
+        {name:"Producción de Proteínas Recombinantes",prereq:["Ingeniería Genética I","Bioprocesos I","Recuperación y Purificación de Proteínas"]},
+        {name:"Ingeniería Genética II",prereq:["Ingeniería Genética I"]},
+        {name:"Biología Celular y Molecular",prereq:["Bioquímica Celular y Molecular"]}
+      ]},
+      {title:"Ciclo Superior · Orientación Genética Molecular · Núcleo Complementario Electivo",subjects:[
+        {name:"Biología del Desarrollo",prereq:["Genética Molecular"]},
+        {name:"Farmacología",prereq:["Bioquímica II"]},
+        {name:"Fisiología General",prereq:["Bioquímica Celular y Molecular"]},
+        {name:"Fisiología Humana",prereq:["Bioquímica Celular y Molecular"]},
+        {name:"Fisiología Vegetal",prereq:["Bioquímica Celular y Molecular"]},
+        {name:"Biotecnología de Hongos",prereq:["Ingeniería Genética I"]},
+        {name:"Biotecnología Vegetal",prereq:["Ingeniería Genética I"]},
+        {name:"Salud Pública y Ambiente",prereq:["Inmunología"]},
+        {name:"Nanobiotecnología",prereq:["Física II","Bioquímica Celular y Molecular"]},
+        {name:"Biofísica",prereq:["Bioquímica I"]},
+        {name:"Bioquímica de Proteínas",prereq:["Bioquímica I"]},
+        {name:"Microbiología Aplicada",prereq:["Genética Molecular"]},
+        {name:"Virología Aplicada",prereq:["Inmunología","Ingeniería Genética I"]},
+        {name:"Seminario de Grado",prereq:[]}
+      ]},
+      {title:"Ciclo Superior · Orientación Bioprocesos · Núcleo Complementario Electivo",subjects:[
+        {name:"Ecología",prereq:["Bioquímica Celular y Molecular"]},
+        {name:"Biocatalizadores en la Industria",prereq:["Bioprocesos I"]},
+        {name:"Química Orgánica II",prereq:["Química Orgánica I"]},
+        {name:"Gestión de Calidad",prereq:["Bioprocesos I"]},
+        {name:"Ecotoxicología y Química Ambiental",prereq:["Genética Molecular","Ecología"]},
+        {name:"Tratamiento de Efluentes Sólidos y Gaseosos",prereq:["Biodepuraciones y Biorremediación"]},
+        {name:"Legislación Ambiental"},
+        {name:"Ingeniería Genética II",prereq:["Ingeniería Genética I"]},
+        {name:"Biología Celular y Molecular",prereq:["Bioquímica Celular y Molecular"]},
+        {name:"Biología del Desarrollo",prereq:["Genética Molecular"]},
+        {name:"Farmacología",prereq:["Bioquímica II"]},
+        {name:"Fisiología General",prereq:["Bioquímica Celular y Molecular"]},
+        {name:"Fisiología Humana",prereq:["Bioquímica Celular y Molecular"]},
+        {name:"Fisiología Vegetal",prereq:["Bioquímica Celular y Molecular"]},
+        {name:"Biotecnología de Hongos",prereq:["Ingeniería Genética I"]},
+        {name:"Biotecnología Vegetal",prereq:["Ingeniería Genética I"]},
+        {name:"Salud Pública y Ambiente",prereq:["Inmunología"]},
+        {name:"Nanobiotecnología",prereq:["Física II","Bioquímica Celular y Molecular"]},
+        {name:"Biofísica",prereq:["Bioquímica I"]},
+        {name:"Bioquímica de Proteínas",prereq:["Bioquímica I"]},
+        {name:"Microbiología Aplicada",prereq:["Genética Molecular"]},
+        {name:"Virología Aplicada",prereq:["Inmunología","Ingeniería Genética I"]},
+        {name:"Seminario de Grado",prereq:[]}
       ]}
     ], "https://www.unq.edu.ar/carrera/21-licenciatura-en-biotecnologia/"),
     make("tec_biotecnologia", "Tecnicatura Universitaria en Biotecnología", "Tecnicatura", [
@@ -13226,6 +13320,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
   
     // === FUENTES OFICIALES POR CARRERA (URLS VERIFICADAS) ===
     const DEGREE_SOURCES = {
+      "unq_lic_biotecnologia": { label:"Licenciatura en Biotecnología — Plan de estudios (PDF) y Resolución CS Nº 125/19", inst:"Departamento de Ciencia y Tecnología, UNQ", url:"https://www.unq.edu.ar/wp-content/uploads/migracion/documentos/5d2f7a7c4f96a.pdf", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/21-licenciatura-en-biotecnologia/" },
+
 
       "ag_ingenieria_agronomica": { label:"Ingeniería Agronómica — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Agronomia-031-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
       "ag_ingenieria_zootecnista": { label:"Ingeniería Zootecnista — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Zootecnia-032-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
