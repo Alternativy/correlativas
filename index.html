@@ -1462,8 +1462,8 @@
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
         <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (50)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">Ciencias Sociales (18)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">Derecho (6)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Ciencias Sociales (18)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (3)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
@@ -1498,7 +1498,7 @@
         <div class="crest" id="hud-crest" role="img" aria-label="Avance de carrera: 0%" title="Avance de carrera: 0%"></div>
         <div class="hud-career-copy">
           <h1 class="hud-title" id="hud-title" role="button" tabindex="0" title="Cambiar de carrera">Publicidad UNLZ</h1>
-          <div class="hud-subtitle" id="hud-subtitle">UNLZ Sociales · Cargá tus materias aprobadas o marcálas haciendo clic</div>
+          <div class="hud-subtitle" id="hud-subtitle">UNLZ · Ciencias Sociales · Cargá tus materias aprobadas o marcálas haciendo clic</div>
         </div>
       </div>
       <div class="hud-stats" id="hud-stats"></div>
@@ -2445,7 +2445,7 @@
       publicidad: {
         key: "publicidad",
         title: "Publicidad UNLZ",
-        subtitle: "UNLZ Sociales · Cargá tus materias aprobadas o marcálas haciendo clic",
+        subtitle: "UNLZ · Ciencias Sociales · Cargá tus materias aprobadas o marcálas haciendo clic",
         eras: PUB_ERAS,
         icons: PUB_ICONS,
         initial: PUB_INITIAL,
@@ -12053,7 +12053,7 @@
         }
       }
       document.getElementById("hud-title").textContent = `${career.name}`;
-      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ Derecho" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? "UNLa · Audiovisión" : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : "UNLZ Sociales"))));
+      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ · Derecho" : (career.faculty === "Agrarias" ? "UNLZ · Ciencias Agrarias" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? "UNLa · Audiovisión" : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : (career.faculty === "Ingeniería" ? "UNLZ · Ingeniería" : "UNLZ · Ciencias Sociales"))))));
 
       document.getElementById("hud-stats").innerHTML = audMs
         ? `
