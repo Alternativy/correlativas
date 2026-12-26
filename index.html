@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP y UNLa</title>
-  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 77 carreras: Ciencias Sociales, Derecho, Económicas, Ingeniería y Agrarias (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y Audiovisión (UNLa). Gratis, rápido y con importador de SIU." />
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 88 carreras: Ciencias Sociales, Derecho, Económicas, Ingeniería y Agrarias (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y Audiovisión (UNLa). Gratis, rápido y con importador de SIU." />
   <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
   <meta name="author" content="Iván González" />
   <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://correlativa.netlify.app/" />
   <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
-  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 77 carreras de UNLZ (Sociales, Derecho, Económicas, Ingeniería y Agrarias), UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 88 carreras de UNLZ (Sociales, Derecho, Económicas, Ingeniería y Agrarias), UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
   <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Correlativas — El mapa de tu carrera" />
-  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 77 carreras de UNLZ, UNQ (CyT, Artes y Ciencias Sociales), UNLP (Artes) y UNLa. Gratis y sin vueltas." />
+  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 88 carreras de UNLZ, UNQ (CyT, Artes y Ciencias Sociales), UNLP (Artes) y UNLa. Gratis y sin vueltas." />
   <meta name="twitter:image" content="https://correlativa.netlify.app/og-image.png" />
 
   <!-- Datos estructurados Schema.org -->
@@ -37,7 +37,7 @@
     "name": "Correlativas — El mapa de tu carrera",
     "alternateName": "Correlativas UNLZ",
     "url": "https://correlativa.netlify.app/",
-    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 77 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología, Escuela Universitaria de Artes y Ciencias Sociales), UNLP (Facultad de Artes) y UNLa (Audiovisión)",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 88 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología, Escuela Universitaria de Artes y Ciencias Sociales), UNLP (Facultad de Artes) y UNLa (Audiovisión)",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-AR",
@@ -12220,7 +12220,213 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         <path d="M30.5 41.5 L29.5 47 H34.5 L33.5 41.5 Z" fill="#231908"/>`
     };
 
-    const ALL_MEDALLIONS = Object.assign({}, AUD_ICONS, PUB_ICONS, DER_ICONS);
+
+    // === MEDALLONES ILUSTRADOS ADICIONALES (Ciencias, Ingeniería, Agrarias, Salud, Arte, Economía) ===
+    const EXT_ICONS = {
+      flask: `
+        <defs>
+          <radialGradient id="bg-flk" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#3fa39c"/><stop offset="56%" stop-color="#144d4c"/><stop offset="100%" stop-color="#071e20"/></radialGradient>
+          <linearGradient id="liq-flk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7ef2e2"/><stop offset="100%" stop-color="#1d9e89"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-flk)"/>
+        <path d="M26 11 H38 V24 L50 47 A4 4 0 0 1 46.4 52.8 H17.6 A4 4 0 0 1 14 47 L26 24 Z" fill="#0d2a2f" fill-opacity="0.55" stroke="#e8f7f5" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M20.5 36 H43.5 L48.2 46.2 A2.5 2.5 0 0 1 46 49.8 H18 A2.5 2.5 0 0 1 15.8 46.2 Z" fill="url(#liq-flk)"/>
+        <rect x="23" y="9" width="18" height="4" rx="1.5" fill="#e6c473" stroke="#5b3e0f" stroke-width="1"/>
+        <circle cx="26" cy="43" r="2.2" fill="#e4fffb" opacity="0.85"/>
+        <circle cx="35" cy="45" r="3" fill="#e4fffb" opacity="0.65"/>
+        <circle cx="32" cy="39" r="1.6" fill="#e4fffb" opacity="0.9"/>
+        <circle cx="34" cy="30" r="1.4" fill="#a8fff2" opacity="0.8"/>`,
+      dna: `
+        <defs>
+          <radialGradient id="bg-dna" cx="50%" cy="26%" r="76%"><stop offset="0%" stop-color="#5a65b8"/><stop offset="56%" stop-color="#222a63"/><stop offset="100%" stop-color="#0b0f26"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-dna)"/>
+        <path d="M20 11 C20 22, 44 22, 44 32 C44 42, 20 42, 20 53" fill="none" stroke="#7fe3ff" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M44 11 C44 22, 20 22, 20 32 C20 42, 44 42, 44 53" fill="none" stroke="#f5c96b" stroke-width="3.6" stroke-linecap="round"/>
+        <line x1="23" y1="17" x2="41" y2="17" stroke="#e4eefc" stroke-width="2" opacity="0.85"/>
+        <line x1="25" y1="25" x2="39" y2="25" stroke="#ff9e8a" stroke-width="2" opacity="0.9"/>
+        <line x1="25" y1="39" x2="39" y2="39" stroke="#7ef2c8" stroke-width="2" opacity="0.9"/>
+        <line x1="23" y1="47" x2="41" y2="47" stroke="#e4eefc" stroke-width="2" opacity="0.85"/>
+        <circle cx="20" cy="32" r="2.6" fill="#fff4d1"/><circle cx="44" cy="32" r="2.6" fill="#c7f5ff"/>`,
+      gear: `
+        <defs>
+          <radialGradient id="bg-ger" cx="46%" cy="28%" r="76%"><stop offset="0%" stop-color="#8b7355"/><stop offset="56%" stop-color="#3c3024"/><stop offset="100%" stop-color="#14100b"/></radialGradient>
+          <linearGradient id="mt-ger" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2d58f"/><stop offset="55%" stop-color="#c4943e"/><stop offset="100%" stop-color="#6b4b16"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-ger)"/>
+        <path d="M28 9 H36 L37.5 15 A17 17 0 0 1 42.5 17.2 L47.5 14 L53 19.5 L49.8 24.5 A17 17 0 0 1 52 29.5 L58 31 V39 L52 40.5 A17 17 0 0 1 49.8 45.5 L53 50.5 L47.5 56 L42.5 52.8 A17 17 0 0 1 37.5 55 L36 61 H28 L26.5 55 A17 17 0 0 1 21.5 52.8 L16.5 56 L11 50.5 L14.2 45.5 A17 17 0 0 1 12 40.5 L6 39 V31 L12 29.5 A17 17 0 0 1 14.2 24.5 L11 19.5 L16.5 14 L21.5 17.2 A17 17 0 0 1 26.5 15 Z" transform="translate(0,-3) scale(0.92) translate(2.8,2.8)" fill="url(#mt-ger)" stroke="#3d2809" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="9.5" fill="#2c241b" stroke="#f5d98e" stroke-width="1.8"/>
+        <circle cx="32" cy="32" r="4.5" fill="#8b6930" stroke="#ffe5a3" stroke-width="1"/>`,
+      train: `
+        <defs>
+          <radialGradient id="bg-trn" cx="50%" cy="25%" r="76%"><stop offset="0%" stop-color="#4d7391"/><stop offset="56%" stop-color="#1e3142"/><stop offset="100%" stop-color="#0a1219"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-trn)"/>
+        <path d="M16 54 L24 44 M48 54 L40 44 M19 50 H45 M22 46 H42" stroke="#c9b489" stroke-width="2" stroke-linecap="round"/>
+        <rect x="17" y="13" width="30" height="31" rx="6" fill="#d9c6a0" stroke="#473a24" stroke-width="1.8"/>
+        <rect x="21" y="18" width="22" height="12" rx="2.5" fill="#2b5575" stroke="#8ad4ff" stroke-width="1"/>
+        <path d="M23 20 L31 20 L25 28 Z" fill="#b8ebff" opacity="0.35"/>
+        <circle cx="24" cy="37" r="3" fill="#ffe085" stroke="#664b0d" stroke-width="1"/>
+        <circle cx="40" cy="37" r="3" fill="#ffe085" stroke="#664b0d" stroke-width="1"/>
+        <rect x="29" y="36" width="6" height="3" rx="1" fill="#8c3224"/>
+        <rect x="26" y="10" width="12" height="3" rx="1" fill="#e6be6a"/>`,
+      factory: `
+        <defs>
+          <radialGradient id="bg-fct" cx="46%" cy="24%" r="76%"><stop offset="0%" stop-color="#7c5648"/><stop offset="56%" stop-color="#36221c"/><stop offset="100%" stop-color="#140c09"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-fct)"/>
+        <path d="M22 16 C25 12, 31 12, 33 15 C36 12, 41 13, 41 17" fill="none" stroke="#dce2e6" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+        <rect x="40" y="16" width="9" height="34" fill="#c97d4f" stroke="#4d2612" stroke-width="1.3"/>
+        <rect x="40" y="21" width="9" height="4" fill="#f0d295"/>
+        <path d="M10 50 V26 L22 33 V25 L34 32 V24 L42 29 V50 Z" fill="#d9c198" stroke="#4a3418" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="15" y="39" width="5" height="6" rx="0.8" fill="#ffe085"/>
+        <rect x="24" y="39" width="5" height="6" rx="0.8" fill="#ffe085"/>
+        <rect x="33" y="39" width="5" height="6" rx="0.8" fill="#ffe085"/>
+        <rect x="8" y="49" width="48" height="4" rx="1" fill="#6b5842"/>`,
+      sprout: `
+        <defs>
+          <radialGradient id="bg-spr" cx="50%" cy="28%" r="76%"><stop offset="0%" stop-color="#589c4f"/><stop offset="56%" stop-color="#224a20"/><stop offset="100%" stop-color="#0a1c0b"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-spr)"/>
+        <ellipse cx="32" cy="50" rx="19" ry="5" fill="#593a1e" stroke="#2e1b0b" stroke-width="1.2"/>
+        <path d="M32 50 C32 39, 32 30, 32 23" stroke="#9be36d" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M32 35 C20 35, 13 27, 13 17 C24 17, 32 24, 32 35 Z" fill="#76d448" stroke="#1f4d14" stroke-width="1.4"/>
+        <path d="M32 31 C43 31, 51 23, 51 13 C40 13, 32 20, 32 31 Z" fill="#a8eb65" stroke="#1f4d14" stroke-width="1.4"/>
+        <path d="M18 22 L28 31 M46 18 L36 27" stroke="#d9ffb0" stroke-width="1.1" opacity="0.7"/>`,
+      soil: `
+        <defs>
+          <radialGradient id="bg-sol" cx="50%" cy="24%" r="76%"><stop offset="0%" stop-color="#5f8da8"/><stop offset="55%" stop-color="#243f4f"/><stop offset="100%" stop-color="#0c171f"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-sol)"/>
+        <circle cx="44" cy="18" r="7" fill="#ffe17d" opacity="0.9"/>
+        <path d="M8 31 Q22 25 32 30 T56 28 V38 H8 Z" fill="#63b54e" stroke="#1f4a17" stroke-width="1.2"/>
+        <path d="M8 37 Q24 34 38 38 T56 37 V45 H8 Z" fill="#a36b3c" stroke="#4f2f15" stroke-width="1.2"/>
+        <path d="M8 45 Q26 42 40 46 T56 44 V54 H8 Z" fill="#633c1e" stroke="#2e190a" stroke-width="1.2"/>
+        <path d="M14 52 L22 50 M30 51 L38 52 M46 49 L52 51" stroke="#b58d63" stroke-width="1.6" stroke-linecap="round"/>`,
+      cow: `
+        <defs>
+          <radialGradient id="bg-cow" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#a87c45"/><stop offset="56%" stop-color="#4d3418"/><stop offset="100%" stop-color="#1c1106"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-cow)"/>
+        <path d="M20 21 C15 16, 13 13, 18 11 C21 12, 23 15, 25 18" fill="#f0dfb8" stroke="#5b3e19" stroke-width="1.2"/>
+        <path d="M44 21 C49 16, 51 13, 46 11 C43 12, 41 15, 39 18" fill="#f0dfb8" stroke="#5b3e19" stroke-width="1.2"/>
+        <ellipse cx="14" cy="25" rx="6" ry="3.2" transform="rotate(-18 14 25)" fill="#e8d6b3" stroke="#4d3418" stroke-width="1.2"/>
+        <ellipse cx="50" cy="25" rx="6" ry="3.2" transform="rotate(18 50 25)" fill="#e8d6b3" stroke="#4d3418" stroke-width="1.2"/>
+        <path d="M20 20 Q32 15 44 20 L46 39 Q32 45 18 39 Z" fill="#f7eed7" stroke="#4d3418" stroke-width="1.5"/>
+        <path d="M21 21 Q28 24 27 32 L19 31 Z" fill="#5b3b1e" opacity="0.8"/>
+        <ellipse cx="32" cy="43" rx="13" ry="8" fill="#e6a89a" stroke="#66372c" stroke-width="1.4"/>
+        <circle cx="25" cy="30" r="2.2" fill="#2b1b0e"/><circle cx="39" cy="30" r="2.2" fill="#2b1b0e"/>
+        <ellipse cx="27" cy="43" rx="2" ry="2.6" fill="#5c2d23"/><ellipse cx="37" cy="43" rx="2" ry="2.6" fill="#5c2d23"/>`,
+      tractor: `
+        <defs>
+          <radialGradient id="bg-trc" cx="48%" cy="24%" r="76%"><stop offset="0%" stop-color="#c48a37"/><stop offset="56%" stop-color="#5c3a10"/><stop offset="100%" stop-color="#211304"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-trc)"/>
+        <rect x="8" y="48" width="48" height="5" rx="2" fill="#4f3314"/>
+        <path d="M16 36 V20 H31 V30 H48 V40 H16 Z" fill="#d94f30" stroke="#5c1b0e" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="19" y="23" width="9" height="8" rx="1" fill="#bfe8ff" stroke="#2c4d63" stroke-width="1"/>
+        <rect x="42" y="21" width="3.5" height="9" rx="1" fill="#3a332d"/>
+        <circle cx="22" cy="41" r="10" fill="#2b2723" stroke="#d9b468" stroke-width="1.8"/>
+        <circle cx="22" cy="41" r="4.5" fill="#e6b94c"/>
+        <circle cx="46" cy="44" r="6.5" fill="#2b2723" stroke="#d9b468" stroke-width="1.6"/>
+        <circle cx="46" cy="44" r="2.8" fill="#e6b94c"/>`,
+      apple: `
+        <defs>
+          <radialGradient id="bg-app" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#b55947"/><stop offset="56%" stop-color="#542018"/><stop offset="100%" stop-color="#1f0906"/></radialGradient>
+          <radialGradient id="fr-app" cx="38%" cy="34%" r="70%"><stop offset="0%" stop-color="#ff856b"/><stop offset="60%" stop-color="#cc3224"/><stop offset="100%" stop-color="#70130c"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-app)"/>
+        <path d="M32 20 C32 14, 35 11, 38 10" stroke="#5e3a18" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M33 16 C39 10, 47 12, 47 18 C41 21, 36 19, 33 16 Z" fill="#7ad14b" stroke="#224f12" stroke-width="1.2"/>
+        <path d="M32 21 C24 17, 14 23, 15 35 C16 46, 23 53, 29 52 C31 51.5 32 50.5 32 50.5 C32 50.5 33 51.5 35 52 C41 53, 48 46, 49 35 C50 23, 40 17, 32 21 Z" fill="url(#fr-app)" stroke="#4f0f09" stroke-width="1.4"/>
+        <ellipse cx="24" cy="30" rx="3.2" ry="6" transform="rotate(18 24 30)" fill="#ffd1c4" opacity="0.5"/>`,
+      calculator: `
+        <defs>
+          <radialGradient id="bg-clc" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#4e8064"/><stop offset="56%" stop-color="#1c3b2a"/><stop offset="100%" stop-color="#08170f"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-clc)"/>
+        <rect x="16" y="9" width="32" height="46" rx="4" fill="#d9c69e" stroke="#4d3d1f" stroke-width="1.8"/>
+        <rect x="21" y="14" width="22" height="10" rx="2" fill="#213b2d" stroke="#78b895" stroke-width="1.2"/>
+        <path d="M25 19 H39" stroke="#98f5be" stroke-width="2" stroke-linecap="round"/>
+        <rect x="21" y="29" width="6" height="5" rx="1" fill="#4f4330"/><rect x="29" y="29" width="6" height="5" rx="1" fill="#4f4330"/><rect x="37" y="29" width="6" height="5" rx="1" fill="#c97a2e"/>
+        <rect x="21" y="37" width="6" height="5" rx="1" fill="#4f4330"/><rect x="29" y="37" width="6" height="5" rx="1" fill="#4f4330"/><rect x="37" y="37" width="6" height="5" rx="1" fill="#c97a2e"/>
+        <rect x="21" y="45" width="14" height="5" rx="1" fill="#4f4330"/><rect x="37" y="45" width="6" height="5" rx="1" fill="#2e7d52"/>`,
+      hotel: `
+        <defs>
+          <radialGradient id="bg-htl" cx="50%" cy="24%" r="76%"><stop offset="0%" stop-color="#8c6fa8"/><stop offset="56%" stop-color="#3c2a52"/><stop offset="100%" stop-color="#150d1f"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-htl)"/>
+        <rect x="14" y="13" width="36" height="40" rx="2" fill="#f0dfb8" stroke="#59411b" stroke-width="1.6"/>
+        <rect x="19" y="19" width="6" height="6" rx="1" fill="#3a6a91"/><rect x="29" y="19" width="6" height="6" rx="1" fill="#ffe085"/><rect x="39" y="19" width="6" height="6" rx="1" fill="#3a6a91"/>
+        <rect x="19" y="29" width="6" height="6" rx="1" fill="#ffe085"/><rect x="29" y="29" width="6" height="6" rx="1" fill="#3a6a91"/><rect x="39" y="29" width="6" height="6" rx="1" fill="#ffe085"/>
+        <path d="M26 53 V41 H38 V53 Z" fill="#6b3e1e" stroke="#f0c869" stroke-width="1.2"/>
+        <rect x="10" y="51" width="44" height="4" rx="1" fill="#8f7244"/>
+        <path d="M22 10 H42 V14 H22 Z" fill="#d9a843" stroke="#54380c" stroke-width="1"/>`,
+      stethoscope: `
+        <defs>
+          <radialGradient id="bg-sth" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#3f8ba6"/><stop offset="56%" stop-color="#173e4f"/><stop offset="100%" stop-color="#071821"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-sth)"/>
+        <path d="M19 14 V25 A10 10 0 0 0 39 25 V14" fill="none" stroke="#e8f3f7" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="19" cy="13" r="3" fill="#f0c96e"/><circle cx="39" cy="13" r="3" fill="#f0c96e"/>
+        <path d="M29 35 V44 A9 9 0 0 0 47 44 V35" fill="none" stroke="#7fe3f5" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="47" cy="31" r="6" fill="#d9edf5" stroke="#183f4f" stroke-width="1.6"/>
+        <circle cx="47" cy="31" r="2.8" fill="#cc3d3d"/>
+        <path d="M15 44 H23 V48 H15 Z M17.5 41.5 H20.5 V50.5 H17.5 Z" fill="#ff7373" opacity="0.85"/>`,
+      palette: `
+        <defs>
+          <radialGradient id="bg-plt" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#9e5a84"/><stop offset="56%" stop-color="#45203a"/><stop offset="100%" stop-color="#170914"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-plt)"/>
+        <path d="M32 12 C19 12, 10 21, 10 33 C10 43, 18 50, 27 50 C31 50, 33 47, 32 43.5 C31 40, 34 38, 38 38 H43 C50 38, 54 33, 54 27 C54 18, 44 12, 32 12 Z" fill="#e8cfa0" stroke="#593f1c" stroke-width="1.6"/>
+        <circle cx="22" cy="24" r="3.6" fill="#e04f3e"/>
+        <circle cx="33" cy="19" r="3.6" fill="#f0c843"/>
+        <circle cx="44" cy="24" r="3.6" fill="#4f99d9"/>
+        <circle cx="19" cy="35" r="3.4" fill="#63bd5e"/>
+        <circle cx="26" cy="43" r="3.2" fill="#2c1d13"/>`,
+      circuit: `
+        <defs>
+          <radialGradient id="bg-cir" cx="50%" cy="26%" r="76%"><stop offset="0%" stop-color="#3c8a5e"/><stop offset="56%" stop-color="#143d27"/><stop offset="100%" stop-color="#06170e"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-cir)"/>
+        <path d="M12 20 H24 L29 25 M12 32 H21 M12 44 H24 L29 39 M52 20 H40 L35 25 M52 32 H43 M52 44 H40 L35 39" stroke="#f0c96e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <circle cx="12" cy="20" r="2.6" fill="#7ef2c8"/><circle cx="12" cy="32" r="2.6" fill="#7ef2c8"/><circle cx="12" cy="44" r="2.6" fill="#7ef2c8"/>
+        <circle cx="52" cy="20" r="2.6" fill="#7ef2c8"/><circle cx="52" cy="32" r="2.6" fill="#7ef2c8"/><circle cx="52" cy="44" r="2.6" fill="#7ef2c8"/>
+        <rect x="22" y="22" width="20" height="20" rx="3" fill="#1e2924" stroke="#f5d98a" stroke-width="1.8"/>
+        <rect x="27" y="27" width="10" height="10" rx="1.5" fill="#46bd8a" stroke="#e8fff4" stroke-width="1"/>`,
+      atom: `
+        <defs>
+          <radialGradient id="bg-atm" cx="50%" cy="28%" r="76%"><stop offset="0%" stop-color="#3d6fa8"/><stop offset="56%" stop-color="#162e4d"/><stop offset="100%" stop-color="#07101f"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-atm)"/>
+        <ellipse cx="32" cy="32" rx="22" ry="8.5" transform="rotate(-30 32 32)" fill="none" stroke="#85e0ff" stroke-width="2.2"/>
+        <ellipse cx="32" cy="32" rx="22" ry="8.5" transform="rotate(30 32 32)" fill="none" stroke="#85e0ff" stroke-width="2.2"/>
+        <ellipse cx="32" cy="32" rx="22" ry="8.5" transform="rotate(90 32 32)" fill="none" stroke="#85e0ff" stroke-width="2.2"/>
+        <circle cx="32" cy="32" r="5.2" fill="#ffe085" stroke="#8a5a10" stroke-width="1.2"/>
+        <circle cx="14" cy="22" r="2.2" fill="#ffffff"/><circle cx="50" cy="42" r="2.2" fill="#ffffff"/>`,
+      anchor: `
+        <defs>
+          <radialGradient id="bg-anc" cx="50%" cy="24%" r="76%"><stop offset="0%" stop-color="#3d8299"/><stop offset="56%" stop-color="#13384a"/><stop offset="100%" stop-color="#06161f"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-anc)"/>
+        <circle cx="32" cy="14" r="5" fill="none" stroke="#f5d98a" stroke-width="3.2"/>
+        <path d="M32 19 V51 M21 25 H43" stroke="#f5d98a" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M13 38 C13 48, 22 52, 32 52 C42 52, 51 48, 51 38" fill="none" stroke="#f5d98a" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M10 38 L15 33 L19 39 Z M54 38 L49 33 L45 39 Z" fill="#f5d98a"/>`,
+      pen: `
+        <defs>
+          <radialGradient id="bg-pen" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#4d6d8f"/><stop offset="56%" stop-color="#1e2f42"/><stop offset="100%" stop-color="#0a121c"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-pen)"/>
+        <path d="M12 19 H52" stroke="#96d4ff" stroke-width="1.4" opacity="0.7"/>
+        <circle cx="12" cy="19" r="2.6" fill="#96d4ff"/><circle cx="52" cy="19" r="2.6" fill="#96d4ff"/>
+        <path d="M32 12 L46 31 L39 43 H25 L18 31 Z" fill="#f0d28c" stroke="#593f14" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="32" y1="12" x2="32" y2="30" stroke="#3d2909" stroke-width="1.8"/>
+        <circle cx="32" cy="31" r="3" fill="#291d0b"/>
+        <rect x="23" y="43" width="18" height="8" rx="1.8" fill="#4f6070" stroke="#e6c473" stroke-width="1.3"/>`,
+    };
+
+    const ALL_MEDALLIONS = Object.assign({}, AUD_ICONS, PUB_ICONS, DER_ICONS, EXT_ICONS);
     function normTextForIcon(s) {
       return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
     }
@@ -12287,6 +12493,123 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       return id.includes("ABOG") ? "pillar" : "book";
     }
 
+
+    function pickExtendedSubjectIcon(subjKey, rawName) {
+      const n = String(rawName || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const id = String(subjKey || "").toUpperCase();
+
+      // Idiomas
+      if (/\b(ingles|portugues|frances|aleman|idioma|lengua extranjera)\b/.test(n)) return "globe";
+      // Seguridad informática vs higiene/seguridad laboral
+      if (/seguridad informatica|ciberseguridad|criptograf/.test(n)) return "lock";
+      if (/higiene|seguridad industrial|seguridad e higiene|seguridad en el trabajo|seguridad y salud|riesgos del trabajo|siniestros/.test(n)) return "shield";
+
+      // Ferroviaria (FI)
+      if (/ferroviar|material rodante|traccion|vias? y obras|superestructura ferroviaria|senalamiento ferroviario|infraestructura ferroviaria|trenes?/.test(n)) return "train";
+      // Arquitectura naval / náutica (UNQ)
+      if (/naval|nautic|buque|embarcacion|hidrostatic|casco|propulsion marina|estabilidad i|estabilidad ii|diseno de embarcaciones/.test(n)) return "anchor";
+
+      // Agrarias · Animales / Zootecnia
+      if (/zootecni|bovin|lecher|ganader|animal|rumiante|porcin|avicult|equin|ovino|caprino|apicult|acuicult|zoolog|pasto|forraje|pastura|reproduccion|bienestar animal|faena|carnic|veterinar|anatomia y fisiologia animal|nutricion animal|sanidad animal/.test(n)) return "cow";
+      // Agrarias · Maquinaria / Agronomía
+      if (/maquinaria agricola|mecanizacion|agropecuaria|agronom|rural|labranza|cosecha|tractor/.test(n)) return "tractor";
+      // Agrarias · Alimentos / Agroalimentaria
+      if (/aliment|bromatolog|inocuidad|agroaliment|conservacion de|lacteo|panific|enolog|frutihortic|nutricion|gastronom|bebida|fermentac/.test(n)) return "apple";
+      // Agrarias · Suelos / Agua / Ambiente / Clima
+      if (/edafolog|suelo|clima|agrometeorolog|meteorolog|riego|drenaje|cuenca|hidrolog|hidraulic|ecolog|ambiental|ambiente|residuos|contaminac|sustentab|energias renovables|impacto ambiental|topograf|geodesia/.test(n)) return "soil";
+      // Agrarias · Plantas / Botánica / Agroecología
+      if (/botanic|agroecolog|arboricult|vivericult|floricult|horticult|frutal|forestal|silvicult|vegetal|cultivo|maleza|fitopatolog|herborister|jardiner|plaga|fisiologia vegetal|produccion de semillas|genetica vegetal/.test(n)) return "sprout";
+
+      // Biotecnología / Bioinformática / Biología molecular
+      if (/biotecnolog|bioinformatic|genetic|biologia molecular|biologia celular|microbiolog|inmunolog|enzimolog|virolog|genomic|proteomic|bioestadistic|biolog/.test(n)) return "dna";
+      // Química / Petroquímica / Laboratorio
+      if (/quimic|bioquimic|analitica|laboratorio|petroquimic|reactivo|estequiometr|organica|inorganica|cromatograf|espectroscop|polimero/.test(n)) return "flask";
+
+      // Salud / Enfermería / Terapia Ocupacional / Geriatría
+      if (/enfermer|anatomia|fisiologia|clinic|salud|geriatr|persona mayor|terapia ocupacional|ocupacion|farmacolog|patolog|hospital|pediatr|obstetric|rehabilitac|epidemiolog|cuidados|atencion primaria|primeros auxilios|neuroanatomia/.test(n)) return "stethoscope";
+
+      // Hotelería / Turismo
+      if (/hoteler|turism|hospitalidad|viaje|alojamiento|destino|servicios turisticos|recreacion/.test(n)) return "hotel";
+
+      // Contabilidad / Costos / Impuestos / Auditoría / Valuación
+      if (/contabil|contable|costos|impuesto|tributari|auditoria|valuacion|balance|estados contables|liquidacion|presupuesto|matematica financiera|calculo financiero|impuestos/.test(n)) return "calculator";
+
+      // Música / Audio / Electroacústica / Sonido (UNQ Artes)
+      if (/electroacustic|acustic|audio|sonido|sonor|sintesis|mezcla|masteriz|grabacion/.test(n)) return "waveform";
+      if (/musica|musical|armonia|melodia|ritmo|composicion|instrumento|solfeo|audioperceptiva|coro|orquesta|ejecucion/.test(n)) return "music";
+      // Artes / Diseño / Espacios verdes / Imagen
+      if (/espacios verdes|paisaj|parque/.test(n)) return "sprout";
+      if (/arte|artist|dibujo|pintura|estetica|lenguaje visual|ilustracion|grabado|escultura|composicion visual|visual|morfologia|color/.test(n)) return "palette";
+      if (/cine|audiovisual|video|animacion|montaje|edicion de video|fotograf|iluminacion/.test(n)) return "film";
+
+      // Ingeniería · Electrónica / Control / Robótica / Energía
+      if (/electrotecn|electronic|robotic|sensor|actuador|control automatico|automatiz|circuito|electricid|maquinas electricas|energia|potencia|plc|neumatic|oleohidraulic|senales|redes de comunicacion industriales/.test(n)) return "circuit";
+      // Ingeniería · Industrial / Operaciones / Planta / Calidad
+      if (/industrial|operaciones|planta|logistica|calidad|supply chain|procesos|manufactur|seguridad e higiene|estudio del trabajo|mantenimiento/.test(n)) return "factory";
+      // Ingeniería · Mecánica / Mecatrónica / Máquinas
+      if (/mecanic|mecatronic|maquina|mecanismo|fabricacion|soldadura|metrolog|cnc|diseno de componentes|elementos de maquinas|ingenieria/.test(n)) return "gear";
+      // Física / Termodinámica / Materiales / Estática / Fluidos
+      if (/fisic|termodinamic|estatica|dinamic|resistencia de los materiales|mecanica de fluidos|fluidos|transferencia de calor|materiales|metalurg|optic|cuantic/.test(n)) return "atom";
+
+      // Informática / Programación / BD / Redes
+      if (/bases de datos|persistencia|estructuras de datos|algoritmo|mineria de datos|big data/.test(n)) return "search";
+      if (/redes|distribuid|internet|telecomunic/.test(n)) return "compass";
+      if (/programacion|software|computadora|sistemas operativos|logica|lenguajes|interfaces|desarrollo|arquitectura de comput|parseo|objetos|informatica|sistemas de informacion|computacion|digital/.test(n)) return "monitor";
+
+      // Comercio internacional / Aduanas
+      if (/comercio internacional|comercio exterior|aduan|exportacion|importacion|mercosur|globaliz/.test(n)) return "ship";
+
+      // Economía / Finanzas
+      if (/econom|macroeconom|microeconom|finanzas|banc|monetar|mercado|coyuntura|desarrollo economico|comercializacion|marketing/.test(n)) return "coins";
+
+      // Matemática / Estadística / Probabilidad / Biometría
+      if (/matemat|algebra|geometri|calculo|analisis matematic|probabilid|estadistic|biometr|investigacion operativa|ecuaciones/.test(n)) return "chart";
+
+      // Derecho / Legislación / Ética / Política
+      if (/derech|legislac|juridic|legal|constituc|laboral|politica|politic|ciudadania|derechos humanos/.test(n)) return "scale";
+      if (/etica|filosof|deontolog|epistemolog/.test(n)) return "feather";
+
+      // Psicología / Neurociencias
+      if (/psicolog|neuro|cognitiv|subjetiv|aprendizaje|psicosocial/.test(n)) return "brain";
+
+      // Comunicación / Medios / Periodismo
+      if (/periodis|prensa|redacc|editorial/.test(n)) return "newspaper";
+      if (/comunicacion|medios|radio|television|locucion/.test(n)) return "radio";
+      if (/publicid|relaciones publicas|campana/.test(n)) return "megaphone";
+
+      // Historia / Geografía / Cultura
+      if (/historia|historic|latinoameric|contemporane|antiguedad|medieval|moderna|argentina y/.test(n)) return "scroll";
+      if (/geograf|territori|urbano/.test(n)) return "compass";
+
+      // Educación / Didáctica / Pedagogía
+      if (/didactic|pedagog|educacion|educativ|curriculum|curricul|ensenanza|escuela|practica docente|residencia/.test(n)) return "compass";
+
+      // Administración / RRHH / Gestión / Empresas / PyMEs
+      if (/administracion|organizacion|direccion|recursos humanos|rrhh|pyme|empresa|emprend|gestion|proyectos|planeamiento|estrategi|relaciones laborales/.test(n)) return "briefcase";
+
+      // Sociología / Trabajo Social / Comunidad / Desarrollo Social
+      if (/sociolog|trabajo social|comunitar|social|sociedad|familia|genero|cultura|antropolog|extension/.test(n)) return "users";
+
+      // Tesis / Seminarios / Prácticas profesionales / Trabajo final
+      if (/tesis|tesina|trabajo final|practica profesional|insercion|pasantia|seminario|proyecto final|integrador/.test(n)) return "award";
+
+      // Dibujo / Representación gráfica / CAD
+      if (/representacion grafica|dibujo tecnico|cad|diseno asistido|diseno/.test(n)) return "pen";
+
+      // Lectura / Escritura / Talleres / Electivas
+      if (/optativa|electiv|creditos|nucleo/.test(n)) return "layers";
+      if (/lectura|escritura|taller|texto|literatur|lengua|ambientacion/.test(n)) return "book";
+
+      // Fallback determinístico por prefijo (nunca repetir siempre el mismo ícono)
+      if (/^FI_/.test(id)) return "gear";
+      if (/^AG_/.test(id)) return "sprout";
+      if (/^CE_/.test(id)) return "briefcase";
+      if (/^UNQ_ARTES_/.test(id)) return "palette";
+      if (/^UNQ_SOC_/.test(id)) return "users";
+      if (/^UNQ_EA_/.test(id)) return "coins";
+      return "book";
+    }
+
     function pickSocIcon(subjKey) {
       if (SOC_ICON_CACHE[subjKey]) return SOC_ICON_CACHE[subjKey];
       const meta = SUBJECTS_DB[subjKey] || { name: subjKey };
@@ -12318,19 +12641,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         SOC_ICON_CACHE[subjKey] = chosen;
         return chosen;
       }
-      if (isUnqKey(subjKey)) {
-        const un = String(meta.name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        if (/ingles/.test(un)) chosen = "globe";
-        else if (/seguridad/.test(un)) chosen = "lock";
-        else if (/matematica|analisis|probabilidad|estadistica/.test(un)) chosen = "chart";
-        else if (/legales|sociales/.test(un)) chosen = "scale";
-        else if (/seminario|trabajo de insercion/.test(un)) chosen = "award";
-        else if (/gestion de proyectos|requerimientos/.test(un)) chosen = "briefcase";
-        else if (/lectura|taller/.test(un)) chosen = "book";
-        else if (/redes|distribuidos/.test(un)) chosen = "compass";
-        else if (/bases de datos|persistencia|estructuras|algoritmos/.test(un)) chosen = "search";
-        else if (/interfaces|desarrollo|practica|software|arquitectura|parseo|objetos|programacion|computadoras|sistemas operativos|logica|lenguajes|teoria/.test(un)) chosen = "monitor";
-        else chosen = "sparkles";
+      if (/^(CE_|FI_|AG_)/.test(subjKey) || isUnqKey(subjKey)) {
+        chosen = pickExtendedSubjectIcon(subjKey, meta.name);
         SOC_ICON_CACHE[subjKey] = chosen;
         return chosen;
       }
@@ -13844,21 +14156,20 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       "fi_ingenieria_mecanica": { label: "Ingeniería Mecánica — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_mecanica.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
       "fi_ingenieria_mecatronica": { label: "Ingeniería Mecatrónica — Plan de estudios y correlatividades (PDF oficial)", inst: "Facultad de Ingeniería, UNLZ", url: "https://ingenieria.unlz.edu.ar/oferta-academica/grado/ingenieria_mecatronica.pdf", portalLabel: "ingenieria.unlz.edu.ar", portalUrl: "https://ingenieria.unlz.edu.ar/oferta-academica/grado" },
 
-      "ag_ingenieria_agronomica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
-      "ag_ingenieria_zootecnista": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13c-2-2-2-5 0-7 2-2 4 0 5 2 1-2 3-4 5-2 2 2 2 5 0 7l-5 7z" fill="rgba(30,22,4,0.18)"/><path d="M9 11h.01M15 11h.01"/></svg>`,
-      "ag_lic_economia_social": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="rgba(30,22,4,0.14)"/><path d="M16 8c-1-2-7-2-7 1 0 4 7 1 7 5 0 3-6 4-8 1m4-9v12"/></svg>`,
-      "ag_lic_ensenanza_ciencias_biologicas": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z" fill="rgba(30,22,4,0.14)"/><path d="M8 21h8m-4-4v4M8 9h8m-8 4h5"/></svg>`,
-      "ag_tec_agroecologia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
-      "ag_tec_arboricultura_vivericultura": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m0 5C8 9 6 7 6 4c4 0 6 2 6 5m0 4c4 0 6-2 6-5-4 0-6 2-6 5" fill="rgba(30,22,4,0.18)"/><path d="M7 21h10"/></svg>`,
-      "ag_tec_produccion_animal": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10c0-3 3-5 7-5s7 2 7 5v6c0 2-3 4-7 4s-7-2-7-4z" fill="rgba(30,22,4,0.14)"/><path d="M9 12h.01M15 12h.01M9 16c2 1 4 1 6 0"/></svg>`,
-      "ag_tec_produccion_vegetal": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
-      "ag_tec_diseno_espacios_verdes": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11" fill="rgba(30,22,4,0.12)"/><path d="M9 20v-6h6v6M12 4v5"/></svg>`,
-      "ag_tec_procesamiento_agroalimentario": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v4H7zM6 7h12v14H6z" fill="rgba(30,22,4,0.14)"/><path d="M9 12h6m-6 4h6"/></svg>`,
-      "ag_lic_gestion_calidad_inocuidad": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-4 8-8 10-4-2-8-5-8-10V6z" fill="rgba(30,22,4,0.14)"/><path d="m8 12 3 3 5-6"/></svg>`,
-      "fi_ingenieria_industrial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l6 3V7l6 4V4h6v17z" fill="rgba(30,22,4,0.2)"/><path d="M7 15h2M13 15h2M18 9h1"/></svg>`,
-      "fi_ingenieria_ferroviaria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3" fill="rgba(30,22,4,0.2)"/><path d="M8 7h8M8 12h8M8 21l2-3m6 3-2-3M3 21h18"/></svg>`,
-      "fi_ingenieria_mecanica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="rgba(30,22,4,0.2)"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8m0-14.2-2.8 2.8m-8.6 8.6-2.8 2.8"/></svg>`,
-      "fi_ingenieria_mecatronica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" fill="rgba(30,22,4,0.2)"/><path d="M9 9h6v6H9zM2 9h2m16 0h2M2 15h2m16 0h2M9 2v2m6-2v2m-6 16v2m6-2v2"/></svg>`,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       "ce_contador_publico_lic": {
         label: "Contador Público — Plan de estudios y programas (FCE UNLZ)",
         inst: "Facultad de Ciencias Económicas, UNLZ",
@@ -14071,6 +14382,61 @@ const UNQ_CYT_NEW_CAREERS = (() => {
 
 
     const CAREER_CREST_ICONS = {
+      "ag_ingenieria_agronomica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
+      "ag_ingenieria_zootecnista": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13c-2-2-2-5 0-7 2-2 4 0 5 2 1-2 3-4 5-2 2 2 2 5 0 7l-5 7z" fill="rgba(30,22,4,0.18)"/><path d="M9 11h.01M15 11h.01"/></svg>`,
+      "ag_lic_economia_social": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="rgba(30,22,4,0.14)"/><path d="M16 8c-1-2-7-2-7 1 0 4 7 1 7 5 0 3-6 4-8 1m4-9v12"/></svg>`,
+      "ag_lic_ensenanza_ciencias_biologicas": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z" fill="rgba(30,22,4,0.14)"/><path d="M8 21h8m-4-4v4M8 9h8m-8 4h5"/></svg>`,
+      "ag_tec_agroecologia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
+      "ag_tec_arboricultura_vivericultura": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m0 5C8 9 6 7 6 4c4 0 6 2 6 5m0 4c4 0 6-2 6-5-4 0-6 2-6 5" fill="rgba(30,22,4,0.18)"/><path d="M7 21h10"/></svg>`,
+      "ag_tec_produccion_animal": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10c0-3 3-5 7-5s7 2 7 5v6c0 2-3 4-7 4s-7-2-7-4z" fill="rgba(30,22,4,0.14)"/><path d="M9 12h.01M15 12h.01M9 16c2 1 4 1 6 0"/></svg>`,
+      "ag_tec_produccion_vegetal": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
+      "ag_tec_diseno_espacios_verdes": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11" fill="rgba(30,22,4,0.12)"/><path d="M9 20v-6h6v6M12 4v5"/></svg>`,
+      "ag_tec_procesamiento_agroalimentario": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v4H7zM6 7h12v14H6z" fill="rgba(30,22,4,0.14)"/><path d="M9 12h6m-6 4h6"/></svg>`,
+      "ag_lic_gestion_calidad_inocuidad": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-4 8-8 10-4-2-8-5-8-10V6z" fill="rgba(30,22,4,0.14)"/><path d="m8 12 3 3 5-6"/></svg>`,
+      "fi_ingenieria_industrial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l6 3V7l6 4V4h6v17z" fill="rgba(30,22,4,0.2)"/><path d="M7 15h2M13 15h2M18 9h1"/></svg>`,
+      "fi_ingenieria_ferroviaria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3" fill="rgba(30,22,4,0.2)"/><path d="M8 7h8M8 12h8M8 21l2-3m6 3-2-3M3 21h18"/></svg>`,
+      "fi_ingenieria_mecanica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="rgba(30,22,4,0.2)"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8m0-14.2-2.8 2.8m-8.6 8.6-2.8 2.8"/></svg>`,
+      "fi_ingenieria_mecatronica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" fill="rgba(30,22,4,0.2)"/><path d="M9 9h6v6H9zM2 9h2m16 0h2M2 15h2m16 0h2M9 2v2m6-2v2m-6 16v2m6-2v2"/></svg>`,
+      "unq_arquitectura_naval": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2"/><path d="M12 7.5V20M7 10.5h10"/><path d="M5 14a7 7 0 0 0 14 0" fill="rgba(30,22,4,0.16)"/></svg>`,
+      "unq_ingenieria_alimentos": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c2.5-2.5 6-1 6 3 0 5-3 9-6 9s-6-4-6-9c0-4 3.5-5.5 6-3z" fill="rgba(30,22,4,0.2)"/><path d="M12 7c0-2 1.2-3.5 3-4M9 12c0 2 1 3.5 2 4.5"/></svg>`,
+      "unq_ingenieria_automatizacion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5" fill="rgba(30,22,4,0.2)"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>`,
+      "unq_lic_bioinformatica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 5 10 9s-10 4-10 9"/><path d="M17 3c0 5-10 5-10 9s10 4 10 9"/><path d="M8.5 7h7M8.5 17h7"/></svg>`,
+      "unq_lic_biotecnologia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.2 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.9L14 8.5V3" fill="rgba(30,22,4,0.18)"/><path d="M7.5 15h9"/><circle cx="11" cy="17.5" r="0.9" fill="#1e1604"/><circle cx="14" cy="16.5" r="0.9" fill="#1e1604"/></svg>`,
+      "unq_tec_biotecnologia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v12a2 2 0 1 0 4 0V3" fill="rgba(30,22,4,0.18)"/><path d="M10 11h4M7 20h10"/><circle cx="12" cy="14" r="0.8" fill="#1e1604"/></svg>`,
+      "unq_tec_quimica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h12M9 3h6M10 3v6l-4.5 8.5A1.8 1.8 0 0 0 7.1 20h9.8a1.8 1.8 0 0 0 1.6-2.5L14 9V3" fill="rgba(30,22,4,0.18)"/><path d="M8 14h8"/></svg>`,
+      "unq_tec_tecnologia_ambiental": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c5 0 8-3.5 8-9 0-3-1-6-1-6s-3 1-6 1c-5.5 0-9 3.5-9 9 0 2.5 1.5 5 4 5h4z" fill="rgba(30,22,4,0.2)"/><path d="M5 19c3-4 6.5-7 11-10"/></svg>`,
+      "unq_tec_higiene_seguridad": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0v2H4v-2z" fill="rgba(30,22,4,0.2)"/><path d="M12 7v4M2.5 17h19"/><path d="M9 11l3-1 3 1"/></svg>`,
+      "unq_artes_artes_digitales": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-9 9c0 3.2 2.2 5.2 4.8 5.2h1.7a1.5 1.5 0 0 1 1.5 1.5c0 1.4 1.1 2.3 2.5 2.3A7.5 7.5 0 0 0 21 13.5 9 9 0 0 0 12 3z" fill="rgba(30,22,4,0.18)"/><circle cx="8" cy="10" r="1" fill="#1e1604"/><circle cx="11.5" cy="7.5" r="1" fill="#1e1604"/><circle cx="15.5" cy="9.5" r="1" fill="#1e1604"/></svg>`,
+      "unq_artes_composicion_electroacustica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2l2-5 3 10 3-13 3 13 2-5h5"/><circle cx="12" cy="12" r="9" opacity="0.22"/></svg>`,
+      "unq_artes_musica_tecnologia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5" fill="rgba(30,22,4,0.22)"/><circle cx="16.5" cy="15.5" r="2.5" fill="rgba(30,22,4,0.22)"/></svg>`,
+      "unq_artes_creacion_musical": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5l6 2.5"/><circle cx="9.2" cy="16.5" r="2.8" fill="rgba(30,22,4,0.22)"/><path d="M4 9h4M4 13h2"/></svg>`,
+      "unq_artes_produccion_musical": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M12 5v14M19 5v14"/><circle cx="5" cy="9" r="2" fill="#1e1604"/><circle cx="12" cy="15" r="2" fill="#1e1604"/><circle cx="19" cy="10.5" r="2" fill="#1e1604"/></svg>`,
+      "unq_artes_produccion_digital": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" fill="rgba(30,22,4,0.16)"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="#1e1604"/><path d="M3 8.5h18"/></svg>`,
+      "unq_soc_lic_ciencias_sociales": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="2.6" fill="rgba(30,22,4,0.22)"/><circle cx="16.5" cy="9.5" r="2.2" fill="rgba(30,22,4,0.16)"/><path d="M4 19a5 5 0 0 1 10 0M13.5 19a3.5 3.5 0 0 1 6.5-1.8"/></svg>`,
+      "unq_soc_lic_comunicacion_social": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="2" fill="#1e1604"/><path d="M8.5 14.5a5 5 0 0 1 0-7M15.5 7.5a5 5 0 0 1 0 7M12 13v8M9 21h6"/></svg>`,
+      "unq_soc_lic_educacion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z" fill="rgba(30,22,4,0.22)"/><path d="M6.5 11.7V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.3M21 10v5.5"/></svg>`,
+      "unq_soc_lic_enfermeria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" fill="rgba(30,22,4,0.16)"/><path d="M12 8v8M8 12h8" stroke-width="2.4"/></svg>`,
+      "unq_soc_lic_historia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="rgba(30,22,4,0.16)"/><path d="M8 9h7M8 12.5h7M8 16h4"/></svg>`,
+      "unq_soc_lic_terapia_ocupacional": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-6.5-4-6.5-8.5A3.8 3.8 0 0 1 12 7.8a3.8 3.8 0 0 1 6.5 2.7C18.5 15 12 19 12 19z" fill="rgba(30,22,4,0.2)"/><path d="M9.5 12h5M12 9.5v5"/></svg>`,
+      "unq_soc_prof_ciencias_sociales": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="1.5" fill="rgba(30,22,4,0.16)"/><circle cx="10" cy="10" r="1.8" fill="#1e1604"/><path d="M7.5 13.8a3 3 0 0 1 5 0M14.5 9.5h3M14.5 12.5h2.5M9 16l-1.5 4M15 16l1.5 4"/></svg>`,
+      "unq_soc_prof_comunicacion_social": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="1.5" fill="rgba(30,22,4,0.16)"/><path d="M7.5 11c1.2-1.8 3.2-1.8 4.4 0s3.2 1.8 4.4 0M9 16l-1.5 4M15 16l1.5 4"/></svg>`,
+      "unq_soc_prof_historia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 19V9M10 19V9M14 19V9M18 19V9M3 9l9-5 9 5H3z" fill="rgba(30,22,4,0.18)"/></svg>`,
+      "unq_soc_prof_educacion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="1.5" fill="rgba(30,22,4,0.16)"/><path d="M8 10.5l2.5 2.5L16 8M9.5 16l-2 4M14.5 16l2 4"/></svg>`,
+      "unq_soc_tec_gestion_medios_comunitarios": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2" fill="rgba(30,22,4,0.18)"/><circle cx="9" cy="13" r="2.5"/><path d="M14.5 11h4M14.5 14.5h3M7 7l8-3"/></svg>`,
+      "unq_soc_tec_acompanamiento_persona_mayor": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="7.5" r="2.5" fill="rgba(30,22,4,0.22)"/><path d="M5 19v-1.5a4.5 4.5 0 0 1 9 0V19"/><path d="M17.5 11.5v7.5M15.5 12a2 2 0 0 1 4 0"/></svg>`,
+      "unq_ea_contador_publico": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2" fill="rgba(30,22,4,0.18)"/><path d="M8.5 7h7v3h-7z"/><path d="M8.5 14h2M13.5 14h2M8.5 17.5h2M13.5 17.5h2"/></svg>`,
+      "unq_ea_lic_administracion_hotelera": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V5h12v15" fill="rgba(30,22,4,0.16)"/><path d="M10 9h1M13 9h1M10 12.5h1M13 12.5h1M10 20v-4h4v4"/></svg>`,
+      "unq_ea_lic_turismo_hoteleria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="rgba(30,22,4,0.14)"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z" fill="rgba(30,22,4,0.28)"/></svg>`,
+      "unq_ea_lic_administracion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2" fill="rgba(30,22,4,0.18)"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M3 12.5h18"/></svg>`,
+      "unq_ea_lic_comercio_internacional": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="rgba(30,22,4,0.15)"/><path d="M3.8 12h16.4"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/></svg>`,
+      "unq_ea_lic_gestion_comercio_internacional": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4z" fill="rgba(30,22,4,0.16)"/><path d="M12 12l8-5M12 12v9M12 12L4 7"/></svg>`,
+      "unq_ea_lic_economia_desarrollo": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M5 15l4.5-4.5 3.5 3 6-6.5" fill="none"/><path d="M15 7h4v4"/></svg>`,
+      "unq_ea_lic_gestion_rrhh_relaciones_laborales": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="2.8" fill="rgba(30,22,4,0.22)"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0M3.5 13h3M17.5 13h3"/></svg>`,
+      "unq_ea_tec_ciencias_empresariales": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9h5v10M10 19V5h9v14M3 19h18" fill="rgba(30,22,4,0.15)"/></svg>`,
+      "unq_ea_tec_economia_social_solidaria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="rgba(30,22,4,0.15)"/><path d="M15 9.2c-.8-1-2-1.5-3.2-1.5-1.8 0-3 .9-3 2.1 0 2.7 6 1.7 6 4.4 0 1.3-1.3 2.3-3.1 2.3-1.3 0-2.5-.5-3.2-1.5M12 6v12"/></svg>`,
+      "unq_ea_tec_gestion_pymes": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9v2a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0V9z" fill="rgba(30,22,4,0.16)"/><path d="M5 12v8h14v-8"/></svg>`,
+      "ce_tec_admin_gestion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2" fill="rgba(30,22,4,0.16)"/><path d="M8 9h8M8 13h5M8 16.5h3"/><circle cx="16.5" cy="15.5" r="2" fill="#1e1604"/></svg>`,
+      "ce_lic_administracion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 19V11M11 19V7M16 19V13M20 19V5" stroke-width="2.2"/><path d="M4 11l7-4 5 6 4-8" opacity="0.35"/></svg>`,
       "ce_contador_publico_lic": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2" fill="rgba(30,22,4,0.22)"/><path d="M9 8h6M9 12h6M9 16l2 2 4-4"/></svg>`,
       "ce_tec_contable": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h4"/><circle cx="16" cy="16" r="2.5" fill="rgba(30,22,4,0.22)"/></svg>`,
       // Publicidad: Megáfono creativo (Lic.) vs. Megáfono + foco/pauta técnica (Tec.)
