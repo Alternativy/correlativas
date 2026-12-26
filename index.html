@@ -1315,7 +1315,19 @@
     .sync-conflict-choice strong { color:#e8e1d1; font-size:10px; }
     .sync-conflict-choice small { color:#9baab1; font-size:9px; overflow-wrap:anywhere; }
     @media (max-width:420px) { .sync-conflict-choices { grid-template-columns:1fr; } }
-\n  </style>
+\n
+    /* Control y feedback sonoro */
+    .sound-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 9px; border: 1px solid #475259; border-radius: 4px;
+      background: linear-gradient(180deg, #252e33 0%, #171d20 100%);
+      color: #d6dfe3; font: 600 10px 'Inter', sans-serif; cursor: pointer;
+      transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .sound-toggle:hover, .sound-toggle[aria-pressed="true"] { border-color: var(--gold-mid); color: var(--gold-bright); }
+    .sound-toggle .sound-icon { font-size: 13px; line-height: 1; }
+    @media (max-width: 600px) { .sound-toggle { align-self: flex-start; } }
+  </style>
   <!-- Librerías cliente: SheetJS (Excel/CSV), PDF.js (PDF) y cliente de autenticación -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
@@ -1422,6 +1434,7 @@
         <button class="civ-btn" id="btn-zoom-fit-v" title="Ajustar al alto de la pantalla">Ajustar vertical</button>
       </div>
       <div class="legend" id="legend-bar"></div>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Desactivar sonidos de interfaz"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">Sonido activado</span></button>
     </div>
 
     <!-- Scrollable Tree Canvas -->
