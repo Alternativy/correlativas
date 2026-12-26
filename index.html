@@ -11758,7 +11758,19 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         ]),
         make("lic_educacion","Licenciatura en Educación","Licenciatura","https://www.unq.edu.ar/carrera/26-licenciatura-en-educacion/",[
           ...commonDiploma(),
-          {title:"Ciclo de Licenciatura · Formación específica",subjects:["Pedagogía","Didáctica","Historia de la Educación","Política Educacional","Sociología de la Educación","Psicología Educacional","Teorías del Currículum","Instituciones educativas","Investigación Educativa","Educación y Nuevas Tecnologías","Planeamiento y Evaluación de la Educación","Seminario de Integración"].map(name=>({name}))}
+          {title:"Ciclo de Diplomatura · Asignaturas orientadas",subjects:["Psicología","Filosofía de la Educación","Sociología de la Educación","Pedagogía","Didáctica","Historia de la Educación Argentina y Latinoamericana"].map(name=>({name}))},
+          {title:"Ciclo de Diplomatura · Otros requisitos",subjects:[{name:"Inglés",annual:true},{name:"Informática"}]},
+          {title:"Ciclo Superior · Núcleo básico obligatorio",subjects:["Psicología Educacional","Política Educacional","Administración de la Educación y Gestión de Instituciones Educativas","Teorías del Currículum","Métodos y Técnicas de la Investigación Cuantitativa en Educación","Métodos y Técnicas de la Investigación Cualitativa en Educación"].map(name=>({name}))},
+          {title:"Ciclo Superior · Núcleo obligatorio",subjects:["Sistemas de Evaluación y Planificación","Formulación y Evaluación de Proyectos","Pedagogía Social","Pedagogía Especial","Seminario de Integración"].map(name=>({name}))},
+          {title:"Núcleo de orientación 1",subjects:["Diseño y gestión del currículum","Análisis de la institución escolar","Educación y reformas comparadas"].map(name=>({name}))},
+          {title:"Núcleo de orientación 2",subjects:["Fundamento de tecnología educativa","Estudios sociales de la ciencia y la tecnología","Educación a distancia"].map(name=>({name}))},
+          {title:"Núcleo de orientación 3",subjects:["Pedagogía, identidades y diferencias","Didáctica de las Ciencias Sociales","Didáctica de las Ciencias Naturales"].map(name=>({name}))},
+          {title:"Núcleo de orientación 4",subjects:["Políticas comparadas en educación superior","Historia social de la educación","Políticas Públicas"].map(name=>({name}))},
+          {title:"Núcleo de orientación 5",subjects:["Economía social, organizaciones sociales y educación","Sociología de las organizaciones","Economía de la educación"].map(name=>({name}))},
+          {title:"Núcleo de orientación 6",subjects:["Psicología del desarrollo","Psicología Social"].map(name=>({name}))},
+          {title:"Núcleo de orientación 7",subjects:["Estadística","Etnografía educativa"].map(name=>({name}))},
+          {title:"Núcleo de orientación 8",subjects:["Planeamiento en instituciones escolares","Administración de programas educativos"].map(name=>({name}))},
+          {title:"Seminarios especiales",subjects:[{name:"Seminario de investigación",annual:true},{name:"Seminario de extensión",annual:true}]}
         ]),
         make("lic_enfermeria","Licenciatura en Enfermería","Licenciatura","https://www.unq.edu.ar/carrera/47-licenciatura-en-enfermeria/",[
           {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
@@ -11783,7 +11795,11 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         ]),
         make("prof_ciencias_sociales","Profesorado de Ciencias Sociales","Profesorado","https://www.unq.edu.ar/carrera/29-profesorado-de-ciencias-sociales/",[
           ...commonDiploma(),
-          {title:"Ciclo Superior · Formación docente",subjects:["Didáctica de las Ciencias Sociales","Psicología Educacional","Teorías del Currículum","Prácticas de la Enseñanza y Residencia Docente","Seminario de Investigación/Extensión","Estrategias de Enseñanza y Diseño de Unidades de Aprendizaje"].map(name=>({name,annual:name==="Prácticas de la Enseñanza y Residencia Docente"}))}
+          {title:"Ciclo Inicial · Cursos orientados",subjects:["Teoría sociológica clásica","Comunicación y educación","Introducción a la ciencia política","Introducción a la investigación social","Didáctica","Pedagogía"].map(name=>({name}))},
+          {title:"Ciclo Inicial · Otros requisitos",subjects:[{name:"Inglés",annual:true},{name:"Informática"}]},
+          {title:"Ciclo Superior · Núcleo básico",subjects:["Didáctica de las ciencias sociales","Teorías del currículum","Psicología Educacional","Teoría Sociológica Contemporánea y Latinoamericana","Técnicas de Investigación Social","Problemas de Historia Argentina Contemporánea","Teorías del Estado","Etnografía: Teorías y métodos","Prácticas de la enseñanza y residencia docente"].map(name=>({name,annual:name==="Prácticas de la enseñanza y residencia docente"}))},
+          {title:"Núcleo de orientación 1",subjects:["Problemáticas contemporáneas de la Formación Docente","Pedagogías, identidades y diferencia","Historia de la educación","Perspectivas de la geografía y problemas territoriales de la Argentina","La imagen en las Ciencias Sociales","Pedagogía especial","Pedagogía social","Educación a distancia","Mediaciones e identidades culturales"].map(name=>({name}))},
+          {title:"Núcleo de orientación 2",subjects:["Taller de educación no formal","Taller de Construcción de Ciudadanía en la Escuela","Formulación y evaluación de proyectos","Análisis institucional y organizacional","Organización de grupos y equipos de trabajo en la administración pública","Seminario de evaluación educativa","Estrategias de Enseñanza y diseño de unidades de aprendizaje","Taller de Educación sexual integral y género en la formación docente","Seminario de Investigación/Extensión"].map(name=>({name}))}
         ]),
         make("prof_comunicacion_social","Profesorado de Comunicación Social","Profesorado","https://www.unq.edu.ar/carrera/30-profesorado-de-comunicacion-social/",[
           ...commonDiploma(),
@@ -11792,11 +11808,17 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         ]),
         make("prof_historia","Profesorado de Historia","Profesorado","https://www.unq.edu.ar/carrera/95-profesorado-de-historia/",[
           ...commonDiploma(),
-          {title:"Ciclo Superior · Formación disciplinar y docente",subjects:["Problemas de Historiografía Argentina","Historia Económica y Social Argentina","Historia Política Argentina","Historia Cultural Argentina","Problemas de Historia de América Latina","Historia Política y Social de la Modernidad","Didáctica de la Historia","Prácticas de la Enseñanza y Residencia Docente"].map(name=>({name,annual:name==="Prácticas de la Enseñanza y Residencia Docente"}))}
+          {title:"Ciclo Inicial · Cursos orientados",subjects:["Historia Antigua y Medieval","Historia de América: Sociedades Originarias y Época Colonial","Historia de América Latina: Siglos XIX y XX","Principales Corrientes Historiográficas","Didáctica","Pedagogía"].map(name=>({name}))},
+          {title:"Ciclo Inicial · Núcleo electivo",subjects:[{name:"Curso Electivo 1"},{name:"Curso Electivo 2"},{name:"Curso Electivo 3"}]},
+          {title:"Ciclo Inicial · Otros requisitos",subjects:[{name:"Inglés",annual:true},{name:"Informática"}]},
+          {title:"Ciclo Superior · Núcleo básico",subjects:["Didáctica de la Historia","Teorías del currículum","Psicología Educacional","Problemas de Historiografía Argentina","Historia Política Argentina","Historia Económica y Social Argentina","Problemas de Historia de América Latina","Historia Política y Social de la Modernidad","Prácticas de la Enseñanza y Residencia Docente"].map(name=>({name,annual:name==="Prácticas de la Enseñanza y Residencia Docente"}))},
+          {title:"Ciclo Superior · Núcleo electivo",subjects:["Problemáticas contemporáneas de la Formación Docente","Pedagogías, identidades y diferencia","Historia Social de la educación","La imagen en las Ciencias Sociales","Educación a distancia","Perspectivas de la geografía y problemas territoriales de la Argentina","Didáctica de las Ciencias Sociales","Técnicas de Investigación social","Cine e Historia. Problemas de representación de la historia argentina en imágenes","Taller de educación no formal","Taller de Construcción de Ciudadanía en la Escuela","Sujetos contemporáneos de la Educación","Educación de Jóvenes y Adultos","Seminario de evaluación educativa","Estrategias de Enseñanza y diseño de unidades de aprendizaje","Taller de Educación sexual integral y género en la formación docente","Seminario de Investigación y/o Extensión"].map(name=>({name}))}
         ]),
         make("prof_educacion","Profesorado de Educación","Profesorado","https://www.unq.edu.ar/carrera/31-profesorado-de-educacion/",[
           ...commonDiploma(),
-          {title:"Ciclo Superior · Formación docente",subjects:["Pedagogía","Didáctica","Psicología Educacional","Teorías del Currículum","Política Educacional","Historia de la Educación","Prácticas de la Enseñanza y Residencia Docente","Taller de Educación Sexual Integral y Género en la Formación Docente","Seminario de Investigación/Extensión"].map(name=>({name,annual:name==="Prácticas de la Enseñanza y Residencia Docente"}))}
+          {title:"Ciclo Superior · Núcleo básico",subjects:["Didáctica de las ciencias sociales","Psicología Educacional","Teorías del currículum","Problemáticas contemporáneas de la Formación Docente","Política Educacional","Métodos y Técnicas de la Investigación Cualitativa en Educación","Administración y gestión de instituciones educativas","Formulación y evaluación de proyectos","Prácticas de la enseñanza y residencia docente"].map(name=>({name,annual:name==="Prácticas de la enseñanza y residencia docente"}))},
+          {title:"Núcleo de orientación 1",subjects:["Pedagogía, identidades y diferencia","Historia de la educación","Perspectivas de la geografía y problemas territoriales de la Argentina","La imagen en las Ciencias Sociales","Pedagogía especial","Pedagogía social","Educación a distancia"].map(name=>({name}))},
+          {title:"Núcleo de orientación 2",subjects:["Taller de educación no formal","Taller de Construcción de Ciudadanía en la Escuela","Formulación y evaluación de proyectos","Análisis institucional y organizacional","Organización de grupos y equipos de trabajo en la administración pública","Seminario de evaluación educativa","Estrategias de Enseñanza y diseño de unidades de aprendizaje","Taller de Educación sexual integral y género en la formación docente","Seminario de Investigación/Extensión"].map(name=>({name}))}
         ]),
         make("tec_gestion_medios_comunitarios","Tecnicatura Universitaria en Gestión de Medios Comunitarios","Tecnicatura","https://www.unq.edu.ar/carrera/44-tecnicatura-en-gestion-de-medios-comunitarios/",[
           {title:"Núcleo básico",subjects:["Elementos de comunicación","Historia de los medios de comunicación","Economía social y solidaria","Teoría de la Comunicación Comunitaria"].map(name=>({name}))},
@@ -11807,8 +11829,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         ]),
         make("tec_acompanamiento_persona_mayor","Tecnicatura Universitaria en el Acompañamiento y Cuidado de la persona mayor","Tecnicatura","https://www.unq.edu.ar/carrera/116-tecnicatura-universitaria-en-el-acompanamiento-y-cuidado-de-la-persona-mayor/",[
           {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
-          {title:"Ciclo de Formación General Básica",subjects:["Introducción al cuidado de la persona mayor","Envejecimiento y vejez","Psicología del desarrollo adulto y envejecimiento","Salud y persona mayor","Derechos humanos y ciudadanía","Comunicación y vínculos","Contextos familiares y comunitarios","Cuidados básicos","Promoción de la autonomía"].map(name=>({name}))},
-          {title:"Ciclo de Formación Específica",subjects:["Acompañamiento en la vida cotidiana","Cuidados integrales de la persona mayor","Actividades de la vida diaria","Redes de apoyo y participación social","Dispositivos institucionales y comunitarios","Prácticas de acompañamiento I","Prácticas de acompañamiento II"].map(name=>({name}))}
+          {title:"Ciclo de Formación General Básica · 9 asignaturas",subjects:[]},
+          {title:"Ciclo de Formación Específica · 7 asignaturas",subjects:[]}
         ])
       ];
     })();
