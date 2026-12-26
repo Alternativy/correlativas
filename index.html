@@ -1436,13 +1436,15 @@
     <div class="picker-container">
       <header class="picker-header">
         <h2 class="picker-title">Elegí tu carrera</h2>
-        <p class="picker-sub">Facultad de Ciencias Sociales y Facultad de Derecho · Universidad Nacional de Lomas de Zamora</p>
+        <p class="picker-sub">Carreras de UNLZ, UNLP y UNLa</p>
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (24)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">Ciencias Sociales (18)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">Derecho (6)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Sociales</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa</button>
       </div>
 
       <div class="picker-controls">
@@ -3099,6 +3101,39 @@
     // EXTENSIÓN: OTRAS 17 CARRERAS DE UNLZ CIENCIAS SOCIALES (SIN ALTERAR PUB/AUD)
     // =========================================================================
     const SUBJECTS_DB = {
+
+      // Licenciatura en Diseño en Comunicación Visual — UNLP, Plan 2021.
+      "UNLP_V0001": { code: "V0001", name: "Diseño en comunicación visual I", regime: "Anual" },
+      "UNLP_H0003": { code: "H0003", name: "Lenguaje visual I", regime: "Anual" },
+      "UNLP_V0002": { code: "V0002", name: "Tecnología y materiales I", regime: "Anual" },
+      "UNLP_V0003": { code: "V0003", name: "Dibujo I", regime: "Anual" },
+      "UNLP_V0024": { code: "V0024", name: "Tipografía", regime: "Anual" },
+      "UNLP_H0053": { code: "H0053", name: "Panorama histórico y social del diseño", regime: "Anual" },
+      "UNLP_V0004": { code: "V0004", name: "Diseño en comunicación visual II", regime: "Anual" },
+      "UNLP_H0037": { code: "H0037", name: "Lenguaje visual II", regime: "Anual" },
+      "UNLP_V0005": { code: "V0005", name: "Tecnología y materiales II", regime: "Anual" },
+      "UNLP_V0006": { code: "V0006", name: "Dibujo II", regime: "Anual" },
+      "UNLP_V0010": { code: "V0010", name: "Recursos digitales", regime: "Anual" },
+      "UNLP_V0025": { code: "V0025", name: "Optativa I", regime: "Cuatrimestral" },
+      "UNLP_V0008": { code: "V0008", name: "Diseño en comunicación visual III", regime: "Anual" },
+      "UNLP_H0040": { code: "H0040", name: "Lenguaje visual III", regime: "Anual" },
+      "UNLP_V0013": { code: "V0013", name: "Tecnología y materiales III", regime: "Anual" },
+      "UNLP_V0011": { code: "V0011", name: "Teoría y metodología del diseño", regime: "Anual" },
+      "UNLP_V0017": { code: "V0017", name: "Mercadotecnia aplicada", regime: "Anual" },
+      "UNLP_V0031": { code: "V0031", name: "Textos y escritura", regime: "Anual" },
+      "UNLP_V0026": { code: "V0026", name: "Optativa II", regime: "Cuatrimestral" },
+      "UNLP_V0012": { code: "V0012", name: "Diseño en comunicación visual IV", regime: "Anual" },
+      "UNLP_V0015": { code: "V0015", name: "Estudios sobre diseño", regime: "Cuatrimestral" },
+      "UNLP_V0023": { code: "V0023", name: "Innovación y gestión", regime: "Anual" },
+      "UNLP_V0027": { code: "V0027", name: "Historia del diseño en comunicación visual", regime: "Anual" },
+      "UNLP_H0104": { code: "H0104", name: "Estética", regime: "Anual" },
+      "UNLP_V0009": { code: "V0009", name: "Diseño audiovisual", regime: "Anual" },
+      "UNLP_V0016": { code: "V0016", name: "Diseño en comunicación visual V", regime: "Anual" },
+      "UNLP_H0056": { code: "H0056", name: "Legislación y práctica profesional", regime: "Anual" },
+      "UNLP_V0030": { code: "V0030", name: "Historia y cultura visual de Argentina y Latinoamérica", regime: "Anual" },
+      "UNLP_V0028": { code: "V0028", name: "Optativa III", regime: "Cuatrimestral" },
+      "UNLP_V0029": { code: "V0029", name: "Optativa IV", regime: "Cuatrimestral" },
+
       // Tronco Común y Materias Transversales de Ciencias Sociales UNLZ
       "IPC":   { code: "30",  name: "Introducción a la Comunicación / Problemática Contemporánea", regime: "Cuatrimestral", aliases: ["introduccion a la comunicacion", "introduccion a la problematica contemporanea", "problematica contemporanea", "ipc"] },
       "SOC":   { code: "15",  name: "Introducción a la Sociología", regime: "Cuatrimestral", aliases: ["introduccion a la sociologia", "sociologia", "sociologia general"] },
@@ -9005,9 +9040,73 @@
 }
 ];
 
+
+    // Carrera nueva: UNLP — Diseño en Comunicación Visual (Plan 2021).
+    const UNLP_DCV_CAREER = {
+      id: "unlp_dcv_2021",
+      name: "Licenciatura en Diseño en Comunicación Visual",
+      type: "Licenciatura",
+      faculty: "UNLP",
+      cycles: [
+        { title: "1° Año", subjects: [
+          {id:"UNLP_V0001",order:1,prereq:[]},{id:"UNLP_H0003",order:2,prereq:[]},
+          {id:"UNLP_V0002",order:3,prereq:[]},{id:"UNLP_V0003",order:4,prereq:[]},
+          {id:"UNLP_V0024",order:5,prereq:[]},{id:"UNLP_H0053",order:6,prereq:[]}
+        ]},
+        { title: "2° Año", subjects: [
+          {id:"UNLP_V0004",order:7,prereq:["UNLP_V0002","UNLP_V0024","UNLP_V0001","UNLP_H0003"]},
+          {id:"UNLP_H0037",order:8,prereq:["UNLP_H0003"]},
+          {id:"UNLP_V0005",order:9,prereq:["UNLP_V0002","UNLP_V0001"]},
+          {id:"UNLP_V0006",order:10,prereq:["UNLP_V0003"]},
+          {id:"UNLP_V0010",order:11,prereq:["UNLP_V0002","UNLP_V0024","UNLP_V0001"]},
+          {id:"UNLP_V0025",order:12,prereq:["UNLP_V0001","UNLP_H0003"]}
+        ]},
+        { title: "3° Año", subjects: [
+          {id:"UNLP_V0008",order:13,prereq:["UNLP_V0005","UNLP_V0002","UNLP_V0003","UNLP_V0004","UNLP_H0037","UNLP_V0010"]},
+          {id:"UNLP_H0040",order:14,prereq:["UNLP_V0001","UNLP_V0024","UNLP_H0037"]},
+          {id:"UNLP_V0013",order:15,prereq:["UNLP_V0005","UNLP_V0002","UNLP_V0004","UNLP_V0010"]},
+          {id:"UNLP_V0011",order:16,prereq:["UNLP_H0053","UNLP_V0004"]},
+          {id:"UNLP_V0017",order:17,prereq:["UNLP_V0005","UNLP_V0004"]},
+          {id:"UNLP_V0031",order:18,prereq:["UNLP_H0053","UNLP_H0037"]},
+          {id:"UNLP_V0026",order:19,prereq:["UNLP_V0004","UNLP_V0025"]}
+        ]},
+        { title: "4° Año", subjects: [
+          {id:"UNLP_V0012",order:20,prereq:["UNLP_V0013","UNLP_V0006","UNLP_V0008","UNLP_H0040"]},
+          {id:"UNLP_V0015",order:21,prereq:["UNLP_V0010","UNLP_V0031"]},
+          {id:"UNLP_V0023",order:22,prereq:["UNLP_V0004","UNLP_V0005","UNLP_V0031"]},
+          {id:"UNLP_V0027",order:23,prereq:["UNLP_H0053","UNLP_V0004"]},
+          {id:"UNLP_H0104",order:24,prereq:["UNLP_H0053","UNLP_V0004","UNLP_H0037"]},
+          {id:"UNLP_V0009",order:25,prereq:["UNLP_V0004","UNLP_V0005","UNLP_V0010"]}
+        ]},
+        { title: "5° Año", subjects: [
+          {id:"UNLP_V0016",order:26,prereq:["UNLP_V0023","UNLP_V0011","UNLP_V0017","UNLP_V0012"]},
+          {id:"UNLP_H0056",order:27,prereq:["UNLP_V0008","UNLP_V0013"]},
+          {id:"UNLP_V0030",order:28,prereq:["UNLP_V0011","UNLP_V0027","UNLP_H0104","UNLP_H0053","UNLP_V0031"]},
+          {id:"UNLP_V0028",order:29,prereq:["UNLP_V0008","UNLP_V0011","UNLP_V0026"]},
+          {id:"UNLP_V0029",order:30,prereq:["UNLP_V0008","UNLP_V0011","UNLP_V0026"]}
+        ]}
+      ]
+    };
+
     // Mapeo de las 17 carreras adicionales (Publicidad se mantiene intacta en la pestaña 1)
-    const SOC_OTHER_CAREERS = CAREERS_DB;
-    const SOC_ALL_CAREERS = CAREERS_DB;
+    // Audiovisión UNLa pasa a estar disponible en el selector público, conservando su
+    // estructura original y aislando sus claves para no colisionar con otras carreras.
+    const AUD_CAREER_PUBLIC = {
+      id: "audiovision_unla",
+      name: "Licenciatura en Audiovisión",
+      type: "Licenciatura",
+      faculty: "UNLa",
+      cycles: Array.from({length: Math.max(...AUD_INITIAL.map(s => s.era || 0)) + 1}, (_, era) => ({
+        title: `${era + 1}° Año`,
+        subjects: AUD_INITIAL.filter(s => (s.era || 0) === era).map((s, index) => {
+          const id = `AUD_UNLA_${s.id}`;
+          SUBJECTS_DB[id] = { code: String(s.code || "—"), name: s.name, regime: s.hours || "Materia" };
+          return { id, order: index + 1, prereq: (s.reqs || []).map(req => `AUD_UNLA_${req}`) };
+        })
+      }))
+    };
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, AUD_CAREER_PUBLIC];
+    const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
     const SOC_SUBJ_TO_CAREERS = {};
@@ -9727,7 +9826,7 @@
       const st = getSocCareerStats(career);
       setHudProgress(st.approved, st.total);
       document.getElementById("hud-title").textContent = `${career.name}`;
-      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? `UNLZ Derecho` : `UNLZ Sociales`;
+      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ Derecho" : career.faculty === "UNLP" ? "UNLP · Facultad de Artes · Plan 2021" : career.faculty === "UNLa" ? "UNLa · Plan de estudios de Audiovisión" : "UNLZ Sociales";
 
       document.getElementById("hud-stats").innerHTML = `
         <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${st.avg !== null ? st.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
