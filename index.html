@@ -1734,6 +1734,9 @@
             </button>
           </section>
 
+          <button class="account-action" id="btn-request-account-deletion" type="button" style="color:#ffb2a8;border-color:#a85d55">
+            <span class="account-action-copy"><strong>Solicitar eliminar mi cuenta</strong><small>Enviar una solicitud de eliminación por correo</small></span>
+          </button>
           <button class="account-logout" id="btn-auth-logout" type="button">Cerrar sesión</button>
         </div>
 
@@ -11796,6 +11799,16 @@
 
     document.getElementById("btn-cloud-push")?.addEventListener("click", () => pullProgressFromCloud(false));
     document.getElementById("btn-cloud-pull")?.addEventListener("click", () => pullProgressFromCloud(false));
+    document.getElementById("btn-request-account-deletion")?.addEventListener("click", () => {
+      if (!sbUser?.email) {
+        showAuthMsg("Iniciá sesión con una cuenta que tenga correo para solicitar su eliminación.", "warn");
+        return;
+      }
+      const subject = encodeURIComponent("Solicitud de eliminación de cuenta — Correlativas");
+      const body = encodeURIComponent("Solicito la eliminación de mi cuenta y del progreso asociado.\n\nCorreo registrado: " + sbUser.email);
+      window.location.href = "mailto:gonzalezivan1308@gmail.com?subject=" + subject + "&body=" + body;
+      showAuthMsg("Se abrió tu correo para enviar la solicitud. La cuenta seguirá activa hasta que se procese.", "ok");
+    });
     document.getElementById("btn-delete-progress")?.addEventListener("click", async (event) => {
       if (!sbUser || !sbClient || deletingProgress) return;
       if (!window.confirm("¿Eliminar tu progreso de la nube y de este dispositivo? También se borrarán los respaldos locales de Correlativas. Esta acción no se puede deshacer. Tu cuenta seguirá activa. Si usás otros dispositivos, borrá allí las copias locales para evitar que vuelvan a sincronizarse.")) return;
