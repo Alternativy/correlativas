@@ -1729,6 +1729,9 @@
               <span class="account-action-copy"><strong>Recuperar desde la nube</strong><small>Cargar el respaldo de esta cuenta en este dispositivo</small></span>
               <span class="account-action-chevron" aria-hidden="true">›</span>
             </button>
+            <button class="account-action" id="btn-delete-progress" type="button" style="color:#ffb2a8;border-color:#a85d55">
+              <span class="account-action-copy"><strong>Eliminar mis datos de progreso</strong><small>Borra el progreso de la nube y de este dispositivo</small></span>
+            </button>
           </section>
 
           <button class="account-logout" id="btn-auth-logout" type="button">Cerrar sesión</button>
@@ -11622,14 +11625,24 @@
       }
     }
 
+    let deletingProgress = false;
+    let cloudGeneration = 0;
+    const pendingCloudWrites = new Set();
+    const PROGRESS_RESET_EVENT = "correlativas_progress_reset_v1";
+
     async function writeProgressToCloud(snapshot, silent = true) {
-      if (!sbUser || !sbClient) return false;
-      const { error } = await sbClient.from("student_progress").upsert({
+      if (!sbUser || !sbClient || deletingProgress) return false;
+      const request = Promise.resolve(sbClient.from("student_progress").upsert({
         user_id: sbUser.id,
         progress: snapshot,
         last_career_id: socCareerId,
         updated_at: new Date().toISOString()
-      }, { onConflict: "user_id" });
+      }, { onConflict: "user_id" }));
+      pendingCloudWrites.add(request);
+      let result;
+      try { result = await request; }
+      finally { pendingCloudWrites.delete(request); }
+      const { error } = result;
       if (error) throw error;
       const stEl = document.getElementById("auth-sync-status");
       if (stEl) stEl.textContent = "Progreso sincronizado · " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
@@ -11638,13 +11651,15 @@
     }
 
     async function pushProgressToCloud(silent = false) {
-      if (!sbUser || !sbClient) return;
+      if (!sbUser || !sbClient || deletingProgress) return;
+      const generation = cloudGeneration;
       try {
         const localSnapshot = getLocalProgressSnapshot();
         const { data, error } = await sbClient.from("student_progress")
           .select("progress, last_career_id, updated_at")
           .eq("user_id", sbUser.id).maybeSingle();
         if (error) throw error;
+        if (deletingProgress || generation !== cloudGeneration) return;
         // La acción manual de guardar es explícita: respalda el dispositivo, pero conserva copia previa de ambos lados.
         const remoteSnapshot = data ? normalizeProgressSnapshot(data.progress) : null;
         saveProgressBackup(localSnapshot, remoteSnapshot);
@@ -11655,13 +11670,15 @@
     }
 
     function scheduleCloudSync() {
-      if (!sbUser || !sbClient || pendingProgressMerge) return;
+      if (!sbUser || !sbClient || pendingProgressMerge || deletingProgress) return;
       clearTimeout(cloudSyncTimer);
       cloudSyncTimer = setTimeout(() => pullProgressFromCloud(true), 800);
     }
 
     async function pullProgressFromCloud(silent = false) {
-      if (!sbUser || !sbClient) return;
+      if (!sbUser || !sbClient || deletingProgress) return;
+      const generation = cloudGeneration;
+      const userId = sbUser.id;
       if (syncingUserId === sbUser.id) return;
       syncingUserId = sbUser.id;
       const status = document.getElementById("auth-sync-status");
@@ -11671,6 +11688,7 @@
           .select("progress, last_career_id, updated_at")
           .eq("user_id", sbUser.id).maybeSingle();
         if (error) throw error;
+        if (deletingProgress || generation !== cloudGeneration || sbUser?.id !== userId) return;
 
         const localSnapshot = getLocalProgressSnapshot();
         const remoteSnapshot = data ? normalizeProgressSnapshot(data.progress) : { version: 2, sociales: {}, publicidad: {}, audiovision: {} };
@@ -11778,6 +11796,50 @@
 
     document.getElementById("btn-cloud-push")?.addEventListener("click", () => pullProgressFromCloud(false));
     document.getElementById("btn-cloud-pull")?.addEventListener("click", () => pullProgressFromCloud(false));
+    document.getElementById("btn-delete-progress")?.addEventListener("click", async (event) => {
+      if (!sbUser || !sbClient || deletingProgress) return;
+      if (!window.confirm("¿Eliminar tu progreso de la nube y de este dispositivo? También se borrarán los respaldos locales de Correlativas. Esta acción no se puede deshacer. Tu cuenta seguirá activa. Si usás otros dispositivos, borrá allí las copias locales para evitar que vuelvan a sincronizarse.")) return;
+      const button = event.currentTarget;
+      const userId = sbUser.id;
+      deletingProgress = true;
+      cloudGeneration++;
+      clearTimeout(cloudSyncTimer);
+      button.disabled = true;
+      try {
+        await Promise.allSettled([...pendingCloudWrites]);
+        if (sbUser?.id !== userId) throw new Error("La sesión cambió. Volvé a iniciar sesión.");
+        const { data, error } = await sbClient.from("student_progress")
+          .delete().eq("user_id", userId).select("user_id");
+        if (error) throw error;
+        if (!data?.some(row => row.user_id === userId)) {
+          throw new Error("No se pudo confirmar la eliminación en la nube. No se borraron los datos locales.");
+        }
+        pendingProgressMerge = null;
+        for (const key of [SOC_STORAGE_KEY, PA_STORAGE_KEY, LOCAL_SYNC_BACKUP_KEY]) {
+          localStorage.removeItem(key);
+        }
+        localStorage.setItem(PROGRESS_RESET_EVENT, String(Date.now()));
+        sessionStorage.setItem("correlativas_progress_deleted", "1");
+        window.location.reload();
+      } catch (err) {
+        showAuthMsg("No se pudo completar la eliminación: " + (err.message || err), "err");
+        deletingProgress = false;
+        button.disabled = false;
+      }
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === PROGRESS_RESET_EVENT && event.newValue) {
+        deletingProgress = true;
+        cloudGeneration++;
+        clearTimeout(cloudSyncTimer);
+        window.location.reload();
+      }
+    });
+    if (sessionStorage.getItem("correlativas_progress_deleted") === "1") {
+      sessionStorage.removeItem("correlativas_progress_deleted");
+      authModal?.classList.add("open");
+      showAuthMsg("Tu progreso y los respaldos locales se eliminaron. Tu cuenta sigue activa.", "ok");
+    }
     document.getElementById("btn-auth-logout")?.addEventListener("click", async () => {
       if (sbClient) await sbClient.auth.signOut();
       sbUser = null;
