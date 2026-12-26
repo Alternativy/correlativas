@@ -11156,7 +11156,8 @@
       return ECONOMICAS_KEY_RE.test(String(k || ""));
     }
     const INGENIERIA_KEY_RE = /^FI_/;
-    const AGRARIAS_KEY_RE = /^AG_/;\n    function isAgrariasKey(k) { return AGRARIAS_KEY_RE.test(String(k || "")); }
+    const AGRARIAS_KEY_RE = /^AG_/;
+    function isAgrariasKey(k) { return AGRARIAS_KEY_RE.test(String(k || "")); }
     function isIngenieriaKey(k) { return INGENIERIA_KEY_RE.test(String(k || "")); }
     function getFacultyGroupKey(k) {
       if (isIngenieriaKey(k)) return "Ingeniería";
