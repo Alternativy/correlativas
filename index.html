@@ -1461,10 +1461,10 @@
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (50)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (59)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho (6)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (3)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (12)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
@@ -10024,6 +10024,258 @@
 }
 ];
 
+// === UNQ · Ciencia y Tecnología: nuevas carreras ===
+// Se conservan sin cambios las tres carreras UNQ que ya estaban cargadas.
+// Los prerrequisitos se completan únicamente cuando aparecen explícitos en el plan oficial.
+const UNQ_CYT_NEW_CAREERS = (() => {
+  const slug = value => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const make = (id, name, type, cycles, url) => {
+    const lookup = {};
+    let order = 1;
+    const normalizedCycles = cycles.map(cycle => ({
+      title: cycle.title,
+      subjects: cycle.subjects.map(item => {
+        const subjectId = "UNQ_NEW_" + id.toUpperCase() + "_" + slug(item.name);
+        lookup[item.name] = subjectId;
+        SUBJECTS_DB[subjectId] = { code: "—", name: item.name, regime: "Cuatrimestral" };
+        return { id: subjectId, order: order++, prereq: [] };
+      })
+    }));
+    cycles.forEach(cycle => cycle.subjects.forEach(item => {
+      if (item.prereq && lookup[item.name]) {
+        const subject = normalizedCycles.flatMap(c => c.subjects).find(s => s.id === lookup[item.name]);
+        subject.prereq = item.prereq.map(name => lookup[name]).filter(Boolean);
+      }
+    }));
+    return { id: "unq_" + id, name, type, faculty: "UNQ", cycles: normalizedCycles, sourceUrl: url };
+  };
+  const intro = ["Lectura y Escritura Académica", "Matemática", "Introducción al Conocimiento de la Física y la Química"];
+  return [
+    make("arquitectura_naval", "Arquitectura Naval", "Grado", [
+      { title: "Ciclo Introductorio", subjects: intro.map(name => ({name})) },
+      { title: "Ciclo Inicial · Núcleo Obligatorio", subjects: [
+        {name:"Álgebra y Geometría Analítica",prereq:["Matemática"]},
+        {name:"Análisis Matemático I",prereq:["Matemática"]},
+        {name:"Química I",prereq:["Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Física I",prereq:["Álgebra y Geometría Analítica","Análisis Matemático I","Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Estabilidad I",prereq:["Física I"]},
+        {name:"Diseño Asistido",prereq:["Dibujo Naval"]},
+        {name:"Mecánica de Fluidos",prereq:["Física I"]},
+        {name:"Arquitectura Naval I",prereq:["Introducción a la Náutica","Estabilidad I","Diseño Asistido"]}
+      ]},
+      { title: "Ciclo Superior", subjects: [
+        {name:"Núcleo Básico de Arquitectura Naval"},{name:"Núcleo de Orientación"},{name:"Núcleo Complementario"},{name:"Práctica Profesional"},{name:"Trabajo Final"}
+      ]}
+    ], "https://www.unq.edu.ar/carrera/arquitectura-naval/"),
+    make("ingenieria_alimentos", "Ingeniería en Alimentos", "Ingeniería", [
+      { title:"Ciclo Introductorio", subjects:intro.map(name=>({name})) },
+      { title:"Ciclo Inicial", subjects:[
+        {name:"Introducción a la Ingeniería en Alimentos"},
+        {name:"Química I",prereq:["Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Álgebra y Geometría Analítica",prereq:["Matemática"]},
+        {name:"Análisis Matemático I",prereq:["Matemática"]},
+        {name:"Inglés"},
+        {name:"Química II",prereq:["Química I","Análisis Matemático I"]},
+        {name:"Análisis Matemático II",prereq:["Álgebra y Geometría Analítica","Análisis Matemático I"]},
+        {name:"Física I",prereq:["Introducción al Conocimiento de la Física y la Química","Álgebra y Geometría Analítica","Análisis Matemático I"]},
+        {name:"Química Orgánica",prereq:["Química II"]},
+        {name:"Fisicoquímica",prereq:["Química II"]},
+        {name:"Biología de Alimentos",prereq:["Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Probabilidad y Estadística",prereq:["Análisis Matemático II"]},
+        {name:"Física II",prereq:["Análisis Matemático II","Física I"]},
+        {name:"Química Biológica",prereq:["Química Orgánica","Biología de Alimentos"]},
+        {name:"Microbiología General",prereq:["Química Orgánica","Biología de Alimentos"]},
+        {name:"Técnicas Analíticas Instrumentales",prereq:["Química Orgánica"]},
+        {name:"Química de los Alimentos",prereq:["Química Biológica"]},
+        {name:"Microbiología de Alimentos",prereq:["Química Biológica","Microbiología General"]},
+        {name:"Análisis General de Alimentos",prereq:["Química Biológica"]},
+        {name:"Higiene y Seguridad Industrial",prereq:["Química II","Física II"]}
+      ]},
+      { title:"Ciclo Superior", subjects:[
+        {name:"Bromatología",prereq:["Análisis General de Alimentos"]},
+        {name:"Termodinámica",prereq:["Análisis Matemático II","Fisicoquímica"]},
+        {name:"Cálculo Avanzado",prereq:["Análisis Matemático II"]},
+        {name:"Toxicología de Alimentos",prereq:["Microbiología de Alimentos"]},
+        {name:"Economía"},
+        {name:"Fenómenos de Transporte",prereq:["Termodinámica","Cálculo Avanzado"]},
+        {name:"Gestión de Calidad e Inocuidad",prereq:["Microbiología de Alimentos"]},
+        {name:"Ética y Legislación Alimentaria",prereq:["Bromatología"]},
+        {name:"Fundamentos de Programación",prereq:["Cálculo Avanzado"]},
+        {name:"Operaciones Unitarias",prereq:["Fenómenos de Transporte"]},
+        {name:"Preservación de Alimentos",prereq:["Microbiología de Alimentos","Química de los Alimentos","Fenómenos de Transporte"]},
+        {name:"Servicios de Planta",prereq:["Termodinámica"]},
+        {name:"Sistemas de Representación"},
+        {name:"Evaluación Sensorial",prereq:["Bromatología"]},
+        {name:"Organización Industrial",prereq:["Gestión de Calidad e Inocuidad"]},
+        {name:"Control de Procesos",prereq:["Fundamentos de Programación","Fenómenos de Transporte"]},
+        {name:"Gestión de Costos",prereq:["Economía"]},
+        {name:"Ingeniería Ambiental",prereq:["Fenómenos de Transporte"]},
+        {name:"Microbiología Industrial",prereq:["Microbiología de Alimentos","Fenómenos de Transporte"]},
+        {name:"Tecnología de Alimentos",prereq:["Operaciones Unitarias","Preservación de Alimentos","Servicios de Planta"]},
+        {name:"Formulación y Evaluación de Proyectos",prereq:["Gestión de Costos","Operaciones Unitarias","Preservación de Alimentos"]},
+        {name:"Trabajo Final",prereq:["Tecnología de Alimentos","Formulación y Evaluación de Proyectos","Organización Industrial"]},
+        {name:"Práctica Profesional Supervisada"}
+      ]}
+    ], "https://www.unq.edu.ar/carrera/18-ingenieria-en-alimentos/"),
+    make("ingenieria_automatizacion", "Ingeniería en Automatización y Control Industrial", "Ingeniería", [
+      {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
+      {title:"Ciclo Inicial · Núcleo Obligatorio",subjects:[
+        {name:"Introducción a Ingeniería en Automatización y Control Industrial"},
+        {name:"Álgebra y Geometría Analítica",prereq:["Matemática"]},
+        {name:"Análisis Matemático I",prereq:["Matemática"]},
+        {name:"Química I",prereq:["Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Sistemas de Representación",prereq:["Matemática"]},
+        {name:"Física I",prereq:["Álgebra y Geometría Analítica","Análisis Matemático I","Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Análisis Matemático II A",prereq:["Álgebra y Geometría Analítica","Análisis Matemático I"]},
+        {name:"Informática, Algoritmos y Programación"},
+        {name:"Análisis en Variable Compleja",prereq:["Análisis Matemático II A"]},
+        {name:"Álgebra Lineal",prereq:["Álgebra y Geometría Analítica","Análisis Matemático II A"]},
+        {name:"Técnicas Digitales A"},
+        {name:"Física II",prereq:["Física I","Análisis Matemático II A"]},
+        {name:"Probabilidad y Estadística",prereq:["Análisis Matemático II A"]},
+        {name:"Matemática Avanzada",prereq:["Análisis en Variable Compleja"]},
+        {name:"Teoría de Circuitos",prereq:["Física II","Análisis en Variable Compleja"]},
+        {name:"Métodos Numéricos",prereq:["Análisis Matemático II A"]},
+        {name:"Inglés"}
+      ]},
+      {title:"Ciclo Superior",subjects:[
+        {name:"Instrumentos y Mediciones",prereq:["Probabilidad y Estadística","Teoría de Circuitos"]},
+        {name:"Organización y Arquitectura de Computadores",prereq:["Informática, Algoritmos y Programación","Técnicas Digitales A"]},
+        {name:"Núcleo Superior Básico · otras asignaturas"},
+        {name:"Núcleo Superior de Orientación"},
+        {name:"Núcleo Superior Complementario"},
+        {name:"Práctica Profesional Supervisada"},
+        {name:"Trabajo Final"}
+      ]}
+    ], "https://www.unq.edu.ar/carrera/19-ingenieria-en-automatizacion-y-control-industrial/"),
+    make("lic_bioinformatica", "Licenciatura en Bioinformática", "Licenciatura", [
+      {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
+      {title:"Ciclo Inicial · Diplomatura en Ciencias Básicas",subjects:[
+        {name:"Matemática y Análisis"},{name:"Álgebra"},{name:"Física"},{name:"Química"},{name:"Biología Celular y Molecular"},{name:"Estadística"},{name:"Programación"},{name:"Bases de Datos"}
+      ]},
+      {title:"Ciclo Intermedio · Tecnicatura Universitaria en Bioinformática",subjects:[
+        {name:"Bioinformática"},{name:"Biología Molecular"},{name:"Genética"},{name:"Análisis de Datos Biológicos"},{name:"Programación Aplicada"},{name:"Modelado de Sistemas Biológicos"}
+      ]},
+      {title:"Ciclo Superior · Licenciatura",subjects:[
+        {name:"Núcleo Básico de Bioinformática"},{name:"Núcleo de Orientación en Bioinformática"},{name:"Trabajo Final"}
+      ]}
+    ], "https://www.unq.edu.ar/carrera/73-licenciatura-en-bioinformatica/"),
+    make("lic_biotecnologia", "Licenciatura en Biotecnología", "Licenciatura", [
+      {title:"Ciclo Inicial",subjects:[
+        {name:"Matemática"},{name:"Química General"},{name:"Física"},{name:"Biología General"},{name:"Química Orgánica"},{name:"Biología Celular"},{name:"Bioquímica"},{name:"Genética"}
+      ]},
+      {title:"Ciclo Superior",subjects:[
+        {name:"Biología Molecular"},{name:"Microbiología"},{name:"Inmunología"},{name:"Fisiología"},{name:"Bioprocesos"},{name:"Ingeniería Genética"},{name:"Tecnología de Productos Biotecnológicos"},{name:"Práctica Profesional"},{name:"Trabajo Final"}
+      ]}
+    ], "https://www.unq.edu.ar/carrera/21-licenciatura-en-biotecnologia/"),
+    make("tec_biotecnologia", "Tecnicatura Universitaria en Biotecnología", "Tecnicatura", [
+      {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
+      {title:"Núcleo Básico Obligatorio",subjects:[
+        {name:"Inglés Básico"},{name:"Inglés Técnico",prereq:["Inglés Básico"]},{name:"Informática"},
+        {name:"Técnicas Básicas de Laboratorio",prereq:["Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Matemática Aplicada",prereq:["Matemática"]},
+        {name:"Química General",prereq:["Matemática","Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Química Orgánica",prereq:["Química General"]},
+        {name:"Taller de Física Aplicada",prereq:["Matemática Aplicada","Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Fundamentos en Biología Celular y Molecular",prereq:["Química General"]}
+      ]},
+      {title:"Núcleo Avanzado Obligatorio",subjects:[
+        {name:"Biotecnología Clásica y Moderna",prereq:["Fundamentos en Biología Celular y Molecular"]},
+        {name:"Bioquímica",prereq:["Química Orgánica"]},
+        {name:"Laboratorio de Química Instrumental",prereq:["Taller de Física Aplicada"]},
+        {name:"Bases de la Microbiología Aplicada",prereq:["Fundamentos en Biología Celular y Molecular"]},
+        {name:"Técnicas Inmunológicas",prereq:["Fundamentos en Biología Celular y Molecular"]},
+        {name:"Estadística Aplicada",prereq:["Matemática Aplicada"]},
+        {name:"Higiene y Seguridad Industrial",prereq:["Química General"]},
+        {name:"Técnicas de Biología Molecular y Genética",prereq:["Fundamentos en Biología Celular y Molecular","Bioquímica"]},
+        {name:"Producción por Fermentadores",prereq:["Fundamentos en Biología Celular y Molecular","Bioquímica"]}
+      ]},
+      {title:"Núcleo Complementario",subjects:[
+        {name:"Modelos Animales y Bioterio",prereq:["Fundamentos en Biología Celular y Molecular"]},
+        {name:"Bioinformática",prereq:["Técnicas de Biología Molecular y Genética"]},
+        {name:"Introducción a la Biotecnología Animal",prereq:["Biotecnología Clásica y Moderna"]},
+        {name:"Introducción a la Biotecnología Vegetal",prereq:["Biotecnología Clásica y Moderna"]},
+        {name:"Buenas Prácticas de Laboratorio",prereq:["Higiene y Seguridad Industrial"]},
+        {name:"Buenas Prácticas en la Producción Farmacéutica",prereq:["Higiene y Seguridad Industrial"]},
+        {name:"Facturación y Ventas"}
+      ]}
+    ], "https://www.unq.edu.ar/carrera/84-tecnicatura-universitaria-en-biotecnologia/"),
+    make("tec_quimica", "Tecnicatura Universitaria en Química", "Tecnicatura", [
+      {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
+      {title:"Núcleo Básico Obligatorio",subjects:[
+        {name:"Matemática Aplicada",prereq:["Matemática"]},
+        {name:"Química General",prereq:["Matemática","Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Técnicas Básicas de Laboratorio",prereq:["Matemática","Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Informática"},{name:"Inglés Básico"},
+        {name:"Técnicas Analíticas Separativas",prereq:["Química General","Técnicas Básicas de Laboratorio","Informática"]},
+        {name:"Estadística Aplicada",prereq:["Matemática Aplicada","Informática"]},
+        {name:"Química Orgánica",prereq:["Química General","Técnicas Básicas de Laboratorio"]}
+      ]},
+      {title:"Núcleo Avanzado Obligatorio",subjects:[
+        {name:"Inglés Técnico",prereq:["Inglés Básico"]},
+        {name:"Taller de Física Aplicada",prereq:["Estadística Aplicada"]},
+        {name:"Química Analítica",prereq:["Técnicas Analíticas Separativas","Estadística Aplicada","Química Orgánica"]},
+        {name:"Laboratorio de Control de Calidad",prereq:["Química Analítica"]},
+        {name:"Gestión de la Calidad",prereq:["Química General","Estadística Aplicada"]},
+        {name:"Higiene y Seguridad Industrial",prereq:["Química General"]},
+        {name:"Servicios y Operaciones de Planta",prereq:["Técnicas Analíticas Separativas","Taller de Física Aplicada"]},
+        {name:"Química Biológica",prereq:["Química Orgánica"]},
+        {name:"Laboratorio de Química Instrumental",prereq:["Taller de Física Aplicada","Química Analítica"]},
+        {name:"Laboratorio de Microbiología",prereq:["Química Biológica"]}
+      ]},
+      {title:"Núcleo Complementario",subjects:[
+        {name:"Medio Ambiente y Química Ambiental",prereq:["Laboratorio de Química Instrumental","Laboratorio de Microbiología"]},
+        {name:"Materiales",prereq:["Laboratorio de Química Instrumental"]},
+        {name:"Laboratorio de Análisis Bromatológico",prereq:["Laboratorio de Química Instrumental","Laboratorio de Microbiología"]},
+        {name:"Gestión de las Organizaciones",prereq:["Gestión de la Calidad"]},
+        {name:"Emprendedorismo"},{name:"Recursos Humanos"}
+      ]}
+    ], "https://www.unq.edu.ar/carrera/72-tecnicatura-universitaria-en-quimica/"),
+    make("tec_tecnologia_ambiental", "Tecnicatura Universitaria en Tecnología Ambiental y Petroquímica", "Tecnicatura", [
+      {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
+      {title:"Núcleo Básico Obligatorio",subjects:[
+        {name:"Matemática Aplicada",prereq:["Matemática"]},{name:"Inglés Básico"},{name:"Inglés Técnico"},{name:"Informática"},{name:"Taller de Química"},
+        {name:"Química General",prereq:["Introducción al Conocimiento de la Física y la Química"]},
+        {name:"Química Orgánica Ecocompatible",prereq:["Química General"]},
+        {name:"Fundamentos en Biología Celular y Molecular",prereq:["Química General"]},
+        {name:"Taller de Física Aplicada",prereq:["Matemática Aplicada","Introducción al Conocimiento de la Física y la Química"]}
+      ]},
+      {title:"Núcleo Avanzado Obligatorio",subjects:[
+        {name:"Laboratorio de Química Instrumental",prereq:["Taller de Física Aplicada","Química General"]},
+        {name:"Estadística Aplicada",prereq:["Matemática Aplicada"]},
+        {name:"Microbiología Ambiental",prereq:["Fundamentos en Biología Celular y Molecular"]},
+        {name:"Química Verde",prereq:["Química Orgánica Ecocompatible"]},
+        {name:"Higiene, Seguridad y Medio Ambiente",prereq:["Química General"]},
+        {name:"Residuos Sólidos"},
+        {name:"Biotecnología Sustentable",prereq:["Microbiología Ambiental"]},
+        {name:"Ecología y Manejo Ambiental"},
+        {name:"Técnicas de Análisis Ambiental",prereq:["Laboratorio de Química Instrumental","Química Verde"]}
+      ]},
+      {title:"Núcleo Complementario",subjects:[
+        {name:"Producción por Fermentadores",prereq:["Microbiología Ambiental"]},
+        {name:"Tratamiento de Efluentes",prereq:["Laboratorio de Química Instrumental"]},
+        {name:"Biocatálisis",prereq:["Química Verde"]},
+        {name:"Biorremediación",prereq:["Microbiología Ambiental"]},
+        {name:"Evaluación Ambiental"},
+        {name:"Gestión Ambiental",prereq:["Higiene, Seguridad y Medio Ambiente"]},
+        {name:"Reservorios Petroleros",prereq:["Química Orgánica Ecocompatible"]},
+        {name:"Materias Primas de la Industria Petroquímica",prereq:["Química Orgánica Ecocompatible"]}
+      ]}
+    ], "https://www.unq.edu.ar/carrera/77-tecnicatura-universitaria-en-tecnologia-ambiental-y-petroquimica/"),
+    make("tec_higiene_seguridad", "Tecnicatura Universitaria en Seguridad e Higiene en el Trabajo", "Tecnicatura", [
+      {title:"Núcleo de Asignaturas Básicas Obligatorias",subjects:[
+        {name:"Matemática Aplicada"},{name:"Química I"},{name:"Informática"},{name:"Física Aplicada"},{name:"Estadística para Técnicos"},{name:"Química II"},{name:"Inglés"}
+      ]},
+      {title:"Núcleo de Asignaturas Avanzadas Obligatorias",subjects:[
+        {name:"Anatomía y Fisiología"},{name:"Evaluación de Riesgos"},{name:"Seguridad en Industrias y Empresas"},{name:"Sistemas de Gestión de la Salud y la Seguridad Ocupacional"},{name:"Riesgos I"},{name:"Riesgos II"},{name:"Incendios y Explosiones"},{name:"Afluentes, Efluentes y Desechos"},{name:"Asuntos Legales"},{name:"Emergencias y Primeros Auxilios"}
+      ]},
+      {title:"Núcleo de Asignaturas Electivas",subjects:[
+        {name:"Asignaturas electivas del plan"}
+      ]}
+    ], "https://www.unq.edu.ar/carrera/106-tecnicatura-universitaria-en-seguridad-e-higiene-en-el-trabajo/")
+  ];
+})();
+ 
     // Carreras nuevas: UNLP — Facultad de Artes (Plan de Estudios 2021)
     // Licenciatura en Diseño en Comunicación Visual (30 materias) y Profesorado (32 materias)
     const UNLP_DCV_CAREER = {
@@ -11103,7 +11355,7 @@
       ])
     };
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNQ_CYT_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
