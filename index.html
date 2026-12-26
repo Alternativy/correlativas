@@ -10038,7 +10038,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         const subjectId = "UNQ_NEW_" + id.toUpperCase() + "_" + slug(item.name);
         lookup[item.name] = subjectId;
         SUBJECTS_DB[subjectId] = { code: "—", name: item.name, regime: "Cuatrimestral" };
-        return { id: subjectId, order: order++, prereq: [] };
+        return { id: subjectId, order: order++, prereq: [], hidden: !!item.hidden };
       })
     }));
     cycles.forEach(cycle => cycle.subjects.forEach(item => {
@@ -10151,15 +10151,68 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       ]}
     ], "https://www.unq.edu.ar/carrera/19-ingenieria-en-automatizacion-y-control-industrial/"),
     make("lic_bioinformatica", "Licenciatura en Bioinformática", "Licenciatura", [
-      {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
-      {title:"Ciclo Inicial · Diplomatura en Ciencias Básicas",subjects:[
-        {name:"Matemática y Análisis"},{name:"Álgebra"},{name:"Física"},{name:"Química"},{name:"Biología Celular y Molecular"},{name:"Estadística"},{name:"Programación"},{name:"Bases de Datos"}
+      {title:"Ciclo Introductorio",subjects:[
+        {name:"Lectura y escritura académica"},
+        {name:"Matemática"},
+        {name:"Elementos de programación y lógica"}
       ]},
-      {title:"Ciclo Intermedio · Tecnicatura Universitaria en Bioinformática",subjects:[
-        {name:"Bioinformática"},{name:"Biología Molecular"},{name:"Genética"},{name:"Análisis de Datos Biológicos"},{name:"Programación Aplicada"},{name:"Modelado de Sistemas Biológicos"}
+      {title:"Diplomatura en Ciencias Básicas · 2° cuatrimestre",subjects:[
+        {name:"Análisis Matemático I"},
+        {name:"Álgebra y Geometría Analítica"},
+        {name:"Biología General"},
+        {name:"Química I"}
       ]},
-      {title:"Ciclo Superior · Licenciatura",subjects:[
-        {name:"Núcleo Básico de Bioinformática"},{name:"Núcleo de Orientación en Bioinformática"},{name:"Trabajo Final"}
+      {title:"Diplomatura en Ciencias Básicas · 3° cuatrimestre",subjects:[
+        {name:"Análisis Matemático II",prereq:["Análisis Matemático I","Álgebra y Geometría Analítica"]},
+        {name:"Química Orgánica I",prereq:["Química I"]},
+        {name:"Introducción a la programación"},
+        {name:"Inglés"}
+      ]},
+      {title:"Diplomatura en Ciencias Básicas · 4° cuatrimestre",subjects:[
+        {name:"Cálculo Avanzado",prereq:["Análisis Matemático II"]},
+        {name:"Estructura de Datos",prereq:["Introducción a la programación"]},
+        {name:"Bioquímica I",prereq:["Biología General","Química Orgánica I"]},
+        {name:"Probabilidad y Estadística",prereq:["Análisis Matemático I","Álgebra y Geometría Analítica"]},
+        {name:"Taller de Trabajo Intelectual"}
+      ]},
+      {title:"Diplomatura en Ciencias Básicas · 5° cuatrimestre",subjects:[
+        {name:"Elementos de Física",prereq:["Análisis Matemático I"]},
+        {name:"Algoritmos",prereq:["Estructura de Datos"]},
+        {name:"Taller de Trabajo Universitario"},
+        {name:"Estadística Avanzada",prereq:["Probabilidad y Estadística"]},
+        {name:"Ética y Legislación"}
+      ]},
+      {title:"Tecnicatura Universitaria en Bioinformática · 6° cuatrimestre",subjects:[
+        {name:"Bioquímica II",prereq:["Bioquímica I"]},
+        {name:"Biología Molecular y Celular",prereq:["Biología General","Bioquímica I"]},
+        {name:"Biofísica",prereq:["Bioquímica I","Elementos de Física"]},
+        {name:"Fundamentos de Inmunología",prereq:["Biología General","Bioquímica I"]}
+      ]},
+      {title:"Tecnicatura Universitaria en Bioinformática · 7° cuatrimestre",subjects:[
+        {name:"Ingeniería Genética I",prereq:["Biología Molecular y Celular"]},
+        {name:"Bioinformática",prereq:["Biología Molecular y Celular"]},
+        {name:"Fisiología y Genética de Bacterias",prereq:["Biología General","Biología Molecular y Celular"]},
+        {name:"Bases de Datos",prereq:["Estructura de Datos"]}
+      ]},
+      {title:"Tecnicatura Universitaria en Bioinformática · 8° cuatrimestre",subjects:[
+        {name:"Algoritmos en Bioinformática",prereq:["Algoritmos","Bioinformática"]},
+        {name:"Bioinformática II",prereq:["Bioinformática"]},
+        {name:"Núcleo de orientación 1",hidden:true},
+        {name:"Núcleo de orientación 2",hidden:true}
+      ]},
+      {title:"Licenciatura en Bioinformática · 9° cuatrimestre",subjects:[
+        {name:"Formulación y Evaluación de Bioproyectos"},
+        {name:"Bioinformática III",prereq:["Bioinformática II"]},
+        {name:"Bioinformática IV",prereq:["Bioinformática II"]},
+        {name:"Núcleo de orientación 3",hidden:true},
+        {name:"Núcleo de orientación 4",hidden:true}
+      ]},
+      {title:"Licenciatura en Bioinformática · 10° cuatrimestre",subjects:[
+        {name:"Núcleo de orientación 5",hidden:true},
+        {name:"Núcleo de orientación 6",hidden:true},
+        {name:"Núcleo de orientación 7",hidden:true},
+        {name:"Núcleo de orientación 8",hidden:true},
+        {name:"Núcleo de orientación 9",hidden:true}
       ]}
     ], "https://www.unq.edu.ar/carrera/73-licenciatura-en-bioinformatica/"),
     make("lic_biotecnologia", "Licenciatura en Biotecnología", "Licenciatura", [
@@ -11907,9 +11960,10 @@ const UNQ_CYT_NEW_CAREERS = (() => {
               order: s.order !== undefined ? s.order : (orderedIds.length + 1),
               origIdx: orderedIds.length,
               prereq: (s.prereq || []).filter(p => p !== s.id),
-              unlocks: []
+              unlocks: [],
+              hidden: !!s.hidden
             };
-            orderedIds.push(s.id);
+            if (!s.hidden) orderedIds.push(s.id);
           }
         });
       });
