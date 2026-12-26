@@ -12035,7 +12035,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           });
           career.cycles=cycleTitles.map((title,idx)=>({
             title,
-            subjects:rows.filter(row=>row[2]===idx+1).map(([code,, , , ,prereq])=>({id:ids[code],order:Number(String(code).replace(/[^0-9]/g,""))||idx+1,prereq:(prereq||[]).map(p=>ids[p]).filter(Boolean)}))
+            subjects:rows.filter(row=>row[2]===idx+1).map(([code,, , , ,prereq,prereqExam])=>({id:ids[code],order:Number(String(code).replace(/[^0-9]/g,""))||idx+1,prereq:(Array.isArray(prereq)?prereq:[]).map(p=>ids[p]).filter(Boolean),prereqExam:(Array.isArray(prereqExam)?prereqExam:[]).map(p=>ids[p]).filter(Boolean)}))
           }));
           if(notes.length) career.planNotes=notes;
         };
@@ -13172,6 +13172,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
               order: s.order !== undefined ? s.order : (orderedIds.length + 1),
               origIdx: orderedIds.length,
               prereq: (s.prereq || []).filter(p => p !== s.id),
+              prereqExam: (s.prereqExam || []).filter(p => p !== s.id),
               unlocks: [],
               hidden: !!s.hidden
             };
@@ -14216,6 +14217,20 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         btn.onclick = () => openSocDrawer(pid);
         preWrap.appendChild(btn);
       });
+      if(n.prereqExam && n.prereqExam.length){
+        const examTitle=document.createElement("div");
+        examTitle.style.cssText="font-size:11px;font-weight:700;color:var(--muted);margin:12px 0 5px";
+        examTitle.textContent="Para rendir el examen final (aprobada con final)";
+        preWrap.appendChild(examTitle);
+        n.prereqExam.forEach(pid=>{
+          const pm=socLayout.nodeMap[pid]?.meta||SUBJECTS_DB[pid]||{name:pid};
+          const btn=document.createElement("button");
+          btn.className="rel-item";
+          btn.textContent=pm.name;
+          btn.onclick=()=>openSocDrawer(pid);
+          preWrap.appendChild(btn);
+        });
+      }
 
       const unWrap = document.getElementById("d-unlocks");
       unWrap.innerHTML = n.unlocks.length
