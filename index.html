@@ -1050,10 +1050,26 @@
     .land-footer a:hover { color: var(--gold-bright); text-decoration: underline; }
     .switcher-brand { cursor: pointer; }
     .switcher-brand:hover { color: #fff4c8; }
-    .app-logo-lockup { cursor: pointer; }
+    .app-logo-lockup { cursor: pointer; flex: 0 0 auto; margin-right: 2px; }
     .app-logo-lockup .logo-word { font-size: 18px; }
     .app-logo-lockup .logo-tagline { font-size: 9px; }
     .app-logo-lockup:hover .logo-word { color: #fff4c8; }
+    .hud-career-copy { min-width: 0; }
+    .hud-actions { flex: 0 0 auto; justify-content: flex-end; }
+    .civ-hud { justify-content: flex-start; }
+    .hud-stats { margin-left: auto; }
+    @media (max-width: 900px) {
+      .hud-stats { margin-left: 0; }
+      .hud-actions { margin-left: auto; }
+    }
+    @media (max-width: 620px) {
+      .civ-hud { align-items: flex-start; }
+      .hud-title-block { flex: 1 1 100%; flex-wrap: wrap; }
+      .hud-stats { flex: 1 1 auto; }
+      .hud-actions { margin-left: 0; }
+      .app-logo-lockup .logo-word { font-size: 16px; }
+      .app-logo-lockup .logo-tagline { font-size: 8px; }
+    }
 
     /* === Career Selection Screen (#career-picker-view) === */
     #career-picker-view {
@@ -1324,20 +1340,21 @@
   </section>
 
   <div class="app-shell">
-    <!-- Top Bar -->
-    <nav class="civ-switcher" aria-label="Acciones principales">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <!-- HUD -->
+    <header class="civ-hud">
+      <div class="hud-title-block">
         <div class="land-brand logo-lockup app-logo-lockup" id="btn-back-landing" title="Volver a la página de inicio" aria-label="Correlativas — El mapa de tu carrera">
           <div class="logo-word"><span class="logo-dropcap">C</span>orrelativas</div>
           <div class="logo-tagline">El mapa de tu carrera</div>
         </div>
-
+        <div class="crest" id="hud-crest" role="img" aria-label="Avance de carrera: 0%" title="Avance de carrera: 0%"></div>
+        <div class="hud-career-copy">
+          <h1 class="hud-title" id="hud-title" role="button" tabindex="0" title="Cambiar de carrera">Publicidad UNLZ</h1>
+          <div class="hud-subtitle" id="hud-subtitle">UNLZ Sociales · Cargá tus materias aprobadas o marcálas haciendo clic</div>
+        </div>
       </div>
-      <div class="career-tabs" style="display:none;" aria-hidden="true">
-        <button class="career-tab active" data-career="sociales" id="tab-sociales"><span>UNLZ Sociales (18)</span></button>
-        <button class="career-tab" data-career="audiovision" id="tab-audiovision"><span>Audiovisión · UNLa</span><span class="tab-badge" id="tab-badge-aud">—</span></button>
-      </div>
-      <div class="switcher-actions">
+      <div class="hud-stats" id="hud-stats"></div>
+      <div class="switcher-actions hud-actions">
         <button class="nav-action-btn primary" id="btn-open-import" title="Subir PDF, Excel o CSV con tus materias aprobadas">
           <span>📄 Importar PDF / Excel</span>
         </button>
@@ -1346,18 +1363,6 @@
           <span id="auth-btn-label">Iniciar sesión</span>
         </button>
       </div>
-    </nav>
-
-    <!-- HUD -->
-    <header class="civ-hud">
-      <div class="hud-title-block">
-        <div class="crest" id="hud-crest" role="img" aria-label="Avance de carrera: 0%" title="Avance de carrera: 0%"></div>
-        <div>
-          <h1 class="hud-title" id="hud-title" role="button" tabindex="0" title="Cambiar de carrera">Publicidad UNLZ</h1>
-          <div class="hud-subtitle" id="hud-subtitle">UNLZ Sociales · Cargá tus materias aprobadas o marcálas haciendo clic</div>
-        </div>
-      </div>
-      <div class="hud-stats" id="hud-stats"></div>
     </header>
 
     <!-- Toolbar -->
