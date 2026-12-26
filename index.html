@@ -10254,11 +10254,12 @@
 
         : n.cycleTitle;
       const isDerechoSubj = (socLayout?.career?.faculty === "Derecho") || /^DER_(ABOG|LSEG|LCIA|CORR|TSEG|DESP)_/.test(subjId);
+      const isNonUNLZCareer = ["UNLP", "UNLa"].includes(socLayout?.career?.faculty);
       const progWrap = document.getElementById("d-program-wrap");
       const progLink = document.getElementById("d-program-link");
       if (progWrap && progLink) {
         const pUrl = PROGRAM_URLS[subjId] || null;
-        if (isDerechoSubj && !pUrl) {
+        if (isNonUNLZCareer || (isDerechoSubj && !pUrl)) {
           progWrap.style.display = "none";
         } else {
           progWrap.style.display = "block";
@@ -10954,24 +10955,37 @@
 
       let src = DEFAULT_SOCIALES_SOURCE;
       let careerTitle = "";
+      let selectedCareer = null;
       if (activeKey === "publicidad") {
         src = DEGREE_SOURCES.lic_publicidad;
       } else if (activeKey === "audiovision") {
         src = DEGREE_SOURCES.audiovision;
       } else {
-        const c = SOC_OTHER_CAREERS.find(x => x.id === socCareerId);
-        careerTitle = c ? `${c.name} — ` : "";
+        selectedCareer = SOC_OTHER_CAREERS.find(x => x.id === socCareerId) || null;
+        careerTitle = selectedCareer ? `${selectedCareer.name} — ` : "";
         src = DEGREE_SOURCES[socCareerId] || DEFAULT_SOCIALES_SOURCE;
       }
 
-      const hasSpecific = activeKey === "sociales" ? !!DEGREE_SOURCES[socCareerId] : !!DEGREE_SOURCES[activeKey];
-      const displayLabel = hasSpecific ? src.label : `${careerTitle}${src.label}`;
-      cit.innerHTML = `${src.inst}: <a href="${src.url}" target="_blank" rel="noopener noreferrer">${displayLabel} ↗</a>`;
-      if (typeof updateHudCrest === 'function') updateHudCrest();
+      const isNonUNLZCareer = activeKey === "audiovision" ||
+        (activeKey === "sociales" && ["UNLP", "UNLa"].includes(selectedCareer?.faculty));
+      const sourceBlock = cit.closest(".civ-footer-left");
+      const portalSeparator = portal.nextElementSibling;
+      if (sourceBlock) sourceBlock.style.display = isNonUNLZCareer ? "none" : "";
+      portal.style.display = isNonUNLZCareer ? "none" : "";
+      if (portalSeparator?.getAttribute("aria-hidden") === "true") {
+        portalSeparator.style.display = isNonUNLZCareer ? "none" : "";
+      }
 
-      const pLabel = src.portalLabel || "sociales.unlz.edu.ar";
-      const pUrl = src.portalUrl || "https://sociales.unlz.edu.ar/";
-      portal.innerHTML = `Portal: <a href="${pUrl}" target="_blank" rel="noopener noreferrer">${pLabel}</a>`;
+      if (!isNonUNLZCareer) {
+        const hasSpecific = activeKey === "sociales" ? !!DEGREE_SOURCES[socCareerId] : !!DEGREE_SOURCES[activeKey];
+        const displayLabel = hasSpecific ? src.label : `${careerTitle}${src.label}`;
+        cit.innerHTML = `${src.inst}: <a href="${src.url}" target="_blank" rel="noopener noreferrer">${displayLabel} ↗</a>`;
+
+        const pLabel = src.portalLabel || "sociales.unlz.edu.ar";
+        const pUrl = src.portalUrl || "https://sociales.unlz.edu.ar/";
+        portal.innerHTML = `Portal: <a href="${pUrl}" target="_blank" rel="noopener noreferrer">${pLabel}</a>`;
+      }
+      if (typeof updateHudCrest === 'function') updateHudCrest();
     }
 
     // Actualizar footer al iniciar y en cada cambio de pestaña o carrera
