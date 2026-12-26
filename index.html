@@ -9772,7 +9772,7 @@
           if (data && data.session) {
             sbUser = data.user;
             updateAuthUI();
-            await pushProgressToCloud(true);
+            await pullProgressFromCloud(true);
             showAuthMsg("¡Cuenta creada! Tu progreso actual ya se sincronizó.", "ok");
           } else {
             showAuthMsg("¡Cuenta creada! Revisá tu correo para confirmar la dirección antes de iniciar sesión.", "ok");
