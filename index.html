@@ -37,7 +37,7 @@
     "name": "Correlativas — El mapa de tu carrera",
     "alternateName": "Correlativas UNLZ",
     "url": "https://correlativa.netlify.app/",
-    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 31 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología), UNLP (Facultad de Artes) y UNLa (Audiovisión)",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 39 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología), UNLP (Facultad de Artes) y UNLa (Audiovisión)",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-AR",
@@ -3271,6 +3271,7 @@
       "FI_95": { code: "FI95", name: "Señalamiento y Comunicaciones", regime: "Cuatrimestral" },
       "FI_96": { code: "FI96", name: "Proyecto en Ingeniería Ferroviaria", regime: "Cuatrimestral" },
       "FI_97": { code: "FI97", name: "Investigación Operativa Ferroviaria", regime: "Cuatrimestral" },
+      "FI_98": { code: "FI98", name: "Ingeniería Ambiental", regime: "Cuatrimestral" },
 
       // Tronco Común y Materias Transversales de Ciencias Sociales UNLZ
       "IPC":   { code: "30",  name: "Introducción a la Comunicación / Problemática Contemporánea", regime: "Cuatrimestral", aliases: ["introduccion a la comunicacion", "introduccion a la problematica contemporanea", "problematica contemporanea", "ipc"] },
@@ -10675,6 +10676,7 @@
       "Introducción a la Gestión de la Innovación y la Tecnología Ferroviaria": ["Introducción a la Ingeniería", "Inglés"],
       "Infraestructura Ferroviaria II": ["Infraestructura Ferroviaria I", "Matemática I"],
       "Ingeniería Ambiental Ferroviaria": ["Probabilidad y Estadística"],
+      "Ingeniería Ambiental": ["Probabilidad y Estadística"],
       "Material Rodante": ["Laboratorio y Taller de Material Rodante e Infraestructura", "Termodinámica", "Transporte Ferroviario"],
       "Mecánica de la Tracción": ["Material Rodante"],
       "Máquinas Eléctricas e Instalaciones de Electrificación": ["Electrotecnia"],
@@ -10748,7 +10750,7 @@
         ["2° Año · 1° Cuatrimestre", ["Matemática I", "Introducción a la Gestión de la Innovación y la Tecnología Ferroviaria", "Transporte Ferroviario", "Fundamentos de Química", "Organización y Gestión Industrial"]],
         ["2° Año · 2° Cuatrimestre", ["Física I", "Probabilidad y Estadística", "Higiene y Seguridad en el Trabajo I", "Matemática II"]],
         ["3° Año · 1° Cuatrimestre", ["Cálculo I", "Termodinámica", "Física II", "Higiene y Seguridad en el Trabajo II", "Vigilancia Tecnológica e Inteligencia Competitiva"]],
-        ["3° Año · 2° Cuatrimestre", ["Estática", "Cálculo II", "Ingeniería Ambiental Ferroviaria", "Infraestructura Ferroviaria II"]],
+        ["3° Año · 2° Cuatrimestre", ["Estática", "Cálculo II", "Ingeniería Ambiental", "Infraestructura Ferroviaria II"]],
         ["4° Año · 1° Cuatrimestre", ["Fundamentos de Electrónica", "Investigación Operativa", "Ciencia y Tecnología de los Materiales", "Electrotecnia", "Material Rodante"]],
         ["4° Año · 2° Cuatrimestre", ["Mecánica de la Tracción", "Mecánica de los Fluidos", "Máquinas Eléctricas e Instalaciones de Electrificación", "Máquinas Térmicas", "Mecánica de los Materiales"]],
         ["5° Año · 1° Cuatrimestre", ["Diseño de Componentes Ferroviarios y Tecnologías de Fabricación", "Modelado y Dinámica de Sistemas Ferroviarios", "Investigación Operativa Ferroviaria", "Operación Ferroviaria", "Mantenimiento Ferroviario"]],
@@ -10820,7 +10822,7 @@
     function isEconomicasKey(k) {
       return ECONOMICAS_KEY_RE.test(String(k || ""));
     }
-    const INGENIERIA_KEY_RE = /^FI_;/;
+    const INGENIERIA_KEY_RE = /^FI_/;
     function isIngenieriaKey(k) { return INGENIERIA_KEY_RE.test(String(k || "")); }
     function getFacultyGroupKey(k) {
       if (isIngenieriaKey(k)) return "Ingeniería";
