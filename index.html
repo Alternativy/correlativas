@@ -3170,6 +3170,7 @@
       "CE_ADM_05": { code: "ADM05", name: "Administración de la Producción", regime: "Cuatrimestral" },
       "CE_ADM_06": { code: "ADM06", name: "Seminario de Planeamiento y Evaluación de Proyectos", regime: "Cuatrimestral" },
       "CE_ADM_07": { code: "ADM07", name: "Seminario de Dirección General", regime: "Cuatrimestral" },
+      "CE_ADM_08": { code: "ADM08", name: "Marketing", regime: "Cuatrimestral" },
       // Tronco Común y Materias Transversales de Ciencias Sociales UNLZ
       "IPC":   { code: "30",  name: "Introducción a la Comunicación / Problemática Contemporánea", regime: "Cuatrimestral", aliases: ["introduccion a la comunicacion", "introduccion a la problematica contemporanea", "problematica contemporanea", "ipc"] },
       "SOC":   { code: "15",  name: "Introducción a la Sociología", regime: "Cuatrimestral", aliases: ["introduccion a la sociologia", "sociologia", "sociologia general"] },
@@ -10470,8 +10471,8 @@
       { title: "2° Año · 2° Cuatrimestre", subjects: ["CE_P11", "CE_P12", "CE_P13", "CE_P14"] },
       { title: "3° Año · 1° Cuatrimestre", subjects: ["CE_P20", "CE_P16", "CE_P17", "CE_ADM_02"] },
       { title: "3° Año · 2° Cuatrimestre", subjects: ["CE_ADM_01", "CE_P25", "CE_P15"] },
-      { title: "4° Año · 1° Cuatrimestre", subjects: ["CE_P21", "CE_ADM_03"] },
-      { title: "4° Año · 2° Cuatrimestre", subjects: ["CE_P19", "CE_P26", "CE_P23", "CE_ADM_04"] },
+      { title: "4° Año · 1° Cuatrimestre", subjects: ["CE_P19", "CE_P21", "CE_ADM_03", "CE_P18"] },
+      { title: "4° Año · 2° Cuatrimestre", subjects: ["CE_P26", "CE_P23", "CE_ADM_04", "CE_ADM_08"] },
       { title: "5° Año · 1° Cuatrimestre", subjects: ["CE_P24", "CE_ADM_05", "CE_P31", "CE_P32"] },
       { title: "5° Año · 2° Cuatrimestre", subjects: ["CE_ADM_06", "CE_ADM_07", "CE_P29", "CE_P36"] }
     ].map(cycle => ({
@@ -10483,7 +10484,10 @@
       name: "Tecnicatura Universitaria en Administración y Gestión",
       type: "Tecnicatura",
       faculty: "Económicas",
-      cycles: CE_ADMIN_CYCLES.slice(0, 7)
+      cycles: CE_ADMIN_CYCLES.slice(0, 6).concat([{
+        title: "4° Año · 1° Cuatrimestre",
+        subjects: ["CE_P21", "CE_ADM_03"].map((id, index) => ({ id, order: index + 1, prereq: [] }))
+      }])
     };
     const CE_LIC_ADMIN_CAREER = {
       id: "ce_lic_administracion",
@@ -11746,6 +11750,7 @@
       "CE_ADM_05": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_663-21_Aprueba-prog-ADM-DE-LA-PRODUCCION.pdf",
       "CE_ADM_06": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/7238-ResCAE376-18SeminariodePlaneamientoyEvaluaciondeProyectos.pdf",
       "CE_ADM_07": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/7236-ResCAE375-18SeminariodeDireccionGeneral.pdf",
+      "CE_ADM_08": "https://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/7229-ResCAE374-18Marketing7225P18.pdf",
   "ABPSIC": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/26_ABORDAJE-PSICOANALITICO-EN-NINOS-Y-ADOLESCENTES.docx.pdf",
   "ADISC": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/25_Analisis-del-discurso.pdf",
   "ADMPERS": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/24_Administracion-de-personal.docx.pdf",
