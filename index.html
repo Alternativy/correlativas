@@ -13380,32 +13380,50 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         eras.push(col);
       };
       const base=plans.transportes;
-      for(let idx=0;idx<4;idx++){
-        let subjects=[];
-        if(idx===0||idx===3) subjects=base.cycles[idx].subjects.slice();
-        else selected.forEach(key=>{subjects=subjects.concat(plans[key].cycles[idx].subjects);});
+      const commonTitles=["Primer Año","Segundo Año · Materias","Segundo Año · Representación Digital","Tercer Año · Materias","Tercer Año · Práctica Pre Profesional","Otros requisitos · título intermedio"];
+      const commonSubjects=[
+        base.cycles[0].subjects,
+        selected.flatMap(key=>plans[key].cycles[1].subjects.filter(subject=>subject.order!==8)),
+        selected.flatMap(key=>plans[key].cycles[1].subjects.filter(subject=>subject.order===8)),
+        selected.flatMap(key=>plans[key].cycles[2].subjects.filter(subject=>subject.order!==16)),
+        selected.flatMap(key=>plans[key].cycles[2].subjects.filter(subject=>subject.order===16)),
+        base.cycles[3].subjects
+      ];
+      commonSubjects.forEach((subjects,idx)=>{
         const seen=new Set();
-        subjects=subjects.filter(subject=>!seen.has(subject.id)&&seen.add(subject.id));
-        const title=["Primer Año","Segundo Año","Tercer Año","Otros requisitos · título intermedio"][idx];
-        addColumn(title,subjects,idx);
-        customYears.push({label:title,startCol:eras.length-1,spanCols:1});
-      }
+        const unique=subjects.filter(subject=>!seen.has(subject.id)&&seen.add(subject.id));
+        addColumn(commonTitles[idx],unique,idx);
+        customYears.push({label:commonTitles[idx],startCol:eras.length-1,spanCols:1});
+      });
       if(industrialSocOrient==="todo"){
-        addColumn("Cuarto Año · Materias comunes",base.cycles[4].subjects.filter(subject=>[22,24].includes(subject.order)),4);
-        customYears.push({label:"Cuarto Año · Comunes",startCol:eras.length-1,spanCols:1});
-        addColumn("Quinto Año · Materias comunes",base.cycles[5].subjects.filter(subject=>[27,28,29,31,32].includes(subject.order)),5);
-        customYears.push({label:"Quinto Año · Comunes",startCol:eras.length-1,spanCols:1});
+        const licStart=eras.length;
+        addColumn("Cuarto Año · Materias comunes",base.cycles[4].subjects.filter(subject=>[22,24].includes(subject.order)),6);
         ["transportes","indumentaria","maquinas"].forEach(key=>{
-          const plan=plans[key],start=eras.length;
-          addColumn("Cuarto Año · "+plan.label,plan.cycles[4].subjects.filter(subject=>[20,21,23].includes(subject.order)),4);
-          addColumn("Quinto Año · "+plan.label,plan.cycles[5].subjects.filter(subject=>[25,26,30].includes(subject.order)),5);
-          customYears.push({label:"Licenciatura · "+plan.label,startCol:start,spanCols:2});
+          const plan=plans[key];
+          addColumn("Cuarto Año · "+plan.label,plan.cycles[4].subjects.filter(subject=>[20,21,23].includes(subject.order)),6);
         });
+        customYears.push({label:"Cuarto Año · Licenciatura",startCol:licStart,spanCols:4});
+        const fifthStart=eras.length;
+        addColumn("Quinto Año · Materias comunes",base.cycles[5].subjects.filter(subject=>[27,28,29,31,32].includes(subject.order)),7);
+        ["transportes","indumentaria","maquinas"].forEach(key=>{
+          const plan=plans[key];
+          addColumn("Quinto Año · "+plan.label,plan.cycles[5].subjects.filter(subject=>[25,26].includes(subject.order)),7);
+        });
+        customYears.push({label:"Quinto Año · Materias",startCol:fifthStart,spanCols:4});
+        const finalStart=eras.length;
+        ["transportes","indumentaria","maquinas"].forEach(key=>{
+          const plan=plans[key];
+          addColumn("Trabajo Integrador Final · "+plan.label,plan.cycles[5].subjects.filter(subject=>subject.order===30),8);
+        });
+        customYears.push({label:"Trabajo Integrador Final",startCol:finalStart,spanCols:3});
       } else {
-        const plan=plans[industrialSocOrient],start=eras.length;
-        addColumn("Cuarto Año · "+plan.label,plan.cycles[4].subjects,4);
-        addColumn("Quinto Año · "+plan.label,plan.cycles[5].subjects,5);
-        customYears.push({label:"Licenciatura · "+plan.label,startCol:start,spanCols:2});
+        const plan=plans[industrialSocOrient],licStart=eras.length;
+        addColumn("Cuarto Año · "+plan.label,plan.cycles[4].subjects,6);
+        addColumn("Quinto Año · Materias · "+plan.label,plan.cycles[5].subjects.filter(subject=>subject.order!==30),7);
+        addColumn("Trabajo Integrador Final · "+plan.label,plan.cycles[5].subjects.filter(subject=>subject.order===30),8);
+        customYears.push({label:"Cuarto Año · Licenciatura",startCol:licStart,spanCols:1});
+        customYears.push({label:"Quinto Año · Materias",startCol:licStart+1,spanCols:1});
+        customYears.push({label:"Trabajo Integrador Final",startCol:licStart+2,spanCols:1});
       }
       orderedIds.forEach(id=>{
         nodeMap[id].prereq=nodeMap[id].prereq.filter(pid=>!!nodeMap[pid]);
@@ -13420,7 +13438,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         const startY=topPad+Math.max(0,Math.round((availH-colH)/2));
         col.forEach((node,rowIdx)=>{node.x=leftPad+colIdx*colW;node.y=startY+rowIdx*(nodeH+rowGap);node.w=nodeW;node.h=nodeH;});
       });
-      return {career,nodeMap,orderedIds,eras,customYears,totalW:leftPad*2+eras.length*colW-(colW-nodeW),totalH,colW,leftPad,nodeW,nodeH,licStartCol:4};
+      return {career,nodeMap,orderedIds,eras,customYears,totalW:leftPad*2+eras.length*colW-(colW-nodeW),totalH,colW,leftPad,nodeW,nodeH,licStartCol:6};
     }
 
     function buildSocLayout(career) {
