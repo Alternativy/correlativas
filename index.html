@@ -37,7 +37,7 @@
     "name": "Correlativas — El mapa de tu carrera",
     "alternateName": "Correlativas UNLZ",
     "url": "https://correlativa.netlify.app/",
-    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 65 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología y Escuela Universitaria de Artes), UNLP (Facultad de Artes) y UNLa (Audiovisión)",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 77 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología y Escuela Universitaria de Artes), UNLP (Facultad de Artes) y UNLa (Audiovisión)",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-AR",
@@ -1461,11 +1461,12 @@
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (65)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (77)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (12)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ Artes">UNQ · Artes (6)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ Sociales">UNQ · Ciencias Sociales (12)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
@@ -11715,7 +11716,104 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       ];
     })();
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
+    // === UNQ · Departamento de Ciencias Sociales ===
+    // Los núcleos de orientación se conservan en los datos con nombres genéricos.
+    // Solo se agregan correlatividades cuando el plan oficial las explicita.
+    const UNQ_SOCIALES_NEW_CAREERS = (() => {
+      const make = (id, name, type, url, cycles) => {
+        let order = 1;
+        const normalized = cycles.map(cycle => ({
+          title: cycle.title,
+          subjects: cycle.subjects.map(item => {
+            const sid = "UNQ_SOC_" + id.toUpperCase() + "_" + String(order).padStart(3,"0");
+            SUBJECTS_DB[sid] = { code:"—", name:item.name, regime:item.annual ? "Anual" : "Cuatrimestral" };
+            return { id:sid, order:order++, prereq:[], hidden:!!item.hidden };
+          })
+        }));
+        return { id:"unq_soc_" + id, name, type, faculty:"UNQ", facultyGroup:"UNQ Sociales", cycles:normalized, sourceUrl:url };
+      };
+      const intro = ["Lectura y escritura académica","Introducción al conocimiento en ciencias sociales","Comprensión y producción de textos en ciencias sociales y humanidades"];
+      const diploma = ["Historia Social General","Introducción al Pensamiento Social","Historia Argentina","Historia del Pensamiento Económico","Filosofía","Antropología"];
+      const diplomaElectives = ["Ética","Historia Económica Argentina del siglo XX","Introducción al Arte Moderno","Literatura Argentina","Psicología General","Sociedad y Estado en América Latina","Cine e Historia. Argentina (1945-1983)","Ciudad, Tecnología y Política","Modernidad y Transformaciones Familiares","Teoría y Práctica de la Argumentación","Arte y Sociedad de Masas"];
+      const commonDiploma = () => [
+        {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
+        {title:"Ciclo Inicial · Núcleo de cursos básicos",subjects:diploma.map(name=>({name}))},
+        {title:"Ciclo Inicial · Núcleo de cursos electivos",subjects:diplomaElectives.map(name=>({name}))}
+      ];
+      return [
+        make("lic_ciencias_sociales","Licenciatura en Ciencias Sociales","Licenciatura","https://www.unq.edu.ar/carrera/22-licenciatura-en-ciencias-sociales/",[
+          ...commonDiploma(),
+          {title:"Ciclo Inicial · Núcleo de cursos orientados",subjects:["Teoría Sociológica Clásica","Introducción a la Ciencia Política","Epistemología de las Ciencias Sociales","Introducción a la Investigación Social","Historia de América Latina: Siglos XIX y XX","Filosofía Política"].map(name=>({name}))},
+          {title:"Ciclo Superior · Núcleo de cursos básicos",subjects:["Teoría Sociológica Contemporánea y Latinoamericana","Técnicas de Investigación Social","Problemas de Historia Argentina Contemporánea","Teorías del Estado"].map(name=>({name}))},
+          {title:"Núcleo de orientación 1",subjects:["Corrientes y Metodologías Historiográficas","Etnografía: Teorías y Métodos","Seminario de Investigación en Historia","Seminario de Investigación Sociológica","Seminario de Investigación Interdisciplinaria","Seminario Anual de Investigación"].map(name=>({name,annual:name==="Seminario Anual de Investigación"}))},
+          {title:"Núcleo de orientación 2",subjects:["Derecho Administrativo","Sociología de las Organizaciones","Seminario de Análisis de Políticas Públicas","Práctica Profesional Supervisada"].map(name=>({name}))},
+          {title:"Otros requisitos curriculares",subjects:[{name:"Inglés",annual:true},{name:"Informática"}]}
+        ]),
+        make("lic_comunicacion_social","Licenciatura en Comunicación Social","Licenciatura","https://www.unq.edu.ar/carrera/24-licenciatura-en-comunicacion-social/",[
+          ...commonDiploma(),
+          {title:"Ciclo Superior · Núcleo de cursos obligatorios",subjects:["Teoría de la Comunicación Social II","Semiótica de la imagen","Seminario y Taller de Escritura","Seminario y Taller de Prensa Escrita","Seminario y Taller de Radio","Seminario y Taller de Producción Audiovisual"].map(name=>({name}))},
+          {title:"Ciclo Superior · Núcleo de cursos electivos",subjects:["Historia de los medios de comunicación","Sociedad de la Información y TICs","Medios, internet y comunicación digital","Teorías de la opinión pública y construcción de la agenda","Economía de las industrias culturales","Políticas internacionales de comunicación","Medios emergentes y mercados","Derecho de la información","Problemas de género y derechos humanos","Gestión de medios de comunicación","Gestión de prácticas de comunicación comunitaria y popular","Taller de Educación No Formal","Imaginarios sociales, prácticas colectivas y subjetividad","Representaciones sociales y participación","Problemas de Historia Latinoamericana","Antropologías latinoamericanas","Delito, sociedad y estado","Seminario-Taller de Lectura y Producción Escrita en Ciencias Sociales"].map(name=>({name}))},
+          {title:"Núcleo de orientación 1",subjects:["Comunicación, organizaciones e instituciones","Marketing integral en comunicación","Comunicación y políticas públicas","Seminario y Taller de Crítica Cultural Contemporánea","Arte, Estado y Política","Literatura y Sociedad en América Latina contemporánea","Problemas de literatura y sociedad en el siglo XX","Comunicación, música y sociedad","Análisis de películas y crítica cinematográfica","Problemas del cine latinoamericano","Investigación y estudios en comunicación","Seminario sobre Análisis del Discurso","Mediaciones e identidades culturales","Seminario sobre Medios de Comunicación y Memoria Social","Culturas juveniles","Consumos culturales y recepción","Comunicación y cultura para el cambio social"].map(name=>({name}))},
+          {title:"Otros requisitos curriculares",subjects:[{name:"Inglés",annual:true},{name:"Informática"}]}
+        ]),
+        make("lic_educacion","Licenciatura en Educación","Licenciatura","https://www.unq.edu.ar/carrera/26-licenciatura-en-educacion/",[
+          ...commonDiploma(),
+          {title:"Ciclo de Licenciatura · Formación específica",subjects:["Pedagogía","Didáctica","Historia de la Educación","Política Educacional","Sociología de la Educación","Psicología Educacional","Teorías del Currículum","Instituciones educativas","Investigación Educativa","Educación y Nuevas Tecnologías","Planeamiento y Evaluación de la Educación","Seminario de Integración"].map(name=>({name}))}
+        ]),
+        make("lic_enfermeria","Licenciatura en Enfermería","Licenciatura","https://www.unq.edu.ar/carrera/47-licenciatura-en-enfermeria/",[
+          {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
+          {title:"Ciclo Inicial · 1.º año",subjects:["Ciencias Biológicas I","Enfermería Básica","Enfermería Comunitaria I","Microbiología y parasitología","Psicología y Desarrollo Humano"].map(name=>({name}))},
+          {title:"Ciclo Inicial · 2.º año",subjects:["Ciencias Biológicas II","Farmacología","Nutrición y Dietoterapia","Informática en Enfermería I","Enfermería Materno Infantil I","Cuidado de Enfermería del Adulto y el Anciano I","Inglés I","Epidemiología","Informática en Enfermería II"].map(name=>({name}))},
+          {title:"Ciclo Inicial · 3.º y 4.º año",subjects:["Cuidado de Enfermería del Adulto y el Anciano II","Antropología y Salud","Salud y Derechos Humanos","Historia Social","Inglés II","Enfermería en Salud Mental y Psiquiatría","Investigación en Enfermería I","Enfermería Materno Infantil II","Introducción a la Gestión en Enfermería","Seminario de Ética y Aspectos Legales I","Cuidado del niño y del adolescente","Electivas","Práctica Integrada I"].map(name=>({name}))},
+          {title:"Ciclo Superior · Licenciatura",subjects:["Cuidados Intensivos a pacientes Pediátricos","Investigación en Enfermería II","Seminario de Ética y Aspectos Legales II","Epistemología en Enfermería","Cuidados Intensivos a Pacientes Adultos","Educación en Enfermería","Taller de Investigación en Enfermería I","Gestión de los Servicios en Enfermería Hospitalarios","Gestión de los Servicios en Enfermería Comunitarios","Taller de Investigación en Enfermería II","Enfermería Comunitaria II","Taller de Investigación en Enfermería III","Sociología","Práctica Integrada II"].map(name=>({name}))}
+        ]),
+        make("lic_historia","Licenciatura en Historia","Licenciatura","https://www.unq.edu.ar/carrera/55-licenciatura-en-historia/",[
+          ...commonDiploma(),
+          {title:"Ciclo Inicial · Núcleo de cursos orientados",subjects:["Historia Argentina","Historia Social General","Historia del Pensamiento Económico","Problemas de Historiografía Argentina","Historia Económica y Social Argentina","Historia Política Argentina","Historia Cultural Argentina","Problemas de Historia de América Latina","Historia Política y Social de la Modernidad"].map(name=>({name}))},
+          {title:"Ciclo Superior · Núcleo de cursos básicos",subjects:["Problemas de Historiografía Argentina","Historia Económica y Social Argentina","Historia Política Argentina","Historia Cultural Argentina","Problemas de Historia de América Latina","Historia Política y Social de la Modernidad"].map(name=>({name}))},
+          {title:"Ciclo Superior · Núcleo de cursos electivos",subjects:["Seminario de Investigación","Problemas de Historia y Economía","Problemas de Historia y Política","Problemas de Historia y Cultura","Taller de Tesis"].map(name=>({name,annual:name==="Seminario de Investigación"}))}
+        ]),
+        make("lic_terapia_ocupacional","Licenciatura en Terapia Ocupacional","Licenciatura","https://www.unq.edu.ar/carrera/28-licenciatura-en-terapia-ocupacional/",[
+          {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
+          {title:"Ciclo de Formación General · 1.º semestre",subjects:["Fundamentos Teóricos de Terapia Ocupacional","Anatomía","Psicología General","Análisis del Desempeño Ocupacional","Antropología","Lenguas Extranjeras"].map(name=>({name,annual:name==="Lenguas Extranjeras"}))},
+          {title:"Ciclo de Formación General · 2.º y 3.º semestre",subjects:["Introducción a la Práctica Pre-Profesional","Fisiología","Psicología del Desarrollo","Desempeño Ocupacional: Juego, Tiempo Libre y Participación Social","Introducción al pensamiento social","Terapia Ocupacional en el Desarrollo","Biomecánica","Clínica Médica","Dinámica de Grupo"].map(name=>({name}))},
+          {title:"Ciclo de Formación General · 4.º y 5.º semestre",subjects:["Terapia Ocupacional en Salud Mental","Ortopedia","Psiquiatría","Neurología","Práctica Pre-Profesional en el Desarrollo","Terapia Ocupacional en Disfunciones Físicas","Ortesis y productos de apoyo","Desempeño Ocupacional: Actividades de la Vida Diaria","Pedagogía Especial","Práctica Pre-Profesional en Salud Mental"].map(name=>({name}))},
+          {title:"Ciclo de Formación General · 6.º y 7.º semestre",subjects:["Terapia Ocupacional Laboral","Desempeño Ocupacional: Educación y Trabajo","Salud Ocupacional y Ergonomía","Introducción a la Investigación social","Práctica Pre-Profesional en Disfunción Física"].map(name=>({name}))},
+          {title:"Ciclo de Formación Superior",subjects:["Terapia Ocupacional en Comunidad","Salud Pública","Taller de Investigación en Terapia Ocupacional","Práctica Pre-Profesional Laboral","Introducción a la Ciencia de la Ocupación","Organización y Administración en Terapia Ocupacional","Práctica Pre-Profesional en Comunidad","Taller de Trabajo Final"].map(name=>({name}))}
+        ]),
+        make("prof_ciencias_sociales","Profesorado de Ciencias Sociales","Profesorado","https://www.unq.edu.ar/carrera/29-profesorado-de-ciencias-sociales/",[
+          ...commonDiploma(),
+          {title:"Ciclo Superior · Formación docente",subjects:["Didáctica de las Ciencias Sociales","Psicología Educacional","Teorías del Currículum","Prácticas de la Enseñanza y Residencia Docente","Seminario de Investigación/Extensión","Estrategias de Enseñanza y Diseño de Unidades de Aprendizaje"].map(name=>({name,annual:name==="Prácticas de la Enseñanza y Residencia Docente"}))}
+        ]),
+        make("prof_comunicacion_social","Profesorado de Comunicación Social","Profesorado","https://www.unq.edu.ar/carrera/30-profesorado-de-comunicacion-social/",[
+          ...commonDiploma(),
+          {title:"Ciclo Inicial · Cursos orientados",subjects:["Problemática de la comunicación","Comunicación y educación","Teoría de la Comunicación I","Taller de prácticas y lenguajes en comunicación","Didáctica","Pedagogía"].map(name=>({name}))},
+          {title:"Ciclo Superior · Formación docente",subjects:["Didáctica de las ciencias sociales","Psicología Educacional","Teorías del currículum","Teoría de la comunicación II","Seminario y Taller de producción audiovisual I","Seminario y taller de producción radial I","Seminario y taller de Prensa Escrita I","Seminario y taller de escritura","Prácticas de la enseñanza y residencia docente"].map(name=>({name,annual:name==="Prácticas de la enseñanza y residencia docente"}))}
+        ]),
+        make("prof_historia","Profesorado de Historia","Profesorado","https://www.unq.edu.ar/carrera/95-profesorado-de-historia/",[
+          ...commonDiploma(),
+          {title:"Ciclo Superior · Formación disciplinar y docente",subjects:["Problemas de Historiografía Argentina","Historia Económica y Social Argentina","Historia Política Argentina","Historia Cultural Argentina","Problemas de Historia de América Latina","Historia Política y Social de la Modernidad","Didáctica de la Historia","Prácticas de la Enseñanza y Residencia Docente"].map(name=>({name,annual:name==="Prácticas de la Enseñanza y Residencia Docente"}))}
+        ]),
+        make("prof_educacion","Profesorado de Educación","Profesorado","https://www.unq.edu.ar/carrera/31-profesorado-de-educacion/",[
+          ...commonDiploma(),
+          {title:"Ciclo Superior · Formación docente",subjects:["Pedagogía","Didáctica","Psicología Educacional","Teorías del Currículum","Política Educacional","Historia de la Educación","Prácticas de la Enseñanza y Residencia Docente","Taller de Educación Sexual Integral y Género en la Formación Docente","Seminario de Investigación/Extensión"].map(name=>({name,annual:name==="Prácticas de la Enseñanza y Residencia Docente"}))}
+        ]),
+        make("tec_gestion_medios_comunitarios","Tecnicatura Universitaria en Gestión de Medios Comunitarios","Tecnicatura","https://www.unq.edu.ar/carrera/44-tecnicatura-en-gestion-de-medios-comunitarios/",[
+          {title:"Núcleo básico",subjects:["Elementos de comunicación","Historia de los medios de comunicación","Economía social y solidaria","Teoría de la Comunicación Comunitaria"].map(name=>({name}))},
+          {title:"Núcleo de gestión de medios y procesos comunicacionales",subjects:["Políticas de comunicación","Planificación y Gestión","Derecho de la comunicación","Comunicación organizacional e institucional","Gestión de Medios de Comunicación"].map(name=>({name}))},
+          {title:"Núcleo sobre lenguajes mediáticos",subjects:["Lenguaje gráfico","Lenguaje radiofónico","Lenguaje audiovisual","Lenguaje multimedial"].map(name=>({name}))},
+          {title:"Núcleo electivo",subjects:["Medios de comunicación y educación","Tecnologías de la información y sociedad","Comunicación y pueblos originarios","Teorías de la opinión pública y de construcción de agenda","Economía de la comunicación y la cultura","Metodología de la investigación social","Estado, sociedad y economía en la Argentina contemporánea","Ambiente, sociedad y territorio","Elementos de ciencia política","Historia de América Latina","Seminarios de actualización"].map(name=>({name}))},
+          {title:"Trabajo final",subjects:[{name:"Trabajo Final Integrador"}]}
+        ]),
+        make("tec_acompanamiento_persona_mayor","Tecnicatura Universitaria en el Acompañamiento y Cuidado de la persona mayor","Tecnicatura","https://www.unq.edu.ar/carrera/116-tecnicatura-universitaria-en-el-acompanamiento-y-cuidado-de-la-persona-mayor/",[
+          {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
+          {title:"Ciclo de Formación General Básica",subjects:["Introducción al cuidado de la persona mayor","Envejecimiento y vejez","Psicología del desarrollo adulto y envejecimiento","Salud y persona mayor","Derechos humanos y ciudadanía","Comunicación y vínculos","Contextos familiares y comunitarios","Cuidados básicos","Promoción de la autonomía"].map(name=>({name}))},
+          {title:"Ciclo de Formación Específica",subjects:["Acompañamiento en la vida cotidiana","Cuidados integrales de la persona mayor","Actividades de la vida diaria","Redes de apoyo y participación social","Dispositivos institucionales y comunitarios","Prácticas de acompañamiento I","Prácticas de acompañamiento II"].map(name=>({name}))}
+        ])
+      ];
+    })();
+
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -13542,6 +13640,19 @@ const UNQ_CYT_NEW_CAREERS = (() => {
 
 
 
+      "unq_soc_lic_ciencias_sociales": { label:"Licenciatura en Ciencias Sociales — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/22-licenciatura-en-ciencias-sociales/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/22-licenciatura-en-ciencias-sociales/" },
+      "unq_soc_lic_comunicacion_social": { label:"Licenciatura en Comunicación Social — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/24-licenciatura-en-comunicacion-social/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/24-licenciatura-en-comunicacion-social/" },
+      "unq_soc_lic_educacion": { label:"Licenciatura en Educación — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/26-licenciatura-en-educacion/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/26-licenciatura-en-educacion/" },
+      "unq_soc_lic_enfermeria": { label:"Licenciatura en Enfermería — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/47-licenciatura-en-enfermeria/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/47-licenciatura-en-enfermeria/" },
+      "unq_soc_lic_historia": { label:"Licenciatura en Historia — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/55-licenciatura-en-historia/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/55-licenciatura-en-historia/" },
+      "unq_soc_lic_terapia_ocupacional": { label:"Licenciatura en Terapia Ocupacional — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/28-licenciatura-en-terapia-ocupacional/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/28-licenciatura-en-terapia-ocupacional/" },
+      "unq_soc_prof_ciencias_sociales": { label:"Profesorado de Ciencias Sociales — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/29-profesorado-de-ciencias-sociales/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/29-profesorado-de-ciencias-sociales/" },
+      "unq_soc_prof_comunicacion_social": { label:"Profesorado de Comunicación Social — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/30-profesorado-de-comunicacion-social/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/30-profesorado-de-comunicacion-social/" },
+      "unq_soc_prof_historia": { label:"Profesorado de Historia — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/95-profesorado-de-historia/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/95-profesorado-de-historia/" },
+      "unq_soc_prof_educacion": { label:"Profesorado de Educación — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/31-profesorado-de-educacion/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/31-profesorado-de-educacion/" },
+      "unq_soc_tec_gestion_medios_comunitarios": { label:"Tecnicatura Universitaria en Gestión de Medios Comunitarios — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/44-tecnicatura-en-gestion-de-medios-comunitarios/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/44-tecnicatura-en-gestion-de-medios-comunitarios/" },
+      "unq_soc_tec_acompanamiento_persona_mayor": { label:"Tecnicatura Universitaria en el Acompañamiento y Cuidado de la persona mayor — Plan de estudios", inst:"Departamento de Ciencias Sociales, UNQ", url:"https://www.unq.edu.ar/carrera/116-tecnicatura-universitaria-en-el-acompanamiento-y-cuidado-de-la-persona-mayor/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/116-tecnicatura-universitaria-en-el-acompanamiento-y-cuidado-de-la-persona-mayor/" },
+
       "ag_ingenieria_agronomica": { label:"Ingeniería Agronómica — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Agronomia-031-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
       "ag_ingenieria_zootecnista": { label:"Ingeniería Zootecnista — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Zootecnia-032-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
       "ag_lic_economia_social": { label:"Licenciatura en Economía Social — Plan de estudios (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2023/09/LICENCIATURA-EN-ECONOMIA-SOCIAL-Nuevo.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
@@ -15237,7 +15348,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           <div class="picker-card-body">
             <div class="picker-badges">
               <span class="picker-type ${c.type}">${c.type}</span>
-              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : (fac === "UNQ" ? "is-unq" : (fac === "UNLP" ? "is-unlp" : (fac === "UNLa" ? "is-unla" : (fac === "Económicas" ? "is-economicas" : ""))))}">${c.facultyGroup === "UNQ Artes" ? "UNQ · Artes" : (fac === "UNQ" ? "UNQ · CyT" : (fac === "UNLP" ? "UNLP · Artes" : (fac === "Económicas" ? "UNLZ · Ciencias Económicas" : fac)))}</span>
+              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : (fac === "UNQ" ? "is-unq" : (fac === "UNLP" ? "is-unlp" : (fac === "UNLa" ? "is-unla" : (fac === "Económicas" ? "is-economicas" : ""))))}">${c.facultyGroup === "UNQ Artes" ? "UNQ · Artes" : (c.facultyGroup === "UNQ Sociales" ? "UNQ · Ciencias Sociales" : (fac === "UNQ" ? "UNQ · CyT" : (fac === "UNLP" ? "UNLP · Artes" : (fac === "Económicas" ? "UNLZ · Ciencias Económicas" : fac))))}</span>
             </div>
             <div class="picker-name">${c.name}</div>
             <div class="picker-meta">
