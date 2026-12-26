@@ -13175,8 +13175,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
               order: s.order !== undefined ? s.order : (orderedIds.length + 1),
               origIdx: orderedIds.length,
               prereq: (s.prereq || []).filter(p => p !== s.id),
-              prereqRegular: (s.prereqRegular || []).filter(p => p !== s.id),
-              prereqApproved: (s.prereqApproved || []).filter(p => p !== s.id),
+              prereqRegular: Array.isArray(s.prereqRegular) ? s.prereqRegular.filter(p => p !== s.id) : undefined,
+              prereqApproved: Array.isArray(s.prereqApproved) ? s.prereqApproved.filter(p => p !== s.id) : undefined,
               prereqExam: (s.prereqExam || []).filter(p => p !== s.id),
               unlocks: [],
               hidden: !!s.hidden
