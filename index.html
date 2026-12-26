@@ -1050,6 +1050,10 @@
     .land-footer a:hover { color: var(--gold-bright); text-decoration: underline; }
     .switcher-brand { cursor: pointer; }
     .switcher-brand:hover { color: #fff4c8; }
+    .app-logo-lockup { cursor: pointer; }
+    .app-logo-lockup .logo-word { font-size: 18px; }
+    .app-logo-lockup .logo-tagline { font-size: 9px; }
+    .app-logo-lockup:hover .logo-word { color: #fff4c8; }
 
     /* === Career Selection Screen (#career-picker-view) === */
     #career-picker-view {
@@ -1294,8 +1298,9 @@
   <!-- === Career Selection Screen === -->
   <section id="career-picker-view" class="is-hidden" aria-label="Selección de carrera">
     <nav class="land-nav">
-      <div class="land-brand" style="cursor:pointer;" id="picker-brand-back" title="Volver al inicio">
-        <span><span class="land-dropcap">V</span>isualizador de correlativas</span>
+      <div class="land-brand logo-lockup" style="cursor:pointer;" id="picker-brand-back" title="Volver al inicio" aria-label="Correlativas — El mapa de tu carrera">
+        <div class="logo-word"><span class="logo-dropcap">C</span>orrelativas</div>
+        <div class="logo-tagline">El mapa de tu carrera</div>
       </div>
       <button class="nav-action-btn" type="button" id="btn-picker-back-landing">← Inicio</button>
     </nav>
@@ -1322,7 +1327,10 @@
     <!-- Top Bar -->
     <nav class="civ-switcher" aria-label="Acciones principales">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div class="switcher-brand" id="btn-back-landing" title="Volver a la página de inicio">Correlativas</div>
+        <div class="land-brand logo-lockup app-logo-lockup" id="btn-back-landing" title="Volver a la página de inicio" aria-label="Correlativas — El mapa de tu carrera">
+          <div class="logo-word"><span class="logo-dropcap">C</span>orrelativas</div>
+          <div class="logo-tagline">El mapa de tu carrera</div>
+        </div>
         <button class="civ-btn" id="btn-open-picker" type="button" title="Cambiar de carrera" style="padding:4px 10px;font-size:11px;">☰ Carreras</button>
       </div>
       <div class="career-tabs" style="display:none;" aria-hidden="true">
