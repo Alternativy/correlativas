@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Correlativas — El mapa de tu carrera | UNLZ Sociales y Derecho</title>
-  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 24 carreras de Ciencias Sociales y Derecho (UNLZ). Gratis, rápido, con equivalencias orientativas, importador de SIU y acceso a programas PDF." />
-  <meta name="keywords" content="correlativas unlz, correlativas sociales unlz, correlativas derecho unlz, abogacia unlz correlativas, publicidad unlz correlativas, plan de estudios unlz" />
+  <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP y UNLa</title>
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 30 carreras: Ciencias Sociales y Derecho (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y Audiovisión (UNLa). Gratis, rápido y con importador de SIU." />
+  <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
   <meta name="author" content="Iván González" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0c1013" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://correlativa.netlify.app/" />
   <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
-  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 24 carreras de Ciencias Sociales y Derecho de la UNLZ. 100 % gratis." />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 30 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
   <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Correlativas — El mapa de tu carrera" />
-  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 24 carreras de Sociales y Derecho (UNLZ). Gratis y sin vueltas." />
+  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 30 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. Gratis y sin vueltas." />
   <meta name="twitter:image" content="https://correlativa.netlify.app/og-image.png" />
 
   <!-- Datos estructurados Schema.org -->
@@ -37,7 +37,7 @@
     "name": "Correlativas — El mapa de tu carrera",
     "alternateName": "Correlativas UNLZ",
     "url": "https://correlativa.netlify.app/",
-    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 24 carreras de las facultades de Ciencias Sociales y Derecho de la UNLZ.",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 30 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología), UNLP (Facultad de Artes) y UNLa (Audiovisión)",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-AR",
@@ -1226,6 +1226,7 @@
     .picker-type.Profesorado { background: rgba(182, 136, 232, 0.14); border-color: rgba(182, 136, 232, 0.45); color: #e2c7ff; }
     .picker-type.Grado { background: rgba(242, 198, 102, 0.16); border-color: rgba(242, 198, 102, 0.52); color: #ffe7a3; }
     .picker-type.Pregrado { background: rgba(111, 227, 181, 0.14); border-color: rgba(111, 227, 181, 0.45); color: #9cf2cd; }
+    .picker-type.Diplomatura { background: rgba(105, 194, 255, 0.14); border-color: rgba(105, 194, 255, 0.45); color: #9bd8ff; }
     .picker-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
     .picker-badges .picker-type { margin-bottom: 0; }
     .picker-faculty {
@@ -1233,6 +1234,9 @@
       letter-spacing: 0.06em; color: #9fb0b8;
     }
     .picker-faculty.is-derecho { color: #e8c77b; }
+    .picker-faculty.is-unq { color: #8ee6ff; }
+    .picker-faculty.is-unlp { color: #d6a6ff; }
+    .picker-faculty.is-unla { color: #ff9eb0; }
     .picker-faculty-row {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
       margin-bottom: 12px;
@@ -1436,15 +1440,16 @@
     <div class="picker-container">
       <header class="picker-header">
         <h2 class="picker-title">Elegí tu carrera</h2>
-        <p class="picker-sub">Carreras de UNLZ, UNLP y UNLa</p>
+        <p class="picker-sub">UNLZ (Sociales y Derecho) · UNQ (CyT) · UNLP (Artes) · UNLa</p>
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Sociales</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (30)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">Ciencias Sociales (18)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">Derecho (6)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (3)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (1)</button>
       </div>
 
       <div class="picker-controls">
@@ -1454,6 +1459,7 @@
         <button class="picker-filter-btn" type="button" data-pfilter="Tecnicatura">Tecnicaturas</button>
         <button class="picker-filter-btn" type="button" data-pfilter="Profesorado">Profesorados</button>
         <button class="picker-filter-btn" type="button" data-pfilter="Pregrado">Pregrado</button>
+        <button class="picker-filter-btn" type="button" data-pfilter="Diplomatura">Diplomaturas</button>
         <input class="picker-search" id="picker-search" type="text" placeholder="Buscar carrera..." aria-label="Buscar carrera" />
       </div>
 
@@ -1499,6 +1505,7 @@
             <button class="soc-type-btn" data-soctype="Tecnicatura">Tec.</button>
             <button class="soc-type-btn" data-soctype="Profesorado">Prof.</button>
             <button class="soc-type-btn" data-soctype="Pregrado">Pregr.</button>
+            <button class="soc-type-btn" data-soctype="Diplomatura">Dipl.</button>
           </div>
           <button class="civ-btn" id="soc-prev" title="Carrera anterior">◀</button>
           <select class="soc-select" id="soc-select" aria-label="Elegir carrera de UNLZ"></select>
@@ -3101,39 +3108,6 @@
     // EXTENSIÓN: OTRAS 17 CARRERAS DE UNLZ CIENCIAS SOCIALES (SIN ALTERAR PUB/AUD)
     // =========================================================================
     const SUBJECTS_DB = {
-
-      // Licenciatura en Diseño en Comunicación Visual — UNLP, Plan 2021.
-      "UNLP_V0001": { code: "V0001", name: "Diseño en comunicación visual I", regime: "Anual" },
-      "UNLP_H0003": { code: "H0003", name: "Lenguaje visual I", regime: "Anual" },
-      "UNLP_V0002": { code: "V0002", name: "Tecnología y materiales I", regime: "Anual" },
-      "UNLP_V0003": { code: "V0003", name: "Dibujo I", regime: "Anual" },
-      "UNLP_V0024": { code: "V0024", name: "Tipografía", regime: "Anual" },
-      "UNLP_H0053": { code: "H0053", name: "Panorama histórico y social del diseño", regime: "Anual" },
-      "UNLP_V0004": { code: "V0004", name: "Diseño en comunicación visual II", regime: "Anual" },
-      "UNLP_H0037": { code: "H0037", name: "Lenguaje visual II", regime: "Anual" },
-      "UNLP_V0005": { code: "V0005", name: "Tecnología y materiales II", regime: "Anual" },
-      "UNLP_V0006": { code: "V0006", name: "Dibujo II", regime: "Anual" },
-      "UNLP_V0010": { code: "V0010", name: "Recursos digitales", regime: "Anual" },
-      "UNLP_V0025": { code: "V0025", name: "Optativa I", regime: "Cuatrimestral" },
-      "UNLP_V0008": { code: "V0008", name: "Diseño en comunicación visual III", regime: "Anual" },
-      "UNLP_H0040": { code: "H0040", name: "Lenguaje visual III", regime: "Anual" },
-      "UNLP_V0013": { code: "V0013", name: "Tecnología y materiales III", regime: "Anual" },
-      "UNLP_V0011": { code: "V0011", name: "Teoría y metodología del diseño", regime: "Anual" },
-      "UNLP_V0017": { code: "V0017", name: "Mercadotecnia aplicada", regime: "Anual" },
-      "UNLP_V0031": { code: "V0031", name: "Textos y escritura", regime: "Anual" },
-      "UNLP_V0026": { code: "V0026", name: "Optativa II", regime: "Cuatrimestral" },
-      "UNLP_V0012": { code: "V0012", name: "Diseño en comunicación visual IV", regime: "Anual" },
-      "UNLP_V0015": { code: "V0015", name: "Estudios sobre diseño", regime: "Cuatrimestral" },
-      "UNLP_V0023": { code: "V0023", name: "Innovación y gestión", regime: "Anual" },
-      "UNLP_V0027": { code: "V0027", name: "Historia del diseño en comunicación visual", regime: "Anual" },
-      "UNLP_H0104": { code: "H0104", name: "Estética", regime: "Anual" },
-      "UNLP_V0009": { code: "V0009", name: "Diseño audiovisual", regime: "Anual" },
-      "UNLP_V0016": { code: "V0016", name: "Diseño en comunicación visual V", regime: "Anual" },
-      "UNLP_H0056": { code: "H0056", name: "Legislación y práctica profesional", regime: "Anual" },
-      "UNLP_V0030": { code: "V0030", name: "Historia y cultura visual de Argentina y Latinoamérica", regime: "Anual" },
-      "UNLP_V0028": { code: "V0028", name: "Optativa III", regime: "Cuatrimestral" },
-      "UNLP_V0029": { code: "V0029", name: "Optativa IV", regime: "Cuatrimestral" },
-
       // Tronco Común y Materias Transversales de Ciencias Sociales UNLZ
       "IPC":   { code: "30",  name: "Introducción a la Comunicación / Problemática Contemporánea", regime: "Cuatrimestral", aliases: ["introduccion a la comunicacion", "introduccion a la problematica contemporanea", "problematica contemporanea", "ipc"] },
       "SOC":   { code: "15",  name: "Introducción a la Sociología", regime: "Cuatrimestral", aliases: ["introduccion a la sociologia", "sociologia", "sociologia general"] },
@@ -3552,6 +3526,91 @@
       "DER_DESP_18": {"code": "—", "name": "Geografía Económica del Mercosur", "regime": "Cuatrimestral", "aliases": ["geografia economica del mercosur"]},
       "DER_DESP_19": {"code": "—", "name": "Práctica Profesional", "regime": "Cuatrimestral", "aliases": ["practica profesional"]},
       "DER_DESP_20": {"code": "—", "name": "Portugués", "regime": "Cuatrimestral", "aliases": ["portugues"]},
+      // === Universidad Nacional de Quilmes — Ciencia y Tecnología (3 carreras) ===
+      "UNQ_LEA": {"code": "—", "name": "Lectura y escritura académica", "regime": "90 hs · 10 cr.", "aliases": ["lectura y escritura academica"]},
+      "UNQ_MAT": {"code": "—", "name": "Matemática", "regime": "90 hs · 10 cr.", "aliases": ["matematica"]},
+      "UNQ_EPL": {"code": "—", "name": "Elementos de programación y lógica", "regime": "90 hs · 10 cr.", "aliases": ["elementos de programacion y logica"]},
+      "UNQ_TTI": {"code": "—", "name": "Taller de Trabajo Intelectual", "regime": "36 hs · 4 cr.", "aliases": ["taller de trabajo intelectual"]},
+      "UNQ_TTU": {"code": "—", "name": "Taller de Trabajo Universitario", "regime": "36 hs · 4 cr.", "aliases": ["taller de trabajo universitario"]},
+      "UNQ_ING1": {"code": "—", "name": "Inglés I", "regime": "54 hs · 6 cr.", "aliases": ["ingles i", "ingles 1"]},
+      "UNQ_ING2": {"code": "—", "name": "Inglés II", "regime": "54 hs · 6 cr.", "aliases": ["ingles ii", "ingles 2"]},
+      "UNQ_MAT1": {"code": "—", "name": "Matemática I", "regime": "144 hs · 16 cr.", "aliases": ["matematica i", "matematica 1"]},
+      "UNQ_IP": {"code": "—", "name": "Introducción a la Programación", "regime": "144 hs · 16 cr.", "aliases": ["introduccion a la programacion"]},
+      "UNQ_OC": {"code": "—", "name": "Organización de Computadoras", "regime": "108 hs · 12 cr.", "aliases": ["organizacion de computadoras"]},
+      "UNQ_ED": {"code": "—", "name": "Estructuras de Datos", "regime": "144 hs · 16 cr.", "aliases": ["estructuras de datos"]},
+      "UNQ_PO1": {"code": "—", "name": "Programación con Objetos I", "regime": "144 hs · 16 cr.", "aliases": ["programacion con objetos i", "objetos i"]},
+      "UNQ_BD": {"code": "—", "name": "Bases de Datos", "regime": "108 hs · 12 cr.", "aliases": ["bases de datos"]},
+      "UNQ_MAT2": {"code": "—", "name": "Matemática II", "regime": "72 hs · 8 cr.", "aliases": ["matematica ii", "matematica 2"]},
+      "UNQ_PO2": {"code": "—", "name": "Programación con Objetos II", "regime": "108 hs · 12 cr.", "aliases": ["programacion con objetos ii", "objetos ii"]},
+      "UNQ_RC": {"code": "—", "name": "Redes de Computadoras", "regime": "108 hs · 12 cr.", "aliases": ["redes de computadoras"]},
+      "UNQ_SO": {"code": "—", "name": "Sistemas Operativos", "regime": "108 hs · 12 cr.", "aliases": ["sistemas operativos"]},
+      "UNQ_PF": {"code": "—", "name": "Programación Funcional", "regime": "72 hs · 8 cr.", "aliases": ["programacion funcional"]},
+      "UNQ_CIU": {"code": "—", "name": "Construcción de Interfaces de Usuario", "regime": "108 hs · 12 cr.", "aliases": ["construccion de interfaces de usuario"]},
+      "UNQ_ALG": {"code": "—", "name": "Algoritmos", "regime": "108 hs · 12 cr.", "aliases": ["algoritmos"]},
+      "UNQ_EP": {"code": "—", "name": "Estrategias de Persistencia", "regime": "108 hs · 12 cr.", "aliases": ["estrategias de persistencia"]},
+      "UNQ_LSOR": {"code": "—", "name": "Laboratorio de Sistemas Operativos y Redes", "regime": "72 hs · 8 cr.", "aliases": ["laboratorio de sistemas operativos y redes"]},
+      "UNQ_AM": {"code": "—", "name": "Análisis Matemático", "regime": "108 hs · 12 cr.", "aliases": ["analisis matematico"]},
+      "UNQ_LP": {"code": "—", "name": "Lógica y Programación", "regime": "108 hs · 12 cr.", "aliases": ["logica y programacion"]},
+      "UNQ_EIS": {"code": "—", "name": "Elementos de Ingeniería de Software", "regime": "108 hs · 12 cr.", "aliases": ["elementos de ingenieria de software"]},
+      "UNQ_SI": {"code": "—", "name": "Seguridad de la Información", "regime": "72 hs · 8 cr.", "aliases": ["seguridad de la informacion"]},
+      "UNQ_MAT3": {"code": "—", "name": "Matemática III", "regime": "72 hs · 8 cr.", "aliases": ["matematica iii", "matematica 3"]},
+      "UNQ_PC": {"code": "—", "name": "Programación Concurrente", "regime": "72 hs · 8 cr.", "aliases": ["programacion concurrente"]},
+      "UNQ_IR": {"code": "—", "name": "Ingeniería de Requerimientos", "regime": "72 hs · 8 cr.", "aliases": ["ingenieria de requerimientos"]},
+      "UNQ_PDS": {"code": "—", "name": "Práctica del Desarrollo de Software", "regime": "144 hs · 16 cr.", "aliases": ["practica del desarrollo de software"]},
+      "UNQ_PE": {"code": "—", "name": "Probabilidad y Estadística", "regime": "108 hs · 12 cr.", "aliases": ["probabilidad y estadistica"]},
+      "UNQ_GPS": {"code": "—", "name": "Gestión de Proyectos de Software", "regime": "72 hs · 8 cr.", "aliases": ["gestion de proyectos de software"]},
+      "UNQ_LFA": {"code": "—", "name": "Lenguajes Formales y Autómatas", "regime": "72 hs · 8 cr.", "aliases": ["lenguajes formales y automatas"]},
+      "UNQ_PO3": {"code": "—", "name": "Programación con Objetos III", "regime": "72 hs · 8 cr.", "aliases": ["programacion con objetos iii", "objetos iii"]},
+      "UNQ_OC1": {"code": "—", "name": "Orientación Complementaria I", "regime": "72 hs · 8 cr.", "aliases": ["orientacion complementaria i"]},
+      "UNQ_TC": {"code": "—", "name": "Teoría de la Computación", "regime": "72 hs · 8 cr.", "aliases": ["teoria de la computacion"]},
+      "UNQ_AS1": {"code": "—", "name": "Arquitectura de Software I", "regime": "108 hs · 12 cr.", "aliases": ["arquitectura de software i"]},
+      "UNQ_SD": {"code": "—", "name": "Sistemas Distribuidos", "regime": "72 hs · 8 cr.", "aliases": ["sistemas distribuidos"]},
+      "UNQ_OC2": {"code": "—", "name": "Orientación Complementaria II", "regime": "72 hs · 8 cr.", "aliases": ["orientacion complementaria ii"]},
+      "UNQ_CLP": {"code": "—", "name": "Características de Lenguajes de Programación", "regime": "72 hs · 8 cr.", "aliases": ["caracteristicas de lenguajes de programacion"]},
+      "UNQ_AS2": {"code": "—", "name": "Arquitectura de Software II", "regime": "108 hs · 12 cr.", "aliases": ["arquitectura de software ii"]},
+      "UNQ_AC": {"code": "—", "name": "Arquitectura de Computadoras", "regime": "72 hs · 8 cr.", "aliases": ["arquitectura de computadoras"]},
+      "UNQ_OC3": {"code": "—", "name": "Orientación Complementaria III", "regime": "72 hs · 8 cr.", "aliases": ["orientacion complementaria iii"]},
+      "UNQ_PGC": {"code": "—", "name": "Parseo y generación de código", "regime": "72 hs · 8 cr.", "aliases": ["parseo y generacion de codigo"]},
+      "UNQ_ALS": {"code": "—", "name": "Aspectos Legales y Sociales", "regime": "72 hs · 8 cr.", "aliases": ["aspectos legales y sociales"]},
+      "UNQ_SF": {"code": "—", "name": "Seminario Final", "regime": "≥180 hs · 20 cr.", "aliases": ["seminario final"]},
+      "UNQ_DDA": {"code": "—", "name": "Desarrollo de Aplicaciones", "regime": "108 hs · 12 cr.", "aliases": ["desarrollo de aplicaciones"]},
+      "UNQ_COMP1": {"code": "—", "name": "Materia Complementaria I", "regime": "72 hs · 8 cr.", "aliases": ["complementaria i"]},
+      "UNQ_COMP2": {"code": "—", "name": "Materia Complementaria II", "regime": "72 hs · 8 cr.", "aliases": ["complementaria ii"]},
+      "UNQ_COMP3": {"code": "—", "name": "Materia Complementaria III", "regime": "72 hs · 8 cr.", "aliases": ["complementaria iii"]},
+      "UNQ_TIP": {"code": "—", "name": "Trabajo de Inserción Profesional", "regime": "100–180 hs · 10 cr.", "aliases": ["trabajo de insercion profesional", "tip"]},
+      // === UNLP — Facultad de Artes: Diseño en Comunicación Visual (Plan 2021, Licenciatura y Profesorado) ===
+      "UNLP_V0001": {"code": "V0001", "name": "Diseño en comunicación visual I", "regime": "Anual · 192 hs"},
+      "UNLP_H0003": {"code": "H0003", "name": "Lenguaje visual I", "regime": "Anual · 128 hs"},
+      "UNLP_V0002": {"code": "V0002", "name": "Tecnología y materiales I", "regime": "Anual · 128 hs"},
+      "UNLP_V0003": {"code": "V0003", "name": "Dibujo I", "regime": "Anual · 128 hs"},
+      "UNLP_V0024": {"code": "V0024", "name": "Tipografía", "regime": "Anual · 128 hs"},
+      "UNLP_H0053": {"code": "H0053", "name": "Panorama histórico y social del diseño", "regime": "Anual · 128 hs"},
+      "UNLP_V0004": {"code": "V0004", "name": "Diseño en comunicación visual II", "regime": "Anual · 192 hs"},
+      "UNLP_H0037": {"code": "H0037", "name": "Lenguaje visual II", "regime": "Anual · 128 hs"},
+      "UNLP_V0005": {"code": "V0005", "name": "Tecnología y materiales II", "regime": "Anual · 128 hs"},
+      "UNLP_V0006": {"code": "V0006", "name": "Dibujo II", "regime": "Anual · 128 hs"},
+      "UNLP_V0010": {"code": "V0010", "name": "Recursos digitales", "regime": "Anual · 128 hs"},
+      "UNLP_V0025": {"code": "V0025", "name": "Optativa I", "regime": "Cuatrimestral · 64 hs"},
+      "UNLP_V0008": {"code": "V0008", "name": "Diseño en comunicación visual III", "regime": "Anual · 192 hs"},
+      "UNLP_H0040": {"code": "H0040", "name": "Lenguaje visual III", "regime": "Anual · 128 hs"},
+      "UNLP_V0013": {"code": "V0013", "name": "Tecnología y materiales III", "regime": "Anual · 128 hs"},
+      "UNLP_V0011": {"code": "V0011", "name": "Teoría y metodología del diseño", "regime": "Anual · 128 hs"},
+      "UNLP_V0017": {"code": "V0017", "name": "Mercadotecnia aplicada", "regime": "Anual · 128 hs"},
+      "UNLP_H0103": {"code": "H0103", "name": "Textos y escritura", "regime": "Anual · 128 hs"},
+      "UNLP_V0026": {"code": "V0026", "name": "Optativa II", "regime": "Cuatrimestral · 64 hs"},
+      "UNLP_V0012": {"code": "V0012", "name": "Diseño en comunicación visual IV", "regime": "Anual · 192 hs"},
+      "UNLP_V0015": {"code": "V0015", "name": "Estudios sobre diseño", "regime": "Cuatrimestral · 64 hs"},
+      "UNLP_V0023": {"code": "V0023", "name": "Innovación y gestión", "regime": "Anual · 128 hs"},
+      "UNLP_V0027": {"code": "V0027", "name": "Historia del diseño en comunicación visual", "regime": "Anual · 128 hs"},
+      "UNLP_H0104": {"code": "H0104", "name": "Estética", "regime": "Anual · 128 hs"},
+      "UNLP_V0009": {"code": "V0009", "name": "Diseño audiovisual", "regime": "Anual · 128 hs"},
+      "UNLP_H0063": {"code": "H0063", "name": "Fundamentos pedagógicos de la educación", "regime": "Anual · 128 hs"},
+      "UNLP_V0016": {"code": "V0016", "name": "Diseño en comunicación visual V", "regime": "Anual · 192 hs"},
+      "UNLP_H0056": {"code": "H0056", "name": "Legislación y práctica profesional", "regime": "Anual · 128 hs"},
+      "UNLP_V0030": {"code": "V0030", "name": "Historia y cultura visual de Argentina y Latinoamérica", "regime": "Anual · 128 hs"},
+      "UNLP_V0028": {"code": "V0028", "name": "Optativa III", "regime": "Cuatrimestral · 64 hs"},
+      "UNLP_V0029": {"code": "V0029", "name": "Optativa IV", "regime": "Cuatrimestral · 64 hs"},
+      "UNLP_H0064": {"code": "H0064", "name": "Didáctica especial y práctica de la enseñanza", "regime": "Anual · 128 hs"},
     };
 
     const CAREERS_DB = [
@@ -9038,10 +9097,769 @@
     }
   ]
 }
+,
+{
+  "id": "unq_lic_informatica",
+  "name": "Licenciatura en Informática",
+  "type": "Licenciatura",
+  "faculty": "UNQ",
+  "cycles": [
+    {
+      "title": "1° Cuatrimestre · Ciclo Introductorio",
+      "subjects": [
+        {
+          "id": "UNQ_LEA",
+          "order": 1,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_MAT",
+          "order": 2,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_EPL",
+          "order": 3,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "2° Cuatrimestre · Núcleo Básico",
+      "subjects": [
+        {
+          "id": "UNQ_MAT1",
+          "order": 4,
+          "prereq": [
+            "UNQ_EPL",
+            "UNQ_MAT"
+          ]
+        },
+        {
+          "id": "UNQ_IP",
+          "order": 5,
+          "prereq": [
+            "UNQ_EPL"
+          ]
+        },
+        {
+          "id": "UNQ_OC",
+          "order": 6,
+          "prereq": [
+            "UNQ_EPL"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3° Cuatrimestre · Núcleo Básico",
+      "subjects": [
+        {
+          "id": "UNQ_ED",
+          "order": 7,
+          "prereq": [
+            "UNQ_IP"
+          ]
+        },
+        {
+          "id": "UNQ_PO1",
+          "order": 8,
+          "prereq": [
+            "UNQ_IP"
+          ]
+        },
+        {
+          "id": "UNQ_BD",
+          "order": 9,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "4° Cuatrimestre · Núcleo Básico",
+      "subjects": [
+        {
+          "id": "UNQ_MAT2",
+          "order": 10,
+          "prereq": [
+            "UNQ_MAT1"
+          ]
+        },
+        {
+          "id": "UNQ_PO2",
+          "order": 11,
+          "prereq": [
+            "UNQ_PO1"
+          ]
+        },
+        {
+          "id": "UNQ_RC",
+          "order": 12,
+          "prereq": [
+            "UNQ_OC"
+          ]
+        },
+        {
+          "id": "UNQ_SO",
+          "order": 13,
+          "prereq": [
+            "UNQ_OC",
+            "UNQ_IP"
+          ]
+        },
+        {
+          "id": "UNQ_PF",
+          "order": 14,
+          "prereq": [
+            "UNQ_ED"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5° Cuatrimestre · Núcleo Básico",
+      "subjects": [
+        {
+          "id": "UNQ_CIU",
+          "order": 15,
+          "prereq": [
+            "UNQ_PO2"
+          ]
+        },
+        {
+          "id": "UNQ_ALG",
+          "order": 16,
+          "prereq": [
+            "UNQ_PF"
+          ]
+        },
+        {
+          "id": "UNQ_EP",
+          "order": 17,
+          "prereq": [
+            "UNQ_PO2",
+            "UNQ_BD"
+          ]
+        },
+        {
+          "id": "UNQ_LSOR",
+          "order": 18,
+          "prereq": [
+            "UNQ_RC",
+            "UNQ_SO"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Requisitos Diplomatura · Taller e Inglés",
+      "subjects": [
+        {
+          "id": "UNQ_TTI",
+          "order": 19,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_TTU",
+          "order": 20,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_ING1",
+          "order": 21,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_ING2",
+          "order": 22,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "6° Cuatrimestre · Ciclo Superior",
+      "subjects": [
+        {
+          "id": "UNQ_AM",
+          "order": 23,
+          "prereq": [
+            "UNQ_MAT2"
+          ]
+        },
+        {
+          "id": "UNQ_LP",
+          "order": 24,
+          "prereq": [
+            "UNQ_MAT1",
+            "UNQ_IP"
+          ]
+        },
+        {
+          "id": "UNQ_EIS",
+          "order": 25,
+          "prereq": [
+            "UNQ_PO2"
+          ]
+        },
+        {
+          "id": "UNQ_SI",
+          "order": 26,
+          "prereq": [
+            "UNQ_LSOR"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "7° Cuatrimestre · Ciclo Superior",
+      "subjects": [
+        {
+          "id": "UNQ_MAT3",
+          "order": 27,
+          "prereq": [
+            "UNQ_AM"
+          ]
+        },
+        {
+          "id": "UNQ_PC",
+          "order": 28,
+          "prereq": [
+            "UNQ_ED"
+          ]
+        },
+        {
+          "id": "UNQ_IR",
+          "order": 29,
+          "prereq": [
+            "UNQ_EIS"
+          ]
+        },
+        {
+          "id": "UNQ_PDS",
+          "order": 30,
+          "prereq": [
+            "UNQ_CIU",
+            "UNQ_EP",
+            "UNQ_EIS"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "8° Cuatrimestre · Ciclo Superior",
+      "subjects": [
+        {
+          "id": "UNQ_PE",
+          "order": 31,
+          "prereq": [
+            "UNQ_MAT3"
+          ]
+        },
+        {
+          "id": "UNQ_GPS",
+          "order": 32,
+          "prereq": [
+            "UNQ_IR"
+          ]
+        },
+        {
+          "id": "UNQ_LFA",
+          "order": 33,
+          "prereq": [
+            "UNQ_LP"
+          ]
+        },
+        {
+          "id": "UNQ_PO3",
+          "order": 34,
+          "prereq": [
+            "UNQ_PO2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "9° Cuatrimestre · Ciclo Superior",
+      "subjects": [
+        {
+          "id": "UNQ_OC1",
+          "order": 35,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_TC",
+          "order": 36,
+          "prereq": [
+            "UNQ_LFA"
+          ]
+        },
+        {
+          "id": "UNQ_AS1",
+          "order": 37,
+          "prereq": [
+            "UNQ_PC",
+            "UNQ_PDS",
+            "UNQ_GPS",
+            "UNQ_SI"
+          ]
+        },
+        {
+          "id": "UNQ_SD",
+          "order": 38,
+          "prereq": [
+            "UNQ_PC",
+            "UNQ_LSOR"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "10° Cuatrimestre · Ciclo Superior",
+      "subjects": [
+        {
+          "id": "UNQ_OC2",
+          "order": 39,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_CLP",
+          "order": 40,
+          "prereq": [
+            "UNQ_LP"
+          ]
+        },
+        {
+          "id": "UNQ_AS2",
+          "order": 41,
+          "prereq": [
+            "UNQ_AS1",
+            "UNQ_SD"
+          ]
+        },
+        {
+          "id": "UNQ_AC",
+          "order": 42,
+          "prereq": [
+            "UNQ_LSOR"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "11° Cuatrimestre · Ciclo Superior",
+      "subjects": [
+        {
+          "id": "UNQ_OC3",
+          "order": 43,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_PGC",
+          "order": 44,
+          "prereq": [
+            "UNQ_LFA",
+            "UNQ_CLP"
+          ]
+        },
+        {
+          "id": "UNQ_ALS",
+          "order": 45,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_SF",
+          "order": 46,
+          "prereq": []
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "unq_dip_programacion",
+  "name": "Diplomatura en Programación Informática",
+  "type": "Diplomatura",
+  "faculty": "UNQ",
+  "cycles": [
+    {
+      "title": "1° Cuatrimestre · Ciclo Introductorio",
+      "subjects": [
+        {
+          "id": "UNQ_LEA",
+          "order": 1,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_MAT",
+          "order": 2,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_EPL",
+          "order": 3,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "2° Cuatrimestre · Núcleo Básico",
+      "subjects": [
+        {
+          "id": "UNQ_MAT1",
+          "order": 4,
+          "prereq": [
+            "UNQ_EPL",
+            "UNQ_MAT"
+          ]
+        },
+        {
+          "id": "UNQ_IP",
+          "order": 5,
+          "prereq": [
+            "UNQ_EPL"
+          ]
+        },
+        {
+          "id": "UNQ_OC",
+          "order": 6,
+          "prereq": [
+            "UNQ_EPL"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3° Cuatrimestre · Núcleo Básico",
+      "subjects": [
+        {
+          "id": "UNQ_ED",
+          "order": 7,
+          "prereq": [
+            "UNQ_IP"
+          ]
+        },
+        {
+          "id": "UNQ_PO1",
+          "order": 8,
+          "prereq": [
+            "UNQ_IP"
+          ]
+        },
+        {
+          "id": "UNQ_BD",
+          "order": 9,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "4° Cuatrimestre · Núcleo Básico",
+      "subjects": [
+        {
+          "id": "UNQ_MAT2",
+          "order": 10,
+          "prereq": [
+            "UNQ_MAT1"
+          ]
+        },
+        {
+          "id": "UNQ_PO2",
+          "order": 11,
+          "prereq": [
+            "UNQ_PO1"
+          ]
+        },
+        {
+          "id": "UNQ_RC",
+          "order": 12,
+          "prereq": [
+            "UNQ_OC"
+          ]
+        },
+        {
+          "id": "UNQ_SO",
+          "order": 13,
+          "prereq": [
+            "UNQ_OC",
+            "UNQ_IP"
+          ]
+        },
+        {
+          "id": "UNQ_PF",
+          "order": 14,
+          "prereq": [
+            "UNQ_ED"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5° Cuatrimestre · Núcleo Básico",
+      "subjects": [
+        {
+          "id": "UNQ_CIU",
+          "order": 15,
+          "prereq": [
+            "UNQ_PO2"
+          ]
+        },
+        {
+          "id": "UNQ_ALG",
+          "order": 16,
+          "prereq": [
+            "UNQ_PF"
+          ]
+        },
+        {
+          "id": "UNQ_EP",
+          "order": 17,
+          "prereq": [
+            "UNQ_PO2",
+            "UNQ_BD"
+          ]
+        },
+        {
+          "id": "UNQ_LSOR",
+          "order": 18,
+          "prereq": [
+            "UNQ_RC",
+            "UNQ_SO"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Requisitos · Taller Humanístico e Inglés",
+      "subjects": [
+        {
+          "id": "UNQ_TTI",
+          "order": 19,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_TTU",
+          "order": 20,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_ING1",
+          "order": 21,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_ING2",
+          "order": 22,
+          "prereq": []
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "unq_tec_programacion",
+  "name": "Tecnicatura Universitaria en Programación Informática",
+  "type": "Tecnicatura",
+  "faculty": "UNQ",
+  "cycles": [
+    {
+      "title": "Ciclo Introductorio",
+      "subjects": [
+        {
+          "id": "UNQ_LEA",
+          "order": 1,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_MAT",
+          "order": 2,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_EPL",
+          "order": 3,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "Núcleo Básico Obligatorio",
+      "subjects": [
+        {
+          "id": "UNQ_IP",
+          "order": 4,
+          "prereq": [
+            "UNQ_EPL"
+          ]
+        },
+        {
+          "id": "UNQ_OC",
+          "order": 5,
+          "prereq": [
+            "UNQ_EPL"
+          ]
+        },
+        {
+          "id": "UNQ_MAT1",
+          "order": 6,
+          "prereq": [
+            "UNQ_EPL",
+            "UNQ_MAT"
+          ]
+        },
+        {
+          "id": "UNQ_PO1",
+          "order": 7,
+          "prereq": [
+            "UNQ_IP"
+          ]
+        },
+        {
+          "id": "UNQ_BD",
+          "order": 8,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_ED",
+          "order": 9,
+          "prereq": [
+            "UNQ_IP"
+          ]
+        },
+        {
+          "id": "UNQ_PO2",
+          "order": 10,
+          "prereq": [
+            "UNQ_PO1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Núcleo Avanzado Obligatorio",
+      "subjects": [
+        {
+          "id": "UNQ_RC",
+          "order": 11,
+          "prereq": [
+            "UNQ_OC"
+          ]
+        },
+        {
+          "id": "UNQ_SO",
+          "order": 12,
+          "prereq": [
+            "UNQ_IP",
+            "UNQ_OC"
+          ]
+        },
+        {
+          "id": "UNQ_PC",
+          "order": 13,
+          "prereq": [
+            "UNQ_ED"
+          ]
+        },
+        {
+          "id": "UNQ_MAT2",
+          "order": 14,
+          "prereq": [
+            "UNQ_MAT1"
+          ]
+        },
+        {
+          "id": "UNQ_EIS",
+          "order": 15,
+          "prereq": [
+            "UNQ_PO2"
+          ]
+        },
+        {
+          "id": "UNQ_CIU",
+          "order": 16,
+          "prereq": [
+            "UNQ_PO2"
+          ]
+        },
+        {
+          "id": "UNQ_EP",
+          "order": 17,
+          "prereq": [
+            "UNQ_BD",
+            "UNQ_PO2"
+          ]
+        },
+        {
+          "id": "UNQ_PF",
+          "order": 18,
+          "prereq": [
+            "UNQ_ED"
+          ]
+        },
+        {
+          "id": "UNQ_DDA",
+          "order": 19,
+          "prereq": [
+            "UNQ_CIU",
+            "UNQ_EIS",
+            "UNQ_EP"
+          ]
+        },
+        {
+          "id": "UNQ_LSOR",
+          "order": 20,
+          "prereq": [
+            "UNQ_SO",
+            "UNQ_RC"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Núcleo Complementario",
+      "subjects": [
+        {
+          "id": "UNQ_COMP1",
+          "order": 21,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_COMP2",
+          "order": 22,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_COMP3",
+          "order": 23,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "Otros Requisitos · Inglés y TIP",
+      "subjects": [
+        {
+          "id": "UNQ_ING1",
+          "order": 24,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_ING2",
+          "order": 25,
+          "prereq": []
+        },
+        {
+          "id": "UNQ_TIP",
+          "order": 26,
+          "prereq": []
+        }
+      ]
+    }
+  ]
+}
 ];
 
-
-    // Carrera nueva: UNLP — Diseño en Comunicación Visual (Plan 2021).
+    // Carreras nuevas: UNLP — Facultad de Artes (Plan de Estudios 2021)
+    // Licenciatura en Diseño en Comunicación Visual (30 materias) y Profesorado (32 materias)
     const UNLP_DCV_CAREER = {
       id: "unlp_dcv_2021",
       name: "Licenciatura en Diseño en Comunicación Visual",
@@ -9067,13 +9885,13 @@
           {id:"UNLP_V0013",order:15,prereq:["UNLP_V0005","UNLP_V0002","UNLP_V0004","UNLP_V0010"]},
           {id:"UNLP_V0011",order:16,prereq:["UNLP_H0053","UNLP_V0004"]},
           {id:"UNLP_V0017",order:17,prereq:["UNLP_V0005","UNLP_V0004"]},
-          {id:"UNLP_V0031",order:18,prereq:["UNLP_H0053","UNLP_H0037"]},
+          {id:"UNLP_H0103",order:18,prereq:["UNLP_H0053","UNLP_H0037"]},
           {id:"UNLP_V0026",order:19,prereq:["UNLP_V0004","UNLP_V0025"]}
         ]},
         { title: "4° Año", subjects: [
           {id:"UNLP_V0012",order:20,prereq:["UNLP_V0013","UNLP_V0006","UNLP_V0008","UNLP_H0040"]},
-          {id:"UNLP_V0015",order:21,prereq:["UNLP_V0010","UNLP_V0031"]},
-          {id:"UNLP_V0023",order:22,prereq:["UNLP_V0004","UNLP_V0005","UNLP_V0031"]},
+          {id:"UNLP_V0015",order:21,prereq:["UNLP_V0010","UNLP_H0103"]},
+          {id:"UNLP_V0023",order:22,prereq:["UNLP_V0004","UNLP_V0005","UNLP_H0103"]},
           {id:"UNLP_V0027",order:23,prereq:["UNLP_H0053","UNLP_V0004"]},
           {id:"UNLP_H0104",order:24,prereq:["UNLP_H0053","UNLP_V0004","UNLP_H0037"]},
           {id:"UNLP_V0009",order:25,prereq:["UNLP_V0004","UNLP_V0005","UNLP_V0010"]}
@@ -9081,16 +9899,43 @@
         { title: "5° Año", subjects: [
           {id:"UNLP_V0016",order:26,prereq:["UNLP_V0023","UNLP_V0011","UNLP_V0017","UNLP_V0012"]},
           {id:"UNLP_H0056",order:27,prereq:["UNLP_V0008","UNLP_V0013"]},
-          {id:"UNLP_V0030",order:28,prereq:["UNLP_V0011","UNLP_V0027","UNLP_H0104","UNLP_H0053","UNLP_V0031"]},
+          {id:"UNLP_V0030",order:28,prereq:["UNLP_V0011","UNLP_V0027","UNLP_H0104","UNLP_H0053","UNLP_H0103"]},
           {id:"UNLP_V0028",order:29,prereq:["UNLP_V0008","UNLP_V0011","UNLP_V0026"]},
           {id:"UNLP_V0029",order:30,prereq:["UNLP_V0008","UNLP_V0011","UNLP_V0026"]}
         ]}
       ]
     };
 
-    // Mapeo de las 17 carreras adicionales (Publicidad se mantiene intacta en la pestaña 1)
-    // Audiovisión UNLa pasa a estar disponible en el selector público, conservando su
-    // estructura original y aislando sus claves para no colisionar con otras carreras.
+    const UNLP_PROF_DCV_CAREER = {
+      id: "unlp_prof_dcv_2021",
+      name: "Profesorado en Diseño en Comunicación Visual",
+      type: "Profesorado",
+      faculty: "UNLP",
+      cycles: UNLP_DCV_CAREER.cycles.map(cy => {
+        if (cy.title === "4° Año") {
+          return {
+            title: cy.title,
+            subjects: [
+              ...cy.subjects,
+              {id:"UNLP_H0063",order:25.5,prereq:["UNLP_V0008","UNLP_H0103"]}
+            ]
+          };
+        }
+        if (cy.title === "5° Año") {
+          return {
+            title: cy.title,
+            subjects: [
+              ...cy.subjects,
+              {id:"UNLP_H0064",order:31,prereq:["UNLP_H0063","UNLP_V0012","UNLP_V0027"]}
+            ]
+          };
+        }
+        return cy;
+      })
+    };
+
+    // Audiovisión UNLa disponible en el selector público con claves aisladas AUD_UNLA_*
+    const AUD_UNLA_ICON_BY_ID = {};
     const AUD_CAREER_PUBLIC = {
       id: "audiovision_unla",
       name: "Licenciatura en Audiovisión",
@@ -9101,11 +9946,13 @@
         subjects: AUD_INITIAL.filter(s => (s.era || 0) === era).map((s, index) => {
           const id = `AUD_UNLA_${s.id}`;
           SUBJECTS_DB[id] = { code: String(s.code || "—"), name: s.name, regime: s.hours || "Materia" };
+          if (s.icon) AUD_UNLA_ICON_BY_ID[id] = s.icon;
           return { id, order: index + 1, prereq: (s.reqs || []).map(req => `AUD_UNLA_${req}`) };
         })
       }))
     };
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, AUD_CAREER_PUBLIC];
+
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -9153,8 +10000,27 @@
     function isDerechoKey(k) {
       return DERECHO_KEY_RE.test(String(k || ""));
     }
+    const UNQ_KEY_RE = /^UNQ_/;
+    function isUnqKey(k) {
+      return UNQ_KEY_RE.test(String(k || ""));
+    }
+    const UNLP_KEY_RE = /^UNLP_/;
+    function isUnlpKey(k) {
+      return UNLP_KEY_RE.test(String(k || ""));
+    }
+    const UNLA_KEY_RE = /^AUD_UNLA_/;
+    function isUnlaKey(k) {
+      return UNLA_KEY_RE.test(String(k || ""));
+    }
+    function getFacultyGroupKey(k) {
+      if (isDerechoKey(k)) return "Derecho";
+      if (isUnqKey(k)) return "UNQ";
+      if (isUnlpKey(k)) return "UNLP";
+      if (isUnlaKey(k)) return "UNLa";
+      return "Sociales";
+    }
     Object.entries(SUBJECTS_DB).forEach(([k, meta]) => {
-      if (isDerechoKey(k)) return;
+      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k)) return;
       if (meta && isValidSiuCode(meta.code)) CODE_TO_SOC_KEY[String(meta.code).trim()] = k;
     });
 
@@ -9392,6 +10258,44 @@
       let chosen = null;
       if (/^DER_(ABOG|LSEG|LCIA|CORR|TSEG|DESP)_/.test(subjKey)) {
         chosen = pickDerechoIcon(subjKey, meta.name);
+        SOC_ICON_CACHE[subjKey] = chosen;
+        return chosen;
+      }
+      if (isUnlaKey(subjKey)) {
+        chosen = AUD_UNLA_ICON_BY_ID[subjKey] || "sparkles";
+        SOC_ICON_CACHE[subjKey] = chosen;
+        return chosen;
+      }
+      if (isUnlpKey(subjKey)) {
+        const vn = String(meta.name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (/didactica|pedagogic/.test(vn)) chosen = "award";
+        else if (/tipografia|textos|escritura/.test(vn)) chosen = "book";
+        else if (/dibujo|lenguaje visual|estetica/.test(vn)) chosen = "palette";
+        else if (/audiovisual/.test(vn)) chosen = "film";
+        else if (/recursos digitales|tecnologia|materiales/.test(vn)) chosen = "monitor";
+        else if (/mercadotecnia|gestion|innovacion/.test(vn)) chosen = "briefcase";
+        else if (/legislacion|practica profesional/.test(vn)) chosen = "scale";
+        else if (/historia|panorama|cultura/.test(vn)) chosen = "compass";
+        else if (/teoria|metodologia|estudios sobre/.test(vn)) chosen = "search";
+        else if (/optativa/.test(vn)) chosen = "layers";
+        else if (/diseno en comunicacion visual/.test(vn)) chosen = "pen";
+        else chosen = "sparkles";
+        SOC_ICON_CACHE[subjKey] = chosen;
+        return chosen;
+      }
+      if (isUnqKey(subjKey)) {
+        const un = String(meta.name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (/ingles/.test(un)) chosen = "globe";
+        else if (/seguridad/.test(un)) chosen = "lock";
+        else if (/matematica|analisis|probabilidad|estadistica/.test(un)) chosen = "chart";
+        else if (/legales|sociales/.test(un)) chosen = "scale";
+        else if (/seminario|trabajo de insercion/.test(un)) chosen = "award";
+        else if (/gestion de proyectos|requerimientos/.test(un)) chosen = "briefcase";
+        else if (/lectura|taller/.test(un)) chosen = "book";
+        else if (/redes|distribuidos/.test(un)) chosen = "compass";
+        else if (/bases de datos|persistencia|estructuras|algoritmos/.test(un)) chosen = "search";
+        else if (/interfaces|desarrollo|practica|software|arquitectura|parseo|objetos|programacion|computadoras|sistemas operativos|logica|lenguajes|teoria/.test(un)) chosen = "monitor";
+        else chosen = "sparkles";
         SOC_ICON_CACHE[subjKey] = chosen;
         return chosen;
       }
@@ -9662,7 +10566,7 @@
     }
 
     function buildSocLayout(career) {
-      if (career && career.faculty === "Derecho") return buildDerechoLayout(career);
+      if (career && (career.faculty === "Derecho" || career.faculty === "UNQ" || career.faculty === "UNLP" || career.faculty === "UNLa")) return buildDerechoLayout(career);
       const nodeMap = {};
       const orderedIds = [];
       const licCycleIndex = career.cycles.findIndex(cy => /licenciatura/i.test(cy.title || ""));
@@ -9826,7 +10730,7 @@
       const st = getSocCareerStats(career);
       setHudProgress(st.approved, st.total);
       document.getElementById("hud-title").textContent = `${career.name}`;
-      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ Derecho" : career.faculty === "UNLP" ? "UNLP · Facultad de Artes · Plan 2021" : career.faculty === "UNLa" ? "UNLa · Plan de estudios de Audiovisión" : "UNLZ Sociales";
+      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ Derecho" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? "UNLa · Audiovisión" : "UNLZ Sociales")));
 
       document.getElementById("hud-stats").innerHTML = `
         <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${st.avg !== null ? st.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
@@ -10254,12 +11158,14 @@
 
         : n.cycleTitle;
       const isDerechoSubj = (socLayout?.career?.faculty === "Derecho") || /^DER_(ABOG|LSEG|LCIA|CORR|TSEG|DESP)_/.test(subjId);
-      const isNonUNLZCareer = ["UNLP", "UNLa"].includes(socLayout?.career?.faculty);
+      const isUnqSubj = (socLayout?.career?.faculty === "UNQ") || isUnqKey(subjId);
+      const isUnlpSubj = (socLayout?.career?.faculty === "UNLP") || isUnlpKey(subjId);
+      const isUnlaSubj = (socLayout?.career?.faculty === "UNLa") || isUnlaKey(subjId);
       const progWrap = document.getElementById("d-program-wrap");
       const progLink = document.getElementById("d-program-link");
       if (progWrap && progLink) {
         const pUrl = PROGRAM_URLS[subjId] || null;
-        if (isNonUNLZCareer || (isDerechoSubj && !pUrl)) {
+        if ((isDerechoSubj || isUnqSubj || isUnlpSubj || isUnlaSubj) && !pUrl) {
           progWrap.style.display = "none";
         } else {
           progWrap.style.display = "block";
@@ -10289,7 +11195,7 @@
           ? `Equivalencia directa orientativa por "${rec.fromName}" (${rec.fromFaculty} · UNLZ). No es automática en SIU: requiere trámite formal si cambiás de facultad.`
           : (rec && rec.source === "pub"
             ? "Sincronizada en vivo con tu historia académica de Publicidad · UNLZ."
-            : (isDerechoSubj ? "Tus cambios se guardan en este dispositivo y se sincronizan con tu cuenta." : "Cualquier cambio se propaga automáticamente como equivalencia en UNLZ Sociales."));
+            : (isUnqSubj ? "Si la materia se comparte entre carreras de la UNQ, el cambio se sincroniza automáticamente." : (isDerechoSubj ? "Tus cambios se guardan en este dispositivo y se sincronizan con tu cuenta." : "Cualquier cambio se propaga automáticamente como equivalencia en UNLZ Sociales.")));
 
       const preWrap = document.getElementById("d-prereqs");
       preWrap.innerHTML = n.prereq.length
@@ -10630,6 +11536,25 @@
         portalLabel: "unla.edu.ar",
         portalUrl: "https://www.unla.edu.ar/"
       },
+      audiovision_unla: {
+        label: "Licenciatura en Audiovisión — Plan de Estudios y Menciones",
+        inst: "Universidad Nacional de Lanús (UNLa)",
+        url: "https://www.unla.edu.ar/carreras/grado/licenciaturas/audiovision",
+        portalLabel: "unla.edu.ar",
+        portalUrl: "https://www.unla.edu.ar/"
+      },
+      unlp_dcv_2021: {
+        label: "Licenciatura en Diseño en Comunicación Visual — Plan de Estudios 2021 (PDF oficial)",
+        inst: "Facultad de Artes, UNLP",
+        portalLabel: "unlp.edu.ar",
+        portalUrl: "https://unlp.edu.ar/"
+      },
+      unlp_prof_dcv_2021: {
+        label: "Profesorado en Diseño en Comunicación Visual — Plan de Estudios 2021 (PDF oficial)",
+        inst: "Facultad de Artes, UNLP",
+        portalLabel: "unlp.edu.ar",
+        portalUrl: "https://unlp.edu.ar/"
+      },
       lic_comunicacion: {
         label: "Lic. en Comunicación Social — Plan de Estudios PDF 2026 (Res. Min. N° 319/12)",
         inst: "Facultad de Ciencias Sociales, UNLZ",
@@ -10751,6 +11676,27 @@
         url: "https://derecho.unlz.edu.ar/despachante-de-aduana/",
         portalLabel: "derecho.unlz.edu.ar",
         portalUrl: "https://derecho.unlz.edu.ar/"
+      },
+      unq_lic_informatica: {
+        label: "Licenciatura en Informática — Res. CS Nº 128-19 (11 cuatrim. · 4.194 hs · 466 créditos)",
+        inst: "Depto. de Ciencia y Tecnología, UNQ",
+        url: "https://www.unq.edu.ar/carrera/58-licenciatura-en-informatica/",
+        portalLabel: "unq.edu.ar",
+        portalUrl: "https://www.unq.edu.ar/"
+      },
+      unq_dip_programacion: {
+        label: "Diplomatura en Programación Informática — Ciclo Inicial Res. CS Nº 128-19 (5 cuatrim. · 2.070 hs · 230 créditos)",
+        inst: "Depto. de Ciencia y Tecnología, UNQ",
+        url: "https://www.unq.edu.ar/carrera/58-licenciatura-en-informatica/",
+        portalLabel: "unq.edu.ar",
+        portalUrl: "https://www.unq.edu.ar/"
+      },
+      unq_tec_programacion: {
+        label: "Tecnicatura Univ. en Programación Informática — Res. Min. 139/17 · Plan 2015",
+        inst: "Depto. de Ciencia y Tecnología, UNQ",
+        url: "https://www.unq.edu.ar/carrera/32-tecnicatura-universitaria-en-programacion-informatica/",
+        portalLabel: "unq.edu.ar",
+        portalUrl: "https://www.unq.edu.ar/"
       }
     };
 
@@ -10919,8 +11865,49 @@
         <path d="M8 5.1l8 4.7"/>
       </svg>`,
 
-      // Audiovisión UNLa: Claqueta + onda audiovisual
+      // UNQ · Ciencia y Tecnología: Informática y Programación
+      unq_lic_informatica: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="12" rx="2" fill="rgba(30,22,4,0.16)"/>
+        <path d="M8 20h8M12 16v4"/>
+        <path d="M9.5 8.5L7.5 10.5l2 2M14.5 8.5l2 2-2 2"/>
+      </svg>`,
+      unq_dip_programacion: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="9" r="5" fill="rgba(30,22,4,0.16)"/>
+        <path d="M9 14l-1 6 4-2 4 2-1-6"/>
+        <path d="M10.5 9l1.2 1.2L14 7.8"/>
+      </svg>`,
+      unq_tec_programacion: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="2" fill="rgba(30,22,4,0.16)"/>
+        <path d="M8 10l2.5 2L8 14M13 14h3"/>
+      </svg>`,
+
+      // UNLP — Licenciatura en Diseño en Comunicación Visual: Pluma vectorial Bézier + nodos
+      unlp_dcv_2021: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l6.5 9.2-3.2 4.3H8.7l-3.2-4.3L12 3z" fill="rgba(30,22,4,0.18)"/>
+        <path d="M12 3v7.2"/>
+        <circle cx="12" cy="11.5" r="1.6" fill="#1e1604"/>
+        <rect x="8.2" y="16.5" width="7.6" height="3.2" rx="1"/>
+        <path d="M4 7.5h4M16 7.5h4"/>
+        <circle cx="3.5" cy="7.5" r="1" fill="#1e1604"/>
+        <circle cx="20.5" cy="7.5" r="1" fill="#1e1604"/>
+      </svg>`,
+
+      // UNLP — Profesorado en Diseño en Comunicación Visual: Pizarrón/marco + escuadra y lápiz
+      unlp_prof_dcv_2021: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="12" rx="1.6" fill="rgba(30,22,4,0.16)"/>
+        <path d="M7 11.5l3.5-4 2.5 2.5 4-4"/>
+        <path d="M7.5 20l2.8-4M16.5 20l-2.8-4M12 16v4"/>
+        <circle cx="17" cy="6" r="1" fill="#1e1604"/>
+      </svg>`,
+
+      // Audiovisión UNLa: Claqueta + onda audiovisual (mismo emblema en picker y HUD)
       audiovision: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 9.5h17v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V9.5z" fill="rgba(30,22,4,0.2)"/>
+        <path d="M3.5 9.5l1.2-4.6 15.6-1.4-.9 4.6"/>
+        <path d="M8 5l1.5 4M13 4.5l1.5 4"/>
+        <path d="M10.5 12.8l4.5 2.4-4.5 2.4v-4.8z" fill="#1e1604"/>
+      </svg>`,
+      audiovision_unla: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3.5 9.5h17v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V9.5z" fill="rgba(30,22,4,0.2)"/>
         <path d="M3.5 9.5l1.2-4.6 15.6-1.4-.9 4.6"/>
         <path d="M8 5l1.5 4M13 4.5l1.5 4"/>
@@ -10931,7 +11918,7 @@
     function updateHudCrest() {
       const crestEl = document.getElementById("hud-crest");
       if (!crestEl) return;
-      const key = activeKey === "audiovision" ? "audiovision" : socCareerId;
+      const key = activeKey === "audiovision" ? "audiovision_unla" : socCareerId;
       crestEl.innerHTML = CAREER_CREST_ICONS[key] || CAREER_CREST_ICONS.lic_publicidad;
     }
 
@@ -10955,37 +11942,24 @@
 
       let src = DEFAULT_SOCIALES_SOURCE;
       let careerTitle = "";
-      let selectedCareer = null;
       if (activeKey === "publicidad") {
         src = DEGREE_SOURCES.lic_publicidad;
       } else if (activeKey === "audiovision") {
         src = DEGREE_SOURCES.audiovision;
       } else {
-        selectedCareer = SOC_OTHER_CAREERS.find(x => x.id === socCareerId) || null;
-        careerTitle = selectedCareer ? `${selectedCareer.name} — ` : "";
+        const c = SOC_OTHER_CAREERS.find(x => x.id === socCareerId);
+        careerTitle = c ? `${c.name} — ` : "";
         src = DEGREE_SOURCES[socCareerId] || DEFAULT_SOCIALES_SOURCE;
       }
 
-      const isNonUNLZCareer = activeKey === "audiovision" ||
-        (activeKey === "sociales" && ["UNLP", "UNLa"].includes(selectedCareer?.faculty));
-      const sourceBlock = cit.closest(".civ-footer-left");
-      const portalSeparator = portal.nextElementSibling;
-      if (sourceBlock) sourceBlock.style.display = isNonUNLZCareer ? "none" : "";
-      portal.style.display = isNonUNLZCareer ? "none" : "";
-      if (portalSeparator?.getAttribute("aria-hidden") === "true") {
-        portalSeparator.style.display = isNonUNLZCareer ? "none" : "";
-      }
-
-      if (!isNonUNLZCareer) {
-        const hasSpecific = activeKey === "sociales" ? !!DEGREE_SOURCES[socCareerId] : !!DEGREE_SOURCES[activeKey];
-        const displayLabel = hasSpecific ? src.label : `${careerTitle}${src.label}`;
-        cit.innerHTML = `${src.inst}: <a href="${src.url}" target="_blank" rel="noopener noreferrer">${displayLabel} ↗</a>`;
-
-        const pLabel = src.portalLabel || "sociales.unlz.edu.ar";
-        const pUrl = src.portalUrl || "https://sociales.unlz.edu.ar/";
-        portal.innerHTML = `Portal: <a href="${pUrl}" target="_blank" rel="noopener noreferrer">${pLabel}</a>`;
-      }
+      const hasSpecific = activeKey === "sociales" ? !!DEGREE_SOURCES[socCareerId] : !!DEGREE_SOURCES[activeKey];
+      const displayLabel = hasSpecific ? src.label : `${careerTitle}${src.label}`;
+      cit.innerHTML = `${src.inst}: <a href="${src.url}" target="_blank" rel="noopener noreferrer">${displayLabel} ↗</a>`;
       if (typeof updateHudCrest === 'function') updateHudCrest();
+
+      const pLabel = src.portalLabel || "sociales.unlz.edu.ar";
+      const pUrl = src.portalUrl || "https://sociales.unlz.edu.ar/";
+      portal.innerHTML = `Portal: <a href="${pUrl}" target="_blank" rel="noopener noreferrer">${pLabel}</a>`;
     }
 
     // Actualizar footer al iniciar y en cada cambio de pestaña o carrera
@@ -11029,7 +12003,7 @@
     }
 
     Object.entries(SUBJECTS_DB).forEach(([key, meta]) => {
-      if (!meta || !meta.name || isDerechoKey(key)) return;
+      if (!meta || !meta.name || isDerechoKey(key) || isUnqKey(key) || isUnlpKey(key) || isUnlaKey(key)) return;
       const baseNorm = normMatchText(meta.name);
       const isOpt = isGenericOptativaName(baseNorm);
       if (!isOpt && baseNorm.length >= 4) {
@@ -11074,9 +12048,9 @@
       if (code && CODE_TO_ALL_KEYS.has(code)) {
         CODE_TO_ALL_KEYS.get(code).forEach(k => keys.add(k));
       }
-      // Aislar facultades: nunca propagar equivalencias entre Sociales y Derecho
-      const primaryIsDer = isDerechoKey(primaryKey);
-      const filtered = Array.from(keys).filter(k => isDerechoKey(k) === primaryIsDer);
+      // Aislar facultades y universidades: nunca propagar equivalencias entre Sociales, Derecho y UNQ
+      const primaryFac = getFacultyGroupKey(primaryKey);
+      const filtered = Array.from(keys).filter(k => getFacultyGroupKey(k) === primaryFac);
       const active = filtered.filter(k => ACTIVE_CAREER_KEYS.has(k));
       return active.length ? Array.from(new Set([...active, ...filtered])) : filtered;
     }
@@ -12082,7 +13056,7 @@
           <div class="picker-card-body">
             <div class="picker-badges">
               <span class="picker-type ${c.type}">${c.type}</span>
-              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : ""}">${fac}</span>
+              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : (fac === "UNQ" ? "is-unq" : (fac === "UNLP" ? "is-unlp" : (fac === "UNLa" ? "is-unla" : "")))}">${fac === "UNQ" ? "UNQ · CyT" : (fac === "UNLP" ? "UNLP · Artes" : fac)}</span>
             </div>
             <div class="picker-name">${c.name}</div>
             <div class="picker-meta">
