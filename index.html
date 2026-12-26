@@ -1734,8 +1734,8 @@
             </button>
           </section>
 
-          <button class="account-action" id="btn-request-account-deletion" type="button" style="color:#ffb2a8;border-color:#a85d55">
-            <span class="account-action-copy"><strong>Solicitar eliminar mi cuenta</strong><small>Enviar una solicitud de eliminación por correo</small></span>
+          <button class="account-action" id="btn-delete-account" type="button" style="color:#ffb2a8;border-color:#a85d55">
+            <span class="account-action-copy"><strong>Eliminar mi cuenta</strong><small>Eliminar permanentemente la cuenta y el progreso asociado</small></span>
           </button>
           <button class="account-logout" id="btn-auth-logout" type="button">Cerrar sesión</button>
         </div>
@@ -11799,15 +11799,47 @@
 
     document.getElementById("btn-cloud-push")?.addEventListener("click", () => pullProgressFromCloud(false));
     document.getElementById("btn-cloud-pull")?.addEventListener("click", () => pullProgressFromCloud(false));
-    document.getElementById("btn-request-account-deletion")?.addEventListener("click", () => {
-      if (!sbUser?.email) {
-        showAuthMsg("Iniciá sesión con una cuenta que tenga correo para solicitar su eliminación.", "warn");
+    document.getElementById("btn-delete-account")?.addEventListener("click", async (event) => {
+      if (!sbUser || !sbClient) {
+        showAuthMsg("Iniciá sesión para eliminar tu cuenta.", "warn");
         return;
       }
-      const subject = encodeURIComponent("Solicitud de eliminación de cuenta — Correlativas");
-      const body = encodeURIComponent("Solicito la eliminación de mi cuenta y del progreso asociado.\n\nCorreo registrado: " + sbUser.email);
-      window.location.href = "mailto:gonzalezivan1308@gmail.com?subject=" + subject + "&body=" + body;
-      showAuthMsg("Se abrió tu correo para enviar la solicitud. La cuenta seguirá activa hasta que se procese.", "ok");
+      if (!window.confirm("¿Eliminar definitivamente tu cuenta de Correlativas? Se borrará tu usuario de Supabase y todo el progreso asociado en la nube. También se eliminarán los datos locales de este dispositivo. Esta acción no se puede deshacer.")) return;
+
+      const button = event.currentTarget;
+      const userId = sbUser.id;
+      button.disabled = true;
+      button.querySelector("strong").textContent = "Eliminando cuenta…";
+      cloudGeneration++;
+      clearTimeout(cloudSyncTimer);
+
+      try {
+        await Promise.allSettled([...pendingCloudWrites]);
+        if (sbUser?.id !== userId) throw new Error("La sesión cambió. Volvé a iniciar sesión.");
+        const { data, error } = await sbClient.functions.invoke("delete-account", { method: "POST" });
+        if (error) {
+          let detail = error.message || "Error al comunicarse con el servidor.";
+          try {
+            const payload = await error.context?.json();
+            if (payload?.error) detail = payload.error;
+          } catch {}
+          throw new Error(detail);
+        }
+        if (!data?.success) throw new Error(data?.error || "El servidor no confirmó la eliminación.");
+
+        pendingProgressMerge = null;
+        try { await sbClient.auth.signOut({ scope: "local" }); } catch {}
+        for (const key of [SOC_STORAGE_KEY, PA_STORAGE_KEY, LOCAL_SYNC_BACKUP_KEY]) {
+          localStorage.removeItem(key);
+        }
+        localStorage.setItem(PROGRESS_RESET_EVENT, String(Date.now()));
+        sessionStorage.setItem("correlativas_account_deleted", "1");
+        window.location.reload();
+      } catch (err) {
+        showAuthMsg("No se pudo eliminar la cuenta: " + (err.message || err), "err");
+        button.disabled = false;
+        button.querySelector("strong").textContent = "Eliminar mi cuenta";
+      }
     });
     document.getElementById("btn-delete-progress")?.addEventListener("click", async (event) => {
       if (!sbUser || !sbClient || deletingProgress) return;
@@ -11852,6 +11884,11 @@
       sessionStorage.removeItem("correlativas_progress_deleted");
       authModal?.classList.add("open");
       showAuthMsg("Tu progreso y los respaldos locales se eliminaron. Tu cuenta sigue activa.", "ok");
+    }
+    if (sessionStorage.getItem("correlativas_account_deleted") === "1") {
+      sessionStorage.removeItem("correlativas_account_deleted");
+      authModal?.classList.add("open");
+      showAuthMsg("Tu cuenta y el progreso asociado se eliminaron correctamente.", "ok");
     }
     document.getElementById("btn-auth-logout")?.addEventListener("click", async () => {
       if (sbClient) await sbClient.auth.signOut();
