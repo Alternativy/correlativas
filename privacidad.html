@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Correlativas</title>
+  <meta name="description" content="Política de privacidad de Correlativas — El mapa de tu carrera. Tratamiento de datos personales conforme a la Ley 25.326 (Argentina)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c1013;
+      --surface: #131a1f;
+      --border: rgba(214, 178, 86, 0.28);
+      --gold: #d6b256;
+      --gold-bright: #ffe7a3;
+      --text: #e6eef2;
+      --muted: #9fb0b8;
+      --link: #7ad7f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at 50% 0%, #19242c 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 16, 19, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .logo-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .logo-word {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      color: #f6eed2;
+      border-bottom: 1.5px solid var(--gold-bright);
+      padding-bottom: 3px;
+    }
+    .logo-dropcap { color: var(--gold-bright); }
+    .logo-tagline {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+    .nav-btn.primary {
+      background: rgba(214, 178, 86, 0.14);
+      border-color: rgba(214, 178, 86, 0.52);
+      color: var(--gold-bright);
+    }
+    main {
+      flex: 1 0 auto;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 34px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 640px) {
+      .doc-card { padding: 22px 18px; }
+    }
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(24px, 4vw, 32px);
+      color: #f6eed2;
+      margin: 0 0 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.02em;
+    }
+    .doc-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 17px;
+      color: var(--gold-bright);
+      margin: 26px 0 10px;
+      letter-spacing: 0.02em;
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #d6e1e7;
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--link); }
+    .callout {
+      background: rgba(214, 178, 86, 0.08);
+      border: 1px solid rgba(214, 178, 86, 0.32);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 13.5px;
+      color: #f0e8cf;
+    }
+    .rights-box {
+      background: #0f1519;
+      border: 1px solid rgba(122, 215, 245, 0.25);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a { color: var(--gold-bright); text-decoration: none; margin: 0 6px; }
+    footer a:hover { text-decoration: underline; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="logo-lockup" href="correlativas.html" aria-label="Volver a Correlativas">
+        <span class="logo-word"><span class="logo-dropcap">C</span>orrelativas</span>
+        <span class="logo-tagline">El mapa de tu carrera</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación legal">
+        <a class="nav-btn" href="terminos.html">Términos</a>
+        <a class="nav-btn primary" href="correlativas.html">← Volver a la app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc-card">
+      <h1>Política de Privacidad</h1>
+
+      <p>En <strong>Correlativas</strong> respetamos tu privacidad y recopilamos únicamente los datos mínimos necesarios para guardar y sincronizar tu progreso académico si elegís crear una cuenta. El uso sin iniciar sesión es completamente local en tu navegador.</p>
+
+      <h2>1. Responsable del tratamiento</h2>
+      <p>El proyecto es administrado de manera independiente y sin fines de lucro por <strong>Iván González</strong> (Lomas de Zamora, Provincia de Buenos Aires, Argentina). Para consultas, solicitudes de acceso, rectificación o eliminación de datos personales podés escribir a <a href="mailto:gonzalezivan1308@gmail.com">gonzalezivan1308@gmail.com</a>.</p>
+
+      <h2>2. Qué datos recopilamos y cómo se usan</h2>
+      <ul>
+        <li><strong>Progreso académico local (sin cuenta):</strong> las materias que marcás como aprobadas, equivalencias, en curso y sus calificaciones se guardan únicamente en tu navegador. Si no iniciás sesión, esos datos nunca salen de tu dispositivo.</li>
+        <li><strong>Datos de cuenta (si iniciás sesión):</strong> si elegís registrarte o ingresar con tu <strong>correo electrónico</strong> o con tu <strong>cuenta de Google</strong>, se utiliza tu correo y los datos básicos de perfil que autorizás al iniciar sesión.</li>
+        <li><strong>Progreso sincronizado en la nube:</strong> si creás una cuenta, tu avance y tus notas se guardan en la nube asociados a tu usuario, únicamente para que puedas sincronizarlos entre tus dispositivos.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Importador de archivos (PDF / Excel / CSV):</strong> los archivos de historia académica que cargás en el importador se leen y procesan <strong>íntegramente dentro de tu navegador</strong>. Los archivos originales <strong>no se suben ni se almacenan</strong> en servidores propios ni de terceros.
+      </div>
+
+      <h2>3. Finalidad y prohibición de uso comercial</h2>
+      <p>Tus datos se utilizan exclusivamente para brindarte la funcionalidad de planificación académica y sincronización entre dispositivos. <strong>No vendemos, alquilamos ni cedemos tus datos personales</strong> a terceros con fines comerciales ni publicitarios.</p>
+
+      <h2>4. Proveedores de infraestructura y transferencia internacional</h2>
+      <p>Para operar de forma gratuita y segura, la aplicación se apoya en los siguientes proveedores tecnológicos, cuyos servidores pueden estar ubicados fuera de la República Argentina (art. 12 de la Ley 25.326):</p>
+      <ul>
+        <li><strong>Netlify</strong> (alojamiento del sitio web).</li>
+        <li><strong>Supabase</strong> (gestión de cuentas y guardado en la nube del progreso).</li>
+        <li><strong>Google</strong> (solo si elegís iniciar sesión con tu cuenta de Google).</li>
+      </ul>
+      <p>Estos proveedores utilizan conexiones seguras y controles de acceso para proteger tu información (arts. 9 y 10 de la Ley 25.326).</p>
+
+      <h2>5. Conservación y seguridad</h2>
+      <p>Mantenemos los datos de tu cuenta mientras permanezca activa o hasta que solicites su eliminación. Antes de aplicar cambios remotos sobre tu dispositivo, la app genera un respaldo local en tu navegador para evitar pérdidas accidentales ante conflictos de sincronización.</p>
+      <p>Tu cuenta está protegida por los controles de acceso del servicio y la aplicación nunca guarda tu contraseña de forma visible.</p>
+
+      <h2>6. Tus derechos (Ley N.° 25.326)</h2>
+      <p>Como titular de los datos personales tenés derecho a solicitar:</p>
+      <ul>
+        <li><strong>Acceso gratuito</strong> a la información vinculada a tu cuenta.</li>
+        <li><strong>Rectificación o actualización</strong> de datos inexactos o desactualizados.</li>
+        <li><strong>Supresión / eliminación</strong> total de tu cuenta y del progreso guardado en la nube.</li>
+      </ul>
+      <p>Para ejercer cualquiera de estos derechos escribí a <a href="mailto:gonzalezivan1308@gmail.com">gonzalezivan1308@gmail.com</a> desde el correo registrado en tu cuenta, indicando en el asunto <em>“Solicitud de datos — Correlativas”</em>. Las solicitudes de rectificación o supresión serán atendidas dentro de los <strong>5 (cinco) días hábiles</strong> previstos por el artículo 16 de la Ley N.° 25.326.</p>
+      <p>Para borrar los datos locales guardados sin cuenta, podés limpiar el almacenamiento del sitio desde la configuración de tu navegador.</p>
+
+      <div class="rights-box">
+        <strong>Autoridad de control en Argentina:</strong> la <strong>Agencia de Acceso a la Información Pública (AAIP)</strong>, en su carácter de Órgano de Control de la Ley N.° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.
+      </div>
+
+      <h2>7. Uso de cookies y analítica</h2>
+      <p>La aplicación no usa cookies publicitarias ni herramientas de seguimiento comercial. Solo guarda en tu navegador la información necesaria para recordar tu progreso y mantener tu sesión iniciada.</p>
+
+      <h2>8. Cambios en esta política</h2>
+      <p>Si incorporamos nuevas funciones o cambiamos la forma en que se procesan los datos, actualizaremos esta página indicando la nueva fecha de vigencia en el encabezado.</p>
+    </article>
+  </main>
+
+  <footer>
+    <a href="terminos.html">Términos y condiciones</a> ·
+    <a href="privacidad.html">Privacidad</a> ·
+    <a href="correlativas.html">Ir a la app</a>
+  </footer>
+</body>
+</html>

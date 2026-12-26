@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Términos y Condiciones — Correlativas</title>
+  <meta name="description" content="Términos y condiciones de uso de Correlativas — El mapa de tu carrera." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c1013;
+      --surface: #131a1f;
+      --border: rgba(214, 178, 86, 0.28);
+      --gold: #d6b256;
+      --gold-bright: #ffe7a3;
+      --text: #e6eef2;
+      --muted: #9fb0b8;
+      --link: #7ad7f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at 50% 0%, #19242c 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 16, 19, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .logo-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .logo-word {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      color: #f6eed2;
+      border-bottom: 1.5px solid var(--gold-bright);
+      padding-bottom: 3px;
+    }
+    .logo-dropcap { color: var(--gold-bright); }
+    .logo-tagline {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+    .nav-btn.primary {
+      background: rgba(214, 178, 86, 0.14);
+      border-color: rgba(214, 178, 86, 0.52);
+      color: var(--gold-bright);
+    }
+    main {
+      flex: 1 0 auto;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 34px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 640px) {
+      .doc-card { padding: 22px 18px; }
+    }
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(24px, 4vw, 32px);
+      color: #f6eed2;
+      margin: 0 0 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.02em;
+    }
+    .doc-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 17px;
+      color: var(--gold-bright);
+      margin: 26px 0 10px;
+      letter-spacing: 0.02em;
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #d6e1e7;
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--link); }
+    .callout {
+      background: rgba(214, 178, 86, 0.08);
+      border: 1px solid rgba(214, 178, 86, 0.32);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 13.5px;
+      color: #f0e8cf;
+    }
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a { color: var(--gold-bright); text-decoration: none; margin: 0 6px; }
+    footer a:hover { text-decoration: underline; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="logo-lockup" href="correlativas.html" aria-label="Volver a Correlativas">
+        <span class="logo-word"><span class="logo-dropcap">C</span>orrelativas</span>
+        <span class="logo-tagline">El mapa de tu carrera</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación legal">
+        <a class="nav-btn" href="privacidad.html">Privacidad</a>
+        <a class="nav-btn primary" href="correlativas.html">← Volver a la app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc-card">
+      <h1>Términos y Condiciones de Uso</h1>
+
+      <p>Al acceder y utilizar <strong>Correlativas</strong> aceptás estos Términos y Condiciones y nuestra <a href="privacidad.html">Política de Privacidad</a>. Si no estás de acuerdo con alguna cláusula, te pedimos que no utilices la aplicación.</p>
+
+      <h2>1. Naturaleza del servicio e independencia institucional</h2>
+      <p><strong>Correlativas</strong> es una herramienta web gratuita, independiente y sin fines de lucro creada para facilitar la visualización y planificación de planes de estudio y correlatividades.</p>
+      <div class="callout">
+        <strong>Aviso importante:</strong> esta aplicación <strong>no es un sitio oficial</strong> ni mantiene afiliación, patrocinio o representación institucional respecto de la <strong>Universidad Nacional de Lomas de Zamora (UNLZ)</strong>, sus facultades ni el sistema <strong>SIU Guaraní</strong>.
+      </div>
+
+      <h2>2. Carácter orientativo de la información académica</h2>
+      <p>Los planes de estudio, correlatividades, años académicos, enlaces a programas oficiales y equivalencias directas entre facultades (por ejemplo, entre Ciencias Sociales y Derecho) se cargan a partir de documentación pública y tienen carácter <strong>estrictamente orientativo</strong>.</p>
+      <ul>
+        <li>Las resoluciones vigentes, inscripciones, mesas de examen y dictámenes de equivalencia dependen únicamente de las autoridades académicas y de <strong>SIU Guaraní</strong>.</li>
+        <li>Es responsabilidad de cada estudiante verificar su situación académica oficial antes de inscribirse a cursadas, rendir finales o iniciar trámites de equivalencia.</li>
+      </ul>
+
+      <h2>3. Cuenta de usuario y uso adecuado</h2>
+      <p>Podés usar la aplicación sin registrarte (con guardado local en tu navegador) o crear una cuenta opcional con tu correo electrónico o tu cuenta de Google para sincronizar tu avance en la nube.</p>
+      <ul>
+        <li>Sos responsable de mantener la confidencialidad de tus credenciales de acceso.</li>
+        <li>Te comprometés a no realizar acciones que afecten la disponibilidad, seguridad o funcionamiento normal de la plataforma o de sus servicios de alojamiento y base de datos.</li>
+      </ul>
+
+      <h2>4. Disponibilidad y continuidad del servicio</h2>
+      <p>Al tratarse de un proyecto gratuito alojado en servicios en la nube de terceros, el servicio se ofrece según disponibilidad. Pueden producirse interrupciones temporales por mantenimiento, límites de uso de los planes gratuitos o cambios en esos servicios.</p>
+      <p>Te recomendamos conservar una copia actualizada de tu historia académica oficial desde SIU Guaraní.</p>
+
+      <h2>5. Propiedad intelectual</h2>
+      <p>El diseño de la interfaz, el código fuente propio, la identidad visual (<em>Correlativas — El mapa de tu carrera</em>) y las ilustraciones originales pertenecen a su autor. Los nombres oficiales de carreras, materias, planes de estudio y documentos PDF enlazados pertenecen a sus respectivas instituciones educativas.</p>
+
+      <h2>6. Limitación de responsabilidad</h2>
+      <p>En la medida permitida por la legislación aplicable, el responsable de <strong>Correlativas</strong> no será responsable por errores u omisiones en los planes reflejados, inscripciones rechazadas, demoras académicas, pérdidas de datos locales o interrupciones temporales del servicio.</p>
+
+      <h2>7. Modificaciones</h2>
+      <p>Estos Términos y Condiciones pueden actualizarse en cualquier momento para reflejar nuevas funciones o ajustes legales. La fecha de la última revisión figurará siempre en la parte superior de esta página.</p>
+
+      <h2>8. Contacto y reporte de errores</h2>
+      <p>Si detectás un error en una correlativa, un enlace roto o tenés consultas sobre estos términos, podés escribir a <a href="mailto:gonzalezivan1308@gmail.com">gonzalezivan1308@gmail.com</a>.</p>
+
+      <h2>9. Legislación aplicable y jurisdicción</h2>
+      <p>Estos términos se rigen por las leyes de la <strong>República Argentina</strong>. Cualquier controversia derivada del uso de la aplicación será sometida a los tribunales competentes de la República Argentina.</p>
+    </article>
+  </main>
+
+  <footer>
+    <a href="terminos.html">Términos y condiciones</a> ·
+    <a href="privacidad.html">Privacidad</a> ·
+    <a href="correlativas.html">Ir a la app</a>
+  </footer>
+</body>
+</html>

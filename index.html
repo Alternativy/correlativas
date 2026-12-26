@@ -1,9 +1,62 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Correlativas — El mapa de tu carrera</title>
+  <title>Correlativas — El mapa de tu carrera | UNLZ Sociales y Derecho</title>
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 24 carreras de Ciencias Sociales y Derecho (UNLZ). Gratis, rápido, con equivalencias orientativas, importador de SIU y acceso a programas PDF." />
+  <meta name="keywords" content="correlativas unlz, correlativas sociales unlz, correlativas derecho unlz, abogacia unlz correlativas, publicidad unlz correlativas, plan de estudios unlz" />
+  <meta name="author" content="Iván González" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0c1013" />
+  <link rel="canonical" href="https://correlativa.netlify.app/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c1013'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%23c8a24a' stroke-width='2' stroke-opacity='0.5'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='44' font-weight='700' fill='%23ffe7a3'%3EC%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph (WhatsApp, Instagram, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Correlativas" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://correlativa.netlify.app/" />
+  <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 24 carreras de Ciencias Sociales y Derecho de la UNLZ. 100 % gratis." />
+  <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Correlativas — El mapa de tu carrera" />
+  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 24 carreras de Sociales y Derecho (UNLZ). Gratis y sin vueltas." />
+  <meta name="twitter:image" content="https://correlativa.netlify.app/og-image.png" />
+
+  <!-- Datos estructurados Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Correlativas — El mapa de tu carrera",
+    "alternateName": "Correlativas UNLZ",
+    "url": "https://correlativa.netlify.app/",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 24 carreras de las facultades de Ciencias Sociales y Derecho de la UNLZ.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es-AR",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "ARS"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Iván González"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Argentina"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1171,6 +1224,32 @@
     .picker-type.Licenciatura { background: rgba(214, 178, 86, 0.14); border-color: rgba(214, 178, 86, 0.45); color: #ffe48f; }
     .picker-type.Tecnicatura { background: rgba(77, 184, 217, 0.14); border-color: rgba(77, 184, 217, 0.45); color: #9be8ff; }
     .picker-type.Profesorado { background: rgba(182, 136, 232, 0.14); border-color: rgba(182, 136, 232, 0.45); color: #e2c7ff; }
+    .picker-type.Grado { background: rgba(242, 198, 102, 0.16); border-color: rgba(242, 198, 102, 0.52); color: #ffe7a3; }
+    .picker-type.Pregrado { background: rgba(111, 227, 181, 0.14); border-color: rgba(111, 227, 181, 0.45); color: #9cf2cd; }
+    .picker-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+    .picker-badges .picker-type { margin-bottom: 0; }
+    .picker-faculty {
+      font-size: 9px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #9fb0b8;
+    }
+    .picker-faculty.is-derecho { color: #e8c77b; }
+    .picker-faculty-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .picker-faculty-btn {
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(214, 178, 86, 0.28);
+      background: rgba(18, 26, 30, 0.72);
+      color: #c8d3d8; font-size: 11.5px; font-weight: 600;
+      font-family: 'Inter', sans-serif; transition: all 0.15s ease;
+    }
+    .picker-faculty-btn:hover { border-color: rgba(242, 210, 114, 0.6); color: #f6eed2; }
+    .picker-faculty-btn.active {
+      background: rgba(214, 178, 86, 0.2);
+      border-color: var(--gold-bright);
+      color: #ffe7a3;
+    }
     .picker-name {
       font-size: 13px; font-weight: 700; color: #f6eed2;
       line-height: 1.28; margin-bottom: 4px;
@@ -1357,14 +1436,22 @@
     <div class="picker-container">
       <header class="picker-header">
         <h2 class="picker-title">Elegí tu carrera</h2>
-        <p class="picker-sub">Facultad de Ciencias Sociales · Universidad Nacional de Lomas de Zamora</p>
+        <p class="picker-sub">Facultad de Ciencias Sociales y Facultad de Derecho · Universidad Nacional de Lomas de Zamora</p>
       </header>
+
+      <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (24)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">Ciencias Sociales (18)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">Derecho (6)</button>
+      </div>
 
       <div class="picker-controls">
         <button class="picker-filter-btn active" type="button" data-pfilter="Todas">Todas</button>
+        <button class="picker-filter-btn" type="button" data-pfilter="Grado">Grado</button>
         <button class="picker-filter-btn" type="button" data-pfilter="Licenciatura">Licenciaturas</button>
         <button class="picker-filter-btn" type="button" data-pfilter="Tecnicatura">Tecnicaturas</button>
         <button class="picker-filter-btn" type="button" data-pfilter="Profesorado">Profesorados</button>
+        <button class="picker-filter-btn" type="button" data-pfilter="Pregrado">Pregrado</button>
         <input class="picker-search" id="picker-search" type="text" placeholder="Buscar carrera..." aria-label="Buscar carrera" />
       </div>
 
@@ -1402,15 +1489,17 @@
     <div class="civ-toolbar">
       <div class="btn-group">
         <div class="orient-switch" id="orient-switch" style="display:none;" aria-label="Orientación Audiovisión"></div><div class="btn-group" id="filter-group"></div>
-        <div class="soc-bar" id="soc-bar" aria-label="Selector de otras carreras UNLZ Sociales">
+        <div class="soc-bar" id="soc-bar" aria-label="Selector de carreras UNLZ">
           <div class="soc-type-group" id="soc-type-group">
             <button class="soc-type-btn active" data-soctype="Todas">Todas</button>
+            <button class="soc-type-btn" data-soctype="Grado">Grado</button>
             <button class="soc-type-btn" data-soctype="Licenciatura">Lic.</button>
             <button class="soc-type-btn" data-soctype="Tecnicatura">Tec.</button>
             <button class="soc-type-btn" data-soctype="Profesorado">Prof.</button>
+            <button class="soc-type-btn" data-soctype="Pregrado">Pregr.</button>
           </div>
           <button class="civ-btn" id="soc-prev" title="Carrera anterior">◀</button>
-          <select class="soc-select" id="soc-select" aria-label="Elegir carrera de UNLZ Sociales"></select>
+          <select class="soc-select" id="soc-select" aria-label="Elegir carrera de UNLZ"></select>
           <button class="civ-btn" id="soc-next" title="Siguiente carrera">▶</button>
           <input class="soc-search" id="soc-search" type="text" placeholder="Buscar materia..." aria-label="Buscar materia" />
         </div>
@@ -1437,7 +1526,13 @@
         <span class="civ-footer-label">Fuente oficial</span>
         <span id="footer-citation">Cargando fuente...</span>
       </div>
-      <span class="civ-footer-meta" id="footer-portal">Portal: <a href="https://sociales.unlz.edu.ar/" target="_blank" rel="noopener noreferrer">sociales.unlz.edu.ar</a></span>
+      <span class="civ-footer-meta">
+        <span id="footer-portal">Portal: <a href="https://sociales.unlz.edu.ar/" target="_blank" rel="noopener noreferrer">sociales.unlz.edu.ar</a></span>
+        <span aria-hidden="true" style="opacity:0.45;margin:0 6px;">·</span>
+        <a href="terminos.html" style="color:#d6b256;text-decoration:none;">Términos</a>
+        <span aria-hidden="true" style="opacity:0.45;margin:0 4px;">·</span>
+        <a href="privacidad.html" style="color:#d6b256;text-decoration:none;">Privacidad</a>
+      </span>
     </footer>
   </div>
 
@@ -1640,6 +1735,9 @@
         </div>
 
         <div class="modal-msg" id="auth-msg"></div>
+        <p style="margin:12px 0 0;font-size:11.5px;line-height:1.45;color:#9fb0b8;text-align:center;">
+          Al iniciar sesión aceptás los <a href="terminos.html" style="color:#ffe7a3;">Términos y condiciones</a> y la <a href="privacidad.html" style="color:#ffe7a3;">Política de privacidad</a>.
+        </p>
 
       </div>
     </div>
@@ -3271,6 +3369,148 @@
       "MED_PUB": {"code": "413", "name": "Medios de Comunicación Publicitaria", "regime": "Cuatrimestral", "aliases": ["medios de comunicacion publicitaria"]},
       "DIS_GRAF": {"code": "414", "name": "Diseño y Producción Gráfica", "regime": "Cuatrimestral", "aliases": ["diseno y produccion grafica"]},
       "RED_PUB": {"code": "422", "name": "Redacción Publicitaria", "regime": "Cuatrimestral", "aliases": ["redaccion publicitaria"]},
+
+      // === Facultad de Derecho — UNLZ (6 carreras · 140 materias) ===
+      "DER_ABOG_1": {"code": "—", "name": "Introducción al Derecho", "regime": "48 hs", "aliases": ["introduccion al derecho"]},
+      "DER_ABOG_2": {"code": "—", "name": "Derecho Romano", "regime": "64 hs", "aliases": ["derecho romano"]},
+      "DER_ABOG_3": {"code": "—", "name": "Derecho Político", "regime": "48 hs", "aliases": ["derecho politico"]},
+      "DER_ABOG_4": {"code": "—", "name": "Teoría Constitucional", "regime": "48 hs", "aliases": ["teoria constitucional"]},
+      "DER_ABOG_5": {"code": "—", "name": "Realidad Social Latinoamericana", "regime": "48 hs", "aliases": ["realidad social latinoamericana"]},
+      "DER_ABOG_6": {"code": "—", "name": "Teoría General del Proceso", "regime": "48 hs", "aliases": ["teoria general del proceso"]},
+      "DER_ABOG_7": {"code": "—", "name": "Derecho Constitucional Argentino", "regime": "48 hs", "aliases": ["derecho constitucional argentino"]},
+      "DER_ABOG_8": {"code": "—", "name": "Derecho Privado Parte General", "regime": "80 hs", "aliases": ["derecho privado parte general"]},
+      "DER_ABOG_9": {"code": "—", "name": "Derecho Penal Parte General", "regime": "80 hs", "aliases": ["derecho penal parte general"]},
+      "DER_ABOG_10": {"code": "—", "name": "Sociología", "regime": "48 hs", "aliases": ["sociologia"]},
+      "DER_ABOG_11": {"code": "—", "name": "Derechos Humanos", "regime": "48 hs", "aliases": ["derechos humanos"]},
+      "DER_ABOG_12": {"code": "—", "name": "Economía Política", "regime": "48 hs", "aliases": ["economia politica"]},
+      "DER_ABOG_13": {"code": "—", "name": "Derecho de las Obligaciones", "regime": "80 hs", "aliases": ["derecho de las obligaciones"]},
+      "DER_ABOG_14": {"code": "—", "name": "Metodología de la Investigación", "regime": "64 hs", "aliases": ["metodologia de la investigacion"]},
+      "DER_ABOG_15": {"code": "—", "name": "Derecho Público Provincial y Municipal", "regime": "64 hs", "aliases": ["derecho publico provincial y municipal"]},
+      "DER_ABOG_16": {"code": "—", "name": "Derecho de los Contratos", "regime": "80 hs", "aliases": ["derecho de los contratos"]},
+      "DER_ABOG_17": {"code": "—", "name": "Derecho Penal Parte Especial", "regime": "80 hs", "aliases": ["derecho penal parte especial"]},
+      "DER_ABOG_18": {"code": "—", "name": "Taller de Doctrina y Jurisprudencia", "regime": "64 hs", "aliases": ["taller de doctrina y jurisprudencia"]},
+      "DER_ABOG_19": {"code": "—", "name": "Derecho Internacional Público y de la Integración", "regime": "48 hs", "aliases": ["derecho internacional publico y de la integracion"]},
+      "DER_ABOG_20": {"code": "—", "name": "Derecho Procesal Civil y Comercial", "regime": "80 hs", "aliases": ["derecho procesal civil y comercial"]},
+      "DER_ABOG_21": {"code": "—", "name": "Criminología", "regime": "48 hs", "aliases": ["criminologia"]},
+      "DER_ABOG_22": {"code": "—", "name": "Derecho Procesal Penal y Correccional", "regime": "80 hs", "aliases": ["derecho procesal penal y correccional"]},
+      "DER_ABOG_23": {"code": "—", "name": "Derecho del Consumidor y de la Empresa", "regime": "64 hs", "aliases": ["derecho del consumidor y de la empresa"]},
+      "DER_ABOG_24": {"code": "—", "name": "Filosofía del Derecho", "regime": "48 hs", "aliases": ["filosofia del derecho"]},
+      "DER_ABOG_25": {"code": "—", "name": "Instituciones de Derecho Administrativo", "regime": "64 hs", "aliases": ["instituciones de derecho administrativo"]},
+      "DER_ABOG_26": {"code": "—", "name": "Práctica Profesional I", "regime": "80 hs", "aliases": ["practica profesional i"]},
+      "DER_ABOG_27": {"code": "—", "name": "Derecho de Familia", "regime": "64 hs", "aliases": ["derecho de familia"]},
+      "DER_ABOG_28": {"code": "—", "name": "Derechos Reales, Intelectuales y Registral", "regime": "80 hs", "aliases": ["derechos reales intelectuales y registral"]},
+      "DER_ABOG_29": {"code": "—", "name": "Derecho del Trabajo", "regime": "80 hs", "aliases": ["derecho del trabajo"]},
+      "DER_ABOG_30": {"code": "—", "name": "Derecho del Transporte", "regime": "64 hs", "aliases": ["derecho del transporte"]},
+      "DER_ABOG_31": {"code": "—", "name": "Personas Jurídicas Privadas", "regime": "80 hs", "aliases": ["personas juridicas privadas"]},
+      "DER_ABOG_32": {"code": "—", "name": "Finanzas Públicas y Derecho Tributario", "regime": "64 hs", "aliases": ["finanzas publicas y derecho tributario"]},
+      "DER_ABOG_33": {"code": "—", "name": "Derecho Procesal Administrativo", "regime": "48 hs", "aliases": ["derecho procesal administrativo"]},
+      "DER_ABOG_34": {"code": "—", "name": "Práctica Profesional II", "regime": "80 hs", "aliases": ["practica profesional ii"]},
+      "DER_ABOG_35": {"code": "—", "name": "Derecho de la Seguridad Social", "regime": "48 hs", "aliases": ["derecho de la seguridad social"]},
+      "DER_ABOG_36": {"code": "—", "name": "Derecho de las Sucesiones", "regime": "80 hs", "aliases": ["derecho de las sucesiones"]},
+      "DER_ABOG_37": {"code": "—", "name": "Concursos, Quiebras y Títulos Circulatorios", "regime": "80 hs", "aliases": ["concursos quiebras y titulos circulatorios"]},
+      "DER_ABOG_38": {"code": "—", "name": "Seminario de Ética y Formación Profesional", "regime": "32 hs", "aliases": ["seminario de etica y formacion profesional"]},
+      "DER_ABOG_39": {"code": "—", "name": "Derecho Ambiental y de los Recursos Naturales", "regime": "64 hs", "aliases": ["derecho ambiental y de los recursos naturales"]},
+      "DER_ABOG_40": {"code": "—", "name": "Derecho Internacional Privado", "regime": "80 hs", "aliases": ["derecho internacional privado"]},
+      "DER_ABOG_41": {"code": "—", "name": "Seminario de Problemáticas Jurídicas Contemporáneas", "regime": "32 hs", "aliases": ["seminario de problematicas juridicas contemporaneas"]},
+      "DER_ABOG_42": {"code": "—", "name": "Práctica Profesional III", "regime": "80 hs", "aliases": ["practica profesional iii"]},
+      "DER_LSEG_1": {"code": "—", "name": "Sociología de las Organizaciones", "regime": "Cuatrimestral", "aliases": ["sociologia de las organizaciones"]},
+      "DER_LSEG_2": {"code": "—", "name": "Sociología Criminal", "regime": "Cuatrimestral", "aliases": ["sociologia criminal"]},
+      "DER_LSEG_3": {"code": "—", "name": "Derechos Humanos y Constitucional", "regime": "Cuatrimestral", "aliases": ["derechos humanos y constitucional"]},
+      "DER_LSEG_4": {"code": "—", "name": "Seguridad Pública y Privada", "regime": "Cuatrimestral", "aliases": ["seguridad publica y privada"]},
+      "DER_LSEG_5": {"code": "—", "name": "Planificación Estratégica en Seguridad", "regime": "Cuatrimestral", "aliases": ["planificacion estrategica en seguridad"]},
+      "DER_LSEG_6": {"code": "—", "name": "Psicología Criminal", "regime": "Cuatrimestral", "aliases": ["psicologia criminal"]},
+      "DER_LSEG_7": {"code": "—", "name": "Derecho Penal", "regime": "Cuatrimestral", "aliases": ["derecho penal"]},
+      "DER_LSEG_8": {"code": "—", "name": "Seguridad Informática", "regime": "Cuatrimestral", "aliases": ["seguridad informatica"]},
+      "DER_LSEG_9": {"code": "—", "name": "Estadística Aplicada", "regime": "Cuatrimestral", "aliases": ["estadistica aplicada"]},
+      "DER_LSEG_10": {"code": "—", "name": "Seguridad Ambiental y de la Salud", "regime": "Cuatrimestral", "aliases": ["seguridad ambiental y de la salud"]},
+      "DER_LSEG_11": {"code": "—", "name": "Derecho Privado", "regime": "Cuatrimestral", "aliases": ["derecho privado"]},
+      "DER_LSEG_12": {"code": "—", "name": "Seguridad Industrial", "regime": "Cuatrimestral", "aliases": ["seguridad industrial"]},
+      "DER_LSEG_13": {"code": "—", "name": "Seguridad Bancaria", "regime": "Cuatrimestral", "aliases": ["seguridad bancaria"]},
+      "DER_LSEG_14": {"code": "—", "name": "Dirección y Organización Estratégica en Seguridad", "regime": "Cuatrimestral", "aliases": ["direccion y organizacion estrategica en seguridad"]},
+      "DER_LSEG_15": {"code": "—", "name": "Metodología de la Investigación Aplicada", "regime": "Cuatrimestral", "aliases": ["metodologia de la investigacion aplicada"]},
+      "DER_LSEG_16": {"code": "—", "name": "Estudio de Casos", "regime": "Cuatrimestral", "aliases": ["estudio de casos"]},
+      "DER_LSEG_17": {"code": "—", "name": "Trabajo Final de Grado", "regime": "Cuatrimestral", "aliases": ["trabajo final de grado"]},
+      "DER_LCIA_1": {"code": "—", "name": "Introducción al Comercio Internacional", "regime": "Cuatrimestral", "aliases": ["introduccion al comercio internacional"]},
+      "DER_LCIA_2": {"code": "—", "name": "Instituciones de Derecho Público", "regime": "Cuatrimestral", "aliases": ["instituciones de derecho publico"]},
+      "DER_LCIA_3": {"code": "—", "name": "Régimen Financiero del Comercio Internacional", "regime": "Cuatrimestral", "aliases": ["regimen financiero del comercio internacional"]},
+      "DER_LCIA_4": {"code": "—", "name": "Transportes, Seguros y Envases", "regime": "Cuatrimestral", "aliases": ["transportes seguros y envases"]},
+      "DER_LCIA_5": {"code": "—", "name": "Política General Nacional e Internacional", "regime": "Cuatrimestral", "aliases": ["politica general nacional e internacional"]},
+      "DER_LCIA_6": {"code": "—", "name": "Instituciones de Derecho Privado", "regime": "Cuatrimestral", "aliases": ["instituciones de derecho privado"]},
+      "DER_LCIA_7": {"code": "—", "name": "Contabilidad Aplicada al Comercio Exterior", "regime": "Cuatrimestral", "aliases": ["contabilidad aplicada al comercio exterior"]},
+      "DER_LCIA_8": {"code": "—", "name": "Medios de Pago del Comercio Internacional", "regime": "Cuatrimestral", "aliases": ["medios de pago del comercio internacional"]},
+      "DER_LCIA_9": {"code": "—", "name": "Portugués", "regime": "Cuatrimestral", "aliases": ["portugues"]},
+      "DER_LCIA_10": {"code": "—", "name": "Taller: Negociación Internacional", "regime": "Cuatrimestral", "aliases": ["taller negociacion internacional"]},
+      "DER_LCIA_11": {"code": "—", "name": "Derecho Internacional Privado", "regime": "Cuatrimestral", "aliases": ["derecho internacional privado"]},
+      "DER_LCIA_12": {"code": "—", "name": "Costos de Importación y Exportación", "regime": "Cuatrimestral", "aliases": ["costos de importacion y exportacion"]},
+      "DER_LCIA_13": {"code": "—", "name": "Seminario: Investigación de Mercados", "regime": "Cuatrimestral", "aliases": ["seminario investigacion de mercados"]},
+      "DER_LCIA_14": {"code": "—", "name": "Taller: Gestión de Proyectos", "regime": "Cuatrimestral", "aliases": ["taller gestion de proyectos"]},
+      "DER_LCIA_15": {"code": "—", "name": "Marketing Internacional", "regime": "Cuatrimestral", "aliases": ["marketing internacional"]},
+      "DER_LCIA_16": {"code": "—", "name": "Derecho Internacional Público", "regime": "Cuatrimestral", "aliases": ["derecho internacional publico"]},
+      "DER_LCIA_17": {"code": "—", "name": "Modernización de la Gestión Aduanera", "regime": "Cuatrimestral", "aliases": ["modernizacion de la gestion aduanera"]},
+      "DER_LCIA_18": {"code": "—", "name": "Inglés", "regime": "Cuatrimestral", "aliases": ["ingles"]},
+      "DER_CORR_1": {"code": "—", "name": "Elementos de Matemática y Estadística", "regime": "80 hs", "aliases": ["elementos de matematica y estadistica"]},
+      "DER_CORR_2": {"code": "—", "name": "Elementos de Psicología y Sociología", "regime": "80 hs", "aliases": ["elementos de psicologia y sociologia"]},
+      "DER_CORR_3": {"code": "—", "name": "Principios de Economía", "regime": "80 hs", "aliases": ["principios de economia"]},
+      "DER_CORR_4": {"code": "—", "name": "Comunicación Social", "regime": "48 hs", "aliases": ["comunicacion social"]},
+      "DER_CORR_5": {"code": "—", "name": "Principios de Administración y Contabilidad", "regime": "48 hs", "aliases": ["principios de administracion y contabilidad"]},
+      "DER_CORR_6": {"code": "—", "name": "Topografía y Geodesia", "regime": "48 hs", "aliases": ["topografia y geodesia"]},
+      "DER_CORR_7": {"code": "—", "name": "Publicidad Comercial", "regime": "48 hs", "aliases": ["publicidad comercial"]},
+      "DER_CORR_8": {"code": "—", "name": "Análisis de Estados Contables", "regime": "48 hs", "aliases": ["analisis de estados contables"]},
+      "DER_CORR_9": {"code": "—", "name": "Historia del Arte", "regime": "48 hs", "aliases": ["historia del arte"]},
+      "DER_CORR_10": {"code": "—", "name": "Instrumentos de Derecho Civil y Comercial I", "regime": "96 hs", "aliases": ["instrumentos de derecho civil y comercial i"]},
+      "DER_CORR_11": {"code": "—", "name": "Arquitectura y Urbanismo", "regime": "80 hs", "aliases": ["arquitectura y urbanismo"]},
+      "DER_CORR_12": {"code": "—", "name": "Finanzas Públicas e Impuestos", "regime": "48 hs", "aliases": ["finanzas publicas e impuestos"]},
+      "DER_CORR_13": {"code": "—", "name": "Introducción a las Ciencias Agropecuarias", "regime": "48 hs", "aliases": ["introduccion a las ciencias agropecuarias"]},
+      "DER_CORR_14": {"code": "—", "name": "Relaciones Públicas", "regime": "80 hs", "aliases": ["relaciones publicas"]},
+      "DER_CORR_15": {"code": "—", "name": "Instrumentos de Derecho Civil y Comercial II", "regime": "80 hs", "aliases": ["instrumentos de derecho civil y comercial ii"]},
+      "DER_CORR_16": {"code": "—", "name": "Informática Aplicada", "regime": "80 hs", "aliases": ["informatica aplicada"]},
+      "DER_CORR_17": {"code": "—", "name": "Comercialización", "regime": "80 hs", "aliases": ["comercializacion"]},
+      "DER_CORR_18": {"code": "—", "name": "Instrumentos de Derechos Reales y Derecho Registral", "regime": "80 hs", "aliases": ["instrumentos de derechos reales y derecho registral"]},
+      "DER_CORR_19": {"code": "—", "name": "Contratos", "regime": "80 hs", "aliases": ["contratos"]},
+      "DER_CORR_20": {"code": "—", "name": "Procedimiento en Derecho Civil y Comercial", "regime": "80 hs", "aliases": ["procedimiento en derecho civil y comercial"]},
+      "DER_CORR_21": {"code": "—", "name": "Subastas", "regime": "80 hs", "aliases": ["subastas"]},
+      "DER_CORR_22": {"code": "—", "name": "Tasaciones", "regime": "80 hs", "aliases": ["tasaciones"]},
+      "DER_CORR_23": {"code": "—", "name": "Práctica Profesional", "regime": "90 hs", "aliases": ["practica profesional"]},
+      "DER_TSEG_1": {"code": "—", "name": "Sociología General", "regime": "96 hs", "aliases": ["sociologia general"]},
+      "DER_TSEG_2": {"code": "—", "name": "Introducción a la Seguridad", "regime": "96 hs", "aliases": ["introduccion a la seguridad"]},
+      "DER_TSEG_3": {"code": "—", "name": "Teoría del Estado, Gobierno y Sociedad", "regime": "96 hs", "aliases": ["teoria del estado gobierno y sociedad"]},
+      "DER_TSEG_4": {"code": "—", "name": "Psicología Organizacional", "regime": "96 hs", "aliases": ["psicologia organizacional"]},
+      "DER_TSEG_5": {"code": "—", "name": "Historia de las Instituciones Argentinas de Seguridad", "regime": "96 hs", "aliases": ["historia de las instituciones argentinas de seguridad"]},
+      "DER_TSEG_6": {"code": "—", "name": "Introducción a la Criminología", "regime": "96 hs", "aliases": ["introduccion a la criminologia"]},
+      "DER_TSEG_7": {"code": "—", "name": "Introducción a la Criminalística", "regime": "96 hs", "aliases": ["introduccion a la criminalistica"]},
+      "DER_TSEG_8": {"code": "—", "name": "Derechos Humanos y Garantías Constitucionales", "regime": "96 hs", "aliases": ["derechos humanos y garantias constitucionales"]},
+      "DER_TSEG_9": {"code": "—", "name": "Seguridad Privada", "regime": "96 hs", "aliases": ["seguridad privada"]},
+      "DER_TSEG_10": {"code": "—", "name": "Legislación y Normatividad en Seguridad", "regime": "96 hs", "aliases": ["legislacion y normatividad en seguridad"]},
+      "DER_TSEG_11": {"code": "—", "name": "Derecho Penal y Seguridad", "regime": "96 hs", "aliases": ["derecho penal y seguridad"]},
+      "DER_TSEG_12": {"code": "—", "name": "Políticas Públicas y Seguridad", "regime": "96 hs", "aliases": ["politicas publicas y seguridad"]},
+      "DER_TSEG_13": {"code": "—", "name": "Negociación de Conflictos", "regime": "96 hs", "aliases": ["negociacion de conflictos"]},
+      "DER_TSEG_14": {"code": "—", "name": "Medicina Legal", "regime": "96 hs", "aliases": ["medicina legal"]},
+      "DER_TSEG_15": {"code": "—", "name": "Derecho Privado", "regime": "96 hs", "aliases": ["derecho privado"]},
+      "DER_TSEG_16": {"code": "—", "name": "Introducción a la Metodología de la Investigación Científica", "regime": "96 hs", "aliases": ["introduccion a la metodologia de la investigacion cientifica"]},
+      "DER_TSEG_17": {"code": "—", "name": "Derecho Procesal Penal", "regime": "96 hs", "aliases": ["derecho procesal penal"]},
+      "DER_TSEG_18": {"code": "—", "name": "Investigación en el Lugar del Hecho", "regime": "96 hs", "aliases": ["investigacion en el lugar del hecho"]},
+      "DER_TSEG_19": {"code": "—", "name": "Seminario de Actualización (ej. Delito Organizado)", "regime": "96 hs", "aliases": ["seminario de actualizacion ej delito organizado"]},
+      "DER_TSEG_20": {"code": "—", "name": "Práctica en Pasantía de Aprendizaje", "regime": "160 hs", "aliases": ["practica en pasantia de aprendizaje"]},
+      "DER_DESP_1": {"code": "—", "name": "Exportación I", "regime": "Cuatrimestral", "aliases": ["exportacion i"]},
+      "DER_DESP_2": {"code": "—", "name": "Importación I", "regime": "Cuatrimestral", "aliases": ["importacion i"]},
+      "DER_DESP_3": {"code": "—", "name": "Régimen Legal Aduanero", "regime": "Cuatrimestral", "aliases": ["regimen legal aduanero"]},
+      "DER_DESP_4": {"code": "—", "name": "Clasificación Arancelaria I", "regime": "Cuatrimestral", "aliases": ["clasificacion arancelaria i"]},
+      "DER_DESP_5": {"code": "—", "name": "Exportación II", "regime": "Cuatrimestral", "aliases": ["exportacion ii"]},
+      "DER_DESP_6": {"code": "—", "name": "Importación II", "regime": "Cuatrimestral", "aliases": ["importacion ii"]},
+      "DER_DESP_7": {"code": "—", "name": "Régimen Legal Aduanero II", "regime": "Cuatrimestral", "aliases": ["regimen legal aduanero ii"]},
+      "DER_DESP_8": {"code": "—", "name": "Clasificación Arancelaria II", "regime": "Cuatrimestral", "aliases": ["clasificacion arancelaria ii"]},
+      "DER_DESP_9": {"code": "—", "name": "Valoración de Mercaderías I", "regime": "Cuatrimestral", "aliases": ["valoracion de mercaderias i"]},
+      "DER_DESP_10": {"code": "—", "name": "Principios de Economía", "regime": "Cuatrimestral", "aliases": ["principios de economia"]},
+      "DER_DESP_11": {"code": "—", "name": "Derecho Penal Aduanero", "regime": "Cuatrimestral", "aliases": ["derecho penal aduanero"]},
+      "DER_DESP_12": {"code": "—", "name": "Matemática Financiera y Estadística", "regime": "Cuatrimestral", "aliases": ["matematica financiera y estadistica"]},
+      "DER_DESP_13": {"code": "—", "name": "Valoración de Mercaderías II", "regime": "Cuatrimestral", "aliases": ["valoracion de mercaderias ii"]},
+      "DER_DESP_14": {"code": "—", "name": "Procedimientos Administrativos Aduaneros", "regime": "Cuatrimestral", "aliases": ["procedimientos administrativos aduaneros"]},
+      "DER_DESP_15": {"code": "—", "name": "Derecho Tributario", "regime": "Cuatrimestral", "aliases": ["derecho tributario"]},
+      "DER_DESP_16": {"code": "—", "name": "Inglés", "regime": "Cuatrimestral", "aliases": ["ingles"]},
+      "DER_DESP_17": {"code": "—", "name": "Informática Aplicada", "regime": "Cuatrimestral", "aliases": ["informatica aplicada"]},
+      "DER_DESP_18": {"code": "—", "name": "Geografía Económica del Mercosur", "regime": "Cuatrimestral", "aliases": ["geografia economica del mercosur"]},
+      "DER_DESP_19": {"code": "—", "name": "Práctica Profesional", "regime": "Cuatrimestral", "aliases": ["practica profesional"]},
+      "DER_DESP_20": {"code": "—", "name": "Portugués", "regime": "Cuatrimestral", "aliases": ["portugues"]},
     };
 
     const CAREERS_DB = [
@@ -7659,7 +7899,1104 @@
         ]
       }
     ]
-  }
+  },
+{
+  "id": "der_abogacia",
+  "name": "Abogacía",
+  "type": "Grado",
+  "faculty": "Derecho",
+  "cycles": [
+    {
+      "title": "1° Año",
+      "subjects": [
+        {
+          "id": "DER_ABOG_1",
+          "order": 1,
+          "prereq": []
+        },
+        {
+          "id": "DER_ABOG_2",
+          "order": 2,
+          "prereq": []
+        },
+        {
+          "id": "DER_ABOG_3",
+          "order": 3,
+          "prereq": []
+        },
+        {
+          "id": "DER_ABOG_4",
+          "order": 4,
+          "prereq": []
+        },
+        {
+          "id": "DER_ABOG_5",
+          "order": 5,
+          "prereq": []
+        },
+        {
+          "id": "DER_ABOG_6",
+          "order": 6,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "2° Año",
+      "subjects": [
+        {
+          "id": "DER_ABOG_7",
+          "order": 7,
+          "prereq": [
+            "DER_ABOG_1",
+            "DER_ABOG_3",
+            "DER_ABOG_4",
+            "DER_ABOG_6"
+          ]
+        },
+        {
+          "id": "DER_ABOG_8",
+          "order": 8,
+          "prereq": [
+            "DER_ABOG_1",
+            "DER_ABOG_2",
+            "DER_ABOG_6"
+          ]
+        },
+        {
+          "id": "DER_ABOG_9",
+          "order": 9,
+          "prereq": [
+            "DER_ABOG_1",
+            "DER_ABOG_2",
+            "DER_ABOG_4",
+            "DER_ABOG_6"
+          ]
+        },
+        {
+          "id": "DER_ABOG_10",
+          "order": 10,
+          "prereq": []
+        },
+        {
+          "id": "DER_ABOG_11",
+          "order": 11,
+          "prereq": [
+            "DER_ABOG_1",
+            "DER_ABOG_4",
+            "DER_ABOG_5",
+            "DER_ABOG_6"
+          ]
+        },
+        {
+          "id": "DER_ABOG_12",
+          "order": 12,
+          "prereq": []
+        },
+        {
+          "id": "DER_ABOG_13",
+          "order": 13,
+          "prereq": [
+            "DER_ABOG_8"
+          ]
+        },
+        {
+          "id": "DER_ABOG_14",
+          "order": 14,
+          "prereq": [
+            "DER_ABOG_10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3° Año",
+      "subjects": [
+        {
+          "id": "DER_ABOG_15",
+          "order": 15,
+          "prereq": [
+            "DER_ABOG_7"
+          ]
+        },
+        {
+          "id": "DER_ABOG_16",
+          "order": 16,
+          "prereq": [
+            "DER_ABOG_13"
+          ]
+        },
+        {
+          "id": "DER_ABOG_17",
+          "order": 17,
+          "prereq": [
+            "DER_ABOG_9"
+          ]
+        },
+        {
+          "id": "DER_ABOG_18",
+          "order": 18,
+          "prereq": [
+            "DER_ABOG_14"
+          ]
+        },
+        {
+          "id": "DER_ABOG_19",
+          "order": 19,
+          "prereq": [
+            "DER_ABOG_11"
+          ]
+        },
+        {
+          "id": "DER_ABOG_20",
+          "order": 20,
+          "prereq": [
+            "DER_ABOG_8"
+          ]
+        },
+        {
+          "id": "DER_ABOG_21",
+          "order": 21,
+          "prereq": [
+            "DER_ABOG_10",
+            "DER_ABOG_17"
+          ]
+        },
+        {
+          "id": "DER_ABOG_22",
+          "order": 22,
+          "prereq": [
+            "DER_ABOG_17"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4° Año",
+      "subjects": [
+        {
+          "id": "DER_ABOG_23",
+          "order": 23,
+          "prereq": [
+            "DER_ABOG_13"
+          ]
+        },
+        {
+          "id": "DER_ABOG_24",
+          "order": 24,
+          "prereq": [
+            "DER_ABOG_1",
+            "DER_ABOG_10"
+          ]
+        },
+        {
+          "id": "DER_ABOG_25",
+          "order": 25,
+          "prereq": [
+            "DER_ABOG_15",
+            "DER_ABOG_16"
+          ]
+        },
+        {
+          "id": "DER_ABOG_26",
+          "order": 26,
+          "prereq": [
+            "DER_ABOG_13",
+            "DER_ABOG_18",
+            "DER_ABOG_20",
+            "DER_ABOG_22"
+          ]
+        },
+        {
+          "id": "DER_ABOG_27",
+          "order": 27,
+          "prereq": [
+            "DER_ABOG_13",
+            "DER_ABOG_20"
+          ]
+        },
+        {
+          "id": "DER_ABOG_28",
+          "order": 28,
+          "prereq": [
+            "DER_ABOG_16"
+          ]
+        },
+        {
+          "id": "DER_ABOG_29",
+          "order": 29,
+          "prereq": [
+            "DER_ABOG_16",
+            "DER_ABOG_20"
+          ]
+        },
+        {
+          "id": "DER_ABOG_30",
+          "order": 30,
+          "prereq": [
+            "DER_ABOG_16"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5° Año",
+      "subjects": [
+        {
+          "id": "DER_ABOG_31",
+          "order": 31,
+          "prereq": [
+            "DER_ABOG_23"
+          ]
+        },
+        {
+          "id": "DER_ABOG_32",
+          "order": 32,
+          "prereq": [
+            "DER_ABOG_17",
+            "DER_ABOG_20",
+            "DER_ABOG_25"
+          ]
+        },
+        {
+          "id": "DER_ABOG_33",
+          "order": 33,
+          "prereq": [
+            "DER_ABOG_25"
+          ]
+        },
+        {
+          "id": "DER_ABOG_34",
+          "order": 34,
+          "prereq": [
+            "DER_ABOG_26",
+            "DER_ABOG_27"
+          ]
+        },
+        {
+          "id": "DER_ABOG_35",
+          "order": 35,
+          "prereq": [
+            "DER_ABOG_29"
+          ]
+        },
+        {
+          "id": "DER_ABOG_36",
+          "order": 36,
+          "prereq": [
+            "DER_ABOG_28"
+          ]
+        },
+        {
+          "id": "DER_ABOG_37",
+          "order": 37,
+          "prereq": [
+            "DER_ABOG_31"
+          ]
+        },
+        {
+          "id": "DER_ABOG_38",
+          "order": 38,
+          "prereq": [
+            "DER_ABOG_34"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6° Año",
+      "subjects": [
+        {
+          "id": "DER_ABOG_39",
+          "order": 39,
+          "prereq": [
+            "DER_ABOG_28"
+          ]
+        },
+        {
+          "id": "DER_ABOG_40",
+          "order": 40,
+          "prereq": [
+            "DER_ABOG_36",
+            "DER_ABOG_37"
+          ]
+        },
+        {
+          "id": "DER_ABOG_41",
+          "order": 41,
+          "prereq": [
+            "DER_ABOG_14",
+            "DER_ABOG_17",
+            "DER_ABOG_27"
+          ]
+        },
+        {
+          "id": "DER_ABOG_42",
+          "order": 42,
+          "prereq": [
+            "DER_ABOG_29",
+            "DER_ABOG_34"
+          ]
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "der_lic_seguridad",
+  "name": "Licenciatura en Seguridad",
+  "type": "Licenciatura",
+  "faculty": "Derecho",
+  "cycles": [
+    {
+      "title": "1° Año · 1° Cuatrimestre",
+      "subjects": [
+        {
+          "id": "DER_LSEG_1",
+          "order": 1,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_2",
+          "order": 2,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_3",
+          "order": 3,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_4",
+          "order": 4,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "1° Año · 2° Cuatrimestre",
+      "subjects": [
+        {
+          "id": "DER_LSEG_5",
+          "order": 5,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_6",
+          "order": 6,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_7",
+          "order": 7,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_8",
+          "order": 8,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "2° Año · 1° Cuatrimestre",
+      "subjects": [
+        {
+          "id": "DER_LSEG_9",
+          "order": 9,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_10",
+          "order": 10,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_11",
+          "order": 11,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_12",
+          "order": 12,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "2° Año · 2° Cuatrimestre",
+      "subjects": [
+        {
+          "id": "DER_LSEG_13",
+          "order": 13,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_14",
+          "order": 14,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_15",
+          "order": 15,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_16",
+          "order": 16,
+          "prereq": []
+        },
+        {
+          "id": "DER_LSEG_17",
+          "order": 17,
+          "prereq": []
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "der_lic_comercio",
+  "name": "Licenciatura en Comercio Internacional y Aduanas",
+  "type": "Licenciatura",
+  "faculty": "Derecho",
+  "cycles": [
+    {
+      "title": "1° Año",
+      "subjects": [
+        {
+          "id": "DER_LCIA_1",
+          "order": 1,
+          "prereq": []
+        },
+        {
+          "id": "DER_LCIA_2",
+          "order": 2,
+          "prereq": []
+        },
+        {
+          "id": "DER_LCIA_3",
+          "order": 3,
+          "prereq": []
+        },
+        {
+          "id": "DER_LCIA_4",
+          "order": 4,
+          "prereq": []
+        },
+        {
+          "id": "DER_LCIA_5",
+          "order": 5,
+          "prereq": [
+            "DER_LCIA_1"
+          ]
+        },
+        {
+          "id": "DER_LCIA_6",
+          "order": 6,
+          "prereq": [
+            "DER_LCIA_2"
+          ]
+        },
+        {
+          "id": "DER_LCIA_7",
+          "order": 7,
+          "prereq": [
+            "DER_LCIA_1"
+          ]
+        },
+        {
+          "id": "DER_LCIA_8",
+          "order": 8,
+          "prereq": [
+            "DER_LCIA_1"
+          ]
+        },
+        {
+          "id": "DER_LCIA_9",
+          "order": 9,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "2° Año",
+      "subjects": [
+        {
+          "id": "DER_LCIA_10",
+          "order": 10,
+          "prereq": [
+            "DER_LCIA_5"
+          ]
+        },
+        {
+          "id": "DER_LCIA_11",
+          "order": 11,
+          "prereq": [
+            "DER_LCIA_6"
+          ]
+        },
+        {
+          "id": "DER_LCIA_12",
+          "order": 12,
+          "prereq": [
+            "DER_LCIA_7"
+          ]
+        },
+        {
+          "id": "DER_LCIA_13",
+          "order": 13,
+          "prereq": [
+            "DER_LCIA_1"
+          ]
+        },
+        {
+          "id": "DER_LCIA_14",
+          "order": 14,
+          "prereq": [
+            "DER_LCIA_5"
+          ]
+        },
+        {
+          "id": "DER_LCIA_15",
+          "order": 15,
+          "prereq": [
+            "DER_LCIA_1"
+          ]
+        },
+        {
+          "id": "DER_LCIA_16",
+          "order": 16,
+          "prereq": [
+            "DER_LCIA_2"
+          ]
+        },
+        {
+          "id": "DER_LCIA_17",
+          "order": 17,
+          "prereq": [
+            "DER_LCIA_11"
+          ]
+        },
+        {
+          "id": "DER_LCIA_18",
+          "order": 18,
+          "prereq": []
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "der_corredor",
+  "name": "Corredor de Comercio y Martillero Público",
+  "type": "Pregrado",
+  "faculty": "Derecho",
+  "cycles": [
+    {
+      "title": "1° Año",
+      "subjects": [
+        {
+          "id": "DER_CORR_1",
+          "order": 1,
+          "prereq": []
+        },
+        {
+          "id": "DER_CORR_2",
+          "order": 2,
+          "prereq": []
+        },
+        {
+          "id": "DER_CORR_3",
+          "order": 3,
+          "prereq": []
+        },
+        {
+          "id": "DER_CORR_4",
+          "order": 4,
+          "prereq": []
+        },
+        {
+          "id": "DER_CORR_5",
+          "order": 5,
+          "prereq": []
+        },
+        {
+          "id": "DER_CORR_6",
+          "order": 6,
+          "prereq": []
+        },
+        {
+          "id": "DER_CORR_7",
+          "order": 7,
+          "prereq": []
+        },
+        {
+          "id": "DER_CORR_8",
+          "order": 8,
+          "prereq": []
+        },
+        {
+          "id": "DER_CORR_9",
+          "order": 9,
+          "prereq": []
+        },
+        {
+          "id": "DER_CORR_10",
+          "order": 10,
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "title": "2° Año",
+      "subjects": [
+        {
+          "id": "DER_CORR_11",
+          "order": 11,
+          "prereq": [
+            "DER_CORR_6"
+          ]
+        },
+        {
+          "id": "DER_CORR_12",
+          "order": 12,
+          "prereq": [
+            "DER_CORR_3",
+            "DER_CORR_5",
+            "DER_CORR_8"
+          ]
+        },
+        {
+          "id": "DER_CORR_13",
+          "order": 13,
+          "prereq": [
+            "DER_CORR_6"
+          ]
+        },
+        {
+          "id": "DER_CORR_14",
+          "order": 14,
+          "prereq": [
+            "DER_CORR_10"
+          ]
+        },
+        {
+          "id": "DER_CORR_15",
+          "order": 15,
+          "prereq": [
+            "DER_CORR_3",
+            "DER_CORR_4"
+          ]
+        },
+        {
+          "id": "DER_CORR_16",
+          "order": 16,
+          "prereq": [
+            "DER_CORR_1"
+          ]
+        },
+        {
+          "id": "DER_CORR_17",
+          "order": 17,
+          "prereq": [
+            "DER_CORR_7",
+            "DER_CORR_14"
+          ]
+        },
+        {
+          "id": "DER_CORR_18",
+          "order": 18,
+          "prereq": [
+            "DER_CORR_4"
+          ]
+        },
+        {
+          "id": "DER_CORR_19",
+          "order": 19,
+          "prereq": [
+            "DER_CORR_15"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3° Año",
+      "subjects": [
+        {
+          "id": "DER_CORR_20",
+          "order": 20,
+          "prereq": [
+            "DER_CORR_15"
+          ]
+        },
+        {
+          "id": "DER_CORR_21",
+          "order": 21,
+          "prereq": [
+            "DER_CORR_12",
+            "DER_CORR_17"
+          ]
+        },
+        {
+          "id": "DER_CORR_22",
+          "order": 22,
+          "prereq": [
+            "DER_CORR_13",
+            "DER_CORR_18"
+          ]
+        },
+        {
+          "id": "DER_CORR_23",
+          "order": 23,
+          "prereq": [
+            "DER_CORR_15",
+            "DER_CORR_16",
+            "DER_CORR_17",
+            "DER_CORR_18"
+          ]
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "der_tec_seguridad",
+  "name": "Técnico Superior en Seguridad",
+  "type": "Tecnicatura",
+  "faculty": "Derecho",
+  "cycles": [
+    {
+      "title": "1° Año",
+      "subjects": [
+        {
+          "id": "DER_TSEG_1",
+          "order": 1,
+          "prereq": []
+        },
+        {
+          "id": "DER_TSEG_2",
+          "order": 2,
+          "prereq": []
+        },
+        {
+          "id": "DER_TSEG_3",
+          "order": 3,
+          "prereq": []
+        },
+        {
+          "id": "DER_TSEG_4",
+          "order": 4,
+          "prereq": []
+        },
+        {
+          "id": "DER_TSEG_5",
+          "order": 5,
+          "prereq": [
+            "DER_TSEG_3"
+          ]
+        },
+        {
+          "id": "DER_TSEG_6",
+          "order": 6,
+          "prereq": [
+            "DER_TSEG_1",
+            "DER_TSEG_4"
+          ]
+        },
+        {
+          "id": "DER_TSEG_7",
+          "order": 7,
+          "prereq": [
+            "DER_TSEG_2"
+          ]
+        },
+        {
+          "id": "DER_TSEG_8",
+          "order": 8,
+          "prereq": [
+            "DER_TSEG_3"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2° Año",
+      "subjects": [
+        {
+          "id": "DER_TSEG_9",
+          "order": 9,
+          "prereq": [
+            "DER_TSEG_2",
+            "DER_TSEG_8"
+          ]
+        },
+        {
+          "id": "DER_TSEG_10",
+          "order": 10,
+          "prereq": [
+            "DER_TSEG_2",
+            "DER_TSEG_8"
+          ]
+        },
+        {
+          "id": "DER_TSEG_11",
+          "order": 11,
+          "prereq": [
+            "DER_TSEG_2",
+            "DER_TSEG_8"
+          ]
+        },
+        {
+          "id": "DER_TSEG_12",
+          "order": 12,
+          "prereq": [
+            "DER_TSEG_2",
+            "DER_TSEG_3"
+          ]
+        },
+        {
+          "id": "DER_TSEG_13",
+          "order": 13,
+          "prereq": [
+            "DER_TSEG_1",
+            "DER_TSEG_4",
+            "DER_TSEG_10"
+          ]
+        },
+        {
+          "id": "DER_TSEG_14",
+          "order": 14,
+          "prereq": [
+            "DER_TSEG_8",
+            "DER_TSEG_10"
+          ]
+        },
+        {
+          "id": "DER_TSEG_15",
+          "order": 15,
+          "prereq": [
+            "DER_TSEG_8",
+            "DER_TSEG_10"
+          ]
+        },
+        {
+          "id": "DER_TSEG_16",
+          "order": 16,
+          "prereq": [
+            "DER_TSEG_1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3° Año",
+      "subjects": [
+        {
+          "id": "DER_TSEG_17",
+          "order": 17,
+          "prereq": [
+            "DER_TSEG_11"
+          ]
+        },
+        {
+          "id": "DER_TSEG_18",
+          "order": 18,
+          "prereq": [
+            "DER_TSEG_7",
+            "DER_TSEG_11",
+            "DER_TSEG_15"
+          ]
+        },
+        {
+          "id": "DER_TSEG_19",
+          "order": 19,
+          "prereq": [
+            "DER_TSEG_6"
+          ]
+        },
+        {
+          "id": "DER_TSEG_20",
+          "order": 20,
+          "prereq": [
+            "DER_TSEG_1",
+            "DER_TSEG_2",
+            "DER_TSEG_3",
+            "DER_TSEG_4",
+            "DER_TSEG_5",
+            "DER_TSEG_6",
+            "DER_TSEG_7",
+            "DER_TSEG_8",
+            "DER_TSEG_9",
+            "DER_TSEG_10",
+            "DER_TSEG_11",
+            "DER_TSEG_12",
+            "DER_TSEG_13",
+            "DER_TSEG_14"
+          ]
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "der_despachante",
+  "name": "Despachante de Aduana",
+  "type": "Pregrado",
+  "faculty": "Derecho",
+  "cycles": [
+    {
+      "title": "1° Año",
+      "subjects": [
+        {
+          "id": "DER_DESP_1",
+          "order": 1,
+          "prereq": []
+        },
+        {
+          "id": "DER_DESP_2",
+          "order": 2,
+          "prereq": []
+        },
+        {
+          "id": "DER_DESP_3",
+          "order": 3,
+          "prereq": []
+        },
+        {
+          "id": "DER_DESP_4",
+          "order": 4,
+          "prereq": []
+        },
+        {
+          "id": "DER_DESP_5",
+          "order": 5,
+          "prereq": [
+            "DER_DESP_1"
+          ]
+        },
+        {
+          "id": "DER_DESP_6",
+          "order": 6,
+          "prereq": [
+            "DER_DESP_2"
+          ]
+        },
+        {
+          "id": "DER_DESP_7",
+          "order": 7,
+          "prereq": [
+            "DER_DESP_3"
+          ]
+        },
+        {
+          "id": "DER_DESP_8",
+          "order": 8,
+          "prereq": [
+            "DER_DESP_4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2° Año",
+      "subjects": [
+        {
+          "id": "DER_DESP_9",
+          "order": 9,
+          "prereq": []
+        },
+        {
+          "id": "DER_DESP_10",
+          "order": 10,
+          "prereq": []
+        },
+        {
+          "id": "DER_DESP_11",
+          "order": 11,
+          "prereq": []
+        },
+        {
+          "id": "DER_DESP_12",
+          "order": 12,
+          "prereq": []
+        },
+        {
+          "id": "DER_DESP_13",
+          "order": 13,
+          "prereq": [
+            "DER_DESP_9"
+          ]
+        },
+        {
+          "id": "DER_DESP_14",
+          "order": 14,
+          "prereq": [
+            "DER_DESP_7"
+          ]
+        },
+        {
+          "id": "DER_DESP_15",
+          "order": 15,
+          "prereq": []
+        },
+        {
+          "id": "DER_DESP_16",
+          "order": 16,
+          "prereq": [
+            "DER_DESP_1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3° Año",
+      "subjects": [
+        {
+          "id": "DER_DESP_17",
+          "order": 17,
+          "prereq": [
+            "DER_DESP_11"
+          ]
+        },
+        {
+          "id": "DER_DESP_18",
+          "order": 18,
+          "prereq": [
+            "DER_DESP_10"
+          ]
+        },
+        {
+          "id": "DER_DESP_19",
+          "order": 19,
+          "prereq": [
+            "DER_DESP_1",
+            "DER_DESP_2",
+            "DER_DESP_3",
+            "DER_DESP_4",
+            "DER_DESP_5",
+            "DER_DESP_6",
+            "DER_DESP_7",
+            "DER_DESP_8",
+            "DER_DESP_9",
+            "DER_DESP_10",
+            "DER_DESP_11",
+            "DER_DESP_12",
+            "DER_DESP_13",
+            "DER_DESP_14",
+            "DER_DESP_15",
+            "DER_DESP_16"
+          ]
+        },
+        {
+          "id": "DER_DESP_20",
+          "order": 20,
+          "prereq": []
+        }
+      ]
+    }
+  ]
+}
 ];
 
     // Mapeo de las 17 carreras adicionales (Publicidad se mantiene intacta en la pestaña 1)
@@ -7707,12 +9044,71 @@
     CAREERS.publicidad.subjects.forEach(s => {
       if (isValidSiuCode(s.code)) CODE_TO_PUB[String(s.code).trim()] = s;
     });
+    const DERECHO_KEY_RE = /^DER_(ABOG|LSEG|LCIA|CORR|TSEG|DESP)_/;
+    function isDerechoKey(k) {
+      return DERECHO_KEY_RE.test(String(k || ""));
+    }
     Object.entries(SUBJECTS_DB).forEach(([k, meta]) => {
+      if (isDerechoKey(k)) return;
       if (meta && isValidSiuCode(meta.code)) CODE_TO_SOC_KEY[String(meta.code).trim()] = k;
     });
 
+    // === Equivalencias directas sólidas entre Sociales UNLZ y Derecho UNLZ ===
+    // Regla read-only (no contamina localStorage ni Supabase): si aprobás la materia origen,
+    // la materia destino se refleja como equivalencia orientativa y destraba correlativas.
+    // Los idiomas son estrictamente asimétricos:
+    //   - Avanzado (Sociales) -> Inglés/Portugués (Derecho)
+    //   - Inglés/Portugués (Derecho) -> Inicial (Sociales) (nunca Avanzado)
+    const SOLID_CROSS_FACULTY_GROUPS = [
+      // Metodología de la Investigación (bidireccional)
+      ["MET", "MET1", "DER_ABOG_14", "DER_TSEG_16", "DER_LSEG_15"],
+      // Sociología (bidireccional)
+      ["SOC", "DER_ABOG_10", "DER_TSEG_1"],
+      // Economía (bidireccional)
+      ["ECO", "DER_ABOG_12", "DER_CORR_3", "DER_DESP_10"]
+    ];
+    const SOLID_CROSS_FACULTY_TARGETS = {};
+    function addCrossEquivLink(sourceKey, targetKey) {
+      if (!sourceKey || !targetKey || sourceKey === targetKey) return;
+      if (!SOLID_CROSS_FACULTY_TARGETS[targetKey]) SOLID_CROSS_FACULTY_TARGETS[targetKey] = [];
+      if (!SOLID_CROSS_FACULTY_TARGETS[targetKey].includes(sourceKey)) {
+        SOLID_CROSS_FACULTY_TARGETS[targetKey].push(sourceKey);
+      }
+    }
+    SOLID_CROSS_FACULTY_GROUPS.forEach(group => {
+      group.forEach(src => group.forEach(tgt => {
+        if (src !== tgt) addCrossEquivLink(src, tgt);
+      }));
+    });
+    // Idiomas asimétricos: Sociales Avanzado -> Derecho único
+    ["DER_DESP_16", "DER_LCIA_18"].forEach(tgt => addCrossEquivLink("ING2", tgt));
+    ["DER_DESP_20", "DER_LCIA_9"].forEach(tgt => addCrossEquivLink("POR2", tgt));
+    // Idiomas asimétricos: Derecho único -> Sociales Inicial (nunca Avanzado)
+    ["DER_DESP_16", "DER_LCIA_18"].forEach(src => addCrossEquivLink(src, "ING1"));
+    ["DER_DESP_20", "DER_LCIA_9"].forEach(src => addCrossEquivLink(src, "POR1"));
+
     function getSocRecord(subjKey) {
-      return socExtraRecords[subjKey] || null;
+      const direct = socExtraRecords[subjKey];
+      if (direct) return direct;
+      const sources = SOLID_CROSS_FACULTY_TARGETS[subjKey];
+      if (!sources || !sources.length) return null;
+      for (const srcKey of sources) {
+        const sr = socExtraRecords[srcKey];
+        if (sr && (sr.status === "aprobado" || sr.status === "equivalencia")) {
+          const srcName = (SUBJECTS_DB[srcKey] && SUBJECTS_DB[srcKey].name) || srcKey;
+          const srcFac = isDerechoKey(srcKey) ? "Derecho" : "Sociales";
+          return {
+            status: "equivalencia",
+            grade: null,
+            date: sr.date || "",
+            source: "cross_equiv",
+            fromKey: srcKey,
+            fromName: srcName,
+            fromFaculty: srcFac
+          };
+        }
+      }
+      return null;
     }
 
     function setSocRecord(subjKey, rec) {
@@ -7722,7 +9118,103 @@
     }
 
     // Selección de ícono vectorizado existente (reusa PUB_ICONS + AUD_ICONS sin duplicar)
-    const ALL_MEDALLIONS = Object.assign({}, AUD_ICONS, PUB_ICONS);
+    const DER_ICONS = {
+      gavel: `
+        <defs>
+          <radialGradient id="bg-gav" cx="45%" cy="28%" r="74%"><stop offset="0%" stop-color="#b8763e"/><stop offset="55%" stop-color="#5a3118"/><stop offset="100%" stop-color="#1b0e07"/></radialGradient>
+          <linearGradient id="wd-gav" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3a857"/><stop offset="100%" stop-color="#6b3b14"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-gav)"/>
+        <rect x="24" y="45" width="30" height="6" rx="2" fill="#3a200d" stroke="#e2b963" stroke-width="1.2"/>
+        <rect x="29" y="41" width="20" height="5" rx="1.5" fill="#7c4720" stroke="#e2b963" stroke-width="1"/>
+        <path d="M16 48 L35 28" stroke="#c88d4b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M16 48 L35 28" stroke="#4f2b10" stroke-width="1.2" stroke-linecap="round"/>
+        <g transform="rotate(-42 36 27)">
+          <rect x="27" y="18" width="18" height="14" rx="2.5" fill="url(#wd-gav)" stroke="#f5d98a" stroke-width="1.4"/>
+          <rect x="25" y="17" width="4" height="16" rx="1.5" fill="#d8a24a" stroke="#4e2b0d" stroke-width="1"/>
+          <rect x="43" y="17" width="4" height="16" rx="1.5" fill="#d8a24a" stroke="#4e2b0d" stroke-width="1"/>
+        </g>
+        <circle cx="46" cy="14" r="7" fill="#ffe7a3" opacity="0.18"/>`,
+      pillar: `
+        <defs>
+          <radialGradient id="bg-pil" cx="50%" cy="25%" r="76%"><stop offset="0%" stop-color="#7c98ad"/><stop offset="55%" stop-color="#324657"/><stop offset="100%" stop-color="#111920"/></radialGradient>
+          <linearGradient id="st-pil" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f7edd4"/><stop offset="50%" stop-color="#d4c094"/><stop offset="100%" stop-color="#9c865b"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-pil)"/>
+        <path d="M10 21 L32 10 L54 21 Z" fill="url(#st-pil)" stroke="#5b4728" stroke-width="1.3" stroke-linejoin="round"/>
+        <rect x="12" y="21" width="40" height="4" rx="1" fill="#e6d3a3" stroke="#5b4728" stroke-width="1"/>
+        <rect x="16" y="25" width="7" height="23" fill="url(#st-pil)" stroke="#6d5635" stroke-width="1"/>
+        <rect x="28.5" y="25" width="7" height="23" fill="url(#st-pil)" stroke="#6d5635" stroke-width="1"/>
+        <rect x="41" y="25" width="7" height="23" fill="url(#st-pil)" stroke="#6d5635" stroke-width="1"/>
+        <rect x="11" y="48" width="42" height="5" rx="1" fill="#cbb482" stroke="#5b4728" stroke-width="1.2"/>
+        <rect x="8" y="53" width="48" height="4" rx="1" fill="#9c865b" stroke="#3f311b" stroke-width="1"/>`,
+      shield: `
+        <defs>
+          <radialGradient id="bg-shd" cx="50%" cy="28%" r="74%"><stop offset="0%" stop-color="#35688f"/><stop offset="58%" stop-color="#173247"/><stop offset="100%" stop-color="#09151e"/></radialGradient>
+          <linearGradient id="mt-shd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c709c"/><stop offset="55%" stop-color="#143b57"/><stop offset="100%" stop-color="#0c2436"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-shd)"/>
+        <path d="M32 10 L50 17 V32 C50 43.5 41.5 51.2 32 55 C22.5 51.2 14 43.5 14 32 V17 Z" fill="url(#mt-shd)" stroke="#f0c96e" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M32 15 L45 20 V31.5 C45 40 39 46.2 32 49.5 C25 46.2 19 40 19 31.5 V20 Z" fill="none" stroke="#8fd3ff" stroke-width="1" opacity="0.55"/>
+        <path d="M32 21 L34.8 27.2 L41.5 28 L36.5 32.6 L37.8 39.2 L32 35.8 L26.2 39.2 L27.5 32.6 L22.5 28 L29.2 27.2 Z" fill="#ffe08a" stroke="#5b3d0b" stroke-width="1" stroke-linejoin="round"/>`,
+      contract: `
+        <defs>
+          <radialGradient id="bg-ctr" cx="42%" cy="28%" r="76%"><stop offset="0%" stop-color="#9e6d3d"/><stop offset="56%" stop-color="#4d2f18"/><stop offset="100%" stop-color="#1a1008"/></radialGradient>
+          <linearGradient id="pg-ctr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4d6"/><stop offset="100%" stop-color="#d8b982"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-ctr)"/>
+        <rect x="14" y="10" width="32" height="44" rx="2" fill="url(#pg-ctr)" stroke="#6c4d24" stroke-width="1.4"/>
+        <path d="M20 19h20M20 25h20M20 31h14M20 37h12" stroke="#6c4d24" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="38" cy="43" r="6" fill="#a8281f" stroke="#f2ca6f" stroke-width="1.3"/>
+        <path d="M35.5 48 L34 56 L38 53 L42 56 L40.5 48" fill="#c9362a" stroke="#6e1710" stroke-width="0.9"/>
+        <path d="M41 26 L53 14 L56 17 L44 29 L39 31 Z" fill="#3a2c22" stroke="#e2b963" stroke-width="1"/>`,
+      ship: `
+        <defs>
+          <radialGradient id="bg-shp" cx="50%" cy="25%" r="75%"><stop offset="0%" stop-color="#4d9bb5"/><stop offset="52%" stop-color="#1c4e66"/><stop offset="100%" stop-color="#0b202b"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-shp)"/>
+        <rect x="15" y="29" width="11" height="9" rx="1" fill="#d96b38" stroke="#5e2810" stroke-width="1"/>
+        <rect x="26" y="29" width="11" height="9" rx="1" fill="#e6b94c" stroke="#5b4310" stroke-width="1"/>
+        <rect x="20" y="20" width="12" height="9" rx="1" fill="#4f94c4" stroke="#183a54" stroke-width="1"/>
+        <rect x="38" y="23" width="8" height="15" rx="1" fill="#f0ead8" stroke="#475056" stroke-width="1"/>
+        <rect x="40" y="17" width="4" height="6" fill="#c94030"/>
+        <path d="M9 38 H55 L49 48 H15 Z" fill="#2c3e4a" stroke="#d9e4ea" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M6 48 Q16 44 26 48 T46 48 T58 48 V56 H6 Z" fill="#133d54" opacity="0.9"/>
+        <path d="M6 50 Q16 46 26 50 T46 50 T58 50" fill="none" stroke="#8fd8f2" stroke-width="1.6" stroke-linecap="round"/>`,
+      leaf: `
+        <defs>
+          <radialGradient id="bg-lef" cx="45%" cy="28%" r="74%"><stop offset="0%" stop-color="#5da86a"/><stop offset="55%" stop-color="#224f2d"/><stop offset="100%" stop-color="#0b1f10"/></radialGradient>
+          <linearGradient id="lf-lef" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c3f285"/><stop offset="55%" stop-color="#52b85e"/><stop offset="100%" stop-color="#1e6b31"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-lef)"/>
+        <path d="M16 50 C14 30 28 14 50 12 C48 34 34 48 16 50 Z" fill="url(#lf-lef)" stroke="#163b1f" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M14 52 C24 41 34 30 47 16" fill="none" stroke="#ecffd0" stroke-width="2" stroke-linecap="round"/>
+        <path d="M27 38 L25 27 M34 31 L43 32 M38 25 L36 18" fill="none" stroke="#d8f5b3" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>`,
+      building: `
+        <defs>
+          <radialGradient id="bg-bld" cx="50%" cy="26%" r="76%"><stop offset="0%" stop-color="#8b7355"/><stop offset="56%" stop-color="#3d3024"/><stop offset="100%" stop-color="#14100d"/></radialGradient>
+          <linearGradient id="gl-bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3eef2"/><stop offset="100%" stop-color="#7fa0b5"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-bld)"/>
+        <rect x="12" y="22" width="18" height="32" rx="1" fill="url(#gl-bld)" stroke="#33434d" stroke-width="1.3"/>
+        <rect x="28" y="12" width="24" height="42" rx="1" fill="#e8cfa0" stroke="#59431f" stroke-width="1.4"/>
+        <path d="M33 19h5M42 19h5M33 26h5M42 26h5M33 33h5M42 33h5M33 40h5M42 40h5" stroke="#5c4625" stroke-width="2" stroke-linecap="round"/>
+        <path d="M17 29h8M17 36h8M17 43h8" stroke="#2c4454" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="37" y="46" width="6" height="8" fill="#5b3a1c"/>
+        <rect x="7" y="54" width="50" height="4" rx="1" fill="#2c241e"/>`,
+      lock: `
+        <defs>
+          <radialGradient id="bg-lck" cx="50%" cy="28%" r="74%"><stop offset="0%" stop-color="#4e7a96"/><stop offset="55%" stop-color="#1c3445"/><stop offset="100%" stop-color="#0b151c"/></radialGradient>
+          <linearGradient id="gd-lck" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe7a3"/><stop offset="55%" stop-color="#d4a23f"/><stop offset="100%" stop-color="#7a5612"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-lck)"/>
+        <path d="M22 30 V22 C22 15.5 26.5 11 32 11 C37.5 11 42 15.5 42 22 V30" fill="none" stroke="#dce7ed" stroke-width="5" stroke-linecap="round"/>
+        <rect x="16" y="29" width="32" height="24" rx="4" fill="url(#gd-lck)" stroke="#4f3509" stroke-width="1.6"/>
+        <circle cx="32" cy="39" r="3.6" fill="#231908"/>
+        <path d="M30.5 41.5 L29.5 47 H34.5 L33.5 41.5 Z" fill="#231908"/>`
+    };
+
+    const ALL_MEDALLIONS = Object.assign({}, AUD_ICONS, PUB_ICONS, DER_ICONS);
     function normTextForIcon(s) {
       return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
     }
@@ -7734,10 +9226,70 @@
     });
     const SOC_ICON_CACHE = {};
 
+    function pickDerechoIcon(subjKey, rawName) {
+      const n = String(rawName || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const id = String(subjKey || "").toUpperCase();
+
+      // Idiomas
+      if (/ingles|portugues|idioma/.test(n)) return "globe";
+      // Derecho ambiental, agro, recursos naturales, salud ambiental
+      if (/ambiental|recursos naturales|agropecuari|salud/.test(n)) return "leaf";
+      // Comercio exterior, aduanas, transporte, mercosur, exportación/importación
+      if (/exportacion|importacion|aduan|arancelari|valoracion de mercaderia|transporte|mercosur|comercio internacional|comercio exterior/.test(n)) return "ship";
+      // Seguridad informática / ciber / informática
+      if (/seguridad informatica/.test(n)) return "lock";
+      if (/informatica|tecnolog/.test(n)) return "monitor";
+      // Criminología, criminalística, delito, seguridad, medicina legal
+      if (/criminalist|lugar del hecho/.test(n)) return "search";
+      if (/criminolog|delito organizado/.test(n)) return "eye";
+      if (/medicina legal/.test(n)) return "brain";
+      if (/seguridad privada|seguridad bancaria/.test(n)) return "lock";
+      if (/seguridad industrial/.test(n)) return "building";
+      if (/seguridad|policia/.test(n)) return "shield";
+      // Procesal, penal, subastas, juicios
+      if (/procesal|procedimiento|subasta|penal|correccional/.test(n)) return "gavel";
+      // Arquitectura, urbanismo, tasaciones, topografía, inmuebles
+      if (/arquitectura|urbanismo|tasacion/.test(n)) return "building";
+      if (/topografia|geodesia|geografia/.test(n)) return "compass";
+      // Arte, publicidad, comunicación, relaciones públicas, marketing
+      if (/historia del arte/.test(n)) return "sparkles";
+      if (/publicidad|marketing|comercializacion/.test(n)) return "megaphone";
+      if (/comunicacion social|relaciones publicas/.test(n)) return "radio";
+      // Economía, finanzas, contabilidad, impuestos, tributario, matemática, estadística, pagos, costos
+      if (/estadistica|matematica/.test(n)) return "chart";
+      if (/economia|finanzas|contabilidad|contables|tributari|impuesto|costo|medios de pago|regimen financiero/.test(n)) return "coins";
+      // Trabajo, negociación, organizaciones, proyectos, práctica, pasantía
+      if (/practica profesional|pasantia|trabajo final|estudio de casos/.test(n)) return "award";
+      if (/negociacion|gestion de proyectos|administracion|direccion y organizacion|planificacion estrategica|empresa|trabajo|seguridad social/.test(n)) return "briefcase";
+      // Contratos, obligaciones, reales, registral, familia, sucesiones, concursos, quiebras, personas jurídicas, consumidor
+      if (/contrato|obligacion|reales|registral|familia|sucesion|concursos|quiebras|titulos circulatorios|personas juridicas|consumidor|derecho privado|civil y comercial/.test(n)) return "contract";
+      // Constitucional, romano, político, público, administrativo, teoría del estado
+      if (/romano|constitucional|derecho politico|derecho publico|administrativo|teoria del estado|instituciones de derecho publico|politicas publicas/.test(n)) return "pillar";
+      // Historia, realidad latinoamericana, política nacional/internacional
+      if (/historia|realidad social|politica general/.test(n)) return "scroll";
+      // Psicología
+      if (/psicolog/.test(n)) return "brain";
+      // Sociología
+      if (/sociolog/.test(n)) return "users";
+      // Investigación, metodología, doctrina, jurisprudencia, seminarios
+      if (/metodologia|investigacion/.test(n)) return "search";
+      if (/doctrina|jurisprudencia/.test(n)) return "book";
+      if (/etica|problematicas juridicas/.test(n)) return "feather";
+      if (/internacional publico|internacional privado/.test(n)) return "globe";
+      // Balanza reservada solo para fundamentos generales de Derecho y DDHH
+      if (/introduccion al derecho|filosofia del derecho|derechos humanos/.test(n)) return "scale";
+      return id.includes("ABOG") ? "pillar" : "book";
+    }
+
     function pickSocIcon(subjKey) {
       if (SOC_ICON_CACHE[subjKey]) return SOC_ICON_CACHE[subjKey];
       const meta = SUBJECTS_DB[subjKey] || { name: subjKey };
       let chosen = null;
+      if (/^DER_(ABOG|LSEG|LCIA|CORR|TSEG|DESP)_/.test(subjKey)) {
+        chosen = pickDerechoIcon(subjKey, meta.name);
+        SOC_ICON_CACHE[subjKey] = chosen;
+        return chosen;
+      }
       // Prioridad 1: si la materia existe en Publicidad (por código SIU), preservar su ícono exacto
       if (isValidSiuCode(meta.code) && PUB_ICON_BY_CODE[String(meta.code).trim()]) {
         chosen = PUB_ICON_BY_CODE[String(meta.code).trim()];
@@ -7870,7 +9422,142 @@
       return { total, approved, pct: total ? Math.round((approved / total) * 100) : 0, avg: gCnt ? gSum / gCnt : null };
     }
 
+    function buildDerechoLayout(career) {
+      const nodeMap = {};
+      const orderedIds = [];
+      career.cycles.forEach((cy, cyIdx) => {
+        cy.subjects.forEach(s => {
+          if (!nodeMap[s.id]) {
+            nodeMap[s.id] = {
+              id: s.id,
+              meta: SUBJECTS_DB[s.id] || { code: "—", name: s.id, regime: "Cuatrimestral" },
+              cycleTitle: cy.title,
+              cycleIdx: cyIdx,
+              order: s.order !== undefined ? s.order : (orderedIds.length + 1),
+              origIdx: orderedIds.length,
+              prereq: (s.prereq || []).filter(p => p !== s.id),
+              unlocks: []
+            };
+            orderedIds.push(s.id);
+          }
+        });
+      });
+      orderedIds.forEach(id => {
+        nodeMap[id].prereq = nodeMap[id].prereq.filter(pid => !!nodeMap[pid]);
+        nodeMap[id].prereq.forEach(pid => nodeMap[pid].unlocks.push(id));
+      });
+
+      // Agrupar respetando estrictamente el año oficial del plan de estudios
+      const yearGroups = [];
+      const yearMap = {};
+      career.cycles.forEach(cy => {
+        const m = String(cy.title || "").match(/^(\d+°\s*Año)/i);
+        const yearLabel = m ? m[1] : cy.title;
+        if (!yearMap[yearLabel]) {
+          yearMap[yearLabel] = { label: yearLabel, subGroups: [] };
+          yearGroups.push(yearMap[yearLabel]);
+        }
+        yearMap[yearLabel].subGroups.push({
+          title: cy.title,
+          nodes: cy.subjects.map(s => nodeMap[s.id]).filter(Boolean)
+        });
+      });
+
+      const eras = [];
+      const customYears = [];
+      const placed = {};
+
+      yearGroups.forEach(yg => {
+        const startCol = eras.length;
+        const yearCols = [];
+
+        if (yg.subGroups.length > 1) {
+          // Carrera que ya define cuatrimestres explícitos (ej. Lic. en Seguridad)
+          yg.subGroups.forEach(sg => {
+            const subLabel = /1°\s*Cuatr/i.test(sg.title)
+              ? "1° Cuatrimestre"
+              : (/2°\s*Cuatr/i.test(sg.title) ? "2° Cuatrimestre" : "");
+            const col = sg.nodes;
+            col._subLabel = subLabel;
+            col.forEach(n => { placed[n.id] = eras.length; n.era = eras.length; });
+            eras.push(col);
+            yearCols.push(col);
+          });
+        } else {
+          const nodes = yg.subGroups[0].nodes.slice();
+          if (nodes.length <= 6) {
+            nodes._subLabel = "Plan anual / cuatrimestral";
+            nodes.forEach(n => { placed[n.id] = eras.length; n.era = eras.length; });
+            eras.push(nodes);
+            yearCols.push(nodes);
+          } else {
+            // Dividir el año en 2 columnas (cuatrimestres) respetando correlativas internas
+            const targetFirst = Math.ceil(nodes.length / 2);
+            const nodeIds = new Set(nodes.map(n => n.id));
+            const firstHalf = [];
+            const secondHalf = [];
+
+            // Primero colocar materias sin correlativas internas (en orden del plan)
+            const noInternal = nodes.filter(n => !n.prereq.some(pid => nodeIds.has(pid)));
+            const hasInternal = nodes.filter(n => n.prereq.some(pid => nodeIds.has(pid)));
+
+            // Respetar orden original pero empujar hacia el 2° cuatrimestre toda materia con correlativa del mismo año
+            noInternal.forEach(n => {
+              if (firstHalf.length < targetFirst) firstHalf.push(n);
+              else secondHalf.push(n);
+            });
+            hasInternal.forEach(n => {
+              // Solo va a la 1ª mitad si sus correlativas internas ya están en ninguna (fallback) — mejor mantener en 2ª mitad
+              secondHalf.push(n);
+            });
+
+            // Reequilibrar si la 2ª mitad quedó vacía
+            if (secondHalf.length === 0) {
+              while (firstHalf.length > targetFirst) secondHalf.unshift(firstHalf.pop());
+            }
+
+            firstHalf._subLabel = "1° Cuatrimestre";
+            secondHalf._subLabel = "2° Cuatrimestre";
+            firstHalf.forEach(n => { placed[n.id] = eras.length; n.era = eras.length; });
+            eras.push(firstHalf);
+            yearCols.push(firstHalf);
+            secondHalf.forEach(n => { placed[n.id] = eras.length; n.era = eras.length; });
+            eras.push(secondHalf);
+            yearCols.push(secondHalf);
+          }
+        }
+
+        customYears.push({
+          label: yg.label,
+          startCol,
+          spanCols: yearCols.length
+        });
+      });
+
+      const nodeW = 264, nodeH = 68, colW = 342, rowGap = 18, topPad = 58, leftPad = 40;
+      const maxRows = Math.max(1, ...eras.map(col => col.length));
+      const totalW = leftPad * 2 + eras.length * colW - (colW - nodeW);
+      const totalH = topPad + maxRows * (nodeH + rowGap) + 52;
+
+      eras.forEach((col, eIdx) => {
+        const colH = col.length * nodeH + (col.length - 1) * rowGap;
+        const availH = maxRows * nodeH + (maxRows - 1) * rowGap;
+        const startY = topPad + Math.max(0, Math.round((availH - colH) / 2));
+        const x = leftPad + eIdx * colW;
+        col.forEach((n, rIdx) => {
+          n.x = x; n.y = startY + rIdx * (nodeH + rowGap); n.w = nodeW; n.h = nodeH;
+        });
+      });
+
+      return {
+        career, nodeMap, orderedIds, eras, totalW, totalH, colW, leftPad, nodeW, nodeH,
+        licStartCol: null,
+        customYears
+      };
+    }
+
     function buildSocLayout(career) {
+      if (career && career.faculty === "Derecho") return buildDerechoLayout(career);
       const nodeMap = {};
       const orderedIds = [];
       const licCycleIndex = career.cycles.findIndex(cy => /licenciatura/i.test(cy.title || ""));
@@ -7879,7 +9566,7 @@
         ? career.cycles.slice(0, licCycleIndex).reduce((sum, cy) =>
             sum + cy.subjects.filter(subject => !langIdSet.has(subject.id)).length, 0)
         : 0;
-      const hasThreeYearLicSplit = licCycleIndex > 0 && preLicSubjectCount <= 23;
+      const hasThreeYearLicSplit = career.faculty !== "Derecho" && licCycleIndex > 0 && preLicSubjectCount <= 23;
       career.cycles.forEach((cy, cyIdx) => {
         cy.subjects.forEach(s => {
           if (!nodeMap[s.id]) {
@@ -8034,7 +9721,7 @@
       const st = getSocCareerStats(career);
       setHudProgress(st.approved, st.total);
       document.getElementById("hud-title").textContent = `${career.name}`;
-      document.getElementById("hud-subtitle").textContent = `UNLZ Sociales`;
+      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? `UNLZ Derecho` : `UNLZ Sociales`;
 
       document.getElementById("hud-stats").innerHTML = `
         <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${st.avg !== null ? st.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
@@ -8062,55 +9749,93 @@
       svg.setAttribute("viewBox", `0 0 ${socLayout.totalW} ${socLayout.totalH}`);
       svg.innerHTML = "";
 
-      socLayout.eras.forEach((col, eIdx) => {
-        const bx = eIdx === 0 ? 0 : socLayout.leftPad + eIdx * socLayout.colW - 40;
-        const bw = eIdx === socLayout.eras.length - 1 ? socLayout.totalW - bx : socLayout.colW;
-        const bd = document.createElement("div");
-        bd.className = "era-backdrop";
-        bd.style.left = bx + "px";
-        bd.style.width = bw + "px";
-        bd.style.height = socLayout.totalH + "px";
-        const yearIndex = col._isIdiomaCol
-          ? Math.max(0, Math.floor((eIdx - 2) / 2) + 1)
-          : (eIdx === 0 ? 0 : Math.floor((eIdx - 1) / 2) + 1);
-        bd.style.background = yearIndex % 2 === 0 ? "var(--bg-era-odd)" : "var(--bg-era-even)";
-        stage.appendChild(bd);
+      if (Array.isArray(socLayout.customYears) && socLayout.customYears.length > 0) {
+        socLayout.customYears.forEach((yg, yIdx) => {
+          let totalSpanW = 0;
+          for (let k = 0; k < yg.spanCols; k++) {
+            const eIdx = yg.startCol + k;
+            const bx = eIdx === 0 ? 0 : socLayout.leftPad + eIdx * socLayout.colW - 40;
+            const bw = eIdx === socLayout.eras.length - 1 ? socLayout.totalW - bx : socLayout.colW;
+            totalSpanW += bw;
+            const bd = document.createElement("div");
+            bd.className = "era-backdrop";
+            bd.style.left = bx + "px";
+            bd.style.width = bw + "px";
+            bd.style.height = socLayout.totalH + "px";
+            bd.style.background = yIdx % 2 === 0 ? "var(--bg-era-odd)" : "var(--bg-era-even)";
+            stage.appendChild(bd);
+          }
+          const startBx = yg.startCol === 0 ? 0 : socLayout.leftPad + yg.startCol * socLayout.colW - 40;
+          const hd = document.createElement("div");
+          hd.className = "era-header era-year-span";
+          hd.style.left = startBx + "px";
+          hd.style.width = totalSpanW + "px";
+          if (yg.spanCols === 2) {
+            const c1 = socLayout.eras[yg.startCol];
+            const c2 = socLayout.eras[yg.startCol + 1];
+            const d1 = c1.filter(n => isSocPassed(n.id)).length;
+            const d2 = c2.filter(n => isSocPassed(n.id)).length;
+            const l1 = c1._subLabel || "1° Cuatrimestre";
+            const l2 = c2._subLabel || "2° Cuatrimestre";
+            hd.innerHTML = `<div class="era-name">${yg.label}</div><div class="era-sub-row"><span>${l1} (${d1}/${c1.length})</span><span>${l2} (${d2}/${c2.length})</span></div>`;
+          } else {
+            const c1 = socLayout.eras[yg.startCol];
+            const d1 = c1.filter(n => isSocPassed(n.id)).length;
+            hd.innerHTML = `<div class="era-name">${yg.label}</div><div class="era-sub">${d1}/${c1.length} materias</div>`;
+          }
+          stage.appendChild(hd);
+        });
+      } else {
+        socLayout.eras.forEach((col, eIdx) => {
+          const bx = eIdx === 0 ? 0 : socLayout.leftPad + eIdx * socLayout.colW - 40;
+          const bw = eIdx === socLayout.eras.length - 1 ? socLayout.totalW - bx : socLayout.colW;
+          const bd = document.createElement("div");
+          bd.className = "era-backdrop";
+          bd.style.left = bx + "px";
+          bd.style.width = bw + "px";
+          bd.style.height = socLayout.totalH + "px";
+          const yearIndex = col._isIdiomaCol
+            ? Math.max(0, Math.floor((eIdx - 2) / 2) + 1)
+            : (eIdx === 0 ? 0 : Math.floor((eIdx - 1) / 2) + 1);
+          bd.style.background = yearIndex % 2 === 0 ? "var(--bg-era-odd)" : "var(--bg-era-even)";
+          stage.appendChild(bd);
 
-        if (col._isIdiomaCol) {
-          const hd = document.createElement("div");
-          hd.className = "era-header era-year-span";
-          hd.style.left = bx + "px";
-          hd.style.width = bw + "px";
-          const lang = getBestLangPairCount(col.map(n => n.id));
-          hd.innerHTML = `<div class="era-name">Idioma Extranjero</div><div class="era-sub">Requisito · ${lang.approved}/${lang.total || col.length}</div>`;
-          stage.appendChild(hd);
-        } else if (eIdx === 0) {
-          const hd = document.createElement("div");
-          hd.className = "era-header era-year-span";
-          hd.style.left = bx + "px";
-          hd.style.width = bw + "px";
-          const done = col.filter(n => isSocPassed(n.id)).length;
-          hd.innerHTML = `<div class="era-name">1° Año</div><div class="era-sub">Tronco Común · ${done}/${col.length}</div>`;
-          stage.appendChild(hd);
-        } else if (eIdx % 2 === 1) {
-          const nextCol = socLayout.eras[eIdx + 1];
-          const pairWithNext = nextCol && !nextCol._isIdiomaCol;
-          const nextW = pairWithNext
-            ? (eIdx + 1 === socLayout.eras.length - 1 ? socLayout.totalW - (socLayout.leftPad + (eIdx + 1) * socLayout.colW - 40) : socLayout.colW)
-            : 0;
-          const yearNum = Math.floor((eIdx - 1) / 2) + 2;
-          const done1 = col.filter(n => isSocPassed(n.id)).length;
-          const done2 = pairWithNext ? nextCol.filter(n => isSocPassed(n.id)).length : 0;
-          const hd = document.createElement("div");
-          hd.className = "era-header era-year-span";
-          hd.style.left = bx + "px";
-          hd.style.width = (bw + nextW) + "px";
-          hd.innerHTML = pairWithNext
-            ? `<div class="era-name">${yearNum}° Año</div><div class="era-sub-row"><span>1° Cuatrimestre (${done1}/${col.length})</span><span>2° Cuatrimestre (${done2}/${nextCol.length})</span></div>`
-            : `<div class="era-name">${yearNum}° Año</div><div class="era-sub">1° Cuatrimestre (${done1}/${col.length})</div>`;
-          stage.appendChild(hd);
-        }
-      });
+          if (col._isIdiomaCol) {
+            const hd = document.createElement("div");
+            hd.className = "era-header era-year-span";
+            hd.style.left = bx + "px";
+            hd.style.width = bw + "px";
+            const lang = getBestLangPairCount(col.map(n => n.id));
+            hd.innerHTML = `<div class="era-name">Idioma Extranjero</div><div class="era-sub">Requisito · ${lang.approved}/${lang.total || col.length}</div>`;
+            stage.appendChild(hd);
+          } else if (eIdx === 0) {
+            const hd = document.createElement("div");
+            hd.className = "era-header era-year-span";
+            hd.style.left = bx + "px";
+            hd.style.width = bw + "px";
+            const done = col.filter(n => isSocPassed(n.id)).length;
+            hd.innerHTML = `<div class="era-name">1° Año</div><div class="era-sub">Tronco Común · ${done}/${col.length}</div>`;
+            stage.appendChild(hd);
+          } else if (eIdx % 2 === 1) {
+            const nextCol = socLayout.eras[eIdx + 1];
+            const pairWithNext = nextCol && !nextCol._isIdiomaCol;
+            const nextW = pairWithNext
+              ? (eIdx + 1 === socLayout.eras.length - 1 ? socLayout.totalW - (socLayout.leftPad + (eIdx + 1) * socLayout.colW - 40) : socLayout.colW)
+              : 0;
+            const yearNum = Math.floor((eIdx - 1) / 2) + 2;
+            const done1 = col.filter(n => isSocPassed(n.id)).length;
+            const done2 = pairWithNext ? nextCol.filter(n => isSocPassed(n.id)).length : 0;
+            const hd = document.createElement("div");
+            hd.className = "era-header era-year-span";
+            hd.style.left = bx + "px";
+            hd.style.width = (bw + nextW) + "px";
+            hd.innerHTML = pairWithNext
+              ? `<div class="era-name">${yearNum}° Año</div><div class="era-sub-row"><span>1° Cuatrimestre (${done1}/${col.length})</span><span>2° Cuatrimestre (${done2}/${nextCol.length})</span></div>`
+              : `<div class="era-name">${yearNum}° Año</div><div class="era-sub">1° Cuatrimestre (${done1}/${col.length})</div>`;
+            stage.appendChild(hd);
+          }
+        });
+      }
 
       if (socLayout.licStartCol !== null) {
         const separator = document.createElement("div");
@@ -8423,19 +10148,24 @@
         ? `Nota ${rec.grade}${rec.date ? " (" + rec.date + ")" : ""}`
 
         : n.cycleTitle;
+      const isDerechoSubj = (socLayout?.career?.faculty === "Derecho") || /^DER_(ABOG|LSEG|LCIA|CORR|TSEG|DESP)_/.test(subjId);
       const progWrap = document.getElementById("d-program-wrap");
       const progLink = document.getElementById("d-program-link");
       if (progWrap && progLink) {
         const pUrl = PROGRAM_URLS[subjId] || null;
-        progWrap.style.display = "block";
-        if (pUrl) {
-          progLink.href = pUrl;
-          progLink.textContent = "📄 Ver programa de la materia (PDF) ↗";
-          progLink.classList.remove("fallback");
+        if (isDerechoSubj && !pUrl) {
+          progWrap.style.display = "none";
         } else {
-          progLink.href = PROGRAM_DIR_URL;
-          progLink.textContent = "📄 Ver listado de programas (UNLZ) ↗";
-          progLink.classList.add("fallback");
+          progWrap.style.display = "block";
+          if (pUrl) {
+            progLink.href = pUrl;
+            progLink.textContent = "📄 Ver programa de la materia (PDF) ↗";
+            progLink.classList.remove("fallback");
+          } else {
+            progLink.href = PROGRAM_DIR_URL;
+            progLink.textContent = "📄 Ver listado de programas (UNLZ) ↗";
+            progLink.classList.add("fallback");
+          }
         }
       }
 
@@ -8449,9 +10179,11 @@
       simGrade.value = rec && rec.status === "aprobado" && rec.grade != null ? rec.grade : "";
       simGrade.disabled = simStatus.value !== "aprobado";
       document.getElementById("sim-obs").textContent =
-        rec && rec.source === "pub"
-          ? "Sincronizada en vivo con tu historia académica de Publicidad · UNLZ."
-          : "Cualquier cambio se propaga automáticamente como equivalencia en UNLZ Sociales.";
+        rec && rec.source === "cross_equiv"
+          ? `Equivalencia directa orientativa por "${rec.fromName}" (${rec.fromFaculty} · UNLZ). No es automática en SIU: requiere trámite formal si cambiás de facultad.`
+          : (rec && rec.source === "pub"
+            ? "Sincronizada en vivo con tu historia académica de Publicidad · UNLZ."
+            : (isDerechoSubj ? "Tus cambios se guardan en este dispositivo y se sincronizan con tu cuenta." : "Cualquier cambio se propaga automáticamente como equivalencia en UNLZ Sociales."));
 
       const preWrap = document.getElementById("d-prereqs");
       preWrap.innerHTML = n.prereq.length
@@ -8871,6 +10603,48 @@
         label: "Prof. en Letras — Plan de Estudios PDF (Res. Min. N° 635/88)",
         inst: "Facultad de Ciencias Sociales, UNLZ",
         url: "https://www.sociales.unlz.edu.ar/wp-content/uploads/2018/11/ProfLetras.pdf"
+      },
+      der_abogacia: {
+        label: "Abogacía — Plan de Estudios (6 años · 42 materias · 2.656 hs · COF)",
+        inst: "Facultad de Derecho, UNLZ",
+        url: "https://derecho.unlz.edu.ar/abogacia/",
+        portalLabel: "derecho.unlz.edu.ar",
+        portalUrl: "https://derecho.unlz.edu.ar/"
+      },
+      der_lic_seguridad: {
+        label: "Lic. en Seguridad — Ciclo de Complementación (2 años · 17 materias · 1.302 hs)",
+        inst: "Facultad de Derecho, UNLZ",
+        url: "https://derecho.unlz.edu.ar/licenciatura-en-seguridad/",
+        portalLabel: "derecho.unlz.edu.ar",
+        portalUrl: "https://derecho.unlz.edu.ar/"
+      },
+      der_lic_comercio: {
+        label: "Lic. en Comercio Internacional y Aduanas — Ciclo de Complementación (2 años · 18 materias)",
+        inst: "Facultad de Derecho, UNLZ",
+        url: "https://derecho.unlz.edu.ar/licenciatura-en-comercio-internacional-y-aduanas/",
+        portalLabel: "derecho.unlz.edu.ar",
+        portalUrl: "https://derecho.unlz.edu.ar/"
+      },
+      der_corredor: {
+        label: "Corredor de Comercio y Martillero Público — Plan de Estudios (3 años · 23 materias)",
+        inst: "Facultad de Derecho, UNLZ",
+        url: "https://derecho.unlz.edu.ar/corredor-de-comercio-y-martillero-publico/",
+        portalLabel: "derecho.unlz.edu.ar",
+        portalUrl: "https://derecho.unlz.edu.ar/"
+      },
+      der_tec_seguridad: {
+        label: "Técnico Superior en Seguridad — Plan de Estudios (3 años · 20 materias)",
+        inst: "Facultad de Derecho, UNLZ",
+        url: "https://derecho.unlz.edu.ar/tecnico-superior-en-seguridad/",
+        portalLabel: "derecho.unlz.edu.ar",
+        portalUrl: "https://derecho.unlz.edu.ar/"
+      },
+      der_despachante: {
+        label: "Despachante de Aduana — Plan de Estudios (5 cuatrim. · 20 materias · 2.000 hs)",
+        inst: "Facultad de Derecho, UNLZ",
+        url: "https://derecho.unlz.edu.ar/despachante-de-aduana/",
+        portalLabel: "derecho.unlz.edu.ar",
+        portalUrl: "https://derecho.unlz.edu.ar/"
       }
     };
 
@@ -8999,6 +10773,46 @@
         <path d="M13 15v5l1.5-1.2L16 20v-5" fill="#1e1604"/>
       </svg>`,
 
+      // === Facultad de Derecho UNLZ ===
+      // Abogacía: Balanza de la justicia
+      der_abogacia: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18"/>
+        <path d="M5 7h14"/>
+        <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z" fill="rgba(30,22,4,0.18)"/>
+        <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z" fill="rgba(30,22,4,0.18)"/>
+        <path d="M8.5 21h7"/>
+      </svg>`,
+      // Licenciatura en Seguridad: Escudo con estrella
+      der_lic_seguridad: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z" fill="rgba(30,22,4,0.18)"/>
+        <path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.4 2.6L12 14.2l-2.3 1.2.4-2.6-1.9-1.8 2.6-.4L12 8.2z" fill="#1e1604"/>
+      </svg>`,
+      // Licenciatura en Comercio Internacional y Aduanas: Globo + ruta comercial
+      der_lic_comercio: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.5" fill="rgba(30,22,4,0.15)"/>
+        <path d="M3.8 12h16.4"/>
+        <ellipse cx="12" cy="12" rx="3.8" ry="8.5"/>
+        <path d="M15.5 5.5l2.5 1.5-1.2 2.6"/>
+      </svg>`,
+      // Corredor de Comercio y Martillero Público: Mazo de subastas
+      der_corredor: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11.5 5.5l7 7-3 3-7-7 3-3z" fill="rgba(30,22,4,0.2)"/>
+        <path d="M9.5 11.5L4 17l2.5 2.5 5.5-5.5"/>
+        <path d="M14 20h7"/>
+      </svg>`,
+      // Técnico Superior en Seguridad: Escudo con candado
+      der_tec_seguridad: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z" fill="rgba(30,22,4,0.15)"/>
+        <rect x="9" y="11" width="6" height="4.5" rx="1" fill="#1e1604"/>
+        <path d="M10.2 11V9.5a1.8 1.8 0 0 1 3.6 0V11"/>
+      </svg>`,
+      // Despachante de Aduana: Contenedor / carga internacional
+      der_despachante: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2L12 3z" fill="rgba(30,22,4,0.16)"/>
+        <path d="M12 12l8-4.8M12 12v9M12 12L4 7.2"/>
+        <path d="M8 5.1l8 4.7"/>
+      </svg>`,
+
       // Audiovisión UNLa: Claqueta + onda audiovisual
       audiovision: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3.5 9.5h17v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V9.5z" fill="rgba(30,22,4,0.2)"/>
@@ -9096,7 +10910,7 @@
     }
 
     Object.entries(SUBJECTS_DB).forEach(([key, meta]) => {
-      if (!meta || !meta.name) return;
+      if (!meta || !meta.name || isDerechoKey(key)) return;
       const baseNorm = normMatchText(meta.name);
       const isOpt = isGenericOptativaName(baseNorm);
       if (!isOpt && baseNorm.length >= 4) {
@@ -9141,9 +10955,11 @@
       if (code && CODE_TO_ALL_KEYS.has(code)) {
         CODE_TO_ALL_KEYS.get(code).forEach(k => keys.add(k));
       }
-      // Priorizar las claves realmente usadas en CAREERS_DB si existen
-      const active = Array.from(keys).filter(k => ACTIVE_CAREER_KEYS.has(k));
-      return active.length ? Array.from(new Set([...active, ...keys])) : Array.from(keys);
+      // Aislar facultades: nunca propagar equivalencias entre Sociales y Derecho
+      const primaryIsDer = isDerechoKey(primaryKey);
+      const filtered = Array.from(keys).filter(k => isDerechoKey(k) === primaryIsDer);
+      const active = filtered.filter(k => ACTIVE_CAREER_KEYS.has(k));
+      return active.length ? Array.from(new Set([...active, ...filtered])) : filtered;
     }
 
     function detectStatusFromText(t) {
@@ -10008,6 +11824,7 @@
     const landingView = document.getElementById("landing-view");
     const pickerView = document.getElementById("career-picker-view");
     let pickerTypeFilter = "Todas";
+    let pickerFacultyFilter = "Todas";
     let pickerSearchQuery = "";
 
     function renderCareerPicker() {
@@ -10015,15 +11832,19 @@
       if (!grid || typeof SOC_OTHER_CAREERS === "undefined") return;
       const q = pickerSearchQuery.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       const list = SOC_OTHER_CAREERS.filter(c => {
+        const fac = c.faculty || "Sociales";
+        if (pickerFacultyFilter !== "Todas" && fac !== pickerFacultyFilter) return false;
         if (pickerTypeFilter !== "Todas" && c.type !== pickerTypeFilter) return false;
         if (q) {
           const nm = c.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-          if (!nm.includes(q)) return false;
+          const fm = fac.toLowerCase();
+          if (!nm.includes(q) && !fm.includes(q)) return false;
         }
         return true;
       });
       grid.innerHTML = "";
       list.forEach(c => {
+        const fac = c.faculty || "Sociales";
         const st = getSocCareerStats(c);
         const iconSvg = (typeof CAREER_CREST_ICONS !== "undefined" && CAREER_CREST_ICONS[c.id])
           ? CAREER_CREST_ICONS[c.id]
@@ -10034,7 +11855,10 @@
         card.innerHTML = `
           <div class="picker-orb" aria-hidden="true">${iconSvg}</div>
           <div class="picker-card-body">
-            <span class="picker-type ${c.type}">${c.type}</span>
+            <div class="picker-badges">
+              <span class="picker-type ${c.type}">${c.type}</span>
+              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : ""}">${fac}</span>
+            </div>
             <div class="picker-name">${c.name}</div>
             <div class="picker-meta">
               <span>${st.total} materias</span>
@@ -10092,6 +11916,13 @@
       }
     });
 
+    document.querySelectorAll("[data-pfaculty]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pickerFacultyFilter = btn.dataset.pfaculty;
+        document.querySelectorAll("[data-pfaculty]").forEach(b => b.classList.toggle("active", b === btn));
+        renderCareerPicker();
+      });
+    });
     document.querySelectorAll("[data-pfilter]").forEach(btn => {
       btn.addEventListener("click", () => {
         pickerTypeFilter = btn.dataset.pfilter;
