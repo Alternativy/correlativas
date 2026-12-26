@@ -11726,7 +11726,14 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           title: cycle.title,
           subjects: cycle.subjects.map(item => {
             const sid = "UNQ_SOC_" + id.toUpperCase() + "_" + String(order).padStart(3,"0");
-            SUBJECTS_DB[sid] = { code:"—", name:item.name, regime:item.annual ? "Anual" : "Cuatrimestral" };
+            SUBJECTS_DB[sid] = {
+              code:"—", name:item.name,
+              regime:item.regime || (item.annual ? "Anual" : "Cuatrimestral"),
+              ...(item.credits != null ? { credits:item.credits } : {}),
+              ...(item.weeklyHours != null ? { weeklyHours:item.weeklyHours } : {}),
+              ...(item.totalHours != null ? { totalHours:item.totalHours } : {}),
+              ...(item.area ? { area:item.area } : {})
+            };
             return { id:sid, order:order++, prereq:[], hidden:!!item.hidden };
           })
         }));
@@ -11828,9 +11835,31 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           {title:"Trabajo final",subjects:[{name:"Trabajo Final Integrador"}]}
         ]),
         make("tec_acompanamiento_persona_mayor","Tecnicatura Universitaria en el Acompañamiento y Cuidado de la persona mayor","Tecnicatura","https://www.unq.edu.ar/carrera/116-tecnicatura-universitaria-en-el-acompanamiento-y-cuidado-de-la-persona-mayor/",[
-          {title:"Ciclo Introductorio",subjects:intro.map(name=>({name}))},
-          {title:"Ciclo de Formación General Básica · 9 asignaturas",subjects:[]},
-          {title:"Ciclo de Formación Específica · 7 asignaturas",subjects:[]}
+          {title:"Ciclo Introductorio",subjects:[
+            {name:"Lectura y escritura académica",credits:10,weeklyHours:5,totalHours:90},
+            {name:"Introducción al conocimiento en ciencias sociales",credits:10,weeklyHours:5,totalHours:90},
+            {name:"Comprensión y producción de textos en ciencias sociales y humanidades",credits:10,weeklyHours:5,totalHours:90}
+          ]},
+          {title:"Ciclo de Formación General",subjects:[
+            {name:"Proceso de Envejecimiento",credits:8,weeklyHours:4,totalHours:72,area:"Terapia Ocupacional"},
+            {name:"Psicología del Envejecimiento",credits:8,weeklyHours:4,totalHours:72,area:"Psicología"},
+            {name:"Anatomía",credits:8,weeklyHours:4,totalHours:72,area:"Ciencias de la Salud"},
+            {name:"Geriatría",credits:8,weeklyHours:4,totalHours:72,area:"Terapia Ocupacional"},
+            {name:"Teoría del Acompañamiento del adulto mayor",credits:8,weeklyHours:4,totalHours:72,area:"Ciencias de la Salud"},
+            {name:"Salud Mental y Vejez",credits:8,weeklyHours:4,totalHours:72,area:"Ciencias de la Salud"},
+            {name:"Biomecánica del Envejecimiento",credits:8,weeklyHours:4,totalHours:72,area:"Ciencias de la Salud"},
+            {name:"Modalidades de intervención en el Acompañamiento y Cuidado",credits:8,weeklyHours:4,totalHours:72,area:"Ciencias de la Salud"},
+            {name:"Nutrición y vejez",credits:8,weeklyHours:4,totalHours:72,area:"Ciencias de la Salud"}
+          ]},
+          {title:"Ciclo de Formación Específica",subjects:[
+            {name:"Salud pública",credits:8,weeklyHours:4,totalHours:72,area:"Ciencias de la Salud"},
+            {name:"La Ocupación en la Vejez",credits:8,weeklyHours:4,totalHours:72,area:"Terapia Ocupacional"},
+            {name:"Práctica Gerontológica Institucional",credits:10,weeklyHours:4,totalHours:168,area:"Ciencias de la Salud"},
+            {name:"Geriatría II",credits:8,weeklyHours:4,totalHours:72,area:"Ciencias de la Salud"},
+            {name:"Legislación y promoción de Derechos",credits:8,weeklyHours:4,totalHours:72,area:"Derecho"},
+            {name:"Economía del cuidado y gestión socioeconómica de servicios de cuidado",credits:8,weeklyHours:4,totalHours:72,area:"Economía"},
+            {name:"Práctica gerontológica comunitaria",credits:10,weeklyHours:4,totalHours:154,area:"Ciencias de la Salud"}
+          ]}
         ])
       ];
     })();
