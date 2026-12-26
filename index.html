@@ -2585,6 +2585,8 @@
     function renderTree() {
       if (activeKey === 'sociales') { if (typeof renderSocialesView === 'function') renderSocialesView(); return; }
       const c = cur();
+      c.colWidth = window.innerWidth / 8;
+      c.nodeW = Math.max(120, Math.min(c.key === "publicidad" ? 248 : 242, c.colWidth - 24));
       const totalW = c.leftPad * 2 + c.eras.length * c.colWidth - 40;
       const visList = getVisibleSubjects();
       const maxRow = visList.reduce((m, s) => Math.max(m, getNodeRow(s)), c.totalRows - 1) + 1;
@@ -7974,7 +7976,9 @@
         langNodes._isIdiomaCol = true;
         eras.push(langNodes);
       }
-      const nodeW = 264, nodeH = 68, colW = 342, rowGap = 18, topPad = 58, leftPad = 40;
+      const colW = window.innerWidth / 8;
+      const nodeW = Math.max(120, Math.min(264, colW - 24));
+      const nodeH = 68, rowGap = 18, topPad = 58, leftPad = 40;
       const maxRows = Math.max(1, ...eras.map(col => col.length));
       const totalW = leftPad * 2 + eras.length * colW - (colW - nodeW);
       const totalH = topPad + maxRows * (nodeH + rowGap) + 52;
@@ -10102,6 +10106,11 @@
     document.getElementById("picker-search")?.addEventListener("input", (e) => {
       pickerSearchQuery = e.target.value || "";
       renderCareerPicker();
+    });
+
+    window.addEventListener("resize", () => {
+      if (activeKey === "sociales") renderSocialesView();
+      else if (cur()) renderTree();
     });
   </script>
   <script src="https://accounts.google.com/gsi/client" defer onload="initializeGoogleIdentity()"></script>
