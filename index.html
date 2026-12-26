@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async defer onload="initializeGoogleIdentity()"></script>
   <style>
     :root {
       --gold-bright: #f2d272;
@@ -1429,15 +1430,7 @@
             <button class="modal-tab active" data-authtab="login" type="button">Iniciar sesión</button>
             <button class="modal-tab" data-authtab="signup" type="button">Crear cuenta</button>
           </div>
-          <button class="nav-action-btn" id="btn-google-auth" type="button" style="width:100%;justify-content:center;padding:10px;margin-bottom:10px;">
-            <svg aria-hidden="true" viewBox="0 0 48 48" width="18" height="18" style="flex-shrink:0;">
-              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.04 13.22l7.98 6.19C11.93 13.72 17.48 9.5 24 9.5Z"/>
-              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.37 37.98 46.98 31.92 46.98 24.55Z"/>
-              <path fill="#FBBC05" d="M10.02 28.59A14.4 14.4 0 0 1 9.25 24c0-1.59.27-3.13.77-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.58 10.78l7.44-6.19Z"/>
-              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.44-4.88 2.3-8.17 2.3-6.52 0-12.07-4.22-14.02-10.09l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
-            </svg>
-            Continuar con Google
-          </button>
+          <div id="google-signin-button" style="width:100%;display:flex;justify-content:center;margin-bottom:10px;min-height:40px;"></div>
           <div class="modal-note" style="text-align:center;margin:0 0 10px;">o con tu correo electrónico</div>
           <form id="auth-form" style="display:flex;flex-direction:column;gap:10px;">
             <div class="modal-field">
@@ -9184,6 +9177,53 @@
     // CUENTA Y SINCRONIZACIÓN EN LA NUBE (SUPABASE AUTH + POSTGRES)
     // =========================================================================
     // Pegá aquí las credenciales públicas de tu proyecto Supabase para dejarlo activo por defecto:
+    const GOOGLE_CLIENT_ID = "910487804287-829u6enc9951ro7hvjaqmna5vdjgn565.apps.googleusercontent.com";
+    let googleNonceRaw = null;
+    let googleButtonRendered = false;
+
+    async function initializeGoogleIdentity() {
+      if (!window.google?.accounts?.id || googleButtonRendered) return;
+      try {
+        const nonceBytes = crypto.getRandomValues(new Uint8Array(32));
+        googleNonceRaw = Array.from(nonceBytes, b => b.toString(16).padStart(2, "0")).join("");
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(googleNonceRaw));
+        const hashedNonce = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          nonce: hashedNonce,
+          callback: handleGoogleCredential
+        });
+        window.google.accounts.id.renderButton(
+          document.getElementById("google-signin-button"),
+          { type: "standard", theme: "filled_black", size: "large", text: "continue_with", shape: "rectangular", width: 320, locale: "es" }
+        );
+        googleButtonRendered = true;
+      } catch (err) {
+        showAuthMsg("No se pudo preparar el acceso con Google: " + (err.message || err), "err");
+      }
+    }
+
+    async function handleGoogleCredential(response) {
+      const client = getSupabaseClient();
+      if (!client) return;
+      if (!response?.credential || !googleNonceRaw) {
+        showAuthMsg("Google no devolvió una credencial válida. Intentá nuevamente.", "err");
+        return;
+      }
+      try {
+        const { error } = await client.auth.signInWithIdToken({
+          provider: "google",
+          token: response.credential,
+          nonce: googleNonceRaw
+        });
+        if (error) throw error;
+        showAuthMsg("Sesión iniciada correctamente.", "ok");
+      } catch (err) {
+        showAuthMsg("No se pudo iniciar sesión con Google: " + (err.message || err), "err");
+      }
+    }
+
     const DEFAULT_SUPABASE_CONFIG = {
       url: "https://ziiatyphfnrzuoejfwpz.supabase.co",
       anonKey: "sb_publishable_IUWIKWecRuNI--JLREPt8A_17ZEM9rY"
@@ -9390,21 +9430,8 @@
       }
     });
 
-    document.getElementById("btn-google-auth")?.addEventListener("click", async () => {
-      const client = getSupabaseClient();
-      if (!client) return;
-      try {
-        const { error } = await client.auth.signInWithOAuth({
-          provider: "google",
-          options: {
-            redirectTo: "https://correlativa.netlify.app/"
-          }
-        });
-        if (error) throw error;
-      } catch (err) {
-        showAuthMsg("No se pudo iniciar sesión con Google: " + (err.message || err), "err");
-      }
-    });
+    // El botón oficial de Google se renderiza mediante Google Identity Services.
+    if (window.google?.accounts?.id) initializeGoogleIdentity();
 
     document.getElementById("btn-cloud-push")?.addEventListener("click", () => pushProgressToCloud(false));
     document.getElementById("btn-cloud-pull")?.addEventListener("click", () => pullProgressFromCloud(false));
