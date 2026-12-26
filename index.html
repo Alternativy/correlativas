@@ -8565,7 +8565,8 @@
           pub: CAREERS.publicidad.subjects.map(s => ({ id: s.id, status: s.status, grade: s.grade, type: s.type })),
           aud: CAREERS.audiovision.subjects.map(s => ({ id: s.id, status: s.status, grade: s.grade, eval: s.eval }))
         };
-        localStorage.setItem(PA_STORAGE_KEY, JSON.stringify(payload));\n        if (typeof scheduleCloudSync === "function") scheduleCloudSync();
+        localStorage.setItem(PA_STORAGE_KEY, JSON.stringify(payload));
+        if (typeof scheduleCloudSync === "function") scheduleCloudSync();
       } catch (e) {}
     }
     function loadPubAudState() {
