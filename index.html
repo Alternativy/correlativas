@@ -8595,7 +8595,8 @@
     }
     // Resetear estado inicial legacy de Publicidad/Audiovisión a 0 materias
     if (CAREERS.publicidad) CAREERS.publicidad.subjects.forEach(s => { s.status = "Pendiente"; s.grade = null; s.date = ""; });
-    if (CAREERS.audiovision) CAREERS.audiovision.subjects.forEach(s => { s.status = "Pendiente"; s.grade = null; s.eval = "Pendiente"; });\n    loadPubAudState();
+    if (CAREERS.audiovision) CAREERS.audiovision.subjects.forEach(s => { s.status = "Pendiente"; s.grade = null; s.eval = "Pendiente"; });
+    loadPubAudState();
     updateSocTabBadge();
     if (activeKey !== 'sociales') { updateTabBadges(); renderHUDAndControls(); renderTree(); }
 
