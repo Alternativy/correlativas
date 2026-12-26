@@ -214,6 +214,9 @@
       box-shadow: 0 0 8px rgba(242, 210, 114, 0.25);
     }
     .civ-btn.danger:hover { border-color: #e06c65; color: #ffb2ad; }
+    .zoom-control { display: inline-flex; align-items: center; gap: 3px; color: #b6c2c8; font-size: 11px; }
+    .zoom-control input { width: 48px; padding: 4px 3px; border: 1px solid #475259; border-radius: 4px; background: #0b1013; color: #e9e2cf; font: inherit; text-align: center; }
+    .zoom-control input:focus { outline: 1px solid var(--gold-mid); border-color: var(--gold-bright); }
 
     /* Orientación Switch (Audiovisión: Postpro / Sonido / Ambos) */
     .orient-switch {
@@ -1416,7 +1419,7 @@
         </div>
         <span style="width:1px;height:18px;background:#394349;margin:0 4px;"></span>
         <button class="civ-btn" id="btn-zoom-out" title="Alejar">−</button>
-        <span id="zoom-label" style="font-size:11px;color:#b6c2c8;min-width:36px;text-align:center;">85%</span>
+        <label for="zoom-input" class="zoom-control"><input id="zoom-input" type="number" min="25" max="135" step="1" value="100" aria-label="Porcentaje de zoom" /><span>%</span></label>
         <button class="civ-btn" id="btn-zoom-in" title="Acercar">+</button>
         <button class="civ-btn" id="btn-zoom-fit" title="Ver el árbol completo en pantalla">Ver completo</button>
         <button class="civ-btn" id="btn-zoom-fit-v" title="Ajustar al alto de la pantalla">Ajustar vertical</button>
@@ -2326,7 +2329,7 @@
         ],
         eqStatus: "Equivalencia",
         eqBadge: "EQ",
-        zoom: 0.86,
+        zoom: 1,
         filter: "all"
       },
       audiovision: {
@@ -2346,7 +2349,7 @@
         ],
         eqStatus: "Acreditada",
         eqBadge: "A",
-        zoom: 0.76,
+        zoom: 1,
         filter: "all",
         orient: "ambos"
       }
@@ -2518,7 +2521,7 @@
         `;
       }
 
-      document.getElementById("zoom-label").textContent = Math.round(c.zoom * 100) + "%";
+      document.getElementById("zoom-input").value = String(Math.round(c.zoom * 100));
       updateTabBadges();
     }
 
@@ -2924,7 +2927,7 @@
       });
     });
 
-    let socZoom = 0.85;
+    let socZoom = 1;
     function syncTreeSizer(z) {
       const sizer = document.getElementById("tree-sizer");
       if (!sizer) return;
@@ -2942,10 +2945,21 @@
       } else if (cur()) {
         cur().zoom = clamped;
       }
-      document.getElementById("zoom-label").textContent = Math.round(clamped * 100) + "%";
+      document.getElementById("zoom-input").value = String(Math.round(clamped * 100));
       stage.style.transform = `scale(${clamped})`;
       syncTreeSizer(clamped);
     }
+    document.getElementById("zoom-input").addEventListener("change", (e) => {
+      const value = Number(e.target.value);
+      if (!Number.isFinite(value) || e.target.value.trim() === "") {
+        e.target.value = String(Math.round((activeKey === "sociales" ? socZoom : cur().zoom) * 100));
+        return;
+      }
+      setZoom(value / 100);
+    });
+    document.getElementById("zoom-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); e.target.blur(); }
+    });
     document.getElementById("btn-zoom-in").addEventListener("click", () => setZoom((activeKey === "sociales" ? socZoom : cur().zoom) + 0.08));
     document.getElementById("btn-zoom-out").addEventListener("click", () => setZoom((activeKey === "sociales" ? socZoom : cur().zoom) - 0.08));
     document.getElementById("btn-zoom-fit").addEventListener("click", () => {
@@ -8592,14 +8606,13 @@
       if (typeof updateFooterSource === "function") updateFooterSource();
       if (key === "sociales") {
         renderSocialesView();
-        fitSocialesView();
+        setZoom(socZoom);
       } else {
         document.getElementById("soc-bar").classList.remove("visible");
         document.getElementById("filter-group").style.display = "";
         renderHUDAndControls();
         renderTree();
-        // Reset fit if helper exists
-        if (typeof fitToWidth === "function") fitToWidth();
+        setZoom(cur().zoom);
       }
     }
 
@@ -10069,9 +10082,7 @@
       if (pickerView) pickerView.classList.add("is-hidden");
       if (landingView) landingView.classList.add("is-hidden");
       renderSocialesView();
-      setTimeout(() => {
-        if (typeof fitSocialesView === "function") fitSocialesView();
-      }, 60);
+      setTimeout(() => setZoom(1), 60);
     }
 
     function showLanding() {
