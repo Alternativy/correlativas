@@ -8127,7 +8127,6 @@
         const n = socLayout.nodeMap[id];
         const status = socNodeStatus(n);
         const rec = getSocRecord(id);
-        const sharedCount = (SOC_SUBJ_TO_CAREERS[id] || []).length;
         const iconKey = pickSocIcon(id);
 
         const node = document.createElement("div");
@@ -8148,8 +8147,6 @@
         else if (status === "encurso") badge = "En curso";
         else if (status === "disponible") badge = "Disponible";
 
-        const sharedBadge = sharedCount > 1 ? `<span class="shared-chip-inline">${sharedCount}c</span>` : "";
-
         node.innerHTML = `
           <div class="tech-icon">${renderSocMedallion(iconKey, `soc-${career.id}-${idx}`)}</div>
           <div class="tech-body">
@@ -8157,7 +8154,6 @@
             <div class="tech-meta">
               <span class="tech-badge">${badge}</span>
               <span>N° ${n.order}</span>
-              ${sharedBadge}
             </div>
           </div>
         `;
