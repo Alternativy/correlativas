@@ -192,9 +192,9 @@
   <main>
     <article class="doc-card">
       <h1>Política de Privacidad</h1>
-      <p>Última revisión · 26 de diciembre de 2026</p>
+      <p class="doc-meta">Última revisión · 26 de diciembre de 2026</p>
 
-      <p>En <strong>Correlativas</strong> respetamos tu privacidad y recopilamos únicamente los datos mínimos necesarios para guardar y sincronizar tu progreso académico si elegís crear una cuenta. El uso sin iniciar sesión es completamente local en tu navegador.</p>
+      <p>En <strong>Correlativas</strong> tratamos los datos necesarios para prestar las funciones de la aplicación. El registro es opcional. Si utilizás la aplicación sin iniciar sesión, el progreso académico se conserva en el almacenamiento local de tu navegador. Si creás una cuenta, podés sincronizar ese progreso mediante Supabase.</p>
 
       <h2>1. Responsable del tratamiento</h2>
       <p>El proyecto es administrado de manera independiente y sin fines de lucro por <strong>Iván González</strong> (Lomas de Zamora, Provincia de Buenos Aires, Argentina). Para consultas, solicitudes de acceso, rectificación o eliminación de datos personales podés escribir a <a href="mailto:gonzalezivan1308@gmail.com">gonzalezivan1308@gmail.com</a>.</p>
@@ -202,8 +202,9 @@
       <h2>2. Qué datos recopilamos y cómo se usan</h2>
       <ul>
         <li><strong>Progreso académico local (sin cuenta):</strong> las materias que marcás como aprobadas, equivalencias, en curso y sus calificaciones se guardan únicamente en tu navegador. Si no iniciás sesión, esos datos nunca salen de tu dispositivo.</li>
-        <li><strong>Datos de cuenta (si iniciás sesión):</strong> si elegís registrarte o ingresar con tu <strong>correo electrónico</strong> o con tu <strong>cuenta de Google</strong>, se utiliza tu correo y los datos básicos de perfil que autorizás al iniciar sesión.</li>
-        <li><strong>Progreso sincronizado en la nube:</strong> si creás una cuenta, tu avance y tus notas se guardan en la nube asociados a tu usuario, únicamente para que puedas sincronizarlos entre tus dispositivos.</li>
+        <li><strong>Datos de cuenta:</strong> al registrarte o iniciar sesión se procesa tu dirección de correo electrónico y los datos de perfil que el método de autenticación proporcione. Si elegís Google, Google interviene en el proceso de autenticación; Correlativas no recibe tu contraseña de Google.</li>
+        <li><strong>Progreso académico:</strong> las materias, estados, calificaciones, equivalencias y demás información que cargás o modificás en la aplicación. Sin iniciar sesión, estos datos se guardan en el almacenamiento local del navegador. Con una cuenta, se sincronizan en Supabase y quedan asociados a tu identificador de usuario.</li>
+        <li><strong>Datos técnicos y de sesión:</strong> el navegador conserva los datos necesarios para mantener la sesión y el funcionamiento de la aplicación. Los proveedores de alojamiento, autenticación y base de datos pueden procesar registros técnicos y de seguridad conforme a sus propias políticas.</li>
       </ul>
 
       <div class="callout">
@@ -220,30 +221,32 @@
         <li><strong>Supabase</strong> (gestión de cuentas y guardado en la nube del progreso).</li>
         <li><strong>Google</strong> (solo si elegís iniciar sesión con tu cuenta de Google).</li>
       </ul>
-      <p>Estos proveedores utilizan conexiones seguras y controles de acceso para proteger tu información (arts. 9 y 10 de la Ley 25.326).</p>
+      <p>Estos proveedores intervienen en el alojamiento, la autenticación o el almacenamiento de la información. Pueden tratar datos desde infraestructura ubicada fuera de la República Argentina y aplicar sus propias condiciones, medidas de seguridad y períodos de conservación. Correlativas no controla las prácticas internas de esos proveedores. Se utilizan conexiones cifradas y controles de acceso para proteger la información durante su transmisión y almacenamiento.</p>
 
       <h2>5. Conservación y seguridad</h2>
-      <p>Mantenemos los datos de tu cuenta mientras permanezca activa o hasta que solicites su eliminación. Antes de aplicar cambios remotos sobre tu dispositivo, la app genera un respaldo local en tu navegador para evitar pérdidas accidentales ante conflictos de sincronización.</p>
-      <p>Desde <strong>Mi cuenta → Datos y respaldo → Eliminar mis datos de progreso</strong> podés borrar el progreso sincronizado y los datos de progreso y respaldos locales de este navegador. La operación requiere confirmación y es irreversible. Tu cuenta y sus datos de acceso permanecen activos. Si tenés copias en otros dispositivos, eliminá también esas copias para evitar que se sincronicen nuevamente.</p>
-      <p>Tu cuenta está protegida por los controles de acceso del servicio y la aplicación nunca guarda tu contraseña de forma visible.</p>
+      <p>Los datos de cuenta y el progreso sincronizado se conservan mientras la cuenta permanezca activa, salvo que solicites su eliminación o corresponda conservar determinada información por una obligación legal. La aplicación puede generar respaldos locales del progreso en el navegador para facilitar la recuperación ante conflictos de sincronización. Esos respaldos permanecen en el dispositivo hasta que se eliminen desde la aplicación o mediante la configuración del navegador.</p>
+      <p>Desde <strong>Mi cuenta → Datos y respaldo → Eliminar mis datos de progreso</strong> podés eliminar el progreso guardado en la nube y los datos de progreso y respaldos locales de ese navegador. La cuenta permanece activa. La operación requiere confirmación y es irreversible. Las copias locales de otros dispositivos deben eliminarse por separado.</p>
+      <p>Desde <strong>Mi cuenta → Eliminar mi cuenta</strong> podés eliminar directamente tu cuenta de Correlativas. Tras la confirmación, la aplicación solicita a Supabase la eliminación del usuario autenticado; el registro de progreso asociado se elimina junto con la cuenta mediante la relación configurada en la base de datos. La aplicación también elimina los datos de progreso y respaldos locales del navegador en el que se ejecuta la acción y cierra la sesión.</p>
+      <p>La eliminación de la cuenta no elimina tu cuenta de Google ni borra automáticamente copias locales de otros navegadores o dispositivos. Si quedan datos locales en otros dispositivos, podés eliminarlos desde la aplicación o desde la configuración del navegador. Los proveedores externos pueden conservar registros técnicos durante los períodos previstos en sus propias políticas.</p>
+      <p>La aplicación no almacena tu contraseña de Google ni permite que el responsable de Correlativas la consulte.</p>
 
       <h2>6. Tus derechos (Ley N.° 25.326)</h2>
-      <p>Como titular de los datos personales tenés derecho a solicitar:</p>
+      <p>Como titular de los datos personales, conforme a la Ley N.° 25.326, podés ejercer los derechos de acceso, rectificación, actualización y supresión de tus datos. El derecho de acceso debe responderse dentro de los diez días corridos de recibido el requerimiento fehaciente (art. 14); los pedidos de rectificación, actualización o supresión deben atenderse dentro de los cinco días hábiles (art. 16), sujeto a las excepciones previstas por la normativa.</p>
       <ul>
         <li><strong>Acceso gratuito</strong> a la información vinculada a tu cuenta.</li>
         <li><strong>Rectificación o actualización</strong> de datos inexactos o desactualizados.</li>
         <li><strong>Supresión / eliminación</strong> total de tu cuenta y del progreso guardado en la nube.</li>
       </ul>
-      <p>Para solicitar la eliminación de tu cuenta, o ejercer los demás derechos, escribí a <a href="mailto:gonzalezivan1308@gmail.com">gonzalezivan1308@gmail.com</a> desde el correo registrado en tu cuenta, indicando en el asunto <em>“Solicitud de datos — Correlativas”</em>. Las solicitudes de rectificación o supresión serán atendidas dentro de los <strong>5 (cinco) días hábiles</strong> previstos por el artículo 16 de la Ley N.° 25.326.</p>
-      <p>También podés usar <strong>Mi cuenta → Solicitar eliminar mi cuenta</strong>. La opción prepara un correo que debés enviar desde tu cuenta registrada. La solicitud será procesada manualmente.</p>
-      <p>Para borrar los datos locales guardados sin cuenta, podés limpiar el almacenamiento del sitio desde la configuración de tu navegador.</p>
+      <p>Para ejercer tus derechos de acceso, rectificación o actualización, podés escribir a <a href="mailto:gonzalezivan1308@gmail.com">gonzalezivan1308@gmail.com</a> desde el correo asociado a tu cuenta o por otro medio que permita verificar tu identidad. Indicá en el asunto <em>“Solicitud de datos — Correlativas”</em> y describí el pedido.</p>
+      <p>Para eliminar tu cuenta no necesitás enviar un correo: utilizá <strong>Mi cuenta → Eliminar mi cuenta</strong> y confirmá la operación. La eliminación se ejecuta desde la aplicación. También podés solicitar la supresión por correo si no podés acceder a tu cuenta.</p>
+      <p>Para borrar datos locales cuando no utilizás una cuenta, podés eliminar el almacenamiento del sitio desde la configuración de tu navegador.</p>
 
       <div class="rights-box">
-        <strong>Autoridad de control en Argentina:</strong> la <strong>Agencia de Acceso a la Información Pública (AAIP)</strong>, en su carácter de Órgano de Control de la Ley N.° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.
+        <strong>Autoridad de control en Argentina:</strong> la <strong>Agencia de Acceso a la Información Pública (AAIP)</strong> es el órgano de control de la Ley N.° 25.326 y recibe denuncias y reclamos por posibles incumplimientos de la normativa de protección de datos personales. Podés consultar tus derechos y los canales oficiales en <a href="https://www.argentina.gob.ar/aaip/datospersonales/derechos" target="_blank" rel="noopener noreferrer">argentina.gob.ar/aaip</a>.
       </div>
 
       <h2>7. Uso de cookies y analítica</h2>
-      <p>La aplicación no usa cookies publicitarias ni herramientas de seguimiento comercial. Solo guarda en tu navegador la información necesaria para recordar tu progreso y mantener tu sesión iniciada.</p>
+      <p>La aplicación no incorpora herramientas propias de publicidad comportamental ni de analítica comercial. Utiliza el almacenamiento local del navegador para conservar el progreso y otros datos funcionales, y almacenamiento de sesión para mensajes temporales del flujo de autenticación y eliminación. Supabase y los proveedores de infraestructura pueden utilizar tecnologías y registros técnicos necesarios para prestar y proteger sus servicios, conforme a sus respectivas políticas.</p>
 
       <h2>8. Cambios en esta política</h2>
       <p>Si incorporamos nuevas funciones o cambiamos la forma en que se procesan los datos, actualizaremos esta página indicando la nueva fecha de vigencia en el encabezado.</p>
