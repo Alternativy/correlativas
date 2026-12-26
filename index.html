@@ -9215,7 +9215,7 @@
       renderImportPreview(parseLinesToRecords(raw.split(/\r?\n/)), "texto pegado");
     });
 
-    document.getElementById("btn-apply-import")?.addEventListener("click", () => {
+    document.getElementById("btn-apply-import")?.addEventListener("click", async () => {
       if (!pendingImportRecords.length) return;
       const mode = document.querySelector('input[name="imp-mode"]:checked')?.value || "merge";
       if (mode === "replace") socExtraRecords = {};
@@ -9230,6 +9230,12 @@
       renderSocialesView();
       fitSocialesView();
       importModal.classList.remove("open");
+
+      // Si hay una sesión activa, combinar y sincronizar el progreso importado con la cuenta.
+      // Sin sesión, el progreso queda guardado localmente como hasta ahora.
+      if (sbUser && sbClient) {
+        await pullProgressFromCloud(false);
+      }
     });
 
     document.getElementById("btn-download-template")?.addEventListener("click", () => {
