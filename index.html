@@ -1315,7 +1315,22 @@
     .sync-conflict-choice strong { color:#e8e1d1; font-size:10px; }
     .sync-conflict-choice small { color:#9baab1; font-size:9px; overflow-wrap:anywhere; }
     @media (max-width:420px) { .sync-conflict-choices { grid-template-columns:1fr; } }
-\n  </style>
+\n
+    /* Control de volumen junto al título de carrera */
+    .hud-career-heading { display:flex; align-items:center; gap:9px; min-width:0; }
+    .sound-toggle {
+      width:30px; height:30px; flex:0 0 30px; display:grid; place-items:center;
+      padding:4px; border:1px solid rgba(200,162,74,.5); border-radius:50%;
+      background:linear-gradient(180deg,#2b3030 0%,#111719 100%);
+      color:#e7c96e; cursor:pointer; transition:transform .18s ease,border-color .18s ease,background .18s ease,opacity .18s ease;
+      box-shadow:inset 0 1px 2px rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.45);
+    }
+    .sound-toggle:hover { transform:translateY(-1px) scale(1.06); border-color:var(--gold-bright); }
+    .sound-toggle[aria-pressed="false"] { color:#839097; opacity:.72; }
+    .sound-toggle .sound-icon { width:19px; height:19px; display:block; }
+    .sound-toggle[aria-pressed="false"] .sound-icon { opacity:.52; }
+    @media (max-width: 600px) { .sound-toggle { align-self:center; } }
+  </style>
   <!-- Librerías cliente: SheetJS (Excel/CSV), PDF.js (PDF) y cliente de autenticación -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
@@ -1382,7 +1397,10 @@
         </div>
         <div class="crest" id="hud-crest" role="img" aria-label="Avance de carrera: 0%" title="Avance de carrera: 0%"></div>
         <div class="hud-career-copy">
-          <h1 class="hud-title" id="hud-title" role="button" tabindex="0" title="Cambiar de carrera">Publicidad UNLZ</h1>
+          <div class="hud-career-heading">
+            <h1 class="hud-title" id="hud-title" role="button" tabindex="0" title="Cambiar de carrera">Publicidad UNLZ</h1>
+            <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Desactivar sonidos de interfaz" title="Desactivar sonidos"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" fill="rgba(30,22,4,0.22)"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7"/><path d="M18 6a8 8 0 0 1 0 12"/><path d="M6.5 14l1 4.5"/></svg></button>
+          </div>
           <div class="hud-subtitle" id="hud-subtitle">UNLZ Sociales · Cargá tus materias aprobadas o marcálas haciendo clic</div>
         </div>
       </div>
@@ -8886,16 +8904,16 @@
     const CAREER_CREST_ICONS = {
       // Publicidad: Megáfono creativo (Lic.) vs. Megáfono + foco/pauta técnica (Tec.)
       lic_publicidad: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" fill="rgba(30,22,4,0.22)"/>
-        <path d="M15 8.5a4.5 4.5 0 0 1 0 7"/>
-        <path d="M18 6a8 8 0 0 1 0 12"/>
-        <path d="M6.5 14l1 4.5"/>
-      </svg>`,
-      tec_publicidad: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="13" rx="2" fill="rgba(30,22,4,0.16)"/>
         <path d="M7 10.5l3-2.2v4.4L7 10.5z" fill="#1e1604"/>
         <path d="M12.5 8.5H17M12.5 11.5H16"/>
         <path d="M8 20h8M12 17v3"/>
+      </svg>`,
+      tec_publicidad: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" fill="rgba(30,22,4,0.22)"/>
+        <path d="M15 8.5a4.5 4.5 0 0 1 0 7"/>
+        <path d="M18 6a8 8 0 0 1 0 12"/>
+        <path d="M6.5 14l1 4.5"/>
       </svg>`,
 
       // Comunicación Social: Antena/ondas (Lic.) vs. Pizarrón con ondas (Prof.)
@@ -8913,14 +8931,14 @@
 
       // Periodismo: Diario (Lic.) vs. Micrófono (Tec.)
       lic_periodismo: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z" fill="rgba(30,22,4,0.18)"/>
-        <path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/>
-        <path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h3.5"/>
-      </svg>`,
-      tec_periodismo: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="9" y="3" width="6" height="10" rx="3" fill="rgba(30,22,4,0.25)"/>
         <path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/>
         <path d="M12 17v4M8.5 21h7"/>
+      </svg>`,
+      tec_periodismo: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z" fill="rgba(30,22,4,0.18)"/>
+        <path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/>
+        <path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h3.5"/>
       </svg>`,
 
       // Relaciones Públicas: Diálogo institucional (Lic.) vs. Credencial / vínculo (Tec.)
@@ -10103,6 +10121,146 @@
       pickerSearchQuery = e.target.value || "";
       renderCareerPicker();
     });
+
+    // === Diseño sonoro de interfaz ===
+    (() => {
+      const toggle = document.getElementById("sound-toggle");
+      const preferenceKey = "correlativas_ui_sound_enabled_v1";
+      let soundEnabled = true;
+      try {
+        const saved = localStorage.getItem(preferenceKey);
+        if (saved !== null) soundEnabled = saved === "true";
+      } catch (_) {}
+      let audioContext = null;
+      let audioUnlocked = false;
+      let lastHoverAt = 0;
+      const interactiveSelector = [
+        "button:not(:disabled)", "a[href]", "[role='button']", ".tech-node",
+        ".picker-card", ".account-action", ".sync-conflict-choice",
+        "#btn-back-landing", "#picker-brand-back"
+      ].join(",");
+
+      function updateToggle() {
+        if (!toggle) return;
+        toggle.setAttribute("aria-pressed", String(soundEnabled));
+        toggle.setAttribute("aria-label", soundEnabled ? "Desactivar sonidos de interfaz" : "Activar sonidos de interfaz");
+        toggle.title = soundEnabled ? "Desactivar sonidos" : "Activar sonidos";
+      }
+      function getContext() {
+        if (!audioContext) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          audioContext = new AudioContextClass();
+        }
+        if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+        return audioContext;
+      }
+      function tone(frequency, endFrequency, duration, volume, type = "sine", delay = 0) {
+        const ctx = getContext();
+        if (!ctx || ctx.state !== "running") return;
+        const start = ctx.currentTime + delay;
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(frequency, start);
+        if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + Math.min(0.012, duration * 0.22));
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start(start);
+        oscillator.stop(start + duration + 0.01);
+      }
+      function hoverSound() {
+        if (!soundEnabled) return;
+        const now = performance.now();
+        if (now - lastHoverAt < 95) return;
+        lastHoverAt = now;
+        const ctx = getContext();
+        if (!ctx || ctx.state !== "running") return;
+
+        // Swoosh más grave y con cuerpo, paneado desde la derecha hacia el centro.
+        const duration = 0.24;
+        const start = ctx.currentTime;
+        const frames = Math.floor(ctx.sampleRate * duration);
+        const buffer = ctx.createBuffer(1, frames, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < frames; i++) {
+          const fade = Math.pow(1 - i / frames, 1.65);
+          data[i] = (Math.random() * 2 - 1) * fade;
+        }
+        const source = ctx.createBufferSource();
+        const filter = ctx.createBiquadFilter();
+        const lowpass = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        source.buffer = buffer;
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1750, start);
+        filter.frequency.exponentialRampToValueAtTime(330, start + duration);
+        filter.Q.setValueAtTime(0.72, start);
+        lowpass.type = "lowpass";
+        lowpass.frequency.setValueAtTime(2600, start);
+        lowpass.frequency.exponentialRampToValueAtTime(620, start + duration);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.075, start + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        source.connect(filter);
+        filter.connect(lowpass);
+        lowpass.connect(gain);
+        if (panner) {
+          panner.pan.setValueAtTime(0.85, start);
+          panner.pan.linearRampToValueAtTime(0, start + duration);
+          gain.connect(panner);
+          panner.connect(ctx.destination);
+        } else {
+          gain.connect(ctx.destination);
+        }
+        source.start(start);
+        source.stop(start + duration);
+      }
+      function clickSound(target) {
+        if (!soundEnabled) return;
+        if (target.closest(".tech-node")) {
+          tone(520, 390, 0.105, 0.035, "triangle");
+          tone(780, 620, 0.09, 0.014, "sine", 0.025);
+        } else if (target.closest(".picker-card")) {
+          tone(440, 660, 0.13, 0.026, "sine");
+          tone(880, 990, 0.09, 0.012, "sine", 0.045);
+        } else {
+          tone(690, 470, 0.085, 0.022, "triangle");
+        }
+      }
+
+      // El primer gesto habilita el audio en navegadores que bloquean autoplay.
+      document.addEventListener("pointerdown", () => {
+        if (!audioUnlocked) { audioUnlocked = true; getContext(); }
+      }, { once: true, capture: true });
+      document.addEventListener("keydown", event => {
+        if (!audioUnlocked && (event.key === "Enter" || event.key === " ")) {
+          audioUnlocked = true;
+          getContext();
+        }
+      }, { once: true, capture: true });
+      document.addEventListener("pointerover", event => {
+        if (event.pointerType === "touch") return;
+        const target = event.target instanceof Element ? event.target.closest(interactiveSelector) : null;
+        if (!target || (event.relatedTarget instanceof Node && target.contains(event.relatedTarget))) return;
+        hoverSound();
+      }, true);
+      document.addEventListener("click", event => {
+        const target = event.target instanceof Element ? event.target.closest(interactiveSelector) : null;
+        if (target && target !== toggle) clickSound(target);
+      }, true);
+      toggle?.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem(preferenceKey, String(soundEnabled)); } catch (_) {}
+        updateToggle();
+        if (soundEnabled) clickSound(toggle);
+      });
+      updateToggle();
+    })();
   </script>
   <script src="https://accounts.google.com/gsi/client" defer onload="initializeGoogleIdentity()"></script>
 </body>
