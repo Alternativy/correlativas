@@ -2562,7 +2562,11 @@
         const bd = document.createElement("div");
         bd.className = "era-backdrop";
         bd.style.left = bx + "px"; bd.style.width = c.colWidth + "px";
-        bd.style.background = i % 2 === 0 ? "var(--bg-era-odd)" : "var(--bg-era-even)";
+        const isIdioma = (era.name || "").toLowerCase().includes("idioma");
+        const yearIndex = isIdioma
+          ? Math.max(0, Math.floor((i - 2) / 2) + 1)
+          : (i === 0 ? 0 : Math.floor((i - 1) / 2) + 1);
+        bd.style.background = yearIndex % 2 === 0 ? "var(--bg-era-odd)" : "var(--bg-era-even)";
         stage.appendChild(bd);
 
         if (c.key === "publicidad") {
@@ -7996,7 +8000,10 @@
         bd.style.left = bx + "px";
         bd.style.width = bw + "px";
         bd.style.height = socLayout.totalH + "px";
-        bd.style.background = eIdx % 2 === 0 ? "var(--bg-era-odd)" : "var(--bg-era-even)";
+        const yearIndex = col._isIdiomaCol
+          ? Math.max(0, Math.floor((eIdx - 2) / 2) + 1)
+          : (eIdx === 0 ? 0 : Math.floor((eIdx - 1) / 2) + 1);
+        bd.style.background = yearIndex % 2 === 0 ? "var(--bg-era-odd)" : "var(--bg-era-even)";
         stage.appendChild(bd);
 
         if (col._isIdiomaCol) {
