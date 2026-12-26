@@ -13533,6 +13533,14 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     const DEGREE_SOURCES = {
       "unq_lic_biotecnologia": { label:"Plan de estudios — Estructura curricular (PDF)", inst:"Departamento de Ciencia y Tecnología, UNQ", url:"https://www.unq.edu.ar/wp-content/uploads/migracion/documentos/5d2f7a7c4f96a.pdf", extraLinks:[{label:"Resolución CS Nº 125/19",url:"https://nube.unq.edu.ar/s/rwDDBXZeqxnjgb4"}], portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/21-licenciatura-en-biotecnologia/" },
 
+      "unq_artes_artes_digitales": { label:"Licenciatura en Artes Digitales — Plan de estudios", inst:"Escuela Universitaria de Artes, UNQ", url:"https://www.unq.edu.ar/carrera/81-licenciatura-en-artes-digitales/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/81-licenciatura-en-artes-digitales/" },
+      "unq_artes_composicion_electroacustica": { label:"Licenciatura en Composición con Medios Electroacústicos — Plan de estudios", inst:"Escuela Universitaria de Artes, UNQ", url:"https://www.unq.edu.ar/carrera/25-licenciatura-en-composicion-con-medios-electroacusticos/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/25-licenciatura-en-composicion-con-medios-electroacusticos/" },
+      "unq_artes_musica_tecnologia": { label:"Licenciatura en Música y Tecnología — Plan de estudios", inst:"Escuela Universitaria de Artes, UNQ", url:"https://www.unq.edu.ar/carrera/27-licenciatura-en-musica-y-tecnologia/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/27-licenciatura-en-musica-y-tecnologia/" },
+      "unq_artes_creacion_musical": { label:"Tecnicatura Universitaria en Creación Musical — Plan de estudios", inst:"Escuela Universitaria de Artes, UNQ", url:"https://www.unq.edu.ar/carrera/100-tecnicatura-universitaria-en-creacion-musical/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/100-tecnicatura-universitaria-en-creacion-musical/" },
+      "unq_artes_produccion_musical": { label:"Tecnicatura Universitaria en Producción Musical y Nuevas Tecnologías — Plan de estudios", inst:"Escuela Universitaria de Artes, UNQ", url:"https://www.unq.edu.ar/carrera/101-tecnicatura-universitaria-en-produccion-musical-y-nuevas-tecnologias/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/101-tecnicatura-universitaria-en-produccion-musical-y-nuevas-tecnologias/" },
+      "unq_artes_produccion_digital": { label:"Tecnicatura Universitaria en Producción Digital — Plan de estudios", inst:"Escuela Universitaria de Artes, UNQ", url:"https://www.unq.edu.ar/carrera/69-tecnicatura-universitaria-en-produccion-digital/", portalLabel:"unq.edu.ar", portalUrl:"https://www.unq.edu.ar/carrera/69-tecnicatura-universitaria-en-produccion-digital/" },
+
+
 
       "ag_ingenieria_agronomica": { label:"Ingeniería Agronómica — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Agronomia-031-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
       "ag_ingenieria_zootecnista": { label:"Ingeniería Zootecnista — Plan de estudios y correlatividades (PDF oficial)", inst:"Facultad de Ciencias Agrarias, UNLZ", url:"https://agrarias.unlz.edu.ar/wp-content/uploads/2026/02/Zootecnia-032-nuevas-correlativas.pdf", portalLabel:"agrarias.unlz.edu.ar", portalUrl:"https://agrarias.unlz.edu.ar/oferta-academica/" },
@@ -15229,7 +15237,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           <div class="picker-card-body">
             <div class="picker-badges">
               <span class="picker-type ${c.type}">${c.type}</span>
-              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : (fac === "UNQ" ? "is-unq" : (fac === "UNLP" ? "is-unlp" : (fac === "UNLa" ? "is-unla" : (fac === "Económicas" ? "is-economicas" : ""))))}">${fac === "UNQ" ? "UNQ · CyT" : (fac === "UNLP" ? "UNLP · Artes" : (fac === "Económicas" ? "UNLZ · Ciencias Económicas" : fac))}</span>
+              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : (fac === "UNQ" ? "is-unq" : (fac === "UNLP" ? "is-unlp" : (fac === "UNLa" ? "is-unla" : (fac === "Económicas" ? "is-economicas" : ""))))}">${c.facultyGroup === "UNQ Artes" ? "UNQ · Artes" : (fac === "UNQ" ? "UNQ · CyT" : (fac === "UNLP" ? "UNLP · Artes" : (fac === "Económicas" ? "UNLZ · Ciencias Económicas" : fac)))}</span>
             </div>
             <div class="picker-name">${c.name}</div>
             <div class="picker-meta">
