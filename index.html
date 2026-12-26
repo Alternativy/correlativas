@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP y UNLa</title>
-  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 30 carreras: Ciencias Sociales y Derecho (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y Audiovisión (UNLa). Gratis, rápido y con importador de SIU." />
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 33 carreras: Ciencias Sociales y Derecho (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y Audiovisión (UNLa). Gratis, rápido y con importador de SIU." />
   <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
   <meta name="author" content="Iván González" />
   <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://correlativa.netlify.app/" />
   <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
-  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 30 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 31 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
   <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Correlativas — El mapa de tu carrera" />
-  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 30 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. Gratis y sin vueltas." />
+  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 31 carreras de UNLZ, UNQ, UNLP (Artes) y UNLa. Gratis y sin vueltas." />
   <meta name="twitter:image" content="https://correlativa.netlify.app/og-image.png" />
 
   <!-- Datos estructurados Schema.org -->
@@ -37,7 +37,7 @@
     "name": "Correlativas — El mapa de tu carrera",
     "alternateName": "Correlativas UNLZ",
     "url": "https://correlativa.netlify.app/",
-    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 30 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología), UNLP (Facultad de Artes) y UNLa (Audiovisión)",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 31 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología), UNLP (Facultad de Artes) y UNLa (Audiovisión)",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-AR",
@@ -313,10 +313,26 @@
       border-color: rgba(105, 216, 255, 0.45) !important;
       color: #9be8ff !important;
     }
+    .tech-meta .aud-tag {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 1px 6px; border-radius: 999px; border: 1px solid transparent;
+      text-transform: uppercase; line-height: 1.35;
+    }
+    .orient-btn[data-orient="imagen"].active {
+      background: linear-gradient(180deg, #4b3d1e 0%, #2a210f 100%);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 8px rgba(242, 210, 114, 0.28);
+    }
     .imagen-chip {
       background: rgba(242, 210, 114, 0.16) !important;
       border-color: rgba(242, 210, 114, 0.48) !important;
       color: #f6df96 !important;
+    }
+    .optativa-chip {
+      background: rgba(186, 150, 255, 0.14) !important;
+      border-color: rgba(186, 150, 255, 0.42) !important;
+      color: #dbc6ff !important;
     }
 
     .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; font-size: 10.5px; color: #a8b4ba; }
@@ -1237,6 +1253,7 @@
     .picker-faculty.is-unq { color: #8ee6ff; }
     .picker-faculty.is-unlp { color: #d6a6ff; }
     .picker-faculty.is-unla { color: #ff9eb0; }
+    .picker-faculty.is-economicas { color: #f4c26b; }
     .picker-faculty-row {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
       margin-bottom: 12px;
@@ -1418,7 +1435,7 @@
       <header class="land-hero" style="padding: 40px 0;">
         <h1 class="land-h1">El mapa de tu carrera</h1>
         <p class="land-lead">
-          ¿Alguna vez te pasó de anotarte a una materia que no abre ninguna correlativa teniendo disponible otra que te habilita a cursar otras cruciales por falta de claridad a la hora de entender las correlatividades de tu carrera? Para eso, diseñamos una app para ver de forma gráfica qué materias abre cuáles.
+          La aplicación diseñada para ayudarte a ver el camino universitario por recorrer. Organizá tu cursada sabiendo bien sus correlativas a la hora de anotarte.
         </p>
         <div class="land-cta-row">
           <button class="land-btn-primary" type="button" data-enter-app>▶ Probar aplicación</button>
@@ -1444,12 +1461,13 @@
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (30)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (33)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (3)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (1)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (2)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (2)</button>
       </div>
 
       <div class="picker-controls">
@@ -3108,6 +3126,43 @@
     // EXTENSIÓN: OTRAS 17 CARRERAS DE UNLZ CIENCIAS SOCIALES (SIN ALTERAR PUB/AUD)
     // =========================================================================
     const SUBJECTS_DB = {
+      // ── Económicas ──
+      "CE_P01": { code: "P01", name: "Contabilidad Básica", regime: "Cuatrimestral" },
+      "CE_P02": { code: "P02", name: "Derecho Constitucional", regime: "Cuatrimestral" },
+      "CE_P03": { code: "P03", name: "Principios de Administración", regime: "Cuatrimestral" },
+      "CE_P04": { code: "P04", name: "Matemática I", regime: "Cuatrimestral" },
+      "CE_P05": { code: "P05", name: "Metodología de las Ciencias Sociales", regime: "Cuatrimestral" },
+      "CE_P06": { code: "P06", name: "Historia Económica Contemporánea", regime: "Cuatrimestral" },
+      "CE_P07": { code: "P07", name: "Matemática II", regime: "Cuatrimestral" },
+      "CE_P08": { code: "P08", name: "Derecho Civil", regime: "Cuatrimestral" },
+      "CE_P09": { code: "P09", name: "Organización y Estructuras", regime: "Cuatrimestral" },
+      "CE_P10": { code: "P10", name: "Tecnologías de la Información y la Comunicación", regime: "Cuatrimestral" },
+      "CE_P11": { code: "P11", name: "Introducción a la Economía", regime: "Cuatrimestral" },
+      "CE_P12": { code: "P12", name: "Comportamiento Organizacional", regime: "Cuatrimestral" },
+      "CE_P13": { code: "P13", name: "Técnicas de Valuación", regime: "Cuatrimestral" },
+      "CE_P14": { code: "P14", name: "Sistemas de Información", regime: "Cuatrimestral" },
+      "CE_P15": { code: "P15", name: "Estadística", regime: "Cuatrimestral" },
+      "CE_P16": { code: "P16", name: "Derecho Comercial I", regime: "Cuatrimestral" },
+      "CE_P17": { code: "P17", name: "Microeconomía", regime: "Cuatrimestral" },
+      "CE_P18": { code: "P18", name: "Derecho Administrativo", regime: "Cuatrimestral" },
+      "CE_P19": { code: "P19", name: "Sistemas de Costos", regime: "Cuatrimestral" },
+      "CE_P20": { code: "P20", name: "Matemática Financiera", regime: "Cuatrimestral" },
+      "CE_P21": { code: "P21", name: "Macroeconomía", regime: "Cuatrimestral" },
+      "CE_P22": { code: "P22", name: "Estados Contables", regime: "Cuatrimestral" },
+      "CE_P23": { code: "P23", name: "Finanzas públicas", regime: "Cuatrimestral" },
+      "CE_P24": { code: "P24", name: "Derecho Comercial II", regime: "Cuatrimestral" },
+      "CE_P25": { code: "P25", name: "Derecho del Trabajo y la Seguridad Social", regime: "Cuatrimestral" },
+      "CE_P26": { code: "P26", name: "Costos para la Toma de Decisiones", regime: "Cuatrimestral" },
+      "CE_P27": { code: "P27", name: "Contabilidad Pública", regime: "Cuatrimestral" },
+      "CE_P28": { code: "P28", name: "Impuestos I", regime: "Cuatrimestral" },
+      "CE_P29": { code: "P29", name: "Administración del Sector Público", regime: "Cuatrimestral" },
+      "CE_P30": { code: "P30", name: "Impuestos II", regime: "Cuatrimestral" },
+      "CE_P31": { code: "P31", name: "Coyuntura Económica", regime: "Cuatrimestral" },
+      "CE_P32": { code: "P32", name: "Administración Financiera", regime: "Cuatrimestral" },
+      "CE_P33": { code: "P33", name: "Auditoria", regime: "Cuatrimestral" },
+      "CE_P34": { code: "P34", name: "Seminario de Actuación Profesional en el Ámbito Administrativo Contable", regime: "Cuatrimestral" },
+      "CE_P35": { code: "P35", name: "Seminario de Actuación Profesional en el Ámbito Jurídico", regime: "Cuatrimestral" },
+      "CE_P36": { code: "P36", name: "Práctica Profesional Supervisada (P.P.S.)", regime: "Cuatrimestral" },
       // Tronco Común y Materias Transversales de Ciencias Sociales UNLZ
       "IPC":   { code: "30",  name: "Introducción a la Comunicación / Problemática Contemporánea", regime: "Cuatrimestral", aliases: ["introduccion a la comunicacion", "introduccion a la problematica contemporanea", "problematica contemporanea", "ipc"] },
       "SOC":   { code: "15",  name: "Introducción a la Sociología", regime: "Cuatrimestral", aliases: ["introduccion a la sociologia", "sociologia", "sociologia general"] },
@@ -9936,23 +9991,470 @@
 
     // Audiovisión UNLa disponible en el selector público con claves aisladas AUD_UNLA_*
     const AUD_UNLA_ICON_BY_ID = {};
+    const AUD_UNLA_GROUP_BY_ID = {};
+    let audSocOrient = "ambos"; // "imagen" | "sonido" | "ambos"
     const AUD_CAREER_PUBLIC = {
       id: "audiovision_unla",
       name: "Licenciatura en Audiovisión",
       type: "Licenciatura",
       faculty: "UNLa",
-      cycles: Array.from({length: Math.max(...AUD_INITIAL.map(s => s.era || 0)) + 1}, (_, era) => ({
-        title: `${era + 1}° Año`,
-        subjects: AUD_INITIAL.filter(s => (s.era || 0) === era).map((s, index) => {
+      cycles: (() => {
+        const byId = Object.fromEntries(AUD_INITIAL.map(s => [s.id, s]));
+        AUD_INITIAL.forEach(s => {
           const id = `AUD_UNLA_${s.id}`;
           SUBJECTS_DB[id] = { code: String(s.code || "—"), name: s.name, regime: s.hours || "Materia" };
           if (s.icon) AUD_UNLA_ICON_BY_ID[id] = s.icon;
-          return { id, order: index + 1, prereq: (s.reqs || []).map(req => `AUD_UNLA_${req}`) };
-        })
-      }))
+          AUD_UNLA_GROUP_BY_ID[id] = s.group || "Tecnicatura";
+        });
+        const mk = (rawIds, startOrder) => rawIds.map((rid, idx) => {
+          const s = byId[rid];
+          return {
+            id: `AUD_UNLA_${rid}`,
+            order: startOrder + idx,
+            prereq: (s && s.reqs ? s.reqs : []).map(req => `AUD_UNLA_${req}`)
+          };
+        });
+        // 25 materias de Tecnicatura: 5 por cuatrimestre (con correlativas estrictamente izq. -> der.)
+        const tecC1 = [10, 3, 4, 2, 7];
+        const tecC2 = [6, 8, 9, 1, 5];
+        const tecC3 = [14, 12, 13, 11, 15];
+        const tecC4 = [20, 17, 19, 18, 16];
+        const tecC5 = [21, 23, 24, 25, 22];
+        // Licenciatura: Comunes + Orientaciones (Imagen / Sonido) + Optativas
+        const licCom = [33, 30, 36, 31, 27, 26];
+        const ori1 = [35, 32, 28, 47, 48];
+        const ori2 = [29, 46, 38, 37, 34, 49, 50, 51, 54];
+        const ori3 = [41, 43, 42, 39, 52, 53];
+        const ori4 = [55, 56, 57, 58];
+        // 3 Optativas genéricas (en lugar de las específicas cursadas)
+        const genericOpts = [1, 2, 3].map(n => {
+          const id = `AUD_UNLA_OPT${n}`;
+          SUBJECTS_DB[id] = { code: `OPT${n}`, name: `Optativa ${n}`, regime: "32 hs · Optativa" };
+          AUD_UNLA_ICON_BY_ID[id] = "layers";
+          AUD_UNLA_GROUP_BY_ID[id] = "Optativas";
+          return { id, order: 55 + n, prereq: [] };
+        });
+        return [
+          { title: "1° Año · 1° Cuatr.", subjects: mk(tecC1, 1) },
+          { title: "1° Año · 2° Cuatr.", subjects: mk(tecC2, 6) },
+          { title: "2° Año · 1° Cuatr.", subjects: mk(tecC3, 11) },
+          { title: "2° Año · 2° Cuatr.", subjects: mk(tecC4, 16) },
+          { title: "3° Año · 1° Cuatr.", subjects: mk(tecC5, 21) },
+          { title: "Lic. · Comunes", subjects: mk(licCom, 26) },
+          { title: "Orientaciones · Nivel 1", subjects: mk(ori1, 32) },
+          { title: "Orientaciones · Nivel 2", subjects: mk(ori2, 37) },
+          { title: "Orientaciones · Nivel 3", subjects: mk(ori3, 46) },
+          { title: "Orientaciones · Cierre", subjects: mk(ori4, 52) },
+          { title: "Optativas", subjects: genericOpts }
+        ];
+      })()
     };
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC];
+    const AUD_TEC_CAREER_PUBLIC = {
+      id: "tec_audiovision_unla",
+      name: "Tecnicatura Universitaria en Audiovisión",
+      type: "Tecnicatura",
+      faculty: "UNLa",
+      cycles: AUD_CAREER_PUBLIC.cycles.slice(0, 5)
+    };
+
+    const CE_CONTADOR_PUBLICO_LIC_CAREER = {
+      id: "ce_contador_publico_lic",
+      name: "Contador Público",
+      type: "Licenciatura",
+      faculty: "Económicas",
+      cycles: [
+        {
+          "title": "1° Año · 1° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P01",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P02",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P03",
+              "order": 3,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "1° Año · 2° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P04",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P05",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P06",
+              "order": 3,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "2° Año · 1° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P07",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P08",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P09",
+              "order": 3,
+              "prereq": []
+            },
+            {
+              "id": "CE_P10",
+              "order": 4,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "2° Año · 2° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P11",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P12",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P13",
+              "order": 3,
+              "prereq": []
+            },
+            {
+              "id": "CE_P14",
+              "order": 4,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "3° Año · 1° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P15",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P16",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P17",
+              "order": 3,
+              "prereq": []
+            },
+            {
+              "id": "CE_P18",
+              "order": 4,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "3° Año · 2° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P19",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P20",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P21",
+              "order": 3,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "4° Año · 1° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P22",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P23",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P24",
+              "order": 3,
+              "prereq": []
+            },
+            {
+              "id": "CE_P25",
+              "order": 4,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "4° Año · 2° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P26",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P27",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P28",
+              "order": 3,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "5° Año · 1° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P29",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P30",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P31",
+              "order": 3,
+              "prereq": []
+            },
+            {
+              "id": "CE_P32",
+              "order": 4,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "5° Año · 2° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P33",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P34",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P35",
+              "order": 3,
+              "prereq": []
+            },
+            {
+              "id": "CE_P36",
+              "order": 4,
+              "prereq": []
+            }
+          ]
+        }
+      ]
+    };
+    const CE_TEC_CONTABLE_CAREER = {
+      id: "ce_tec_contable",
+      name: "Técnico Universitario Contable",
+      type: "Tecnicatura",
+      faculty: "Económicas",
+      cycles: [
+        {
+          "title": "1° Año · 1° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P01",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P02",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P03",
+              "order": 3,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "1° Año · 2° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P04",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P05",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P06",
+              "order": 3,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "2° Año · 1° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P07",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P08",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P09",
+              "order": 3,
+              "prereq": []
+            },
+            {
+              "id": "CE_P10",
+              "order": 4,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "2° Año · 2° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P11",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P12",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P13",
+              "order": 3,
+              "prereq": []
+            },
+            {
+              "id": "CE_P14",
+              "order": 4,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "3° Año · 1° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P15",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P16",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P17",
+              "order": 3,
+              "prereq": []
+            },
+            {
+              "id": "CE_P18",
+              "order": 4,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "3° Año · 2° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P19",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P20",
+              "order": 2,
+              "prereq": []
+            },
+            {
+              "id": "CE_P21",
+              "order": 3,
+              "prereq": []
+            }
+          ]
+        },
+        {
+          "title": "4° Año · 1° Cuatrimestre",
+          "subjects": [
+            {
+              "id": "CE_P22",
+              "order": 1,
+              "prereq": []
+            },
+            {
+              "id": "CE_P25",
+              "order": 2,
+              "prereq": []
+            }
+          ]
+        }
+      ]
+    };
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -10012,7 +10514,12 @@
     function isUnlaKey(k) {
       return UNLA_KEY_RE.test(String(k || ""));
     }
+    const ECONOMICAS_KEY_RE = /^CE_/;
+    function isEconomicasKey(k) {
+      return ECONOMICAS_KEY_RE.test(String(k || ""));
+    }
     function getFacultyGroupKey(k) {
+      if (isEconomicasKey(k)) return "Económicas";
       if (isDerechoKey(k)) return "Derecho";
       if (isUnqKey(k)) return "UNQ";
       if (isUnlpKey(k)) return "UNLP";
@@ -10020,7 +10527,7 @@
       return "Sociales";
     }
     Object.entries(SUBJECTS_DB).forEach(([k, meta]) => {
-      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k)) return;
+      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isEconomicasKey(k)) return;
       if (meta && isValidSiuCode(meta.code)) CODE_TO_SOC_KEY[String(meta.code).trim()] = k;
     });
 
@@ -10401,7 +10908,53 @@
       return { total: 2, approved: Math.min(2, best.approved), gSum: best.gSum, gCnt: best.gCnt, chosen: best.chosen };
     }
 
+    function getAudiovisionMentionStats() {
+      const seen = new Set();
+      const allIds = [];
+      AUD_CAREER_PUBLIC.cycles.forEach(cy => {
+        cy.subjects.forEach(s => {
+          if (!seen.has(s.id)) { seen.add(s.id); allIds.push(s.id); }
+        });
+      });
+      const calcFor = (excludeGroup) => {
+        let total = 0, approved = 0, gSum = 0, gCnt = 0;
+        allIds.forEach(sid => {
+          const g = AUD_UNLA_GROUP_BY_ID[sid] || "Tecnicatura";
+          if (g === excludeGroup) return;
+          total++;
+          const r = getSocRecord(sid);
+          if (r && (r.status === "aprobado" || r.status === "equivalencia")) {
+            approved++;
+            if (r.status === "aprobado" && typeof r.grade === "number" && !Number.isNaN(r.grade)) {
+              gSum += r.grade; gCnt++;
+            }
+          }
+        });
+        return {
+          total,
+          approved,
+          pct: total ? Math.round((approved / total) * 100) : 0,
+          avg: gCnt ? gSum / gCnt : null
+        };
+      };
+      const img = calcFor("Mención Sonido");
+      const son = calcFor("Mención Postpro");
+      let gSumAll = 0, gCntAll = 0;
+      allIds.forEach(sid => {
+        const r = getSocRecord(sid);
+        if (r && r.status === "aprobado" && typeof r.grade === "number" && !Number.isNaN(r.grade)) {
+          gSumAll += r.grade; gCntAll++;
+        }
+      });
+      const best = img.pct >= son.pct ? { ...img, mention: "Imagen" } : { ...son, mention: "Sonido" };
+      return { img, son, best, avg: gCntAll ? gSumAll / gCntAll : null };
+    }
+
     function getSocCareerStats(career) {
+      if (career && career.id === "audiovision_unla") {
+        const ms = getAudiovisionMentionStats();
+        return { total: ms.best.total, approved: ms.best.approved, pct: ms.best.pct, avg: ms.avg };
+      }
       const seen = new Set();
       const langIds = [];
       let total = 0, approved = 0, gSum = 0, gCnt = 0;
@@ -10565,8 +11118,113 @@
       };
     }
 
+    function buildAudiovisionLayout(career) {
+      const orient = career.id === "tec_audiovision_unla" ? "ambos" : (audSocOrient || "ambos");
+      const isAllowed = (subjId) => {
+        const g = AUD_UNLA_GROUP_BY_ID[subjId] || "Tecnicatura";
+        if (orient === "imagen") return g !== "Mención Sonido";
+        if (orient === "sonido") return g !== "Mención Postpro";
+        return true;
+      };
+      const nodeMap = {};
+      const orderedIds = [];
+      const colLists = [];
+      const eras = [];
+      const rawYears = [
+        { label: "1° Año · Tecnicatura", cols: [0, 1] },
+        { label: "2° Año · Tecnicatura", cols: [2, 3] },
+        { label: "3° Año · Tecnicatura", cols: [4] },
+        { label: "Licenciatura · Comunes", cols: [5] },
+        { label: orient === "imagen" ? "Orientación Imagen" : (orient === "sonido" ? "Orientación Sonido" : "Orientaciones · Imagen y Sonido"), cols: [6, 7, 8, 9] },
+        { label: "Optativas", cols: [10] }
+      ];
+
+      career.cycles.forEach((cy, cyIdx) => {
+        const visibleSubs = cy.subjects.filter(s => isAllowed(s.id));
+        if (!visibleSubs.length) return;
+        const newColIdx = colLists.length;
+        const list = [];
+        visibleSubs.forEach(s => {
+          const n = {
+            id: s.id,
+            meta: SUBJECTS_DB[s.id] || { code: "—", name: s.id, regime: "Materia" },
+            cycleTitle: cy.title,
+            cycleIdx: cyIdx,
+            rawColIdx: cyIdx,
+            group: AUD_UNLA_GROUP_BY_ID[s.id] || "Tecnicatura",
+            order: s.order !== undefined ? s.order : (orderedIds.length + 1),
+            origIdx: orderedIds.length,
+            prereq: (s.prereq || []).filter(p => p !== s.id),
+            unlocks: [],
+            col: newColIdx
+          };
+          nodeMap[s.id] = n;
+          orderedIds.push(s.id);
+          list.push(s.id);
+        });
+        colLists.push(list);
+        const subTitle = cy.title.replace(/^\d+°\s*Año\s*·\s*/i, "");
+        const eraNodes = list.map(id => nodeMap[id]);
+        eraNodes._subLabel = subTitle;
+        eraNodes._rawColIdx = cyIdx;
+        eras.push(eraNodes);
+      });
+
+      orderedIds.forEach(id => {
+        nodeMap[id].prereq = nodeMap[id].prereq.filter(pid => !!nodeMap[pid]);
+        nodeMap[id].prereq.forEach(pid => nodeMap[pid].unlocks.push(id));
+      });
+
+      // Mapeo de encabezados superiores agrupados
+      const customYears = [];
+      rawYears.forEach(ry => {
+        const matchingCols = eras
+          .map((e, idx) => ({ e, idx }))
+          .filter(x => ry.cols.includes(x.e._rawColIdx));
+        if (!matchingCols.length) return;
+        customYears.push({
+          label: ry.label,
+          startCol: matchingCols[0].idx,
+          spanCols: matchingCols.length,
+          subGroups: matchingCols.map(x => ({
+            title: x.e._subLabel,
+            subjs: colLists[x.idx].map(id => ({ id }))
+          }))
+        });
+      });
+
+      const NODE_W = 248, NODE_H = 68, COL_W = 328, ROW_GAP = 86;
+      const TOP_PAD = 72, LEFT_PAD = 40;
+      let maxRows = 1;
+      colLists.forEach(list => { if (list.length > maxRows) maxRows = list.length; });
+      const usableH = Math.max(maxRows * ROW_GAP + 40, 560);
+
+      colLists.forEach((list, cIdx) => {
+        const x = LEFT_PAD + cIdx * COL_W;
+        const blockH = list.length * ROW_GAP - (ROW_GAP - NODE_H);
+        const startY = TOP_PAD + (cIdx < 5 ? 0 : Math.max(0, (usableH - blockH) / 2 - 10));
+        list.forEach((id, rIdx) => {
+          const n = nodeMap[id];
+          n.x = x;
+          n.y = startY + rIdx * ROW_GAP;
+          n.w = NODE_W;
+          n.h = NODE_H;
+        });
+      });
+
+      const licStartCol = eras.findIndex(e => e._rawColIdx >= 5);
+      return {
+        career, nodeMap, orderedIds, colLists, eras, customYears,
+        licStartCol: licStartCol > 0 ? licStartCol : null,
+        totalW: LEFT_PAD * 2 + Math.max(colLists.length - 1, 0) * COL_W + NODE_W,
+        totalH: TOP_PAD + usableH + 40,
+        colW: COL_W, leftPad: LEFT_PAD
+      };
+    }
+
     function buildSocLayout(career) {
-      if (career && (career.faculty === "Derecho" || career.faculty === "UNQ" || career.faculty === "UNLP" || career.faculty === "UNLa")) return buildDerechoLayout(career);
+      if (career && (career.id === "audiovision_unla" || career.id === "tec_audiovision_unla")) return buildAudiovisionLayout(career);
+      if (career && (career.faculty === "Derecho" || career.faculty === "UNQ" || career.faculty === "UNLP" || career.faculty === "UNLa" || career.faculty === "Económicas")) return buildDerechoLayout(career);
       const nodeMap = {};
       const orderedIds = [];
       const licCycleIndex = career.cycles.findIndex(cy => /licenciatura/i.test(cy.title || ""));
@@ -10727,17 +11385,56 @@
       socLayout = buildSocLayout(career);
       if (typeof updateFooterSource === 'function') updateFooterSource();
 
-      const st = getSocCareerStats(career);
+      const audMs = career.id === "audiovision_unla" ? getAudiovisionMentionStats() : null;
+      const st = audMs
+        ? { approved: audMs.best.approved, total: audMs.best.total, pct: audMs.best.pct, avg: audMs.avg }
+        : getSocCareerStats(career);
       setHudProgress(st.approved, st.total);
+      if (audMs) {
+        const crestEl = document.getElementById("hud-crest");
+        if (crestEl) {
+          crestEl.title = `Avance más cercano (Mención ${audMs.best.mention}): ${audMs.best.pct}% (${audMs.best.approved}/${audMs.best.total})`;
+          crestEl.setAttribute("aria-label", crestEl.title);
+        }
+      }
       document.getElementById("hud-title").textContent = `${career.name}`;
-      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ Derecho" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? "UNLa · Audiovisión" : "UNLZ Sociales")));
+      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ Derecho" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? "UNLa · Audiovisión" : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : "UNLZ Sociales"))));
 
-      document.getElementById("hud-stats").innerHTML = `
-        <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${st.avg !== null ? st.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
-        <div class="stat-pill"><span class="stat-label">Avance</span><span class="stat-value">${st.approved} / ${st.total} (${st.pct}%)</span></div>
-      `;
+      document.getElementById("hud-stats").innerHTML = audMs
+        ? `
+          <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${audMs.avg !== null ? audMs.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
+          <div class="stat-pill" title="Licenciatura Mención Imagen (${audMs.img.approved}/${audMs.img.total})"><span class="stat-label" style="color:#f6df96;">Imagen</span><span class="stat-value">${audMs.img.approved}/${audMs.img.total} (${audMs.img.pct}%)</span></div>
+          <div class="stat-pill" title="Licenciatura Mención Sonido (${audMs.son.approved}/${audMs.son.total})"><span class="stat-label" style="color:#9be8ff;">Sonido</span><span class="stat-value">${audMs.son.approved}/${audMs.son.total} (${audMs.son.pct}%)</span></div>
+        `
+        : `
+          <div class="stat-pill"><span class="stat-label">Promedio</span><span class="stat-value">${st.avg !== null ? st.avg.toFixed(2).replace(".", ",") : "—"}</span></div>
+          <div class="stat-pill"><span class="stat-label">Avance</span><span class="stat-value">${st.approved} / ${st.total} (${st.pct}%)</span></div>
+        `;
 
-      document.getElementById("orient-switch").style.display = "none";
+      const orientEl = document.getElementById("orient-switch");
+      if (career.id === "audiovision_unla") {
+        orientEl.style.display = "inline-flex";
+        const audOpts = [
+          { id: "imagen", label: "Imagen" },
+          { id: "sonido", label: "Sonido" },
+          { id: "ambos", label: "Todo" }
+        ];
+        orientEl.innerHTML = audOpts.map(o =>
+          `<button class="orient-btn${audSocOrient === o.id ? " active" : ""}" type="button" data-orient="${o.id}">${o.label}</button>`
+        ).join("");
+        orientEl.querySelectorAll("[data-orient]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const next = btn.dataset.orient;
+            if (next && next !== audSocOrient) {
+              audSocOrient = next;
+              renderSocialesView();
+              fitSocialesView();
+            }
+          });
+        });
+      } else {
+        orientEl.style.display = "none";
+      }
       document.getElementById("filter-group").style.display = "none";
       document.getElementById("soc-bar").classList.add("visible");
 
@@ -10779,14 +11476,15 @@
           hd.className = "era-header era-year-span";
           hd.style.left = startBx + "px";
           hd.style.width = totalSpanW + "px";
-          if (yg.spanCols === 2) {
-            const c1 = socLayout.eras[yg.startCol];
-            const c2 = socLayout.eras[yg.startCol + 1];
-            const d1 = c1.filter(n => isSocPassed(n.id)).length;
-            const d2 = c2.filter(n => isSocPassed(n.id)).length;
-            const l1 = c1._subLabel || "1° Cuatrimestre";
-            const l2 = c2._subLabel || "2° Cuatrimestre";
-            hd.innerHTML = `<div class="era-name">${yg.label}</div><div class="era-sub-row"><span>${l1} (${d1}/${c1.length})</span><span>${l2} (${d2}/${c2.length})</span></div>`;
+          if (yg.spanCols >= 2) {
+            const subSpans = [];
+            for (let k = 0; k < yg.spanCols; k++) {
+              const ck = socLayout.eras[yg.startCol + k] || [];
+              const dk = ck.filter(n => isSocPassed(n.id)).length;
+              const lk = ck._subLabel || `${k + 1}° Cuatrimestre`;
+              subSpans.push(`<span>${lk} (${dk}/${ck.length})</span>`);
+            }
+            hd.innerHTML = `<div class="era-name">${yg.label}</div><div class="era-sub-row">${subSpans.join("")}</div>`;
           } else {
             const c1 = socLayout.eras[yg.startCol];
             const d1 = c1.filter(n => isSocPassed(n.id)).length;
@@ -10851,7 +11549,7 @@
         separator.className = "cycle-separator";
         separator.style.left = (socLayout.leftPad + socLayout.licStartCol * socLayout.colW - 40) + "px";
         separator.style.height = (socLayout.totalH - 50) + "px";
-        separator.title = "Fin de la etapa técnica · Inicio del ciclo de Licenciatura";
+        separator.title = career.id === "audiovision_unla" ? "Fin de la Tecnicatura (25 materias) · Inicio de Licenciatura y Orientaciones" : "Fin de la etapa técnica · Inicio del ciclo de Licenciatura";
         stage.appendChild(separator);
       }
 
@@ -10912,6 +11610,7 @@
             <div class="tech-name" title="${n.meta.name}">${n.meta.name}</div>
             <div class="tech-meta">
               <span class="tech-badge">${badge}</span>
+              ${n.group === "Mención Sonido" ? `<span class="aud-tag sonido-chip">Sonido</span>` : (n.group === "Mención Postpro" ? `<span class="aud-tag imagen-chip">Imagen</span>` : (n.group === "Optativas" ? `<span class="aud-tag optativa-chip">Optativa</span>` : ""))}
               <span>N° ${n.order}</span>
             </div>
           </div>
@@ -10965,6 +11664,43 @@
 
     const PROGRAM_DIR_URL = "https://sociales.unlz.edu.ar/index.php/programa-de-materias/";
     const PROGRAM_URLS = {
+      // ── Económicas ──
+      "CE_P01": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_665-21_Aprueba-prog-CONTABILIDAD-BASICA.pdf",
+      "CE_P02": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_670-21_Aprueba-prog-DERECHO-CONSTITUCIONAL-I.pdf",
+      "CE_P03": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_680-21_Aprueba-prog-PRINCIPIOS-DE-ADM.pdf",
+      "CE_P04": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_677-21_Aprueba-prog-MATEMATICA-I.pdf",
+      "CE_P05": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE404-18ProgMETODOLOGIADELASCIENCIASSOCIALES.pdf",
+      "CE_P06": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE403-18ProgHISTORIAECONOMICACONTEMPORANEA.pdf",
+      "CE_P07": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE409-18ProgMATEMATICA-II_CATEDRA1.pdf",
+      "CE_P08": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_668-21_Aprueba-prog-DERECHO-CIVIL.pdf",
+      "CE_P09": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_679-21_Aprueba-prog-ORG-Y-ESTRUCTURAS.pdf",
+      "CE_P10": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE369-18ProgTECNOLOGIASDELAINFORMACIONYLACOMUNICACION.pdf",
+      "CE_P11": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_675-21_Aprueba-prog-INT-A-LA-ECONOMIA.pdf",
+      "CE_P12": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE402-18ProgCOMPORTAMIENTOORGANIZACIONAL.pdf",
+      "CE_P13": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE385-18ProgTECNICASDEVALUACION_CATEDRA1.pdf",
+      "CE_P14": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_681-21_Aprueba-prog-SIST-DE-INFORMACION.pdf",
+      "CE_P15": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_673-21_Aprueba-prog-ESTADISTICA.pdf",
+      "CE_P16": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE394-18ProgDERECHOCOMERCIAL-I.pdf",
+      "CE_P17": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_678-21_Aprueba-prog-MICROECONOMIA.pdf",
+      "CE_P18": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE390-18ProgDERECHOADMINISTRATIVO.pdf",
+      "CE_P19": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_682-21_Aprueba-prog-SISTDE-COSTOS.pdf",
+      "CE_P20": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_676-21_Aprueba-prog-MATEMATICA-FINANC.pdf",
+      "CE_P21": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE400-18ProgMACROECONOMIA.pdf",
+      "CE_P22": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_674-21_Aprueba-prog-ESTADOS-CONTABLES.pdf",
+      "CE_P23": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE384-18ProgFINANZASPUBLICAS.pdf",
+      "CE_P24": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_669-21_Aprueba-prog-DERECHO-COMERCIAL-II.pdf",
+      "CE_P25": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_672-21_Aprueba-prog-DER-DEL-TRABAJO-Y-LA-SEG-SOC.pdf",
+      "CE_P26": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_666-21_Aprueba-prog-COSTOS-P-LA-TOMA-DE-DECISIONES.pdf",
+      "CE_P27": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE381-18ProgCONTABILIDADPUBLICA.pdf",
+      "CE_P28": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE412-18ProgIMPUESTOS-I_CATEDRA1.pdf",
+      "CE_P29": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE364-18ProgADMSECTORPUBLICO.pdf",
+      "CE_P30": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE414-18ProgIMPUESTOS-II.pdf",
+      "CE_P31": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_667-21_Aprueba-prog-COYUNTURA-ECONOM.pdf",
+      "CE_P32": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/36-ResCAE372-18ProgADMINISTRACIONFINANCIERA.pdf",
+      "CE_P33": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_664-21_Aprueba-prog-AUDITORIA.pdf",
+      "CE_P34": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2022/CAE_684-21_Aprueba-prog-SEM-DE-ACT-PROF-EN-EL-AMBITO-ADM-CONTABLE.pdf",
+      "CE_P35": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE397-18ProgSEMINARIODEACTUACIONPROFESIONALENELAMBITOJURIDICO.pdf",
+      "CE_P36": "http://www.economicas.unlz.edu.ar/nuevosite/doc/docs/programas2019/ResCAE171-18ReglPPS.pdf",
   "ABPSIC": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/26_ABORDAJE-PSICOANALITICO-EN-NINOS-Y-ADOLESCENTES.docx.pdf",
   "ADISC": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/25_Analisis-del-discurso.pdf",
   "ADMPERS": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/24_Administracion-de-personal.docx.pdf",
@@ -11160,12 +11896,13 @@
       const isDerechoSubj = (socLayout?.career?.faculty === "Derecho") || /^DER_(ABOG|LSEG|LCIA|CORR|TSEG|DESP)_/.test(subjId);
       const isUnqSubj = (socLayout?.career?.faculty === "UNQ") || isUnqKey(subjId);
       const isUnlpSubj = (socLayout?.career?.faculty === "UNLP") || isUnlpKey(subjId);
+      const isEconomicasSubj = (socLayout?.career?.faculty === "Económicas") || isEconomicasKey(subjId);
       const isUnlaSubj = (socLayout?.career?.faculty === "UNLa") || isUnlaKey(subjId);
       const progWrap = document.getElementById("d-program-wrap");
       const progLink = document.getElementById("d-program-link");
       if (progWrap && progLink) {
         const pUrl = PROGRAM_URLS[subjId] || null;
-        if ((isDerechoSubj || isUnqSubj || isUnlpSubj || isUnlaSubj) && !pUrl) {
+        if ((isDerechoSubj || isUnqSubj || isUnlpSubj || isUnlaSubj || isEconomicasSubj) && !pUrl) {
           progWrap.style.display = "none";
         } else {
           progWrap.style.display = "block";
@@ -11519,6 +12256,20 @@
   
     // === FUENTES OFICIALES POR CARRERA (URLS VERIFICADAS) ===
     const DEGREE_SOURCES = {
+      "ce_contador_publico_lic": {
+        label: "Contador Público — Plan de estudios y programas (FCE UNLZ)",
+        inst: "Facultad de Ciencias Económicas, UNLZ",
+        url: "https://www.economicas.unlz.edu.ar/nuevosite/index.php/contador-publico/",
+        portalLabel: "economicas.unlz.edu.ar",
+        portalUrl: "https://www.economicas.unlz.edu.ar/nuevosite/"
+      },
+      "ce_tec_contable": {
+        label: "Título Intermedio — Plan de estudios y programas (FCE UNLZ)",
+        inst: "Facultad de Ciencias Económicas, UNLZ",
+        url: "https://www.economicas.unlz.edu.ar/nuevosite/index.php/contador-publico/",
+        portalLabel: "economicas.unlz.edu.ar",
+        portalUrl: "https://www.economicas.unlz.edu.ar/nuevosite/"
+      },
       lic_publicidad: {
         label: "Lic. en Publicidad — Plan de Estudios PDF (Res. Min. N° 1266/12)",
         inst: "Facultad de Ciencias Sociales, UNLZ",
@@ -11538,6 +12289,13 @@
       },
       audiovision_unla: {
         label: "Licenciatura en Audiovisión — Plan de Estudios y Menciones",
+        inst: "Universidad Nacional de Lanús (UNLa)",
+        url: "https://www.unla.edu.ar/carreras/grado/licenciaturas/audiovision",
+        portalLabel: "unla.edu.ar",
+        portalUrl: "https://www.unla.edu.ar/"
+      },
+      tec_audiovision_unla: {
+        label: "Tecnicatura Universitaria en Audiovisión — Res. CS N° 009/03 (25 materias · Ciclo Técnico)",
         inst: "Universidad Nacional de Lanús (UNLa)",
         url: "https://www.unla.edu.ar/carreras/grado/licenciaturas/audiovision",
         portalLabel: "unla.edu.ar",
@@ -11710,6 +12468,8 @@
 
 
     const CAREER_CREST_ICONS = {
+      "ce_contador_publico_lic": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2" fill="rgba(30,22,4,0.22)"/><path d="M9 8h6M9 12h6M9 16l2 2 4-4"/></svg>`,
+      "ce_tec_contable": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h4"/><circle cx="16" cy="16" r="2.5" fill="rgba(30,22,4,0.22)"/></svg>`,
       // Publicidad: Megáfono creativo (Lic.) vs. Megáfono + foco/pauta técnica (Tec.)
       lic_publicidad: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" fill="rgba(30,22,4,0.22)"/>
@@ -11912,6 +12672,12 @@
         <path d="M3.5 9.5l1.2-4.6 15.6-1.4-.9 4.6"/>
         <path d="M8 5l1.5 4M13 4.5l1.5 4"/>
         <path d="M10.5 12.8l4.5 2.4-4.5 2.4v-4.8z" fill="#1e1604"/>
+      </svg>`,
+      tec_audiovision_unla: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 9.5h17v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V9.5z" fill="rgba(30,22,4,0.2)"/>
+        <path d="M3.5 9.5l1.2-4.6 15.6-1.4-.9 4.6"/>
+        <path d="M8 5l1.5 4M13 4.5l1.5 4"/>
+        <path d="M10.5 12.8l4.5 2.4-4.5 2.4v-4.8z" fill="#1e1604"/>
       </svg>`
     };
 
@@ -12003,7 +12769,7 @@
     }
 
     Object.entries(SUBJECTS_DB).forEach(([key, meta]) => {
-      if (!meta || !meta.name || isDerechoKey(key) || isUnqKey(key) || isUnlpKey(key) || isUnlaKey(key)) return;
+      if (!meta || !meta.name || isDerechoKey(key) || isUnqKey(key) || isUnlpKey(key) || isUnlaKey(key) || isEconomicasKey(key)) return;
       const baseNorm = normMatchText(meta.name);
       const isOpt = isGenericOptativaName(baseNorm);
       if (!isOpt && baseNorm.length >= 4) {
@@ -12030,6 +12796,60 @@
     });
     // Ordenar más largo primero para evitar coincidencias parciales ambiguas
     IMPORT_NAME_INDEX.sort((a, b) => b.norm.length - a.norm.length);
+
+    // Índice dedicado de Audiovisión UNLa para reconocer sus materias en el importador
+    // y propagar coincidencias de nombre hacia otras carreras como Equivalencia.
+    const AUD_IMPORT_NAME_INDEX = [];
+    const AUD_NORM_TO_KEYS = new Map();
+    const audSeenNorm = new Set();
+    Object.entries(SUBJECTS_DB).forEach(([key, meta]) => {
+      if (!isUnlaKey(key) || !meta || !meta.name) return;
+      const baseNorm = normMatchText(meta.name);
+      if (isGenericOptativaName(baseNorm) || baseNorm.length < 4) return;
+      if (!AUD_NORM_TO_KEYS.has(baseNorm)) AUD_NORM_TO_KEYS.set(baseNorm, []);
+      if (!AUD_NORM_TO_KEYS.get(baseNorm).includes(key)) AUD_NORM_TO_KEYS.get(baseNorm).push(key);
+      const extraAliases = [];
+      if (key === "AUD_UNLA_10") extraAliases.push("nivel 1 ingles", "nivel 1 - ingles", "ingles 1", "ingles nivel 1");
+      if (key === "AUD_UNLA_33") extraAliases.push("nivel 2 ingles", "nivel 2 - ingles", "ingles 2", "ingles nivel 2");
+      if (key === "AUD_UNLA_6") extraAliases.push("lenguaje audiovisual i", "lenguaje audiovisual 1");
+      if (key === "AUD_UNLA_11") extraAliases.push("lenguaje audiovisual ii", "lenguaje audiovisual 2");
+      if (key === "AUD_UNLA_16") extraAliases.push("realizacion integral audiovisual i");
+      if (key === "AUD_UNLA_24") extraAliases.push("realizacion integral audiovisual ii");
+      if (key === "AUD_UNLA_20") extraAliases.push("justicia y derechos humanos");
+      if (key === "AUD_UNLA_14") extraAliases.push("pensamiento nacional y latinoamericano");
+      [baseNorm, ...extraAliases.map(a => normMatchText(a))].forEach(nm => {
+        if (!nm || nm.length < 4) return;
+        if (!AUD_NORM_TO_KEYS.has(nm)) AUD_NORM_TO_KEYS.set(nm, []);
+        if (!AUD_NORM_TO_KEYS.get(nm).includes(key)) AUD_NORM_TO_KEYS.get(nm).push(key);
+        if (!audSeenNorm.has(nm)) {
+          audSeenNorm.add(nm);
+          AUD_IMPORT_NAME_INDEX.push({ key, norm: nm, name: meta.name, code: meta.code });
+        }
+      });
+    });
+    AUD_IMPORT_NAME_INDEX.sort((a, b) => b.norm.length - a.norm.length);
+
+    // Regla de precedencia: nota numérica siempre gana sobre Equivalencia y En curso.
+    function hasNumericGrade(rec) {
+      return rec && typeof rec.grade === "number" && !Number.isNaN(rec.grade) && rec.grade > 0;
+    }
+    function shouldReplaceImportRecord(existing, incoming) {
+      if (!incoming) return false;
+      if (!existing) return true;
+      const exIsDone = existing.status === "aprobado" || existing.status === "equivalencia";
+      const incIsDone = incoming.status === "aprobado" || incoming.status === "equivalencia";
+      // Final aprobado / Promoción (incluso con nota "A") siempre le gana a Regularidad / En curso.
+      if (incIsDone && !exIsDone) return true;
+      if (!incIsDone && exIsDone) return false;
+      const incHasGrade = hasNumericGrade(incoming);
+      const exHasGrade = hasNumericGrade(existing);
+      // Entre finalizado/equivalencia, siempre gana el que tiene nota numérica.
+      if (incHasGrade && !exHasGrade) return true;
+      if (!incHasGrade && exHasGrade) return false;
+      if (incHasGrade && exHasGrade) return incoming.grade >= existing.grade;
+      const rank = { aprobado: 3, equivalencia: 2, encurso: 1 };
+      return (rank[incoming.status] || 0) > (rank[existing.status] || 0);
+    }
 
     function getAllEquivalentKeys(primaryKey, matchedNorm, matchedCode) {
       const keys = new Set();
@@ -12058,9 +12878,13 @@
     function detectStatusFromText(t) {
       const low = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       if (/\bequiv/.test(low)) return "equivalencia";
-      if (/\b(desaprob|ausente|recurs|libre|no aprob)/.test(low)) return null;
-      if (/\b(aprob|promoc|examen final)/.test(low)) return "aprobado";
-      if (/\b(regular|en curso|cursando)/.test(low)) return "encurso";
+      if (/\b(desaprob|reprob|ausente|recurs|libre|no aprob)/.test(low)) return null;
+      // Promoción y Promocionado equivalen a final aprobado (incluso con nota "A").
+      if (/\b(promoc|promocionad[oa]|examen final)\b/.test(low)) return "aprobado";
+      // Regularidad aprobada es cursada/en curso, NO final aprobado.
+      if (/\b(regular|regularidad|en curso|cursando)\b/.test(low)) return "encurso";
+      if (/\b(aprob|aprobado|aprobada|examen)\b/.test(low)) return "aprobado";
+      if (/(?:\||\s)a(?:\||\s|$)/.test(low)) return "aprobado";
       return "aprobado";
     }
 
@@ -12093,12 +12917,13 @@
         const st = detectStatusFromText(line);
         if (st === null) return;
 
-        // 1. Buscar por código SIU explícito entre paréntesis o inicio de columna
+        const inAudCareer = (socCareerId === "audiovision_unla" || socCareerId === "tec_audiovision_unla");
+        // 1. Buscar por código SIU explícito (omitir en Audiovisión UNLa para evitar colisiones como (10)/(11) con Sociales)
         let matchedKey = null;
         let matchedName = "";
         let matchedNorm = null;
         let matchedCode = null;
-        const codeMatch = line.match(/^\s*(\d{2,4})\b|\((\d{2,4})\)/);
+        const codeMatch = !inAudCareer ? line.match(/^\s*(\d{2,4})\b|\((\d{2,4})\)/) : null;
         if (codeMatch) {
           const code = codeMatch[1] || codeMatch[2];
           if (CODE_TO_ALL_KEYS.has(code)) {
@@ -12111,28 +12936,55 @@
           }
         }
 
-        // 2. Buscar por nombre / alias normalizado
+        // 2. Buscar por nombre / alias normalizado (priorizando Audiovisión si el usuario está ahí)
         if (!matchedKey) {
-          for (const entry of IMPORT_NAME_INDEX) {
-            if (normLine.includes(entry.norm)) {
-              const eq = getAllEquivalentKeys(entry.key, entry.norm, entry.code);
-              matchedKey = eq.find(k => ACTIVE_CAREER_KEYS.has(k)) || entry.key;
-              matchedName = SUBJECTS_DB[matchedKey]?.name || entry.name;
-              matchedNorm = entry.norm;
-              matchedCode = isValidSiuCode(SUBJECTS_DB[matchedKey]?.code) ? String(SUBJECTS_DB[matchedKey].code).trim() : null;
-              break;
+          const searchOrder = inAudCareer
+            ? [AUD_IMPORT_NAME_INDEX, IMPORT_NAME_INDEX]
+            : [IMPORT_NAME_INDEX, AUD_IMPORT_NAME_INDEX];
+          for (const idxList of searchOrder) {
+            for (const entry of idxList) {
+              if (normLine.includes(entry.norm)) {
+                if (isUnlaKey(entry.key)) {
+                  matchedKey = entry.key;
+                  matchedName = SUBJECTS_DB[matchedKey]?.name || entry.name;
+                  matchedNorm = entry.norm;
+                  matchedCode = null;
+                } else {
+                  const eq = getAllEquivalentKeys(entry.key, entry.norm, entry.code);
+                  matchedKey = eq.find(k => ACTIVE_CAREER_KEYS.has(k)) || entry.key;
+                  matchedName = SUBJECTS_DB[matchedKey]?.name || entry.name;
+                  matchedNorm = entry.norm;
+                  matchedCode = isValidSiuCode(SUBJECTS_DB[matchedKey]?.code) ? String(SUBJECTS_DB[matchedKey].code).trim() : null;
+                }
+                break;
+              }
             }
+            if (matchedKey) break;
           }
         }
 
         if (!matchedKey) return;
-        const allKeys = getAllEquivalentKeys(matchedKey, matchedNorm, matchedCode);
+        const allKeys = isUnlaKey(matchedKey)
+          ? (AUD_NORM_TO_KEYS.get(matchedNorm) || [matchedKey])
+          : getAllEquivalentKeys(matchedKey, matchedNorm, matchedCode);
+        // Equivalencias cruzadas entre Audiovisión y otras carreras por nombre exacto normalizado
+        const crossEquivKeys = [];
+        if (matchedNorm && matchedNorm.length >= 4) {
+          if (isUnlaKey(matchedKey) && NORM_TO_ALL_KEYS.has(matchedNorm)) {
+            NORM_TO_ALL_KEYS.get(matchedNorm).forEach(k => {
+              if (!allKeys.includes(k) && !crossEquivKeys.includes(k)) crossEquivKeys.push(k);
+            });
+          } else if (!isUnlaKey(matchedKey) && AUD_NORM_TO_KEYS.has(matchedNorm)) {
+            AUD_NORM_TO_KEYS.get(matchedNorm).forEach(k => {
+              if (!allKeys.includes(k) && !crossEquivKeys.includes(k)) crossEquivKeys.push(k);
+            });
+          }
+        }
         const grade = st === "aprobado" ? extractGradeFromLine(line, matchedName) : null;
+        const incoming = { key: matchedKey, keys: allKeys, equivKeys: crossEquivKeys, name: matchedName, status: st, grade };
         const prev = found.get(matchedKey);
-        // Priorizar aprobado > equivalencia > encurso, y nota más alta si repite
-        const rank = { aprobado: 3, equivalencia: 2, encurso: 1 };
-        if (!prev || rank[st] > rank[prev.status] || (rank[st] === rank[prev.status] && (grade || 0) > (prev.grade || 0))) {
-          found.set(matchedKey, { key: matchedKey, keys: allKeys, name: matchedName, status: st, grade });
+        if (shouldReplaceImportRecord(prev, incoming)) {
+          found.set(matchedKey, incoming);
         }
       });
       return Array.from(found.values());
@@ -12147,7 +12999,7 @@
         const recs = parseLinesToRecords([line]);
         recs.forEach(r => {
           const prev = found.get(r.key);
-          if (!prev || (r.grade || 0) > (prev.grade || 0)) found.set(r.key, r);
+          if (shouldReplaceImportRecord(prev, r)) found.set(r.key, r);
         });
       });
       return Array.from(found.values());
@@ -12294,9 +13146,20 @@
       if (mode === "replace") socExtraRecords = {};
       pendingImportRecords.forEach(r => {
         const targetKeys = Array.isArray(r.keys) && r.keys.length ? r.keys : [r.key];
+        const inc = { status: r.status, grade: r.grade, date: "" };
         targetKeys.forEach(k => {
-          socExtraRecords[k] = { status: r.status, grade: r.grade, date: "" };
+          if (mode === "replace" || shouldReplaceImportRecord(socExtraRecords[k], inc)) {
+            socExtraRecords[k] = { ...inc };
+          }
         });
+        if (Array.isArray(r.equivKeys) && r.equivKeys.length && (r.status === "aprobado" || r.status === "equivalencia")) {
+          const eqInc = { status: "equivalencia", grade: null, date: "" };
+          r.equivKeys.forEach(k => {
+            if (shouldReplaceImportRecord(socExtraRecords[k], eqInc)) {
+              socExtraRecords[k] = { ...eqInc };
+            }
+          });
+        }
       });
       saveSocExtra();
       updateSocTabBadge();
@@ -13056,7 +13919,7 @@
           <div class="picker-card-body">
             <div class="picker-badges">
               <span class="picker-type ${c.type}">${c.type}</span>
-              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : (fac === "UNQ" ? "is-unq" : (fac === "UNLP" ? "is-unlp" : (fac === "UNLa" ? "is-unla" : "")))}">${fac === "UNQ" ? "UNQ · CyT" : (fac === "UNLP" ? "UNLP · Artes" : fac)}</span>
+              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : (fac === "UNQ" ? "is-unq" : (fac === "UNLP" ? "is-unlp" : (fac === "UNLa" ? "is-unla" : (fac === "Económicas" ? "is-economicas" : ""))))}">${fac === "UNQ" ? "UNQ · CyT" : (fac === "UNLP" ? "UNLP · Artes" : (fac === "Económicas" ? "UNLZ · Ciencias Económicas" : fac))}</span>
             </div>
             <div class="picker-name">${c.name}</div>
             <div class="picker-meta">
