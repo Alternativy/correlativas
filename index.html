@@ -13390,13 +13390,23 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         addColumn(title,subjects,idx);
         customYears.push({label:title,startCol:eras.length-1,spanCols:1});
       }
-      const branchKeys=industrialSocOrient==="todo"?["transportes","indumentaria","maquinas"]:[industrialSocOrient];
-      branchKeys.forEach(key=>{
-        const plan=plans[key],start=eras.length;
+      if(industrialSocOrient==="todo"){
+        addColumn("Cuarto Año · Materias comunes",base.cycles[4].subjects.filter(subject=>[22,24].includes(subject.order)),4);
+        customYears.push({label:"Cuarto Año · Comunes",startCol:eras.length-1,spanCols:1});
+        addColumn("Quinto Año · Materias comunes",base.cycles[5].subjects.filter(subject=>[27,28,29,31,32].includes(subject.order)),5);
+        customYears.push({label:"Quinto Año · Comunes",startCol:eras.length-1,spanCols:1});
+        ["transportes","indumentaria","maquinas"].forEach(key=>{
+          const plan=plans[key],start=eras.length;
+          addColumn("Cuarto Año · "+plan.label,plan.cycles[4].subjects.filter(subject=>[20,21,23].includes(subject.order)),4);
+          addColumn("Quinto Año · "+plan.label,plan.cycles[5].subjects.filter(subject=>[25,26,30].includes(subject.order)),5);
+          customYears.push({label:"Licenciatura · "+plan.label,startCol:start,spanCols:2});
+        });
+      } else {
+        const plan=plans[industrialSocOrient],start=eras.length;
         addColumn("Cuarto Año · "+plan.label,plan.cycles[4].subjects,4);
         addColumn("Quinto Año · "+plan.label,plan.cycles[5].subjects,5);
         customYears.push({label:"Licenciatura · "+plan.label,startCol:start,spanCols:2});
-      });
+      }
       orderedIds.forEach(id=>{
         nodeMap[id].prereq=nodeMap[id].prereq.filter(pid=>!!nodeMap[pid]);
         nodeMap[id].prereq.forEach(pid=>nodeMap[pid].unlocks.push(id));
