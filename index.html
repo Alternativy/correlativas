@@ -3181,9 +3181,16 @@
       showToast(`Datos restaurados: ${activeKey === "publicidad" ? "Publicidad UNLZ" : "Audiovisión UNLa"}`);
     });
 
-    // Rueda del mouse → scroll horizontal cuando solo hay desborde en X
+    // Ctrl/Cmd + rueda → zoom del árbol; rueda normal conserva el desplazamiento.
     viewport.addEventListener("wheel", (e) => {
-      if (e.ctrlKey || e.metaKey) return;
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const currentZoom = activeKey === "sociales" ? socZoom : (cur()?.zoom || 0.85);
+        const direction = e.deltaY < 0 ? 1 : -1;
+        const intensity = Math.min(2, Math.max(1, Math.ceil(Math.abs(e.deltaY) / 100)));
+        setZoom(currentZoom + direction * 0.08 * intensity);
+        return;
+      }
       const canScrollX = viewport.scrollWidth > viewport.clientWidth + 1;
       const canScrollY = viewport.scrollHeight > viewport.clientHeight + 1;
       if (canScrollX && !canScrollY && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -3191,6 +3198,23 @@
         viewport.scrollLeft += e.deltaY;
       }
     }, { passive: false });
+
+    // Atajos + y - para acercar/alejar sin interferir con campos de texto.
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      const key = e.key;
+      if (key === "+" || key === "=" || key === "Add" || key === "NumpadAdd") {
+        e.preventDefault();
+        const currentZoom = activeKey === "sociales" ? socZoom : (cur()?.zoom || 0.85);
+        setZoom(currentZoom + 0.08);
+      } else if (key === "-" || key === "_" || key === "Subtract" || key === "NumpadSubtract") {
+        e.preventDefault();
+        const currentZoom = activeKey === "sociales" ? socZoom : (cur()?.zoom || 0.85);
+        setZoom(currentZoom - 0.08);
+      }
+    });
 
     // Drag to pan
     let isPanning = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
