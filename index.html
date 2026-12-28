@@ -1588,6 +1588,11 @@
         <div class="info-box"><div class="info-box-label">Estado</div><div class="info-box-val" id="d-status">-</div></div>
         <div class="info-box"><div class="info-box-label" id="d-meta-lbl">Fecha / Tipo</div><div class="info-box-val" id="d-meta">-</div></div>
       </div>
+      <div id="d-choice-wrap" style="display:none;margin:14px 0;padding:12px;border:1px solid rgba(200,162,74,.28);border-radius:8px;background:rgba(0,0,0,.18);">
+        <label for="d-choice-input" style="display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c8a24a;margin-bottom:7px;">Materia elegida</label>
+        <input id="d-choice-input" type="text" maxlength="180" placeholder="Escribí la materia que elegiste…" autocomplete="off" style="width:100%;min-width:0;padding:10px 11px;border:1px solid #475259;border-radius:5px;background:#0d1216;color:#e9e2cf;font:inherit;font-size:13px;outline:none;">
+        <div style="margin-top:6px;font-size:10px;color:#82939c;">Se guarda automáticamente con tu progreso.</div>
+      </div>
 
       <div class="program-link-wrap" id="d-program-wrap" style="display:none;">
         <a class="program-link-btn" id="d-program-link" href="#" target="_blank" rel="noopener noreferrer">📄 Ver programa de la materia (PDF) ↗</a>
@@ -2942,6 +2947,39 @@
     const simStatus = document.getElementById("sim-status");
     const simGrade = document.getElementById("sim-grade");
 
+    function isElectiveChoiceSubject(subject, extraLabel = "") {
+      const text = [
+        subject?.name, subject?.group, subject?.cycle, subject?.cycleTitle,
+        subject?.format, subject?.type, extraLabel
+      ].filter(Boolean).join(" ").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+      return /optativ|complementari|electiv|seminario.{0,35}optativ|optativ.{0,35}seminario|materia.{0,20}a elección|a elección/.test(text);
+    }
+
+    function configureElectiveChoiceField(subjectId, scope, subject, extraLabel = "") {
+      const wrap = document.getElementById("d-choice-wrap");
+      const input = document.getElementById("d-choice-input");
+      if (!wrap || !input) return;
+      const eligible = isElectiveChoiceSubject(subject, extraLabel);
+      wrap.style.display = eligible ? "block" : "none";
+      input.value = eligible ? (subject?.chosenSubject || "") : "";
+      input.dataset.scope = scope;
+      input.dataset.subjectId = String(subjectId);
+      input.oninput = () => {
+        const value = input.value.trim();
+        if (input.dataset.scope === "career") {
+          const current = getById(Number(input.dataset.subjectId));
+          if (!current) return;
+          current.chosenSubject = value;
+          savePubAudState();
+        } else {
+          const key = input.dataset.subjectId;
+          const current = socExtraRecords[key] || getSocRecord(key) || { status: "pendiente", grade: null };
+          socExtraRecords[key] = { ...current, chosenSubject: value };
+          saveSocExtra();
+        }
+      };
+    }
+
     function cycleCareerSubjectStatus(id) {
       const sub = getById(id);
       if (!sub) return;
@@ -2978,6 +3016,7 @@
       selectedId = id;
       const c = cur();
       const sub = getById(id); if (!sub) return;
+      configureElectiveChoiceField(id, "career", sub, sub.group);
       const eraObj = c.eras[sub.era];
 
       document.getElementById("d-era").textContent = `${eraObj.name} · ${sub.cycle || sub.group}`;
@@ -15832,6 +15871,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       const meta = n.meta;
       const rec = getSocRecord(subjId);
       const st = socNodeStatus(n);
+      configureElectiveChoiceField(subjId, "social", { ...meta, chosenSubject: rec?.chosenSubject }, n.cycleTitle);
 
       document.getElementById("d-era").textContent = `${getSocEraLabel(n.era)} · ${socLayout.career.type}`;
       document.getElementById("d-title").textContent = meta.name;
@@ -16179,8 +16219,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     function savePubAudState() {
       try {
         const payload = {
-          pub: CAREERS.publicidad.subjects.map(s => ({ id: s.id, status: s.status, grade: s.grade, type: s.type })),
-          aud: CAREERS.audiovision.subjects.map(s => ({ id: s.id, status: s.status, grade: s.grade, eval: s.eval }))
+          pub: CAREERS.publicidad.subjects.map(s => ({ id: s.id, status: s.status, grade: s.grade, type: s.type, chosenSubject: s.chosenSubject || "" })),
+          aud: CAREERS.audiovision.subjects.map(s => ({ id: s.id, status: s.status, grade: s.grade, eval: s.eval, chosenSubject: s.chosenSubject || "" }))
         };
         localStorage.setItem(PA_STORAGE_KEY, JSON.stringify(payload));
         if (typeof scheduleCloudSync === "function") scheduleCloudSync();
@@ -16194,13 +16234,13 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         if (data && Array.isArray(data.pub)) {
           data.pub.forEach(item => {
             const s = CAREERS.publicidad.subjects.find(x => x.id === item.id);
-            if (s) { s.status = item.status; s.grade = item.grade; if (item.type) s.type = item.type; }
+            if (s) { s.status = item.status; s.grade = item.grade; if (item.type) s.type = item.type; s.chosenSubject = item.chosenSubject || ""; }
           });
         }
         if (data && Array.isArray(data.aud)) {
           data.aud.forEach(item => {
             const s = CAREERS.audiovision.subjects.find(x => x.id === item.id);
-            if (s) { s.status = item.status; s.grade = item.grade; if (item.eval) s.eval = item.eval; }
+            if (s) { s.status = item.status; s.grade = item.grade; if (item.eval) s.eval = item.eval; s.chosenSubject = item.chosenSubject || ""; }
           });
         }
       } catch (e) {}
@@ -18201,12 +18241,16 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       }
     }
 
+    const LAST_VISITED_ROUTE_KEY = "correlativas_last_visited_route_v1";
+
     function pushAppRoute(path, replace = false) {
       if (window.location.protocol === "file:") return;
       try {
-        if (window.location.pathname === path) return;
-        if (replace) window.history.replaceState({}, "", path);
-        else window.history.pushState({}, "", path);
+        if (window.location.pathname !== path) {
+          if (replace) window.history.replaceState({}, "", path);
+          else window.history.pushState({}, "", path);
+        }
+        if (path && path.startsWith("/")) localStorage.setItem(LAST_VISITED_ROUTE_KEY, path);
       } catch (_) {}
     }
 
@@ -18255,6 +18299,14 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (window.location.protocol === "file:") return;
       const raw = decodeURIComponent(window.location.pathname || "/").replace(/^\/+|\/+$/g, "");
       if (!raw || raw === "index.html") {
+        let lastRoute = "";
+        try { lastRoute = localStorage.getItem(LAST_VISITED_ROUTE_KEY) || ""; } catch (_) {}
+        const lastPath = lastRoute.replace(/^\\/+|\\/+$/g, "");
+        if (lastPath && (lastPath === "carreras" || CAREER_BY_SLUG[lastPath.toLowerCase()])) {
+          try { window.history.replaceState({}, "", lastRoute); } catch (_) {}
+          applyRouteFromUrl();
+          return;
+        }
         showLanding({ skipHistory: true });
         return;
       }
