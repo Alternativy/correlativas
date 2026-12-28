@@ -2505,6 +2505,53 @@
     const viewport = document.getElementById("viewport");
     const svg = document.getElementById("pipes-svg");
 
+    // Posiciones manuales de materias: se conservan al cambiar de vista durante la sesión.
+    const subjectOffsets = Object.create(null);
+    let activeDrag = null;
+    const offsetKey = (id, social = activeKey === "sociales") =>
+      (social ? (socCareerId || "sociales") : activeKey) + ":" + id;
+
+    stage.addEventListener("pointerdown", event => {
+      const node = event.target.closest(".tech-node");
+      if (!node || event.button !== 0 || event.target.closest("button, a, input")) return;
+      const id = node.dataset.id || node.dataset.socId;
+      if (!id) return;
+      const social = !!node.dataset.socId;
+      const key = offsetKey(id, social);
+      const current = subjectOffsets[key] || { x: 0, y: 0 };
+      const zoom = social ? (window.socZoom || 1) : (cur().zoom || 1);
+      activeDrag = { node, id, key, social, startX: event.clientX, startY: event.clientY,
+        baseX: current.x, baseY: current.y, zoom, moved: false };
+      node.classList.add("is-dragging");
+      node.setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+    });
+
+    stage.addEventListener("pointermove", event => {
+      if (!activeDrag) return;
+      const d = activeDrag;
+      const dx = (event.clientX - d.startX) / d.zoom;
+      const dy = (event.clientY - d.startY) / d.zoom;
+      if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
+      if (!d.moved) return;
+      d.node.style.left = (parseFloat(d.node.style.left) + dx - (d.lastDx || 0)) + "px";
+      d.node.style.top = (parseFloat(d.node.style.top) + dy - (d.lastDy || 0)) + "px";
+      d.lastDx = dx; d.lastDy = dy;
+    });
+
+    const finishSubjectDrag = () => {
+      if (!activeDrag) return;
+      const d = activeDrag;
+      d.node.classList.remove("is-dragging");
+      if (d.moved) {
+        subjectOffsets[d.key] = { x: d.baseX + (d.lastDx || 0), y: d.baseY + (d.lastDy || 0) };
+        renderTree();
+      }
+      activeDrag = null;
+    };
+    stage.addEventListener("pointerup", finishSubjectDrag);
+    stage.addEventListener("pointercancel", finishSubjectDrag);
+
     const cur = () => CAREERS[activeKey];
     const getById = (id, key = activeKey) => CAREERS[key].subjects.find(s => s.id === id);
     const isPassed = s => s.status === "Aprobado" || s.status === "Equivalencia" || s.status === "Acreditada";
@@ -2706,7 +2753,8 @@
 
     function nodePos(sub) {
       const c = cur();
-      return { x: c.leftPad + sub.era * c.colWidth, y: c.topOffset + getNodeRow(sub) * c.rowStep };
+      const offset = subjectOffsets[offsetKey(sub.id, false)] || { x: 0, y: 0 };
+      return { x: c.leftPad + sub.era * c.colWidth + offset.x, y: c.topOffset + getNodeRow(sub) * c.rowStep + offset.y };
     }
 
     function buildPipePath(fromSub, toSub, kind, idx) {
@@ -15369,6 +15417,12 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       const career = filteredList.find(c => c.id === socCareerId) || filteredList[0] || SOC_OTHER_CAREERS[0];
       socCareerId = career.id;
       socLayout = buildSocLayout(career);
+      socLayout.orderedIds.forEach(id => {
+        const offset = subjectOffsets[offsetKey(id, true)] || { x: 0, y: 0 };
+        const node = socLayout.nodeMap[id];
+        node.x += offset.x;
+        node.y += offset.y;
+      });
       if (typeof updateFooterSource === 'function') updateFooterSource();
 
       const audMs = career.id === "audiovision_unla" ? getAudiovisionMentionStats() : null;
