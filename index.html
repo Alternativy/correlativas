@@ -395,6 +395,8 @@
       user-select: none;
     }
     .tech-node:hover { transform: translateY(-2px) scale(1.015); z-index: 12; }
+    .tech-node { touch-action: none; cursor: grab; }
+    .tech-node.is-dragging { cursor: grabbing; transition: none !important; z-index: 30; transform: none !important; }
     .tech-node.status-aprobado {
       background: linear-gradient(180deg, var(--node-done-bg1) 0%, var(--node-done-bg2) 100%);
       border-color: var(--node-done-border); color: var(--node-done-text);
