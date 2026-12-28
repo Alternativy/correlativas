@@ -2877,7 +2877,15 @@
 
         node.addEventListener("mouseenter", () => { hoveredId = sub.id; applyHighlight(); });
         node.addEventListener("mouseleave", () => { hoveredId = null; applyHighlight(); });
-        node.addEventListener("click", e => { e.stopPropagation(); openDrawer(sub.id); });
+        node.addEventListener("click", e => {
+          e.stopPropagation();
+          cycleCareerSubjectStatus(sub.id);
+        });
+        node.addEventListener("contextmenu", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          openDrawer(sub.id);
+        });
         stage.appendChild(node);
       });
     }
@@ -2932,6 +2940,37 @@
     const backdrop = document.getElementById("drawer-backdrop");
     const simStatus = document.getElementById("sim-status");
     const simGrade = document.getElementById("sim-grade");
+
+    function cycleCareerSubjectStatus(id) {
+      const sub = getById(id);
+      if (!sub) return;
+      const visual = computeVisualStatus(sub);
+      if (visual === "disponible" || visual === "bloqueada") {
+        sub.status = "En curso";
+        sub.grade = null;
+      } else if (sub.status === "En curso") {
+        sub.status = "Aprobado";
+        sub.grade = null;
+      } else if (sub.status === "Aprobado" && typeof sub.grade === "number") {
+        sub.grade = null;
+      } else if (sub.status === "Aprobado") {
+        sub.status = activeKey === "audiovision" ? (cur().eqStatus || "Acreditada") : "Equivalencia";
+        sub.grade = null;
+      } else if (sub.status === "Equivalencia" || sub.status === "Acreditada") {
+        sub.status = "Pendiente";
+        sub.grade = null;
+      } else {
+        sub.status = "En curso";
+        sub.grade = null;
+      }
+      if (activeKey === "publicidad") sub.type = sub.status;
+      else sub.eval = sub.status;
+      savePubAudState();
+      updateTabBadges();
+      renderHUDAndControls();
+      renderTree();
+      showToast(`Estado actualizado: ${sub.name} · ${sub.status}`);
+    }
 
     function openDrawer(id) {
       if (activeKey === 'sociales') return;
@@ -15471,7 +15510,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         node.style.height = n.h + "px";
 
         let badge = "Bloqueada";
-        if (status === "aprobado") badge = rec && rec.grade != null ? `Nota ${rec.grade}` : "Aprobada";
+        if (status === "aprobado") badge = rec && rec.grade != null ? `Nota ${rec.grade}` : "Aprobada s/nota";
         else if (status === "equivalencia") badge = "Equiv.";
         else if (status === "encurso") badge = "En curso";
         else if (status === "disponible") badge = "Disponible";
@@ -15490,6 +15529,11 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         node.addEventListener("mouseenter", () => highlightSocChain(id));
         node.addEventListener("mouseleave", () => clearSocHighlight());
         node.addEventListener("click", (e) => {
+          e.stopPropagation();
+          cycleSocSubjectStatus(id);
+        });
+        node.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
           e.stopPropagation();
           openSocDrawer(id);
         });
@@ -15753,6 +15797,30 @@ const UNQ_CYT_NEW_CAREERS = (() => {
   "SEM_PENALES": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/25_Seminario-de-Integracion-Penales.docx-1.pdf",
   "SEM_PROMPREV": "https://sociales.unlz.edu.ar/wp-content/uploads/2026/06/25_Sem.-Integracion-Asistenciales.doc-1.pdf"
 };
+
+    function cycleSocSubjectStatus(subjId) {
+      if (!socLayout || !socLayout.nodeMap[subjId]) return;
+      const node = socLayout.nodeMap[subjId];
+      const rec = getSocRecord(subjId);
+      if (!rec || rec.status === "pendiente") {
+        setSocRecord(subjId, { status: "encurso", grade: null, date: "Simulado" });
+      } else if (rec.status === "encurso") {
+        setSocRecord(subjId, { status: "aprobado", grade: null, date: "Simulado" });
+      } else if (rec.status === "aprobado" && rec.grade != null) {
+        setSocRecord(subjId, { ...rec, grade: null, date: rec.date || "Simulado" });
+      } else if (rec.status === "aprobado") {
+        setSocRecord(subjId, { status: "equivalencia", grade: null, date: "Simulado" });
+      } else if (rec.status === "equivalencia") {
+        setSocRecord(subjId, null);
+      } else {
+        setSocRecord(subjId, { status: "encurso", grade: null, date: "Simulado" });
+      }
+      socSelectedSubjId = null;
+      updateTabBadges();
+      updateSocTabBadge();
+      renderSocialesView();
+      showToast(`Estado actualizado: ${node.meta.name} · ${socNodeStatus(node)}`);
+    }
 
     function openSocDrawer(subjId) {
       if (!socLayout || !socLayout.nodeMap[subjId]) return;
@@ -18231,8 +18299,9 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       pickerSearchQuery = e.target.value || "";
       renderCareerPicker();
     });
+    // Resolver también la URL inicial: Netlify sirve index.html mediante _redirects.
+    applyRouteFromUrl();
   </script>
-  <script src="https://accounts.google.com/gsi/client" defer onload="initializeGoogleIdentity()">    applyRouteFromUrl();
-  </script>
+  <script src="https://accounts.google.com/gsi/client" defer onload="initializeGoogleIdentity()"></script>
 </body>
 </html>
