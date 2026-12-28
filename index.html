@@ -2848,6 +2848,7 @@
 
         let badge = "";
         if (sub.status === "Aprobado" && typeof sub.grade === "number") badge = `<div class="tech-grade-badge">${sub.grade}</div>`;
+        else if (sub.status === "Aprobado") badge = `<div class="tech-grade-badge eq" title="Aprobada sin nota">S/N</div>`;
         else if (sub.status === "Equivalencia" || sub.status === "Acreditada") badge = `<div class="tech-grade-badge eq">${c.eqBadge}</div>`;
         else if (sub.status === "En curso") badge = `<div class="tech-grade-badge curr">CUR</div>`;
         else if (vis === "disponible") badge = `<div class="tech-grade-badge curr">DISP</div>`;
@@ -2954,7 +2955,7 @@
       } else if (sub.status === "Aprobado" && typeof sub.grade === "number") {
         sub.grade = null;
       } else if (sub.status === "Aprobado") {
-        sub.status = activeKey === "audiovision" ? (cur().eqStatus || "Acreditada") : "Equivalencia";
+        sub.status = "Equivalencia";
         sub.grade = null;
       } else if (sub.status === "Equivalencia" || sub.status === "Acreditada") {
         sub.status = "Pendiente";
@@ -2986,7 +2987,9 @@
         ? `${sub.code} · N° ${sub.id}`
         : `${sub.id > 400 ? "ID 45" : "ID " + sub.id} · ${sub.format}`;
       document.getElementById("d-hours").textContent = sub.hours;
-      document.getElementById("d-status").textContent = sub.status + (typeof sub.grade === "number" ? ` (${sub.grade})` : "");
+      document.getElementById("d-status").textContent = sub.status === "Aprobado" && typeof sub.grade !== "number"
+        ? "Aprobado (sin nota)"
+        : sub.status + (typeof sub.grade === "number" ? ` (${sub.grade})` : "");
       document.getElementById("d-meta-lbl").textContent = activeKey === "publicidad" ? "Fecha / Tipo" : "Evaluación";
       document.getElementById("d-meta").textContent = activeKey === "publicidad" ? `${sub.date} · ${sub.type}` : sub.eval;
 
