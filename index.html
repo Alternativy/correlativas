@@ -2951,8 +2951,8 @@
       const text = [
         subject?.name, subject?.group, subject?.cycle, subject?.cycleTitle,
         subject?.format, subject?.type, extraLabel
-      ].filter(Boolean).join(" ").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
-      return /optativ|complementari|electiv|seminario.{0,35}optativ|optativ.{0,35}seminario|materia.{0,20}a elección|a elección/.test(text);
+      ].filter(Boolean).join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return /optativ|complementari|electiv|seminario.{0,35}optativ|optativ.{0,35}seminario|materia.{0,20}a eleccion|a eleccion/.test(text);
     }
 
     function configureElectiveChoiceField(subjectId, scope, subject, extraLabel = "") {
@@ -13770,8 +13770,19 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     }
 
     function setSocRecord(subjKey, rec) {
-      if (!rec) delete socExtraRecords[subjKey];
-      else socExtraRecords[subjKey] = rec;
+      const previous = socExtraRecords[subjKey];
+      if (!rec) {
+        if (previous?.chosenSubject) {
+          socExtraRecords[subjKey] = { status: "pendiente", grade: null, chosenSubject: previous.chosenSubject };
+        } else {
+          delete socExtraRecords[subjKey];
+        }
+      } else {
+        socExtraRecords[subjKey] = {
+          ...rec,
+          ...(previous?.chosenSubject && !rec.chosenSubject ? { chosenSubject: previous.chosenSubject } : {})
+        };
+      }
       saveSocExtra();
     }
 
@@ -18242,6 +18253,13 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     }
 
     const LAST_VISITED_ROUTE_KEY = "correlativas_last_visited_route_v1";
+    window.addEventListener("pagehide", () => {
+      try {
+        if (window.location.pathname && window.location.pathname !== "/index.html") {
+          localStorage.setItem(LAST_VISITED_ROUTE_KEY, window.location.pathname);
+        }
+      } catch (_) {}
+    });
 
     function pushAppRoute(path, replace = false) {
       if (window.location.protocol === "file:") return;
