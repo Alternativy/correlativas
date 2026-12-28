@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP y UNLa</title>
-  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 109 carreras: Ciencias Sociales, Derecho, Económicas, Ingeniería y Agrarias (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y las carreras de grado (UNLa). Gratis, rápido y con importador de SIU." />
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 138 carreras: Ciencias Sociales, Derecho, Económicas, Ingeniería y Agrarias (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y las carreras de grado (UNLa). Gratis, rápido y con importador de SIU." />
   <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
   <meta name="author" content="Iván González" />
   <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://correlativa.netlify.app/" />
   <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
-  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 109 carreras de UNLZ (Sociales, Derecho, Económicas, Ingeniería y Agrarias), UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 138 carreras de UNLZ (Sociales, Derecho, Económicas, Ingeniería y Agrarias), UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
   <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Correlativas — El mapa de tu carrera" />
-  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 109 carreras de UNLZ, UNQ (CyT, Artes y Ciencias Sociales), UNLP (Artes) y UNLa. Gratis y sin vueltas." />
+  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 138 carreras de UNLZ, UNQ (CyT, Artes y Ciencias Sociales), UNLP (Artes) y UNLa. Gratis y sin vueltas." />
   <meta name="twitter:image" content="https://correlativa.netlify.app/og-image.png" />
 
   <!-- Datos estructurados Schema.org -->
@@ -37,7 +37,7 @@
     "name": "Correlativas — El mapa de tu carrera",
     "alternateName": "Correlativas UNLZ",
     "url": "https://correlativa.netlify.app/",
-    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 109 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología, Escuela Universitaria de Artes y Ciencias Sociales), UNLP (Facultad de Artes) y UNLa (23 carreras)",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 138 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología, Escuela Universitaria de Artes y Ciencias Sociales), UNLP (Facultad de Artes) y UNLa (23 carreras)",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-AR",
@@ -1462,14 +1462,16 @@
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (109)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (138)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (12)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ Artes">UNQ · Artes (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ Sociales">UNQ · Ciencias Sociales (12)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ Economía y Administración">UNQ · Economía y Administración (11)</button>
-        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (2)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (23)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP Médicas">UNLP · Cs. Médicas (5)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP Veterinarias">UNLP · Veterinarias (3)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (23)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>
@@ -12303,7 +12305,1249 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       });
     })();
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNLA_NEW_CAREERS, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, ...UNQ_ECONOMIA_ADMIN_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
+    
+    const UNLP_FBA_NEW_CAREERS = (() => {
+      const makeCareer = (id, name, type, sourceUrl, cycleDefs, extra = {}) => {
+        const prefix = "UNLP_FBA_" + id.toUpperCase() + "_";
+        const keyMap = {};
+        // First pass: register subject metadata & code->sid map
+        cycleDefs.forEach((cy, ci) => {
+          cy.subjects.forEach((s, si) => {
+            const code = s[0] || String(ci + 1) + "_" + String(si + 1);
+            const rawKey = s[5] || (code !== "—" ? code : `C${ci+1}S${si+1}`);
+            let sid = prefix + String(rawKey).replace(/[^A-Za-z0-9_]/g, "_");
+            // Ensure uniqueness if duplicate code appears in same career (e.g. P0083)
+            let suffix = 2;
+            const baseSid = sid;
+            while (SUBJECTS_DB[sid]) { sid = baseSid + "_" + suffix++; }
+            keyMap[rawKey] = sid;
+            SUBJECTS_DB[sid] = {
+              code: s[0] || "—",
+              name: s[1],
+              regime: s[2] || "Cuatrimestral"
+            };
+            s.__sid = sid;
+          });
+        });
+        let order = 1;
+        const cycles = cycleDefs.map(cy => ({
+          title: cy.title,
+          subjects: cy.subjects.map(s => ({
+            id: s.__sid,
+            order: order++,
+            prereq: (s[3] || []).map(k => keyMap[k]).filter(Boolean),
+            prereqExam: (s[4] || []).map(k => keyMap[k]).filter(Boolean)
+          }))
+        }));
+        return Object.assign({
+          id: "unlp_fba_" + id,
+          name,
+          type,
+          faculty: "UNLP",
+          facultyGroup: "UNLP",
+          cycles,
+          sourceUrl
+        }, extra);
+      };
+
+      // --- 1 & 2. PLÁSTICA (Plan 2023 · tronco común + 7 orientaciones) ---
+      const avBase = (isProf) => {
+        const y1 = { title: "1° Año", subjects: [
+          ["P0001","Procedimientos de las artes plásticas","Anual",[],[]],
+          ["H0003","Lenguaje visual 1","Anual",[],[]],
+          ["P0002","Dibujo 1","Anual",[],[]],
+          ["H0006","Arte contemporáneo","Cuatrimestral",[],[]]
+        ]};
+        const y2 = { title: "2° Año", subjects: [
+          ["P0033","Taller básico 1 (Orientación Básica)","Anual",["P0001","H0003","P0002"],["P0001","H0003","P0002"]],
+          ["P0083","Taller complementario 1","Cuatrimestral",["P0001","H0003"],["P0001","H0003"],"TC1"],
+          ["P0083","Taller complementario 2","Cuatrimestral",["P0001","H0003"],["P0001","H0003"],"TC2"],
+          ["H0037","Lenguaje visual 2","Anual",["P0001","H0003"],["P0001","H0003"]],
+          ["P0003","Dibujo 2","Anual",["P0002"],[]],
+          ["H0001","Historia de las artes visuales 1","Cuatrimestral",["H0006"],["H0006"]],
+          ["H0105","Historia, política y cultura contemporáneas","Anual",["H0006"],["H0006"]]
+        ]};
+        const y3 = { title: "3° Año", subjects: [
+          ["P0034","Taller básico 2 (Orientación Básica)","Anual",["P0002","P0033","H0037"],["P0002","P0033","H0037"]],
+          ["P0083","Taller complementario 3","Cuatrimestral",["P0001","H0003"],["P0001","H0003"],"TC3"],
+          ["P0083","Taller complementario 4","Cuatrimestral",["P0001","H0003"],["P0001","H0003"],"TC4"],
+          ["H0040","Lenguaje visual 3","Anual",["P0001","H0003"],["P0033","H0037"]],
+          ["P0004","Dibujo 3","Anual",["P0003"],["P0003"]],
+          ["H0002","Historia de las artes visuales 2","Cuatrimestral",["H0001","H0006"],["H0001"]],
+          ["H0005","Producción de textos A","Anual",["H0105"],["H0105"]],
+          ["H0016","Epistemología de las artes","Cuatrimestral",["H0006","H0105"],["H0006","H0105"]]
+        ]};
+        const y4s = [
+          ["P0035","Taller básico 3 (Orientación Básica)","Anual",["P0034","H0040"],["P0034","H0040"]],
+          ["P0057","Taller complementario 4 (Artes combinadas)","Cuatrimestral",["H0006","TC1","H0040"],["H0006","TC1","H0040"]],
+          ["P0058","Taller complementario 5 (Fotografía e imagen digital)","Cuatrimestral",["H0006","TC1","H0040"],["H0006","TC1","H0040"]],
+          ["P0005","Dibujo 4","Anual",["P0004"],["P0004"]],
+          ["H0113","Teoría del arte","Anual",["H0105"],["H0105"]],
+          ["H0007","Historia de las artes visuales 3","Cuatrimestral",["H0002"],["H0002"]],
+          ["H0030","Metodología de la investigación","Cuatrimestral",["H0016"],["H0016"]]
+        ];
+        if (isProf) y4s.push(["H0031","Fundamentos de la educación","Anual",["H0002","P0034","H0040"],["H0002","P0034","H0040"]]);
+        const y5s = [
+          ["H0070","Legislación y política cultural","Cuatrimestral",["H0030"],["H0030"]],
+          ["H0008","Historia de las artes visuales 4","Cuatrimestral",["H0007"],["H0007"]],
+          ["O0010","Seminario a elección 1","Cuatrimestral",["H0002","P0034","H0040","H0001"],["P0034","H0040","H0002"]]
+        ];
+        if (isProf) {
+          y5s.push(["H0032","Didáctica especial y prácticas de la enseñanza","Anual",["H0031","H0113","P0004","P0035","P0057","P0058","H0016"],["H0031","P0004","P0035","P0057","P0058","H0016","H0113"]]);
+        } else {
+          y5s.push(["—","Seminario a elección 2","Cuatrimestral",["O0010"],["O0010"],"SEM2"]);
+          y5s.push(["P0049","Taller de trabajo de graduación","Anual",["H0113","P0004","P0035","P0057","P0058","H0016"],["P0004","P0035","P0058","P0057","H0016","H0113"]]);
+        }
+        return [y1, y2, y3, { title: "4° Año", subjects: y4s }, { title: "5° Año", subjects: y5s }];
+      };
+
+      const licPlastica = makeCareer(
+        "lic_artes_plasticas",
+        "Licenciatura en Artes Plásticas (7 orientaciones)",
+        "Licenciatura",
+        "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_Prof-y-Lic-AV-2023.pdf",
+        avBase(false),
+        { planNotes: ["Plan 2023 unificado para las 7 orientaciones: Cerámica, Dibujo, Escenografía, Escultura, Grabado y Arte Impreso, Muralismo y Arte Público Monumental, y Pintura. Los 4 Talleres Complementarios deben elegirse fuera de la orientación básica."] }
+      );
+      const profPlastica = makeCareer(
+        "prof_artes_plasticas",
+        "Profesorado en Artes Plásticas (7 orientaciones)",
+        "Profesorado",
+        "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_Prof-y-Lic-AV-2023.pdf",
+        avBase(true),
+        { planNotes: ["Plan 2023 unificado para las 7 orientaciones: Cerámica, Dibujo, Escenografía, Escultura, Grabado y Arte Impreso, Muralismo y Arte Público Monumental, y Pintura."] }
+      );
+
+      // --- 3. TECNICATURA UNIVERSITARIA EN FOTOGRAFÍA (Plan 2022/2023) ---
+      const tecFoto = makeCareer(
+        "tec_fotografia",
+        "Tecnicatura Universitaria en Fotografía",
+        "Tecnicatura",
+        "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_tec-FOTO-AV-2023.pdf",
+        [
+          { title: "1° Año", subjects: [
+            ["F0001","Fotografía I","Cuatrimestral · 4 hs/sem",[],[]],
+            ["F0002","Fotografía II","Cuatrimestral · 4 hs/sem",["F0001"],["F0001"]],
+            ["P0001","Procedimientos de las Artes Plásticas B","Anual · 6 hs/sem",[],[]],
+            ["H0008","Lenguaje Visual I (Fotografía)","Anual · 4 hs/sem",[],[]],
+            ["F0003","Historia de la Fotografía I","Cuatrimestral · 4 hs/sem",[],[]],
+            ["F0004","Seminario de Fotografía A","Bianual · 4 hs/sem",[],[]],
+            ["F0005","Seminario de Fotografía B","Bianual · 4 hs/sem",[],[]]
+          ]},
+          { title: "2° Año", subjects: [
+            ["F0006","Fotografía III","Cuatrimestral · 4 hs/sem",[],[]],
+            ["F0007","Fotografía IV","Cuatrimestral · 4 hs/sem",["F0006"],["F0006"]],
+            ["H0037","Lenguaje Visual II (Fotografía)","Anual · 4 hs/sem",["P0001","H0008"],["P0001","H0008"]],
+            ["F0008","Procesos Fotoquímicos I","Cuatrimestral · 4 hs/sem",["F0003","F0002"],["F0002"]],
+            ["F0009","Procesos Fotoquímicos II","Cuatrimestral · 4 hs/sem",["F0008"],["F0008"]],
+            ["F0010","Historia de la Fotografía II","Cuatrimestral · 4 hs/sem",["F0003"],[]],
+            ["F0011","Prácticas Multimediales y Electrónicas","Cuatrimestral · 4 hs/sem",["F0002"],["F0002"]],
+            ["F0012","Seminario de Fotografía C","Bianual · 4 hs/sem",[],[]],
+            ["F0013","Seminario de Fotografía D","Bianual · 4 hs/sem",[],[]]
+          ]},
+          { title: "3° Año", subjects: [
+            ["F0014","Fotografía V","Cuatrimestral · 4 hs/sem",["F0007","H0037"],["F0007","H0037"]],
+            ["F0015","Fotografía VII","Cuatrimestral · 4 hs/sem",["F0014"],["F0014"]],
+            ["F0016","Narrativa I","Cuatrimestral · 4 hs/sem",["F0006"],["F0006"]],
+            ["F0017","Narrativa II","Cuatrimestral · 4 hs/sem",["F0016"],["F0016"]],
+            ["H008","Fotografía y Prácticas Artísticas Contemporáneas","Cuatrimestral · 4 hs/sem",["F0010","F0003"],["F0003"]],
+            ["F0018","Seminario: Imágenes Ficcionales en el Arte","Cuatrimestral · 2 hs/sem",["H0037"],["H0037"]],
+            ["F0019","Seminario Optativo a Elección","Cuatrimestral · 4 hs/sem",["F0004","F0005","F0012","F0013"],["F0004","F0005","F0012","F0013"]]
+          ]}
+        ]
+      );
+
+      // --- 4 & 5. MULTIMEDIA (Plan 2023/2024) ---
+      const mmBase = (isProf) => {
+        const y1 = { title: "1° Año", subjects: [
+          ["—","Introducción a la programación para medios interactivos","Cuatrimestral · 64 hs",[],[],"MM1A"],
+          ["—","Programación orientada a las tecnologías web","Cuatrimestral · 64 hs",["MM1A"],[],"MM1B"],
+          ["—","Taller de diseño digital","Cuatrimestral · 64 hs",[],[],"MM1C"],
+          ["—","Taller de diseño de experiencias interactivas","Cuatrimestral · 64 hs",["MM1C"],[],"MM1D"],
+          ["—","Introducción a la imagen digital","Cuatrimestral · 64 hs",[],[],"MM1E"],
+          ["—","Introducción a narrativas transmedia","Cuatrimestral · 64 hs",["MM1E"],[],"MM1F"],
+          ["—","Introducción a los medios digitales","Cuatrimestral · 48 hs",[],[],"MM1G"],
+          ["—","Lenguaje visual 1","Anual · 128 hs",[],[],"MM1H"]
+        ]};
+        const y2s = [
+          ["—","Computación gráfica aplicada y sistemas generativos","Cuatrimestral · 64 hs",["MM1B"],[],"MM2A"],
+          ["—","Entornos virtuales, simulación y videojuegos","Cuatrimestral · 64 hs",["MM2A"],[],"MM2B"],
+          ["—","Taller de diseño para la web","Cuatrimestral · 64 hs",["MM1D"],[],"MM2C"],
+          ["—","Taller de diseño de información","Cuatrimestral · 64 hs",["MM2C"],[],"MM2D"],
+          ["—","Lenguaje de las narrativas interactivas","Anual · 128 hs",["MM1F","MM1H"],[],"MM2E"],
+          ["—","Historia, política y cultura contemporáneas","Anual · 128 hs",["MM1G"],[],"MM2F"]
+        ];
+        if (!isProf) {
+          y2s.push(["—","Seminario optativo 1","Cuatrimestral · 64 hs",["MM1A","MM1C","MM1G"],[],"MMOPT1"]);
+          y2s.push(["—","Seminario optativo 2","Cuatrimestral · 64 hs",["MMOPT1"],[],"MMOPT2"]);
+        }
+        const y3 = { title: "3° Año", subjects: [
+          ["—","Técnicas y lenguaje sonoro","Cuatrimestral · 96 hs",["MM2B"],[],"MM3A"],
+          ["—","Técnicas de realización sonora","Cuatrimestral · 96 hs",["MM3A"],[],"MM3B"],
+          ["—","Taller de diseño de narrativas multisensoriales","Cuatrimestral · 64 hs",["MM2D"],[],"MM3C"],
+          ["—","Taller de diseño de experiencias transmedia","Cuatrimestral · 64 hs",["MM3C"],[],"MM3D"],
+          ["—","Lenguaje de los nuevos medios","Anual · 128 hs",["MM2B","MM2E"],[],"MM3E"],
+          ["—","Animación multimedial 2D","Cuatrimestral · 64 hs",["MM1B","MM1D","MM1F"],[],"MM3F"],
+          ["—","Formulación y evaluación de proyectos","Cuatrimestral · 64 hs",["MM2B","MM2D"],[],"MM3G"],
+          ["—","Gestión de proyectos","Cuatrimestral · 64 hs",["MM3G"],[],"MM3H"],
+          ["—","Producción de textos","Anual · 96 hs",["MM2F"],[],"MM3I"]
+        ]};
+        const y4s = [
+          ["—","Técnicas y lenguaje audiovisual","Cuatrimestral · 96 hs",["MM2B"],[],"MM4A"],
+          ["—","Técnicas de realización audiovisual","Cuatrimestral · 96 hs",["MM4A"],[],"MM4B"],
+          ["—","Taller de diseño multimedial","Anual · 64 hs",["MM2D"],[],"MM4C"],
+          ["—","Poéticas tecnológicas y diseño interactivo","Anual · 64 hs",["MM3E","MM3D"],[],"MM4D"],
+          ["—","Animación multimedial 3D","Cuatrimestral · 64 hs",["MM3F"],[],"MM4E"],
+          ["—","Teoría del arte","Anual · 128 hs",["MM3E","MM3D"],[],"MM4F"],
+          ["—","Metodología de la investigación","Cuatrimestral · 64 hs",["MM3I","MM3H","MM3E"],[],"MM4G"]
+        ];
+        if (isProf) y4s.push(["—","Fundamentos de la educación","Anual · 128 hs",["MM3E","MM3I"],[],"MM4P"]);
+        else y4s.push(["—","Seminario optativo 3","Cuatrimestral · 64 hs",["MMOPT2"],[],"MMOPT3"]);
+        const y5s = [
+          ["—","Fundamentos y aplicaciones de tecnología electrónica","Cuatrimestral · 96 hs",["MM2B"],[],"MM5A"],
+          ["—","Historia de los medios y sistemas de comunicación","Anual · 128 hs",["MM3I","MM3E","MM3D"],[],"MM5B"]
+        ];
+        if (isProf) {
+          y5s.push(["—","Tecnologías para educación en línea","Anual · 80 hs",["MM4P"],[],"MM5P1"]);
+          y5s.push(["—","Didáctica y prácticas de la enseñanza","Anual · 192 hs",["MM4P","MM4D","MM3D"],[],"MM5P2"]);
+        } else {
+          y5s.push(["—","Taller de producción final","Anual · 192 hs",["MM4D","MM4G","MM3D"],[],"MM5L1"]);
+          y5s.push(["—","Seminario optativo 4","Cuatrimestral · 64 hs",["MMOPT2"],[],"MMOPT4"]);
+          y5s.push(["—","Seminario optativo 5","Cuatrimestral · 64 hs",["MMOPT2"],[],"MMOPT5"]);
+        }
+        return [y1, { title: "2° Año", subjects: y2s }, y3, { title: "4° Año", subjects: y4s }, { title: "5° Año", subjects: y5s }];
+      };
+      const licMM = makeCareer("lic_multimedia","Licenciatura en Diseño Multimedial","Licenciatura","https://fba.unlp.edu.ar/wp-content/uploads//2024/02/PLAN-DE-ESTUDIOS_Licenciatura-2024.pdf", mmBase(false));
+      const profMM = makeCareer("prof_multimedia","Profesorado en Diseño Multimedial","Profesorado","https://fba.unlp.edu.ar/wp-content/uploads//2024/02/PLAN-DE-ESTUDIOS_Profesorado-2024.pdf", mmBase(true));
+
+      // --- 6 & 7. DISEÑO INDUSTRIAL (Plan 2023) ---
+      const diBase = (isProf) => {
+        const y1 = { title: "1° Año", subjects: [
+          ["I0001","Taller de Diseño Industrial 1","Anual · 6 hs/sem",[],[]],
+          ["I0002","Tecnología de Diseño Industrial 1","Anual · 6 hs/sem",[],[]],
+          ["I0003","Fundamentos de la forma","Anual · 4 hs/sem",[],[]],
+          ["I0005","Dibujo 1","Anual · 4 hs/sem",[],[]],
+          ["I0025","Ergonomía y Diseño Centrado en las Personas","Anual · 4 hs/sem",[],[]],
+          ["H0053","Panorama histórico y social del diseño","Anual · 4 hs/sem",[],[]]
+        ]};
+        const y2 = { title: "2° Año", subjects: [
+          ["I0006","Taller de Diseño Industrial 2","Anual · 6 hs/sem",["I0002","I0003","I0005","I0001"],["I0001"]],
+          ["I0007","Tecnología de Diseño Industrial 2","Anual · 6 hs/sem",["I0002","I0005"],[]],
+          ["I0008","Producción de la forma","Anual · 4 hs/sem",["I0003","I0005"],[]],
+          ["I0010","Dibujo 2","Anual · 4 hs/sem",["I0003","I0005"],[]],
+          ["I0026","Métodos de Diseño 1","Cuatrimestral · 4 hs/sem",["H0053","I0001"],["I0001"]],
+          ["H0105","Historia, política y cultura contemporáneas","Anual · 4 hs/sem",["H0053"],[]],
+          ["I0028","Matemática 1","Cuatrimestral · 4 hs/sem",[],[]]
+        ]};
+        const y3 = { title: "3° Año", subjects: [
+          ["I0011","Taller de Diseño Industrial 3","Anual · 6 hs/sem",["I0026","I0007","I0008","I0010","I0006","I0025"],["I0006","I0025","I0002","I0003","I0005"]],
+          ["I0012","Tecnología de Diseño Industrial 3","Anual · 6 hs/sem",["I0007","I0028","I0002","I0005","I0001"],["I0002","I0005","I0001"]],
+          ["I0013","Sistemas de la forma","Anual · 4 hs/sem",["I0008","I0010","I0003"],["I0003","I0005"]],
+          ["I0027","Métodos de Diseño 2","Cuatrimestral · 4 hs/sem",["I0026","I0006","I0002","I0003","I0005"],["I0006","I0002","I0003","I0005","H0053"]],
+          ["I0014","Seminario Optativo 1","Cuatrimestral · 4 hs/sem",["I0010","I0005","I0006","I0002"],["I0005","I0006","I0002"]],
+          ["I0035","Diseño y Cultura","Anual · 4 hs/sem",["H0105","H0053"],["H0053","I0001","I0003"]],
+          ["I0029","Matemática 2","Cuatrimestral · 4 hs/sem",["I0028"],[]],
+          ["I0009","Física 1","Cuatrimestral · 5 hs/sem",["I0028","I0007","I0002"],["I0002"]]
+        ]};
+        const y4s = [
+          ["I0017","Taller de Diseño Industrial 4","Anual · 6 hs/sem",["I0012","I0013","I0027","I0011","H0105","I0007","I0008"],["I0011","H0105","I0007","I0008","I0010"]],
+          ["I0018","Tecnología de Diseño Industrial 4","Anual · 6 hs/sem",["I0012","I0009","I0007","I0010","I0028","I0006"],["I0007","I0010","I0028","I0006"]],
+          ["I0031","Economía política e industria","Anual · 4 hs/sem",["I0035","H0105"],["H0105"]],
+          ["I0019","Historia del Diseño Industrial","Anual · 4 hs/sem",["I0035","I0027","H0105","I0026","H0053"],["H0105","I0026","H0053"]],
+          ["I0020","Seminario Optativo 2","Cuatrimestral · 4 hs/sem",["I0010","I0005","I0006","I0002"],["I0005","I0006","I0002"]],
+          ["I0016","Física 2","Cuatrimestral · 5 hs/sem",["I0029","I0009","I0028","I0007"],["I0028","I0007"]]
+        ];
+        if (isProf) y4s.push(["H0061","Fundamentos de la Educación","Anual",["I0035","I0011"],["I0011"]]);
+        const y5s = [
+          ["I0021","Taller de Diseño Industrial 5","Anual · 6 hs/sem",["I0018","I0019","I0031","I0017","I0012","I0013","I0035"],["I0017","I0012","I0013","I0035"]],
+          ["I0022","Tecnología de Diseño Industrial 5","Anual · 6 hs/sem",["I0018","I0016","I0012","I0011","I0009"],["I0012","I0011","I0009"]],
+          ["I0034","Gestión de Diseño","Anual · 4 hs/sem",["I0031","I0019","I0027","I0035"],["I0027","I0035"]],
+          ["I0032","Seminario Optativo 3","Cuatrimestral · 4 hs/sem",["I0020"],["I0020"]],
+          ["I0033","Seminario Optativo 4","Cuatrimestral · 4 hs/sem",["I0020"],["I0020"]]
+        ];
+        if (isProf) y5s.push(["H0062","Didáctica especial y práctica de la enseñanza","Anual",["H0061","I0019","I0017"],["I0017"]]);
+        return [y1, y2, y3, { title: "4° Año", subjects: y4s }, { title: "5° Año", subjects: y5s }];
+      };
+      const di = makeCareer("diseno_industrial","Diseño Industrial","Licenciatura","http://www2.fba.unlp.edu.ar/dindustrial/wp-content/uploads/sites/39/2026/04/Plan-de-Estudios-DI-2023-OK.pdf", diBase(false));
+      const profDI = makeCareer("prof_diseno_industrial","Profesorado en Diseño Industrial","Profesorado","http://www2.fba.unlp.edu.ar/dindustrial/wp-content/uploads/sites/39/2026/04/Plan-de-Estudios-Prof.-2023-OK.pdf", diBase(true));
+
+      // --- 8..12. ARTES AUDIOVISUALES (Plan 2023) ---
+      const aaCommon = (isProf) => ([
+        { title: "1° Año", subjects: [
+          ["A0001","Realización 1","Anual · 128 hs",[],[]],
+          ["A0002","Fotografía Audiovisual 1","Anual · 128 hs",[],[]],
+          ["A0003","Guion 1","Anual · 128 hs",[],[]],
+          ["A0004","Producción Audiovisual 1","Cuatrimestral · 32 hs",[],[]],
+          ["A0005","Montaje y Edición 1","Cuatrimestral · 64 hs",[],[]],
+          ["A0006","Sonido 1","Anual · 128 hs",[],[]]
+        ]},
+        { title: "2° Año", subjects: [
+          ["A0007","Realización 2","Anual · 128 hs",["A0001"],["A0001"]],
+          ["A0008","Fotografía Audiovisual 2","Anual · 128 hs",["A0002"],["A0002"]],
+          ["A0009","Guion 2","Anual · 128 hs",["A0003"],["A0003"]],
+          ["A0010","Producción Audiovisual 2","Cuatrimestral · 32 hs",["A0004"],["A0004"]],
+          ["A0011","Montaje y Edición 2","Cuatrimestral · 64 hs",["A0001","A0005"],["A0001","A0005"]],
+          ["A0012","Sonido 2","Anual · 128 hs",["A0006"],["A0006"]],
+          ["A0013","Historia del Cine y de las Artes Audiovisuales 1","Anual · 96 hs",["A0001"],["A0001"]],
+          ["HO105","Historia, Política y Cultura Contemporáneas","Anual · 128 hs",[isProf?"A0001":"A0002"],[isProf?"A0001":"A0002"]]
+        ]},
+        { title: "3° Año", subjects: [
+          ["A0014","Realización 3","Anual · 128 hs",["A0007"],["A0007"]],
+          ["A0015","Fotografía Audiovisual 3","Anual · 128 hs",["A0008"],["A0008"]],
+          ["A0016","Guion 3","Anual · 128 hs",["A0009"],["A0009"]],
+          ["A0017","Análisis y Crítica","Anual · 64 hs",["A0013"],["A0013"]],
+          ["H0005","Producción de Textos","Anual · 128 hs",["A0003"],["A0003"]],
+          ["A0018","Historia del Cine y de las Artes Audiovisuales 2","Anual · 96 hs",["A0013"],["A0013"]],
+          ["A0019","Géneros y Estilos Audiovisuales","Anual · 96 hs",["A0013"],["A0013"]]
+        ]}
+      ]);
+      const aaY4Common = [
+        ["H0113","Teoría del Arte","Anual · 128 hs",["HO105","H0005"],["HO105","H0005"]],
+        ["A0020","Teorías del Audiovisual","Anual · 64 hs",["A0017","HO105"],["A0017","HO105"]],
+        ["A0021","Tecnología y Comunicación","Anual · 64 hs",["HO105"],["HO105"]],
+        ["A0022","Materia Optativa (Documental / Animación / Especial)","Anual · 64 hs",["A0007","A0008","A0009","A0010"],["A0007","A0008","A0009","A0010"]]
+      ];
+      const aaDirFoto = makeCareer("lic_aa_dir_foto","Licenciatura en Artes Audiovisuales · Dirección de Fotografía","Licenciatura","https://fba.unlp.edu.ar/wp-content/uploads//2025/08/PLAN-DE-ESTUDIOS_Dir-foto-AA-2023.pdf",[
+        ...aaCommon(false),
+        { title: "4° Año", subjects: [...aaY4Common,
+          ["A0029","Dirección de Fotografía","Anual · 128 hs",["A0014","A0016","H0005"],["A0014","A0016","H0005"]],
+          ["A0025","Dirección de Arte","Anual · 96 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["A0030","Postproducción de la Imagen","Cuatrimestral · 48 hs",["A0015"],["A0015"]]
+        ]},
+        { title: "5° Año", subjects: [
+          ["A0031","Taller de Trabajo de Graduación · Dirección de Fotografía","Anual · 128 hs",["A0020","A0029"],["A0020","A0029"]],
+          ["H0030","Metodología de la Investigación en Arte","Cuatrimestral · 64 hs",["A0019"],[]],
+          ["AXXX2","Asignatura o Seminario a Elección 1","Cuatrimestral · 32 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["AXXX3","Asignatura o Seminario a Elección 2","Cuatrimestral · 64 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["AXXX4","Seminario Prácticas Pre Profesionales","Cuatrimestral · 32 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["A0032","Seminario de Técnicas Especializantes","Cuatrimestral · 32 hs",["A0029"],["A0029"]]
+        ]}
+      ]);
+      const aaGuion = makeCareer("lic_aa_guion","Licenciatura en Artes Audiovisuales · Guión","Licenciatura","https://fba.unlp.edu.ar/wp-content/uploads//2025/08/PLAN-DE-ESTUDIOS_Guion-AA-2023.pdf",[
+        ...aaCommon(false),
+        { title: "4° Año", subjects: [...aaY4Common,
+          ["A0029","Guion 4","Anual · 128 hs",["A0016","A0008","A0009","A0010","A0011","A0012"],["A0016","A0008","A0009","A0010","A0011","A0012"]],
+          ["AXXX2","Asignatura o Seminario a Elección 1","Cuatrimestral · 64 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["A0028","Dirección de Actores","Anual · 48 hs",["A0014"],["A0014"]]
+        ]},
+        { title: "5° Año", subjects: [
+          ["A0031","Taller de Trabajo de Graduación · Guión","Anual · 128 hs",["A0029","A0020"],["A0029","A0020"]],
+          ["H0030","Metodología de la Investigación en Arte","Cuatrimestral · 64 hs",["A0019"],["A0019"]],
+          ["AXXX3","Asignatura o Seminario a Elección 2","Cuatrimestral · 64 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["AXX34","Estructuras de Ficción","Cuatrimestral · 32 hs",["A0016"],["A0016"]],
+          ["A0026","Legislación y Políticas Audiovisuales","Anual · 64 hs",["A0010","A0014"],["A0010","A0014"]]
+        ]}
+      ]);
+      const aaRealizacion = makeCareer("lic_aa_realizacion","Licenciatura en Artes Audiovisuales · Realización","Licenciatura","https://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_Realizacion-AA-2023-1.pdf",[
+        ...aaCommon(false),
+        { title: "4° Año", subjects: [...aaY4Common,
+          ["H0038","Realización IV","Anual · 128 hs",["A0014","A0008","A0009","A0010","A0011","A0012","A0013"],["A0014","A0008","A0009","A0010","A0011","A0012","A0013"]],
+          ["A0025","Dirección de Arte","Anual · 96 hs",["A0014"],["A0014"]],
+          ["A0028","Dirección de Actores","Anual · 64 hs",["HO105"],["HO105"]]
+        ]},
+        { title: "5° Año", subjects: [
+          ["A0039","Taller de Graduación · Realización","Anual · 128 hs",["A0020","H0038"],["A0020","H0038"]],
+          ["H0030","Metodología de la Investigación en Arte","Cuatrimestral · 64 hs",["A0019"],["A0019"]],
+          ["AXXX3","Asignatura o Seminario a Elección","Cuatrimestral · 64 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["Axxx4","Seminario Prácticas Pre Profesionales","Cuatrimestral · 32 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["A0026","Legislación y Políticas Audiovisuales","Anual · 64 hs",["A0010","A0014"],["A0010","A0014"]]
+        ]}
+      ]);
+      const aaTeoria = makeCareer("lic_aa_teoria_critica","Licenciatura en Artes Audiovisuales · Teoría y Crítica","Licenciatura","https://fba.unlp.edu.ar/wp-content/uploads//2023/12/PLAN-DE-ESTUDIOS_Teoria-y-critica-AA-2023.pdf",[
+        ...aaCommon(false),
+        { title: "4° Año", subjects: [...aaY4Common,
+          ["H0025","Historia de los Medios y Sistemas de Comunicación","Anual · 128 hs",["A0014","A0017"],["A0014","A0017"]],
+          ["Axxx2","Asignatura o Seminario a Elección I","Cuatrimestral · 64 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]]
+        ]},
+        { title: "5° Año", subjects: [
+          ["A0040","Taller de Graduación · Teoría y Crítica","Anual · 128 hs",["A0019","A0020"],["A0019","A0020"]],
+          ["H0030","Metodología de la Investigación en Arte","Cuatrimestral · 64 hs",["A0019"],["A0019"]],
+          ["AXXX3","Asignatura o Seminario a Elección 2","Cuatrimestral · 64 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["A0028","Epistemología de las Artes","Anual · 128 hs",["H0025","H0113"],["H0025","H0113"]]
+        ]}
+      ]);
+      const aaProf = makeCareer("prof_aa","Profesorado en Artes Audiovisuales","Profesorado","http://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_Prof-AA-2023-1.pdf",[
+        ...aaCommon(true),
+        { title: "4° Año", subjects: [...aaY4Common,
+          ["A0036","Fundamentos de la Educación","Anual · 128 hs",["A0014","A0016","H0005"],["A0014","A0016","H0005"]],
+          ["AXXX2","Asignatura o Seminario a Elección 1","Cuatrimestral · 64 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]]
+        ]},
+        { title: "5° Año", subjects: [
+          ["A0037","Didáctica y Prácticas de la Enseñanza","Anual · 128 hs",["A0036"],["A0036"]],
+          ["H0030","Metodología de la Investigación en Arte","Cuatrimestral · 64 hs",["A0019"],["A0019"]],
+          ["AXXX3","Asignatura o Seminario a Elección 2","Cuatrimestral · 64 hs",["A0014","A0015","A0016"],["A0014","A0015","A0016"]],
+          ["A0028","Epistemología de las Artes","Anual · 128 hs",["H0113"],["H0113"]]
+        ]}
+      ]);
+
+      // --- 13 & 14. HISTORIA DE LAS ARTES (Plan 2023) ---
+      const hdaBase = (isProf) => {
+        const y1 = { title: "1° Año", subjects: [
+          ["H0097","Historia del arte I","Cuatrimestral · 64 hs",[],[]],
+          ["H0098","Historia del arte II","Cuatrimestral · 64 hs",["H0097"],["H0097"]],
+          ["H0003","Lenguaje visual I","Anual · 128 hs",[],[]],
+          ["P0001","Procedimientos de las artes plásticas I","Anual · 192 hs",[],[]],
+          ["H0005","Producción de textos","Anual · 128 hs",[],[]],
+          ["H0006","Arte contemporáneo","Cuatrimestral · 64 hs",[],[]]
+        ]};
+        const y2 = { title: "2° Año", subjects: [
+          ["H0099","Historia del arte III","Cuatrimestral · 64 hs",["H0098"],["H0098"]],
+          ["H0100","Historia del arte IV","Cuatrimestral · 64 hs",["H0099"],["H0099"]],
+          ["H0105","Historia, política y cultura contemporáneas","Anual · 128 hs",["H0005"],["H0005"]],
+          ["H0010","Epistemología de las ciencias sociales","Anual · 128 hs",["H0005","H0006"],["H0006"]],
+          ["H0106","Análisis y escritura de la imagen visual","Cuatrimestral · 64 hs",["H0003"],["H0003"]],
+          ["H0018","Patrimonio cultural","Cuatrimestral · 64 hs",["H0005"],["H0005"]],
+          ["H0009","Estética","Anual · 128 hs",["H0006"],["H0006"]]
+        ]};
+        const y3 = { title: "3° Año", subjects: [
+          ["H0012","Historia del arte V","Cuatrimestral · 64 hs",["H0100","H0005","H0006"],["H0005","H0006","H0100"]],
+          ["H0013","Historia del arte VI","Cuatrimestral · 64 hs",["H0012"],["H0012","H0100"]],
+          ["H0014","Historiografía de las artes visuales I","Cuatrimestral · 64 hs",["H0100"],["H0100"]],
+          ["H0016","Epistemología de las artes","Cuatrimestral · 64 hs",["H0009","H0010","H0105"],["H0009","H0010","H0105"]],
+          ["H0017","Museología I","Cuatrimestral · 64 hs",["H0018","H0005","H0006"],["H0018","H0005","H0006"]],
+          ["H0025","Historia de los medios y sistemas de comunicación","Anual · 128 hs",["H0100"],["H0006","P0001"]],
+          ["H0030","Metodología de la investigación en arte","Cuatrimestral · 64 hs",["H0010"],["H0006"]],
+          ["H0107","Optativa I","Anual · 128 hs",["H0099","H0100"],["H0099","H0100"]]
+        ]};
+        const y4s = [
+          ["H0020","Historia del arte VII","Cuatrimestral · 64 hs",["H0013","H0012"],["P0001","H0013"]],
+          ["H0021","Historia del arte VIII","Cuatrimestral · 64 hs",["H0020","H0013"],["H0020","H0013"]],
+          ["H0022","Historiografía de las artes visuales II","Cuatrimestral · 64 hs",["H0014"],["H0014"]],
+          ["H0113","Teoría del arte","Anual · 128 hs",["H0016","H0106"],["H0009","H0106","H0010"]],
+          ["H0029","Museología II","Cuatrimestral · 64 hs",["H0017"],["H0017","H0105"]]
+        ];
+        if (isProf) {
+          y4s.push(["H0108","Seminario de educación sexual integral","Cuatrimestral · 64 hs",["H0107","H0017"],["H0105","H0018"]]);
+          y4s.push(["H0031","Fundamentos de la educación","Anual · 128 hs",["H0099","H0100","P0001","H0009","H0010","H0106"],["H0099","H0100","P0001","H0009","H0010","H0106"]]);
+        } else {
+          y4s.push(["H0108","Optativa II","Cuatrimestral · 64 hs",["H0107","H0017"],["H0105","H0018"]]);
+        }
+        const y5s = [
+          ["H0026","Historia del arte IX","Cuatrimestral · 64 hs",["H0021","H0014","H0025"],["H0021","H0014"]],
+          ["H0027","Historiografía de las artes visuales III","Cuatrimestral · 64 hs",["H0022","H0014"],["H0022","H0014"]],
+          ["H0028","Gestión cultural","Cuatrimestral · 64 hs",["H0029"],["H0030"]],
+          ["H0019","Teoría de la historia","Cuatrimestral · 64 hs",isProf?["H0021","H0113","H0031"]:["H0021","H0113"],["H0016","H0030"]],
+          ["H0110","Seminario específico","Cuatrimestral · 64 hs",["H0021","H0108"],["H0021","H0108"]],
+          ["H0111",isProf?"Práctica profesional":"Práctica profesional / Trabajo de graduación","Anual · 128 hs",["H0029","H0108"],["H0029","H0108"]]
+        ];
+        if (isProf) {
+          y5s.push(["H0032","Didáctica y prácticas de la enseñanza","Anual · 128 hs",["H0108"],["H0031","H0108"]]);
+          y5s.push(["H0109","Optativa II","Cuatrimestral · 64 hs",["H0108","H0113"],["H0017","H0113"]]);
+        } else {
+          y5s.push(["H0109","Optativa III","Cuatrimestral · 64 hs",["H0113","H0108"],["H0017","H0113"]]);
+        }
+        return [y1, y2, y3, { title: "4° Año", subjects: y4s }, { title: "5° Año", subjects: y5s }];
+      };
+      const licHda = makeCareer("lic_historia_artes","Licenciatura en Historia de las Artes","Licenciatura","http://www2.fba.unlp.edu.ar/estudioshys/wp-content/uploads/sites/9/2025/08/Plan-de-estudios_Lic.-Historia-de-las-Artes-2023.pdf", hdaBase(false));
+      const profHda = makeCareer("prof_historia_artes","Profesorado en Historia de las Artes","Profesorado","http://www2.fba.unlp.edu.ar/estudioshys/wp-content/uploads/sites/9/2025/10/PLAN-DE-ESTUDIOS-Prof-HDA_2023.pdf", hdaBase(true));
+
+      // --- 15..20. MÚSICA (Plan 2023: Composición, Dirección Coral, Dirección Orquestal) ---
+      const musComp = (isProf) => ([
+        { title: "CFMB", subjects: [
+          ["—","Introducción a la Composición","Anual · 90 hs",[],[],"IC"],
+          ["—","Introducción al Lenguaje Musical Tonal","Anual · 120 hs",[],[],"ILMT"],
+          ["—","Educación Auditiva","Anual · 120 hs",[],[],"EA"],
+          ["—","Introducción a la Lectura Pianística","Anual · 60 hs",[],[],"ILP"],
+          ["—","Introducción a la Ejecución Musical Grupal","Anual · 90 hs",[],[],"IEMG"],
+          ["—","Introducción a la Producción y el Análisis Musical","Anual · 90 hs",[],[],"IPAM"]
+        ]},
+        { title: "1° Año", subjects: [
+          ["—","Composición I","Anual · 90 hs",["ILMT","IPAM","IC"],["ILMT","IPAM","IC"],"C1"],
+          ["—","Lenguaje Musical Tonal I","Anual · 120 hs",["ILMT","IPAM"],["ILMT","IPAM"],"LMT1"],
+          ["—","Audioperceptiva I","Cuatrimestral · 60 hs",["ILMT","EA","IPAM"],["ILMT","EA","IPAM"],"AP1"],
+          ["—","Audioperceptiva II","Cuatrimestral · 60 hs",["AP1","EA"],["AP1","EA"],"AP2"],
+          ["—","Lectura Pianística I","Anual · 60 hs",["ILMT","IPAM","ILP"],["ILMT","IPAM","ILP"],"LP1"],
+          ["—","Ejecución Musical Grupal I","Anual · 90 hs",["ILMT","IEMG","IPAM"],["ILMT","IEMG","IPAM"],"EMG1"],
+          ["—","Acústica Musical","Anual · 90 hs",[],[],"AC"],
+          ["—","Historia, Política y Cultura Contemporáneas","Anual · 120 hs",["IPAM"],["IPAM"],"HPCC"]
+        ]},
+        { title: "2° Año", subjects: [
+          ["—","Composición II","Anual · 90 hs",["LMT1","LP1","C1","AP1"],["C1","AP1"],"C2"],
+          ["—","Lenguaje Musical Tonal II","Anual · 120 hs",["LMT1","AP1"],["LMT1","AP1"],"LMT2"],
+          ["—","Audioperceptiva III","Cuatrimestral · 60 hs",["LMT1","AP2","AP1"],["LMT1","AP1","AP2"],"AP3"],
+          ["—","Audioperceptiva IV","Cuatrimestral · 60 hs",["AP3","AP1","AP2"],["AP1","AP2","AP3"],"AP4"],
+          ["—","Instrumentación y Orquestación I","Anual · 90 hs",["LMT1","AP1","AC"],["LMT1","AP1","AC"],"IO1"],
+          ["—","Lectura Pianística II","Anual · 60 hs",["LP1"],["LP1"],"LP2"],
+          ["—","Ejecución Musical Grupal II","Anual · 90 hs",["LMT1","EMG1"],["LMT1","EMG1"],"EMG2"],
+          ["—","Tecnología para la Producción Musical","Anual · 90 hs",["LMT1","AP1","AC"],["LMT1","AP1","AC"],"TPM"],
+          ["—","Historia de la Música I","Anual · 90 hs",["LMT1","HPCC"],["LMT1"],"HM1"]
+        ]},
+        { title: "3° Año", subjects: [
+          ["—","Composición III","Anual · 90 hs",["LMT2","IO1","C2","AP2","LP1"],["LMT2","LP2","IO1"],"C3"],
+          ["—","Lenguaje Musical Tonal III","Anual · 120 hs",["LMT2","HM1","AP2","LP1"],["LMT2"],"LMT3"],
+          ["—","Instrumentación y Orquestación II","Anual · 90 hs",["LMT2","IO1","AP2"],["LMT2","IO1"],"IO2"],
+          ["—","Lectura Pianística III","Anual · 60 hs",["LP2","LMT1","LP1"],["LP2"],"LP3"],
+          ["—","Ejecución Musical Grupal III","Anual · 90 hs",["LMT2","EMG2","EMG1"],["EMG2","LMT2"],"EMG3"],
+          ["—","Contrapunto Tonal","Anual · 90 hs",["LMT2","AP2","LP1"],["LMT2"],"CT"],
+          ["—","Historia de la Música II","Anual · 90 hs",["HM1","LMT2","C1","HPCC"],["HM1"],"HM2"],
+          ["—","Teoría del Arte","Anual · 120 hs",["HM1","C1","HPCC"],["HM1"],"TA"],
+          ...(isProf ? [["—","Fundamentos Teóricos de la Educación Musical","Anual · 120 hs",["HM1","C1","LMT1"],["HM1"],"FTEM"]] : [])
+        ]},
+        { title: "4° Año", subjects: [
+          ["—","Composición IV","Anual · 90 hs",["C3","LMT3","IO2","AP3","LMT2","LP2","IO1"],["C3","LMT3","IO2","AP3"],"C4"],
+          ["—","Lenguajes Musicales Contemporáneos I","Anual · 120 hs",["LMT3","AP3","LMT2","LP2"],["LMT3","AP3"],"LMC1"],
+          ["—","Instrumentación y Orquestación III","Anual · 90 hs",["LMT3","IO2","AP3","IO1"],["LMT3","IO2"],"IO3"],
+          ["—","Práctica Experimental con Medios Electroacústicos","Anual · 60 hs",["TPM","C2"],["C2","TPM"],"PEME"],
+          ["—","Ejecución Musical Grupal IV","Anual · 90 hs",["LMT3","EMG3","EMG2"],["LMT3","EMG3"],"EMG4"],
+          ["—","Historia de la Música III","Anual · 90 hs",["HM2","TA","LMT2","C2","HM1"],["HM2"],"HM3"],
+          ["—","Metodología de la Investigación en Arte","Cuatrimestral · 60 hs",["HM2","C3","TA","C2","HM1"],["TA","C3"],"MIA"],
+          ...(isProf ? [["—","Teoría y Práctica de la Enseñanza Musical","Anual · 120 hs",["FTEM","AP2","C2","LMT2","EMG2"],["FTEM"],"TPEM"]] : [])
+        ]},
+        { title: "5° Año", subjects: [
+          ["—","Composición V","Anual",["AP4","C4","LMC1","IO3","C3","LMT3","LP3","IO2"],["AP4","C4","LMC1","IO3"],"C5"],
+          ["—","Lenguajes Musicales Contemporáneos II","Anual · 90 hs",["LMC1","CT","C3","LMT3","LP3","IO2"],["LMC1","CT"],"LMC2"],
+          ["—","Música Incidental","Anual · 90 hs",["PEME","C3","LMT3"],["PEME","C3","LMT3"],"MI"],
+          ["—","Asignatura Optable I","Cuatrimestral · 30 hs",["C4","MIA","C3","LMT3"],["C3","LMT3","MIA"],"OPT1"],
+          ["—","Asignatura Optable II","Cuatrimestral · 30 hs",["C4","MIA","C3","LMT3"],["C3","LMT3","MIA"],"OPT2"],
+          ...(isProf
+            ? [["—","Teoría y Práctica de la Formación Musical en el Nivel Superior","Anual · 120 hs",["TPEM","AP4","C3","LMT3","FTEM"],["TPEM"],"TPNS"]]
+            : [["—","Asignatura Optable III","Cuatrimestral · 30 hs",["C4","MIA","C3","LMT3"],["C3","LMT3","MIA"],"OPT3"],
+               ["—","Taller de Trabajo de Graduación · Composición","Anual · 60 hs",["C4","MIA","LMC1","IO3","HM3"],["C3","LMT3","IO2","TA","C4","MIA","LMC1"],"TTG"]]
+          )
+        ]}
+      ]);
+      const licMusComp = makeCareer("lic_musica_composicion","Licenciatura en Música · Composición","Licenciatura","https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof-y-Lic-Composicion.pdf", musComp(false));
+      const profMusComp = makeCareer("prof_musica_composicion","Profesorado en Música · Composición","Profesorado","https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof-y-Lic-Composicion.pdf", musComp(true));
+
+      const musCoral = (isProf) => ([
+        { title: "CFMB", subjects: [
+          ["—","Práctica Coral","Anual · 90 hs",[],[],"PC"],
+          ["—","Introducción al Lenguaje Musical Tonal","Anual · 120 hs",[],[],"ILMT"],
+          ["—","Educación Auditiva","Anual · 120 hs",[],[],"EA"],
+          ["—","Introducción a la Lectura Pianística","Anual · 60 hs",[],[],"ILP"],
+          ["—","Introducción a la Ejecución Musical Grupal","Anual · 90 hs",[],[],"IEMG"],
+          ["—","Introducción a la Producción y el Análisis Musical","Anual · 90 hs",[],[],"IPAM"]
+        ]},
+        { title: "1° Año", subjects: [
+          ["—","Dirección Coral I","Anual · 90 hs",["ILMT","IPAM","PC"],["ILMT","IPAM","PC"],"DC1"],
+          ["—","Técnica Vocal I","Anual · 120 hs",["ILMT","EA","PC"],["PC","ILMT","EA"],"TV1"],
+          ["—","Lenguaje Musical Tonal I","Anual · 120 hs",["ILMT","IPAM"],["ILMT"],"LMT1"],
+          ["—","Audioperceptiva I","Cuatrimestral · 60 hs",["ILMT","EA","IPAM"],["IPAM","ILMT"],"AP1"],
+          ["—","Audioperceptiva II","Cuatrimestral · 60 hs",["AP1","EA"],["EA","AP1"],"AP2"],
+          ["—","Lectura Pianística I","Anual · 60 hs",["ILMT","IPAM","ILP"],["ILMT","IPAM","ILP"],"LP1"],
+          ["—","Ejecución Musical Grupal I","Anual · 90 hs",["ILMT","IEMG","IPAM"],["IEMG","IPAM","ILMT"],"EMG1"],
+          ["—","Acústica Musical","Anual · 90 hs",[],[],"AC"],
+          ["—","Historia, Política y Cultura Contemporáneas","Anual · 120 hs",["IPAM"],["IPAM"],"HPCC"]
+        ]},
+        { title: "2° Año", subjects: [
+          ["—","Dirección Coral II","Anual · 90 hs",["LMT1","LP1","DC1","AP1"],["DC1","AP1"],"DC2"],
+          ["—","Técnica Vocal II","Anual · 90 hs",["TV1"],["TV1"],"TV2"],
+          ["—","Lenguaje Musical Tonal II","Anual · 120 hs",["LMT1","AP1"],["LMT1"],"LMT2"],
+          ["—","Audioperceptiva III","Cuatrimestral · 60 hs",["LMT1","AP2","AP1"],["AP1"],"AP3"],
+          ["—","Audioperceptiva IV","Cuatrimestral · 60 hs",["AP3","AP2"],["AP2"],"AP4"],
+          ["—","Lectura Pianística II","Anual · 60 hs",["LP1"],["LP1"],"LP2"],
+          ["—","Ejecución Musical Grupal II","Anual · 90 hs",["LMT1","EMG1"],["EMG1"],"EMG2"],
+          ["—","Tecnología para la Producción Musical","Anual · 90 hs",["LMT1","AP1","AC"],["AC"],"TPM"],
+          ["—","Historia de la Música I","Anual · 90 hs",["LMT1","HPCC"],["LMT1"],"HM1"]
+        ]},
+        { title: "3° Año", subjects: [
+          ["—","Dirección Coral III","Anual · 90 hs",["LMT2","LP2","AP2","LP1","TV1","DC2"],["DC2"],"DC3"],
+          ["—","Técnica Vocal III","Anual · 90 hs",["TV2","AP2","TV1"],["TV2"],"TV3"],
+          ["—","Lenguaje Musical Tonal III","Anual · 120 hs",["LMT2","HM1","AP2","LP1"],["LMT2"],"LMT3"],
+          ["—","Lectura Pianística III","Anual · 60 hs",["LP2","LP1"],["LP2"],"LP3"],
+          ["—","Ejecución Musical Grupal III","Anual · 90 hs",["LMT2","EMG2","EMG1"],["EMG2"],"EMG3"],
+          ["—","Historia de la Música II","Anual · 90 hs",["HM1","LMT2","DC1","HPCC"],["HM1"],"HM2"],
+          ["—","Teoría del Arte","Anual · 120 hs",["HM1","DC1","HPCC"],["HM1"],"TA"],
+          ...(isProf ? [["—","Fundamentos Teóricos de la Educación Musical","Anual · 120 hs",["HM1","DC1","LMT1"],["HM1"],"FTEM"]] : [])
+        ]},
+        { title: "4° Año", subjects: [
+          ["—","Dirección Coral IV","Anual · 150 hs",["LP3","LMT2","AP3","LP2","TV2","DC3"],["DC3"],"DC4"],
+          ["—","Arreglos Vocales","Anual · 60 hs",["LMT3","LP3","DC2","LMT2"],["DC2","LMT2"],"AV"],
+          ["—","Lenguajes Musicales Contemporáneos","Anual · 120 hs",["LMT3","AP3","LP2"],["LMT2"],"LMC"],
+          ["—","Lectura Pianística IV","Anual · 60 hs",["LP3","DC2","LMT2","LP2"],["LP3"],"LP4"],
+          ["—","Ejecución Musical Grupal IV","Anual · 90 hs",["LMT3","EMG3","EMG2"],["EMG3"],"EMG4"],
+          ["—","Trabajo Corporal","Anual · 60 hs",[],[],"TC"],
+          ["—","Historia de la Música III","Anual · 90 hs",["HM2","TA","DC2","HM1"],["HM2"],"HM3"],
+          ["—","Metodología de la Investigación en Arte","Cuatrimestral · 60 hs",["HM2","DC3","TA","DC2","HM1"],["TA"],"MIA"],
+          ...(isProf ? [["—","Teoría y Práctica de la Enseñanza Musical","Anual · 90 hs",["FTEM","AP2","DC2","LMT2","EMG2"],["FTEM"],"TPEM"]] : [])
+        ]},
+        { title: "5° Año", subjects: [
+          ["—","Dirección Coral V","Anual · 150 hs",["LP4","AP4","LMT3","LP3","DC4"],["DC4"],"DC5"],
+          ["—","Asignatura Optable I","Cuatrimestral · 30 hs",["LMC","MIA","DC4","LMT3"],["DC4","LMT3"],"OPT1"],
+          ["—","Asignatura Optable II","Cuatrimestral · 30 hs",["LMC","MIA","DC4","LMT3"],["DC4","LMT3"],"OPT2"],
+          ["—","Asignatura Optable III","Cuatrimestral · 30 hs",["LMC","MIA","DC4","LMT3"],["DC4","LMT3"],"OPT3"],
+          ...(isProf
+            ? [["—","Teoría y Práctica de la Formación Musical en el Nivel Superior","Anual · 120 hs",["TPEM","AP4","DC3","LMT3","EMG3","FTEM"],["TPEM"],"TPNS"]]
+            : [["—","Taller de Trabajo de Graduación · Dirección Coral","Anual · 60 hs",["DC4","MIA","LMC","HM3"],["DC4","MIA","LMC"],"TTG"]]
+          )
+        ]}
+      ]);
+      const licMusCoral = makeCareer("lic_musica_dir_coral","Licenciatura en Música · Dirección Coral","Licenciatura","https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof-y-Lic-Dir.-Coral.pdf", musCoral(false));
+      const profMusCoral = makeCareer("prof_musica_dir_coral","Profesorado en Música · Dirección Coral","Profesorado","https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof-y-Lic-Dir.-Coral.pdf", musCoral(true));
+
+      const musOrq = (isProf) => ([
+        { title: "CFMB", subjects: [
+          ["—","Práctica Coral","Anual · 90 hs",[],[],"PC"],
+          ["—","Introducción al Lenguaje Musical Tonal","Anual · 120 hs",[],[],"ILMT"],
+          ["—","Educación Auditiva","Anual · 120 hs",[],[],"EA"],
+          ["—","Introducción a la Lectura Pianística","Anual · 60 hs",[],[],"ILP"],
+          ["—","Introducción a la Ejecución Musical Grupal","Anual · 90 hs",[],[],"IEMG"],
+          ["—","Introducción a la Producción y el Análisis Musical","Anual · 90 hs",[],[],"IPAM"]
+        ]},
+        { title: "1° Año", subjects: [
+          ["—","Dirección Coral","Anual · 90 hs",["ILMT","IPAM","PC"],["ILMT"],"DC"],
+          ["—","Lenguaje Musical Tonal I","Anual · 120 hs",["ILMT","IPAM"],["ILMT"],"LMT1"],
+          ["—","Audioperceptiva I","Cuatrimestral · 60 hs",["ILMT","EA","IPAM"],["ILMT","EA"],"AP1"],
+          ["—","Audioperceptiva II","Cuatrimestral · 60 hs",["AP1","EA"],["AP1"],"AP2"],
+          ["—","Lectura Pianística I","Anual · 60 hs",["ILMT","IPAM","ILP"],["ILMT"],"LP1"],
+          ["—","Ejecución Musical Grupal I","Anual · 90 hs",["ILMT","IEMG","IPAM"],["ILMT"],"EMG1"],
+          ["—","Acústica Musical","Anual · 90 hs",[],[],"AC"],
+          ["—","Historia, Política y Cultura Contemporáneas","Anual · 120 hs",["IPAM"],["IPAM"],"HPCC"]
+        ]},
+        { title: "2° Año", subjects: [
+          ["—","Dirección Orquestal I","Anual · 90 hs",["LMT1","LP1","DC","AP1"],["DC","AP1"],"DO1"],
+          ["—","Lenguaje Musical Tonal II","Anual · 120 hs",["LMT1","AP1"],["LMT1"],"LMT2"],
+          ["—","Audioperceptiva III","Cuatrimestral · 60 hs",["LMT1","AP2","AP1"],["AP1"],"AP3"],
+          ["—","Audioperceptiva IV","Cuatrimestral · 60 hs",["AP3","AP2"],["AP2"],"AP4"],
+          ["—","Lectura Pianística II","Anual · 60 hs",["LP1"],["LP1"],"LP2"],
+          ["—","Instrumentación y Orquestación I","Anual · 90 hs",["LMT1","AP1","AC"],["AC"],"IO1"],
+          ["—","Ejecución Musical Grupal II","Anual · 90 hs",["LMT1","EMG1"],["EMG1"],"EMG2"],
+          ["—","Tecnología para la Producción Musical","Anual · 90 hs",["LMT1","AP1","AC"],["AC"],"TPM"],
+          ["—","Historia de la Música I","Anual · 90 hs",["LMT1","HPCC"],["LMT1"],"HM1"]
+        ]},
+        { title: "3° Año", subjects: [
+          ["—","Dirección Orquestal II","Anual · 90 hs",["DO1","LMT2","LP2","IO1"],["DO1"],"DO2"],
+          ["—","Lenguaje Musical Tonal III","Anual · 120 hs",["LMT2","HM1","AP1","LP1"],["LMT2"],"LMT3"],
+          ["—","Instrumentación y Orquestación II","Anual · 90 hs",["LMT2","IO1","AP2"],["IO1"],"IO2"],
+          ["—","Lectura Pianística III","Anual · 60 hs",["LP2","LP1"],["LP2"],"LP3"],
+          ["—","Ejecución Musical Grupal III","Anual · 90 hs",["LMT2","EMG2","EMG1"],["EMG2"],"EMG3"],
+          ["—","Contrapunto Tonal","Anual · 90 hs",["LMT2","AP1","LP1"],["LMT2"],"CT"],
+          ["—","Historia de la Música II","Anual · 90 hs",["HM1","LMT2","HPCC"],["HM1"],"HM2"],
+          ["—","Teoría del Arte","Anual · 120 hs",["HM1","DC","HPCC"],["HM1"],"TA"],
+          ...(isProf ? [["—","Fundamentos Teóricos de la Educación Musical","Anual · 120 hs",["HM1","DC","LMT1"],["HM1"],"FTEM"]] : [])
+        ]},
+        { title: "4° Año", subjects: [
+          ["—","Dirección Orquestal III","Anual · 90 hs",["DO2","LMT3","IO2","LP3"],["DO2"],"DO3"],
+          ["—","Lenguajes Musicales Contemporáneos","Anual · 120 hs",["LMT3","AP3","LP2"],["LMT3"],"LMC"],
+          ["—","Ejecución Musical Grupal IV","Anual · 90 hs",["LMT3","EMG3","EMG2"],["EMG3"],"EMG4"],
+          ["—","Historia de la Música III","Anual · 90 hs",["HM2","TA","HM1"],["HM2"],"HM3"],
+          ["—","Metodología de la Investigación en Arte","Cuatrimestral · 60 hs",["HM2","DO2","TA"],["TA"],"MIA"],
+          ...(isProf ? [["—","Teoría y Práctica de la Enseñanza Musical","Anual · 120 hs",["FTEM","AP2","DO1","LMT2","EMG2"],["FTEM"],"TPEM"]] : [])
+        ]},
+        { title: "5° Año", subjects: [
+          ["—","Dirección Orquestal IV","Anual · 90 hs",["DO3","LMC","AP4"],["DO3"],"DO4"],
+          ["—","Asignatura Optable I","Cuatrimestral · 30 hs",["DO3","MIA","LMT3"],["DO3","LMT3"],"OPT1"],
+          ["—","Asignatura Optable II","Cuatrimestral · 30 hs",["DO3","MIA","LMT3"],["DO3","LMT3"],"OPT2"],
+          ...(isProf
+            ? [["—","Teoría y Práctica de la Formación Musical en el Nivel Superior","Anual · 120 hs",["TPEM","AP4","DO2","LMT3","FTEM"],["TPEM"],"TPNS"]]
+            : [["—","Taller de Trabajo de Graduación · Dirección Orquestal","Anual · 60 hs",["DO3","MIA","LMC","HM3"],["DO3","MIA","LMC"],"TTG"]]
+          )
+        ]}
+      ]);
+      const licMusOrq = makeCareer("lic_musica_dir_orquestal","Licenciatura en Música · Dirección Orquestal","Licenciatura","https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof.-y-Lic.-Direccion-Orquestal.pdf", musOrq(false));
+      const profMusOrq = makeCareer("prof_musica_dir_orquestal","Profesorado en Música · Dirección Orquestal","Profesorado","https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof.-y-Lic.-Direccion-Orquestal.pdf", musOrq(true));
+
+      // --- 21. TECNICATURA EN SONIDO Y GRABACIÓN ---
+      const tecSonido = makeCareer(
+        "tec_sonido_grabacion",
+        "Tecnicatura en Sonido y Grabación",
+        "Tecnicatura",
+        "https://fba.unlp.edu.ar/tecnicatura-en-sonido-y-grabacion/",
+        [
+          { title: "1° Año", subjects: [
+            ["—","Introducción a la Producción y el Análisis Musical","Anual",[],[],"S1A"],
+            ["—","Educación Auditiva","Anual",[],[],"S1B"],
+            ["—","Acústica Musical","Anual",[],[],"S1C"],
+            ["—","Instrumento Introductorio (Piano o Guitarra)","Anual",[],[],"S1D"],
+            ["—","Electrónica I","Cuatrimestral",[],[],"S1E"],
+            ["—","Electrónica II","Cuatrimestral",["S1E"],["S1E"],"S1F"]
+          ]},
+          { title: "2° Año", subjects: [
+            ["—","Análisis de Recursos I","Cuatrimestral",["S1A"],[],"S2A"],
+            ["—","Análisis de Recursos II","Cuatrimestral",["S2A"],[],"S2B"],
+            ["—","Lenguaje Musical I","Anual",["S1B"],[],"S2C"],
+            ["—","Producción y Análisis Musical – Sonido","Anual",["S1A"],[],"S2D"],
+            ["—","Tecnología I","Cuatrimestral",["S1C","S1F"],[],"S2E"],
+            ["—","Tecnología II","Cuatrimestral",["S2E"],[],"S2F"],
+            ["—","Software de Grabación I","Cuatrimestral",["S1C"],[],"S2G"],
+            ["—","Software de Grabación II","Cuatrimestral",["S2G"],[],"S2H"],
+            ["—","Sonido I – (AA)","Anual",["S1C"],[],"S2I"]
+          ]},
+          { title: "3° Año", subjects: [
+            ["—","Sonido II – (AA)","Anual",["S2I"],[],"S3A"],
+            ["—","Técnicas de Mezcla y Masterización I","Cuatrimestral",["S2H","S2F"],[],"S3B"],
+            ["—","Técnicas de Mezcla y Masterización II","Cuatrimestral",["S3B"],[],"S3C"],
+            ["—","Taller de Sonido en Vivo I","Cuatrimestral",["S2F"],[],"S3D"],
+            ["—","Taller de Sonido en Vivo II","Cuatrimestral",["S3D"],[],"S3E"],
+            ["—","Montaje y edición I – (AA)","Cuatrimestral",["S2I"],[],"S3F"],
+            ["—","Montaje y edición II – (AA)","Cuatrimestral",["S3F"],[],"S3G"],
+            ["—","Seminario","Cuatrimestral",[],[],"S3H"],
+            ["—","Práctica Profesional supervisada","Anual",["S2F","S2H","S2I"],[],"S3I"]
+          ]}
+        ]
+      );
+
+      return [
+        licPlastica, profPlastica, tecFoto,
+        licMM, profMM,
+        di, profDI,
+        aaDirFoto, aaGuion, aaRealizacion, aaTeoria, aaProf,
+        licHda, profHda,
+        licMusComp, profMusComp, licMusCoral, profMusCoral, licMusOrq, profMusOrq,
+        tecSonido
+      ];
+    })();
+
+
+    // === UNLP Facultad de Ciencias Médicas (5 carreras oficiales) ===
+    const UNLP_MED_NEW_CAREERS = (() => {
+      const makeCareer = (id, name, type, sourceUrl, cycleDefs, extra = {}) => {
+        const prefix = "UNLP_MED_" + id.toUpperCase() + "_";
+        const keyMap = {};
+        cycleDefs.forEach((cy, ci) => {
+          cy.subjects.forEach((s, si) => {
+            const rawKey = s[0] || `C${ci+1}S${si+1}`;
+            let sid = prefix + String(rawKey).replace(/[^A-Za-z0-9_]/g, "_");
+            let suffix = 2;
+            const baseSid = sid;
+            while (SUBJECTS_DB[sid]) { sid = baseSid + "_" + suffix++; }
+            keyMap[String(rawKey)] = sid;
+            SUBJECTS_DB[sid] = {
+              code: s[0] || "—",
+              name: s[1],
+              regime: s[2] || "Cuatrimestral"
+            };
+            s.__sid = sid;
+          });
+        });
+        let order = 1;
+        const cycles = cycleDefs.map(cy => ({
+          title: cy.title,
+          subjects: cy.subjects.map(s => ({
+            id: s.__sid,
+            order: order++,
+            prereq: (s[3] || []).map(k => keyMap[String(k)]).filter(Boolean),
+            prereqExam: (s[4] || []).map(k => keyMap[String(k)]).filter(Boolean)
+          }))
+        }));
+        return Object.assign({
+          id: "unlp_med_" + id,
+          name,
+          type,
+          faculty: "UNLP",
+          facultyGroup: "UNLP Médicas",
+          cycles,
+          sourceUrl
+        }, extra);
+      };
+
+      // Tuple: [code, name, regime, prereqRegularArr, prereqFinalArr]
+      const enfermeria = makeCareer(
+        "enfermeria",
+        "Enfermería Universitaria",
+        "Pregrado",
+        "https://www.med.unlp.edu.ar/index.php/carreras/enfermeria-universitaria/plan-de-estudio?view=category&id=246",
+        [
+          { title: "1° Año", subjects: [
+            ["1", "Cultura, Estado y Salud", "Cuatrimestral", [], []],
+            ["2", "Fundamentos, Prácticas y Tendencias en Enfermería", "Cuatrimestral", [], []],
+            ["3", "Bases de Biofísica y Bioquímica", "Cuatrimestral", [], []],
+            ["4", "Estructura y Función del Cuerpo Humano", "Anual", [], []],
+            ["5", "Introducción a la Microbiología y Parasitología", "Cuatrimestral", [], []],
+            ["6", "Fundamentos de Farmacología y Toxicología", "Cuatrimestral", [], []],
+            ["7", "Atención de Enfermería en Salud Materno Infantil I", "Cuatrimestral", ["2"], []]
+          ]},
+          { title: "2° Año", subjects: [
+            ["8", "Atención de Enfermería en Salud Materno Infantil II", "Cuatrimestral", ["7"], []],
+            ["9", "Atención de Enfermería en Salud del Adulto y Anciano", "Anual", ["4"], []],
+            ["10", "Fundamentos de Nutrición y Dietética", "Cuatrimestral", [], []]
+          ]},
+          { title: "3° Año", subjects: [
+            ["11", "Investigación en Salud", "Cuatrimestral", ["1"], []],
+            ["12", "Enfermería en Salud Mental", "Cuatrimestral", ["9"], []],
+            ["13", "Gestión de Servicios de Salud", "Cuatrimestral", [], []],
+            ["14", "Educación y Salud", "Cuatrimestral", [], []],
+            ["15", "Aspectos Ético-Legales de la Práctica Profesional", "Cuatrimestral", [], []],
+            ["16", "Gestión de Servicios de Enfermería", "Cuatrimestral", ["13"], []],
+            ["17", "Enfermería y la Salud Comunitaria", "Cuatrimestral", ["14"], []],
+            ["18", "Inglés I", "Cuatrimestral", [], []],
+            ["19", "Inglés II", "Cuatrimestral", ["18"], []],
+            ["20", "Informática I", "Cuatrimestral", [], []],
+            ["21", "Informática II", "Cuatrimestral", ["20"], []],
+            ["22", "Práctica Final Obligatoria", "Cuatrimestral", ["11","12","13","14","15","16","17"], ["1","2","3","4","5","6","7","8","9","10"]]
+          ]}
+        ]
+      );
+
+      const nutricion = makeCareer(
+        "nutricion",
+        "Licenciatura en Nutrición",
+        "Licenciatura",
+        "https://www.med.unlp.edu.ar/index.php/carreras/lic-en-obstetricia/plan-de-estudio?view=category&id=247",
+        [
+          { title: "1° Año", subjects: [
+            ["1", "Bioquímica", "Anual", [], []],
+            ["2", "Anatomía", "Cuatrimestral", [], []],
+            ["3", "Biología e Introducción a la Biología Molecular", "Cuatrimestral", [], []],
+            ["4", "Elementos de Física y Matemática", "Cuatrimestral", [], []],
+            ["5", "Introducción al Proceso Intelectual", "Cuatrimestral", [], []],
+            ["6", "Fisiología", "Cuatrimestral", ["2","3"], []],
+            ["7", "Educación para la Salud", "Cuatrimestral", [], []],
+            ["8", "Estadística", "Cuatrimestral", ["4"], []],
+            ["9", "Informática", "Cuatrimestral (final obligatorio)", [], []]
+          ]},
+          { title: "2° Año", subjects: [
+            ["10", "Bromatología", "Anual", ["3","4","6"], ["1","2"]],
+            ["11", "Fisiopatología", "Anual", ["3","4","6"], ["1","2"]],
+            ["12", "Nutrición Normal del Adulto", "Anual", ["3","4","6"], ["1","2"]],
+            ["13", "Técnica Dietética", "Anual", ["3","4","6"], ["1","2"]],
+            ["14", "Laboratorio de Gastronomía I", "Anual", ["3","4","6"], ["1","2"]],
+            ["15", "Socioantropología", "Cuatrimestral", ["3","4","6"], ["1","2"]],
+            ["16", "Introducción a la Salud Pública", "Cuatrimestral", ["3","4","6","15"], ["1","2","7"]]
+          ]},
+          { title: "3° Año", subjects: [
+            ["17", "Economía, Desarrollo y Seguridad Alimentaria", "Anual", ["12","13","14"], ["10","11"]],
+            ["18", "Nutrición Normal del Niño", "Anual", ["12","13","14"], ["10","11"]],
+            ["19", "Dietoterapia del Adulto", "Anual", ["12","13","14"], ["10","11"]],
+            ["20", "Nutrición en Salud Pública", "Anual", ["12","13","14"], ["10","11","16"]],
+            ["21", "Microbiología y Parasitología", "Cuatrimestral", ["12","13","14"], ["10","11"]],
+            ["22", "Metodología de la Investigación", "Cuatrimestral", ["12","13","14"], ["10","11"]],
+            ["23", "Elementos de Didáctica y Pedagogía", "Cuatrimestral", ["12","13","14","15"], ["10","11"]],
+            ["24", "Psicología de la Nutrición", "Cuatrimestral", ["12","13","14","15"], ["10","11"]],
+            ["25", "Tecnología Alimentaria", "Anual", ["12","13","14"], ["10","11"]],
+            ["26", "Laboratorio de Gastronomía II", "Cuatrimestral", ["12","13","14"], ["10","11"]],
+            ["27", "Inglés Técnico", "Anual (final obligatorio)", [], []]
+          ]},
+          { title: "4° Año", subjects: [
+            ["28", "Educación Alimentario Nutricional", "Anual", ["18","23","25"], ["12","13","21"]],
+            ["29", "Dietoterapia del Niño", "Anual", ["18","25"], ["12","13","21"]],
+            ["30", "Administración de Servicios de Alimentación", "Anual", ["17","18","25"], ["12","13","21","26"]],
+            ["31", "Técnica Dietoterápica", "Anual", ["18","25"], ["12","13","21","26"]],
+            ["32", "Epidemiología de la Nutrición", "Cuatrimestral", ["18","25"], ["12","13","21","22"]],
+            ["33", "Evaluación Nutricional", "Anual", ["18","25"], ["12","13","21"]],
+            ["34", "Ética y Ejercicio Profesional", "Cuatrimestral", ["18","25"], ["12","13","21"]],
+            ["35", "Ambiente y Nutrición", "Cuatrimestral", ["18","25"], ["12","13","21"]],
+            ["36", "Planificación General y Sanitaria", "Cuatrimestral", ["17","18","20","25"], ["12","13","21"]],
+            ["37", "Política Alimentaria", "Cuatrimestral", ["18","25","32","36"], ["12","13","20","21"]],
+            ["38", "Seminario: Farmacología y Nutrición", "Cuatrimestral", ["18","25"], ["13","19","21"]],
+            ["39", "Seminario: Habilidades de Consejería Nutricional", "Cuatrimestral", ["18","25"], ["12","13","21","23","24"]]
+          ]},
+          { title: "5° Año · Seminarios y PFO", subjects: [
+            ["40", "Principios de la Comunicación Social (Opt.)", "Cuatrimestral", [], ["23","24"]],
+            ["41", "Extensión Rural (Opt.)", "Cuatrimestral", [], ["17","28"]],
+            ["42", "Introducción a la Nutrigenómica (Opt.)", "Cuatrimestral", [], ["25"]],
+            ["43", "Finanzas y Costos Alimentarios (Opt.)", "Cuatrimestral", [], ["17","30"]],
+            ["44", "Nutrición y Deportes (Opt.)", "Cuatrimestral", [], ["18"]],
+            ["45", "Informática Aplicada a Trabajos Científicos (Opt.)", "Cuatrimestral", [], ["32"]],
+            ["46", "Servicios de Comida: de la Vianda a la Industria (Opt.)", "Cuatrimestral", ["30"], ["25","26"]],
+            ["47", "Seminario Obligatorio: Trabajo Final", "Cuatrimestral", [], []],
+            ["48", "PFO · Administración de Servicios de Alimentación", "Cuatrimestral (300 hs)", [], ["28","29","30","31","32","33","34","35","36","37"]],
+            ["49", "PFO · Clínica y Dietoterapia", "Cuatrimestral (250 hs)", [], ["28","29","30","31","32","33","34","35","36","37"]],
+            ["50", "PFO · Salud Pública", "Cuatrimestral (300 hs)", [], ["28","29","30","31","32","33","34","35","36","37"]]
+          ]}
+        ]
+      );
+
+      const obstetricia = makeCareer(
+        "obstetricia",
+        "Licenciatura en Obstetricia",
+        "Licenciatura",
+        "https://www.med.unlp.edu.ar/index.php/carreras/lic-en-obstetricia/plan-de-estudio",
+        [
+          { title: "1° Año", subjects: [
+            ["1", "Obstetricia Normal", "Anual", [], []],
+            ["2", "Anatomía, Histología y Embriología", "Anual", [], []],
+            ["4", "Biología Celular y Genética", "Cuatrimestral", [], []],
+            ["5", "Ciencias Sociales y Obstetricia", "Cuatrimestral", [], []],
+            ["12", "Psicología", "Bimestral", [], []]
+          ]},
+          { title: "2° Año", subjects: [
+            ["7", "Obstetricia Patológica", "Anual", ["1"], []],
+            ["17", "La Salud Materno Infantil", "Cuatrimestral", [], []],
+            ["9", "Microbiología, Parasitología", "Anual", ["4"], []],
+            ["10", "Farmacología General", "Cuatrimestral", [], []],
+            ["11", "Epidemiología", "Cuatrimestral", [], []],
+            ["18", "Educación para la Salud Reproductiva", "Cuatrimestral", [], []],
+            ["3", "Fisiología Humana", "Anual", ["2","4"], []]
+          ]},
+          { title: "3° Año", subjects: [
+            ["13", "Clínica Obstétrica Normal y Patológica", "Anual", ["1","7"], []],
+            ["22", "Salud Pública", "Cuatrimestral", ["5","11"], []],
+            ["8", "Neonatología Normal y Patológica", "Anual", ["1","7"], []],
+            ["6", "Investigación en Salud", "Cuatrimestral", [], []],
+            ["16", "Terapéutica: Bases Farmacológicas", "Anual", ["10"], []]
+          ]},
+          { title: "4° Año", subjects: [
+            ["20", "Taller de Tesis – Tesina Final", "Anual", ["6"], []],
+            ["14", "Enfermedades Infecciosas", "Anual", ["9","10","11","16"], []],
+            ["19", "Ética, Deontología y Obstetricia Legal", "Anual", [], []],
+            ["21", "Informática Aplicada a las Cs. de la Salud", "Cuatrimestral", [], []],
+            ["15", "Inglés Técnico", "Anual", [], []],
+            ["23", "Práctica Final Obligatoria", "Anual (700 hs)", [], []]
+          ]}
+        ]
+      );
+
+      const medicina = makeCareer(
+        "medicina",
+        "Medicina",
+        "Grado",
+        "https://www.med.unlp.edu.ar/index.php/carreras/medicina/plan-de-estudio",
+        [
+          { title: "1° Año", subjects: [
+            ["M1_1", "Anatomía", "Anual", [], []],
+            ["M1_2", "Biología", "Anual", [], []],
+            ["M1_3", "Ciencias Sociales y Medicina", "Cuatrimestral", [], []],
+            ["M1_4", "Citología, Histología y Embriología", "Anual", [], []],
+            ["M1_5", "Informática Básica", "Bimestral", [], []],
+            ["M1_O1", "Ciencias Exactas (Opt.)", "Cuatrimestral", [], []],
+            ["M1_O2", "Seminario en Investigación Científica (Opt.)", "Cuatrimestral", [], []]
+          ]},
+          { title: "2° Año", subjects: [
+            ["M2_1", "Bioquímica y Biología Molecular", "Anual", ["M1_4"], ["M1_2"]],
+            ["M2_2", "Epidemiología", "Bimestral", ["M1_3"], []],
+            ["M2_3", "Fisiología y Física Biológica", "Anual", ["M1_1","M1_2"], ["M1_4"]],
+            ["M2_4", "Psicología Médica", "Bimestral", ["M1_1"], []],
+            ["M2_O1", "Ecología Humana y Promoción de la Salud (Opt.)", "Bimestral", [], []],
+            ["M2_O2", "Historia de la Medicina (Opt.)", "Bimestral", [], []]
+          ]},
+          { title: "3° Año", subjects: [
+            ["M3_1", "Farmacología Básica", "Anual", [], ["M2_1","M2_3"]],
+            ["M3_2", "Informática Médica", "Bimestral", [], ["M1_5"]],
+            ["M3_3", "Microbiología y Parasitología", "Anual", [], ["M2_1","M2_3"]],
+            ["M3_4", "Patología", "Anual", ["M1_2"], ["M1_1","M2_3"]],
+            ["M3_5", "Salud y Medicina Comunitaria", "Cuatrimestral", ["M2_2"], ["M1_3"]],
+            ["M3_6", "Semiología", "Anual", [], ["M1_1","M2_1","M2_3"]],
+            ["M3_7", "Inglés Médico", "Anual", [], ["M1_1","M1_3","M2_3"]],
+            ["M3_O1", "Genética (Opt.)", "Bimestral", ["M1_2"], []],
+            ["M3_O2", "Inmunología (Opt.)", "Bimestral", ["M2_1","M2_3"], []],
+            ["M3_O3", "Salud Ambiental (Opt.)", "Bimestral", ["M1_3"], []],
+            ["M3_O4", "Estadística Aplicada a Ciencias de la Salud (Opt.)", "Cuatrimestral", [], []],
+            ["M3_O5", "Neuroanatomía Semiológica (Opt.)", "Trimestral", [], []]
+          ]},
+          { title: "4° Año", subjects: [
+            ["M4_1", "Cirugía I", "Bimestral", ["M3_1"], ["M3_4","M3_6"]],
+            ["M4_2", "Dermatología", "Bimestral", ["M3_4","M3_6"], []],
+            ["M4_3", "Diagnóstico y Terapéutica por Imágenes Módulo 1", "Bimestral", ["M3_4","M3_6"], []],
+            ["M4_4", "Farmacología Aplicada", "Cuatrimestral", ["M3_1"], ["M3_4","M3_6"]],
+            ["M4_5", "Infectología", "Bimestral", ["M3_1","M3_3"], ["M3_4","M3_6"]],
+            ["M4_6", "Medicina Interna I", "Anual", ["M3_1","M3_3"], ["M3_4","M3_6"]],
+            ["M4_7", "Neurología", "Bimestral", ["M3_4","M3_6"], []],
+            ["M4_8", "Oftalmología", "Bimestral", ["M1_1"], ["M2_1","M2_3"]],
+            ["M4_9", "Ortopedia y Traumatología", "Bimestral", ["M3_4","M3_6"], []],
+            ["M4_10", "Otorrinolaringología", "Bimestral", ["M3_4","M3_6"], []],
+            ["M4_11", "Psiquiatría Módulo 1", "Bimestral", ["M2_4","M3_1"], []],
+            ["M4_12", "Salud Pública Módulo 1", "Cuatrimestral", ["M3_5"], []],
+            ["M4_13", "Urología", "Bimestral", ["M3_4","M3_6"], []],
+            ["M4_O1", "Bioquímica Clínica I (Opt.)", "Bimestral", ["M2_1"], []],
+            ["M4_O2", "Filosofía Médica (Opt.)", "Bimestral", ["M1_3"], []],
+            ["M4_O3", "Medicina General y Familiar (Opt.)", "Cuatrimestral", [], []],
+            ["M4_O4", "Nutrición Clínica (Opt.)", "Cuatrimestral", ["M2_1","M2_3"], []]
+          ]},
+          { title: "5° Año", subjects: [
+            ["M5_1", "Cirugía II", "Bimestral", ["M4_1"], []],
+            ["M5_2", "Deontología Médica y Medicina Legal", "Bimestral", ["M3_4","M3_6"], []],
+            ["M5_3", "Diagnóstico y Terapéutica por Imágenes Módulo 2", "Bimestral", ["M4_3"], []],
+            ["M5_4", "Ginecología", "Cuatrimestral", ["M4_1","M4_4","M4_5"], []],
+            ["M5_5", "Medicina Interna II", "Anual", ["M3_1","M3_3"], ["M3_4","M3_6"]],
+            ["M5_6", "Obstetricia", "Bimestral", ["M4_1","M4_4","M4_5"], []],
+            ["M5_7", "Pediatría", "Anual", ["M3_1","M4_5"], []],
+            ["M5_8", "Psiquiatría Módulo 2", "Bimestral", ["M4_11"], []],
+            ["M5_9", "Salud Pública Módulo 2", "Cuatrimestral", ["M4_12"], []],
+            ["M5_10", "Terapia Intensiva", "Cuatrimestral", ["M3_1","M3_6","M4_1"], []],
+            ["M5_11", "Toxicología", "Bimestral", ["M3_4","M3_6"], []],
+            ["M5_O1", "Bioética (Opt.)", "Bimestral", [], []],
+            ["M5_O2", "Bioquímica Clínica II (Opt.)", "Bimestral", ["M2_1"], []],
+            ["M5_O3", "Calidad de la Atención Médica (Opt.)", "Cuatrimestral", [], []],
+            ["M5_O4", "Cirugía de Tórax (Opt.)", "Bimestral", ["M4_1"], []],
+            ["M5_O5", "Discapacidad Intelectual (Opt.)", "Cuatrimestral", ["M3_6"], []],
+            ["M5_O6", "Enfermedad Crónica de Alto Impacto Familiar (Opt.)", "Cuatrimestral", [], []],
+            ["M5_O7", "Enfermedades Poco Frecuentes en Medicina (Opt.)", "Cuatrimestral", [], []],
+            ["M5_O8", "Neurocirugía (Opt.)", "Cuatrimestral", [], []],
+            ["M5_O9", "Trasplante de Órganos (Opt.)", "Semestral", ["M3_6","M4_1"], []]
+          ]},
+          { title: "6° Año", subjects: [
+            ["M6_PFO", "Práctica Final Obligatoria (PFO)", "Anual (1400 hs)", [], []]
+          ]}
+        ]
+      );
+
+      const cardiologia = makeCareer(
+        "cardiologia",
+        "Tecnicatura en Prácticas Cardiológicas",
+        "Tecnicatura",
+        "https://www.med.unlp.edu.ar/index.php/carreras/tec-en-practicas-cardiologicas/plan-de-estudio",
+        [
+          { title: "1° Año", subjects: [
+            ["C1_1", "Prácticas Cardiológicas y Salud", "Cuatrimestral", [], []],
+            ["C1_2", "Anatomía y Fisiología Cardiovascular", "Anual", [], []],
+            ["C1_3", "Microbiología y Parasitología", "Cuatrimestral", [], []],
+            ["C1_4", "Fundamentos de la Práctica Cardiológica", "Anual", [], []]
+          ]},
+          { title: "2° Año", subjects: [
+            ["C2_1", "Cardiología Clínica", "Anual", [], []],
+            ["C2_2", "Electrocardiografía", "Anual", ["C2_1"], []],
+            ["C2_3", "Ultrasonido en Cardiología", "Anual", ["C2_1"], []],
+            ["C2_4", "Psicología Social e Institucional", "Cuatrimestral", [], []],
+            ["C2_5", "Inglés Técnico I", "Cuatrimestral", [], []],
+            ["C2_6", "Inglés Técnico II", "Cuatrimestral", ["C2_5"], []]
+          ]},
+          { title: "3° Año", subjects: [
+            ["C3_1", "Cardiología Nuclear", "Anual", [], []],
+            ["C3_2", "Hemodinamia y Cardiología Intervencionista", "Anual", [], []],
+            ["C3_3", "Rehabilitación Cardíaca", "Anual", [], []],
+            ["C3_4", "Ética y Marco Legal Profesional", "Cuatrimestral", [], []],
+            ["C3_5", "Informática I", "Cuatrimestral", [], []],
+            ["C3_6", "Informática II", "Cuatrimestral", ["C3_5"], []]
+          ]}
+        ]
+      );
+
+      return [enfermeria, nutricion, obstetricia, medicina, cardiologia];
+    })();
+
+
+    // === UNLP Facultad de Ciencias Veterinarias (3 carreras oficiales) ===
+    const UNLP_VET_NEW_CAREERS = (() => {
+      const makeCareer = (id, name, type, sourceUrl, cycleDefs, extra = {}) => {
+        const prefix = "UNLP_VET_" + id.toUpperCase() + "_";
+        const keyMap = {};
+        cycleDefs.forEach((cy, ci) => {
+          cy.subjects.forEach((s, si) => {
+            const rawKey = s[0] || `C${ci+1}S${si+1}`;
+            let sid = prefix + String(rawKey).replace(/[^A-Za-z0-9_]/g, "_");
+            let suffix = 2;
+            const baseSid = sid;
+            while (SUBJECTS_DB[sid]) { sid = baseSid + "_" + suffix++; }
+            keyMap[String(rawKey)] = sid;
+            SUBJECTS_DB[sid] = {
+              code: s[0] || "—",
+              name: s[1],
+              regime: s[2] || "Cuatrimestral"
+            };
+            s.__sid = sid;
+          });
+        });
+        let order = 1;
+        const cycles = cycleDefs.map(cy => ({
+          title: cy.title,
+          subjects: cy.subjects.map(s => ({
+            id: s.__sid,
+            order: order++,
+            prereq: (s[3] || []).map(k => keyMap[String(k)]).filter(Boolean),
+            prereqExam: (s[4] || []).map(k => keyMap[String(k)]).filter(Boolean)
+          }))
+        }));
+        return Object.assign({
+          id: "unlp_vet_" + id,
+          name,
+          type,
+          faculty: "UNLP",
+          facultyGroup: "UNLP Veterinarias",
+          cycles,
+          sourceUrl
+        }, extra);
+      };
+
+      // 1. Medicina Veterinaria (Plan 406/14 — APO = prereq, EFI = prereqExam)
+      const vet = makeCareer(
+        "medicina_veterinaria",
+        "Medicina Veterinaria",
+        "Grado",
+        "https://www.fcv.unlp.edu.ar/wp-content/uploads/2024/03/CORRELATIVIDADES-DEL-PLAN-406-14.pdf",
+        [
+          { title: "1° Año", subjects: [
+            ["V1_1", "Bioquímica", "Cuatrimestral (1°)", [], []],
+            ["V1_2", "Biofísica", "Cuatrimestral (1°)", [], []],
+            ["V1_3", "Biología Celular y del Desarrollo", "Cuatrimestral (1°)", [], []],
+            ["V1_4", "Embriología y Anatomía Sistemática", "Cuatrimestral (1°)", [], []],
+            ["V1_5", "Bioestadística", "Cuatrimestral (1°)", [], []],
+            ["V1_6", "Fisicoquímica Aplicada a la Fisiología Veterinaria", "Cuatrimestral (2°)", ["V1_2","V1_1"], []],
+            ["V1_7", "Histología", "Cuatrimestral (2°)", ["V1_3"], []],
+            ["V1_8", "Microbiología I", "Cuatrimestral (2°)", ["V1_3","V1_1"], []]
+          ]},
+          { title: "2° Año", subjects: [
+            ["V2_1", "Fisiología", "Cuatrimestral (1°)", ["V1_6"], ["V1_4","V1_7"]],
+            ["V2_2", "Anatomía Veterinaria", "Cuatrimestral (1°)", ["V1_4"], []],
+            ["V2_3", "Microbiología II", "Cuatrimestral (1°)", ["V1_7","V1_8"], []],
+            ["V2_4", "Inmunobiología Animal Básica", "Cuatrimestral (1°)", ["V1_1","V1_8"], ["V1_7"]],
+            ["V2_5", "Economía General y Sociología", "Cuatrimestral (1°)", ["V1_5"], []],
+            ["V2_6", "Patología General Veterinaria", "Cuatrimestral (2°)", ["V1_6","V2_4"], ["V1_4","V1_7"]],
+            ["V2_7", "Parasitología", "Cuatrimestral (2°)", ["V1_6","V1_5"], ["V1_7","V1_8"]],
+            ["V2_8", "Epidemiología y Salud Pública Básica", "Cuatrimestral (2°)", ["V1_5"], []]
+          ]},
+          { title: "3° Año", subjects: [
+            ["V3_1", "Patología Especial", "Cuatrimestral (1°)", ["V2_1","V2_2","V2_3","V2_7","V2_6"], []],
+            ["V3_2", "Nutrición Animal y Alimentos", "Cuatrimestral (1°)", ["V2_7","V2_1","V2_2","V2_5"], []],
+            ["V3_3", "Zootecnia General", "Cuatrimestral (1°)", ["V2_1","V2_2","V2_5"], []],
+            ["V3_4", "Farmacología General", "Cuatrimestral (1°)", ["V2_1","V2_2","V2_6"], []],
+            ["V3_5", "Genética General", "Cuatrimestral (1°)", ["V2_6"], []],
+            ["V3_6", "Semiología", "Cuatrimestral (2°)", ["V2_1","V2_2","V2_6"], []],
+            ["V3_7", "Genética de Poblaciones y Mejoramiento Animal", "Cuatrimestral (2°)", ["V3_3","V3_5"], []],
+            ["V3_8", "Inglés Técnico", "Cuatrimestral (2°)", [], []],
+            ["V3_9", "Farmacología Especial y Toxicología", "Cuatrimestral (2°)", ["V2_3","V2_7","V3_4"], []]
+          ]},
+          { title: "4° Año", subjects: [
+            ["V4_1", "Producción de Aves y Pilíferos", "Cuatrimestral (1°)", ["V3_2","V3_7"], []],
+            ["V4_2", "Infectología, Zoonosis y Enfermedades Exóticas y Emergentes", "Cuatrimestral (1°)", ["V3_6","V3_1","V3_9"], []],
+            ["V4_3", "Cirugía General I", "Cuatrimestral (1°)", ["V3_6","V3_1","V3_9"], []],
+            ["V4_4", "Producción de Bovinos de Carne", "Cuatrimestral (1°)", ["V3_3","V3_2","V3_1","V3_4","V3_7"], []],
+            ["V4_5", "Epidemiología y Salud Pública Aplicada", "Cuatrimestral (1°)", ["V3_1","V3_6","V3_9","V3_3"], []],
+            ["V4_6", "Producción Porcina", "Cuatrimestral (2°)", ["V3_6","V3_3","V3_2","V3_1","V3_4","V3_7"], []],
+            ["V4_7", "Producción Equina", "Cuatrimestral (2°)", ["V3_6","V3_3","V3_2","V3_1","V3_4","V3_7"], []],
+            ["V4_8", "Producción Ovina y Caprina", "Cuatrimestral (2°)", ["V3_6","V3_3","V3_2","V3_1","V3_4","V3_7"], []],
+            ["V4_9", "Enfermedades de los Rumiantes y Cerdos", "Cuatrimestral (2°)", ["V3_3","V3_2","V3_6","V3_9","V4_2","V4_4","V4_5"], []],
+            ["V4_10", "Producción de Bovinos de Leche", "Cuatrimestral (2°)", ["V3_6","V3_3","V3_2","V3_1","V3_4","V3_7"], []],
+            ["V4_11", "Gestión de Empresas y Economía Agraria", "Cuatrimestral (2°)", ["V3_2","V3_3","V3_7"], []]
+          ]},
+          { title: "5° Año", subjects: [
+            ["V5_1", "Enfermedades de los Caninos y Felinos Domésticos", "Cuatrimestral (1°)", ["V4_2","V4_3"], []],
+            ["V5_2", "Tecnología Aplicada a los Productos Alimenticios", "Cuatrimestral (1°)", ["V4_2","V4_9","V4_5","V4_4","V4_10","V4_1"], []],
+            ["V5_3", "Enfermedades de las Aves y los Pilíferos", "Cuatrimestral (1°)", ["V4_1","V4_2"], []],
+            ["V5_4", "Enfermedades de los Equinos", "Cuatrimestral (1°)", ["V4_7"], []],
+            ["V5_5", "Teriogenología", "Cuatrimestral (1°)", ["V4_2","V4_5","V4_4","V4_10","V4_6","V4_8","V4_9"], []],
+            ["V5_6", "Bromatología, Higiene e Inspección de Productos Alimenticios", "Cuatrimestral (2°)", ["V5_2"], []],
+            ["V5_7", "Análisis Clínicos Veterinarios", "Cuatrimestral (2°)", ["V4_9","V5_4","V5_1"], []],
+            ["V5_8", "Inmunobiología Animal Aplicada", "Cuatrimestral (2°)", ["V4_9","V5_3","V5_4","V5_1","V4_5","V4_2"], []],
+            ["V5_9", "Métodos Complementarios de Diagnóstico", "Cuatrimestral (2°)", ["V5_4","V5_1"], []],
+            ["V5_10", "Introducción a la Ciencia de Animales de Laboratorio", "Cuatrimestral (2°)", ["V4_2"], []],
+            ["V5_11", "Biotecnología de la Reproducción", "Cuatrimestral (2°)", ["V5_5"], []],
+            ["V5_12", "Cirugía General II y Anestesiología", "Cuatrimestral (2°)", ["V4_9","V5_4","V5_1","V5_5"], []]
+          ]},
+          { title: "6° Año", subjects: [
+            ["V6_1", "Clínica de Equinos", "Cuatrimestral (1°)", ["V5_4","V5_9","V5_7","V5_8","V5_11","V5_12","V5_5"], []],
+            ["V6_2", "Clínica y Sanidad de los Cerdos", "Cuatrimestral (1°)", ["V5_7","V5_8","V5_11","V5_5"], []],
+            ["V6_3", "Clínica de Caninos y Felinos", "Cuatrimestral (1°)", ["V5_1","V5_9","V5_7","V5_5"], []],
+            ["V6_4", "Clínica y Sanidad de los Rumiantes", "Cuatrimestral (1°)", ["V4_9","V5_7","V5_8","V5_5"], []],
+            ["V6_5", "Bienestar Animal", "Cuatrimestral (1°)", [], []],
+            ["V6_6", "Ética y Legislación Veterinaria", "Cuatrimestral (1°)", ["V5_6"], []],
+            ["V6_7", "Electivo 1", "Cuatrimestral (2°)", [], []],
+            ["V6_8", "Electivo 2", "Cuatrimestral (2°)", [], []],
+            ["V6_9", "Electivo 3", "Cuatrimestral (2°)", [], []],
+            ["V6_10", "Prácticas Pre-Profesionales", "Cuatrimestral (2°)", ["V6_1","V6_2","V6_3","V6_4","V5_6","V5_11"], []]
+          ]}
+        ]
+      );
+
+      // 2. Microbiología (Plan 2023 — 3640 hs; tabla oficial sin PDF de correlatividades publicado)
+      const micro = makeCareer(
+        "microbiologia",
+        "Microbiología",
+        "Grado",
+        "https://www.fcv.unlp.edu.ar/wp-content/uploads/2024/03/PLAN-DE-ESTUDIOS-2023.pdf",
+        [
+          { title: "1° Año", subjects: [
+            ["M1_1", "Biología General", "Cuatrimestral (1°)", [], []],
+            ["M1_2", "Química I", "Cuatrimestral (1°)", [], []],
+            ["M1_3", "Álgebra", "Cuatrimestral (1°)", [], []],
+            ["M1_4", "Física", "Cuatrimestral (1°)", [], []],
+            ["M1_5", "Biología Celular y Molecular", "Cuatrimestral (2°)", [], []],
+            ["M1_6", "Anatomía e Histología Básica", "Cuatrimestral (2°)", [], []],
+            ["M1_7", "Química Biológica", "Cuatrimestral (2°)", [], []],
+            ["M1_8", "Cálculo", "Cuatrimestral (2°)", [], []],
+            ["M1_9", "Química II", "Cuatrimestral (2°)", [], []]
+          ]},
+          { title: "2° Año", subjects: [
+            ["M2_1", "Fisiología General", "Cuatrimestral (1°)", [], []],
+            ["M2_2", "Genética General y Microbiana", "Cuatrimestral (1°)", [], []],
+            ["M2_3", "Patología General", "Cuatrimestral (1°)", [], []],
+            ["M2_4", "Microbiología General", "Cuatrimestral (1°)", [], []],
+            ["M2_5", "Inmunología General y Molecular", "Cuatrimestral (1°)", [], []],
+            ["M2_6", "Bacteriología General", "Cuatrimestral (2°)", [], []],
+            ["M2_7", "Sistema Científico y Tecnológico", "Cuatrimestral (2°)", [], []],
+            ["M2_8", "Inglés Técnico", "Cuatrimestral (2°)", [], []],
+            ["M2_9", "Bioinformática", "Cuatrimestral (2°)", [], []],
+            ["M2_10", "Bioestadística", "Cuatrimestral (2°)", [], []]
+          ]},
+          { title: "3° Año", subjects: [
+            ["M3_1", "Parasitología General", "Cuatrimestral (1°)", [], []],
+            ["M3_2", "Micología General", "Cuatrimestral (1°)", [], []],
+            ["M3_3", "Virología General", "Cuatrimestral (1°)", [], []],
+            ["M3_4", "Epidemiología", "Cuatrimestral (1°)", [], []],
+            ["M3_5", "Farmacología y Toxicología Aplicada a la Microbiología", "Cuatrimestral (1°)", [], []],
+            ["M3_6", "Análisis Inmunológicos Aplicados a la Microbiología", "Cuatrimestral (2°)", [], []],
+            ["M3_7", "Herramientas de Ingeniería Genética", "Cuatrimestral (2°)", [], []],
+            ["M3_8", "Análisis Genéticos Aplicados a la Microbiología", "Cuatrimestral (2°)", [], []],
+            ["M3_9", "Laboratorio Clínico Comparado", "Cuatrimestral (2°)", [], []],
+            ["M3_10", "Técnicas de Muestreo", "Cuatrimestral (2°)", [], []]
+          ]},
+          { title: "4° Año", subjects: [
+            ["M4_1", "Ingeniería Genética Aplicada", "Cuatrimestral (1°)", [], []],
+            ["M4_2", "Microbiología Clínica Humana I", "Cuatrimestral (1°)", [], []],
+            ["M4_3", "Microbiología Clínica Animal", "Cuatrimestral (1°)", [], []],
+            ["M4_4", "Inmunoprofilaxis e Inmunoterapia", "Cuatrimestral (1°)", [], []],
+            ["M4_5", "Animales de Laboratorio", "Cuatrimestral (1°)", [], []],
+            ["M4_6", "Bioprocesos", "Cuatrimestral (2°)", [], []],
+            ["M4_7", "Microbiología Clínica Humana II", "Cuatrimestral (2°)", [], []],
+            ["M4_8", "Microbiología y Tecnología de los Alimentos", "Cuatrimestral (2°)", [], []],
+            ["M4_9", "Producción de Biológicos", "Cuatrimestral (2°)", [], []],
+            ["M4_10", "Microbiología Ambiental", "Cuatrimestral (2°)", [], []]
+          ]},
+          { title: "5° Año", subjects: [
+            ["M5_1", "Microbiología de las Enfermedades Infecciosas", "Cuatrimestral (1°)", [], []],
+            ["M5_2", "Microbiología Aplicada a la Inocuidad de los Alimentos", "Cuatrimestral (1°)", [], []],
+            ["M5_3", "Gestión y Acreditación de Laboratorio", "Cuatrimestral (1°)", [], []],
+            ["M5_4", "Gestión de Plagas y Biorremediación", "Cuatrimestral (1°)", [], []],
+            ["M5_5", "Prevención y Control de Enfermedades Zoonóticas", "Cuatrimestral (1°)", [], []],
+            ["M5_6", "Gestión de Calidad", "Cuatrimestral (2°)", [], []],
+            ["M5_7", "Bioética y Legislación", "Cuatrimestral (2°)", [], []],
+            ["M5_8", "Horas de Optativas (120 hs)", "Cuatrimestral (2°)", [], []],
+            ["M5_9", "Práctica Preprofesional (300 hs)", "Cuatrimestral (2°)", [], []]
+          ]}
+        ]
+      );
+
+      // 3. Tecnicatura Superior Universitaria en Producción Agropecuaria (PDF oficial 2025 — 1800 hs)
+      const agro = makeCareer(
+        "produccion_agropecuaria",
+        "Tecnicatura Superior Universitaria en Producción Agropecuaria",
+        "Tecnicatura",
+        "https://www.fcv.unlp.edu.ar/wp-content/uploads/2025/07/ASIGNATURAS-DE-LA-CARRERA-DE-TECNICO-SUPERIOR-UNIVERSITARIO-EN-PRODUCCION-AGROPECUARIA-1.pdf",
+        [
+          { title: "1° Año", subjects: [
+            ["CE1I", "Física Aplicada I", "Cuatrimestral", [], []],
+            ["CE2I", "Química Aplicada I", "Cuatrimestral", [], []],
+            ["CE3I", "Matemática Aplicada", "Cuatrimestral", [], []],
+            ["CE4I", "Estadística Aplicada", "Cuatrimestral", [], []],
+            ["PA1I", "Fisiología Aplicada en Producción Bovina", "Cuatrimestral", [], []],
+            ["PA2I", "Cría Bovina", "Anual", [], []],
+            ["PV1I", "Morfo-fisiología Vegetal Aplicada en Producción", "Cuatrimestral", [], []],
+            ["PV2I", "Manejo y Conservación de Suelos", "Anual", [], []],
+            ["PV3I", "Maquinaria Agrícola I", "Cuatrimestral", [], []],
+            ["GA1I", "Introducción a los Sistemas Productivos Agropecuarios", "Cuatrimestral", [], []],
+            ["RH1I", "Creatividad", "Cuatrimestral", [], []],
+            ["GA2I", "Administración", "Anual", [], []],
+            ["GA3I", "Economía Agropecuaria", "Cuatrimestral", [], []],
+            ["PA3I", "Práctica Profesional en Producción Animal I", "Anual", [], []],
+            ["PV4I", "Práctica Profesional en Producción Vegetal I", "Anual", [], []]
+          ]},
+          { title: "2° Año", subjects: [
+            ["CE5II", "Física Aplicada II", "Cuatrimestral", ["CE1I"], []],
+            ["CE6II", "Química Aplicada II", "Cuatrimestral", ["CE2I"], []],
+            ["CE7II", "Informática I", "Anual", [], []],
+            ["PA4II", "Invernada Bovina", "Anual", ["PA2I"], []],
+            ["PA5II", "Producción de Leche I", "Anual", ["PA1I"], []],
+            ["PV5II", "Maquinaria Agrícola II", "Cuatrimestral", ["PV3I"], []],
+            ["PV6II", "Producción de Trigo, Cebada y Avena", "Anual", ["PV2I"], []],
+            ["RH2II", "Competencias Emprendedoras", "Cuatrimestral", [], []],
+            ["GA4II", "Gestión de Empresas Agropecuarias", "Anual", ["GA2I"], []],
+            ["GA5II", "Comercialización", "Cuatrimestral", ["GA3I"], []],
+            ["RH3II", "Inglés Técnico I", "Cuatrimestral", [], []],
+            ["PA6II", "Práctica Profesional en Producción Animal II", "Anual", ["PA3I"], []],
+            ["PV7II", "Práctica Profesional en Producción Vegetal II", "Anual", ["PV4I"], []]
+          ]},
+          { title: "3° Año", subjects: [
+            ["CE8III", "Informática II", "Cuatrimestral", ["CE7II"], []],
+            ["RH4III", "Inglés Técnico II", "Anual", ["RH3II"], []],
+            ["GA6III", "Agricultura Familiar y Desarrollo Rural", "Cuatrimestral", ["GA4II"], []],
+            ["PA7III", "Fisiología Aplicada en Producción Porcina", "Cuatrimestral", ["PA1I"], []],
+            ["PA8III", "Producción Porcina", "Anual", [], []],
+            ["PA9III", "Producción de Leche II", "Cuatrimestral", ["PA5II"], []],
+            ["PV8III", "Producción de Maíz, Sorgo y Otros", "Cuatrimestral", ["PV2I"], []],
+            ["PV9III", "Producción de Soja y Girasol", "Anual", ["PV2I"], []],
+            ["RH5III", "Formación de Equipos de Trabajo y Empresa Familiar", "Anual", [], []],
+            ["GA7III", "Proyectos Productivos y Planes de Negocio", "Anual", ["GA4II"], []],
+            ["RH6III", "Negociación y Resolución de Conflictos", "Cuatrimestral", [], []],
+            ["PA10III", "Práctica Profesional en Producción Animal III", "Anual", ["PA6II"], []],
+            ["PV10III", "Práctica Profesional en Producción Vegetal III", "Anual", ["PV7II"], []]
+          ]}
+        ]
+      );
+
+      return [vet, micro, agro];
+    })();
+
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNLA_NEW_CAREERS, ...UNLP_FBA_NEW_CAREERS, ...UNLP_MED_NEW_CAREERS, ...UNLP_VET_NEW_CAREERS, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, ...UNQ_ECONOMIA_ADMIN_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -12751,6 +13995,274 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         <line x1="32" y1="12" x2="32" y2="30" stroke="#3d2909" stroke-width="1.8"/>
         <circle cx="32" cy="31" r="3" fill="#291d0b"/>
         <rect x="23" y="43" width="18" height="8" rx="1.8" fill="#4f6070" stroke="#e6c473" stroke-width="1.3"/>`,
+      // === UNLa · 12 nuevos medallones temáticos (Civ V BNW 64x64) ===
+      capitol: `
+        <defs>
+          <radialGradient id="bg-cap" cx="50%" cy="28%" r="76%"><stop offset="0%" stop-color="#53689c"/><stop offset="56%" stop-color="#212d52"/><stop offset="100%" stop-color="#0b1022"/></radialGradient>
+          <linearGradient id="mb-cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7efe0"/><stop offset="100%" stop-color="#c4b393"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-cap)"/>
+        <line x1="32" y1="9" x2="32" y2="17" stroke="#f0c869" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="32" cy="9" r="2" fill="#f7da88"/>
+        <path d="M18 30 A14 13 0 0 1 46 30 Z" fill="url(#mb-cap)" stroke="#5c4b2b" stroke-width="1"/>
+        <path d="M26 30 A6 13 0 0 1 32 17 A6 13 0 0 1 38 30" fill="none" stroke="#b8a582" stroke-width="1"/>
+        <rect x="13" y="30" width="38" height="4" rx="1" fill="#e6c473" stroke="#5b3e0f" stroke-width="1"/>
+        <rect x="16" y="34" width="5" height="16" fill="url(#mb-cap)"/>
+        <rect x="24.5" y="34" width="5" height="16" fill="url(#mb-cap)"/>
+        <rect x="34.5" y="34" width="5" height="16" fill="url(#mb-cap)"/>
+        <rect x="43" y="34" width="5" height="16" fill="url(#mb-cap)"/>
+        <rect x="10" y="50" width="44" height="5" rx="1" fill="#e6c473" stroke="#5b3e0f" stroke-width="1"/>`,
+      diplomacy: `
+        <defs>
+          <radialGradient id="bg-dip" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#3c7da8"/><stop offset="56%" stop-color="#173859"/><stop offset="100%" stop-color="#071524"/></radialGradient>
+          <radialGradient id="gl-dip" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#8be0ff"/><stop offset="60%" stop-color="#2c7cb0"/><stop offset="100%" stop-color="#0f3554"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-dip)"/>
+        <circle cx="32" cy="31" r="16" fill="url(#gl-dip)" stroke="#f2cf78" stroke-width="1.8"/>
+        <ellipse cx="32" cy="31" rx="7.5" ry="16" fill="none" stroke="#e9f7ff" stroke-width="1.3" opacity="0.85"/>
+        <line x1="16.5" y1="25" x2="47.5" y2="25" stroke="#e9f7ff" stroke-width="1.2" opacity="0.75"/>
+        <line x1="16.5" y1="37" x2="47.5" y2="37" stroke="#e9f7ff" stroke-width="1.2" opacity="0.75"/>
+        <path d="M12 41 C18 52, 46 52, 52 41" fill="none" stroke="#f2cf78" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M13 36 C10 43, 14 49, 20 51" fill="none" stroke="#7fe3a2" stroke-width="2" stroke-linecap="round"/>
+        <path d="M51 36 C54 43, 50 49, 44 51" fill="none" stroke="#7fe3a2" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="32" cy="11" r="2.2" fill="#ffe699"/>`,
+      justice: `
+        <defs>
+          <radialGradient id="bg-jus" cx="50%" cy="28%" r="76%"><stop offset="0%" stop-color="#9e4552"/><stop offset="56%" stop-color="#4c1b24"/><stop offset="100%" stop-color="#1d090d"/></radialGradient>
+          <linearGradient id="gd-jus" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fae096"/><stop offset="55%" stop-color="#cfa044"/><stop offset="100%" stop-color="#755215"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-jus)"/>
+        <path d="M32 10 L50 18 V33 C50 44 41.5 51 32 55 C22.5 51 14 44 14 33 V18 Z" fill="#2c1016" fill-opacity="0.72" stroke="url(#gd-jus)" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="32" y1="19" x2="32" y2="44" stroke="#f5d57e" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="21" y1="24" x2="43" y2="24" stroke="#f5d57e" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M21 24 L17 34 H25 Z" fill="#f5d57e" fill-opacity="0.88" stroke="#664510" stroke-width="0.9"/>
+        <path d="M43 24 L39 34 H47 Z" fill="#f5d57e" fill-opacity="0.88" stroke="#664510" stroke-width="0.9"/>
+        <rect x="26" y="43" width="12" height="3.2" rx="1.2" fill="#f5d57e"/>`,
+      industrial_design: `
+        <defs>
+          <radialGradient id="bg-ind" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#8c633b"/><stop offset="56%" stop-color="#3f2b18"/><stop offset="100%" stop-color="#170f08"/></radialGradient>
+          <linearGradient id="br-ind" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe29a"/><stop offset="100%" stop-color="#b8842a"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-ind)"/>
+        <path d="M12 46 H52 M12 36 H52 M22 14 V52 M42 14 V52" stroke="#f5d57e" stroke-width="0.7" opacity="0.22"/>
+        <polygon points="32,29 44,36 44,48 32,54 20,48 20,36" fill="#2d4f63" fill-opacity="0.7" stroke="#8be0ff" stroke-width="1.5" stroke-linejoin="round"/>
+        <polyline points="20,36 32,42 44,36" fill="none" stroke="#8be0ff" stroke-width="1.3"/>
+        <line x1="32" y1="42" x2="32" y2="54" stroke="#8be0ff" stroke-width="1.3"/>
+        <path d="M30 15 L17 44 M34 15 L47 44" stroke="url(#br-ind)" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="32" cy="14" r="4" fill="url(#br-ind)" stroke="#4f360c" stroke-width="1"/>
+        <path d="M18 33 A17 17 0 0 0 46 33" fill="none" stroke="#ffe7a6" stroke-width="1.5" stroke-dasharray="2.5 2"/>`,
+      typography: `
+        <defs>
+          <radialGradient id="bg-typ" cx="50%" cy="28%" r="76%"><stop offset="0%" stop-color="#487d63"/><stop offset="56%" stop-color="#1c3d2f"/><stop offset="100%" stop-color="#091812"/></radialGradient>
+          <linearGradient id="gd-typ" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff0c4"/><stop offset="100%" stop-color="#cfa044"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-typ)"/>
+        <rect x="11" y="11" width="42" height="42" rx="4" fill="#10241b" fill-opacity="0.55" stroke="#e6c473" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="36" fill="url(#gd-typ)" stroke="#4f360c" stroke-width="0.9">Aa</text>
+        <line x1="16" y1="46" x2="48" y2="46" stroke="#8ff0c2" stroke-width="1.2" opacity="0.8"/>`,
+      orchestra: `
+        <defs>
+          <radialGradient id="bg-orc" cx="46%" cy="28%" r="76%"><stop offset="0%" stop-color="#8a4475"/><stop offset="56%" stop-color="#3f1a36"/><stop offset="100%" stop-color="#180814"/></radialGradient>
+          <linearGradient id="wd-orc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e89a56"/><stop offset="60%" stop-color="#a85520"/><stop offset="100%" stop-color="#5c280a"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-orc)"/>
+        <path d="M35 12 C39 10, 44 13, 42 18 L39 24 C45 27, 46 34, 41 39 C45 45, 39 54, 29 53 C20 52, 17 44, 22 38 C19 32, 23 26, 29 25 Z" fill="url(#wd-orc)" stroke="#f7da88" stroke-width="1.3"/>
+        <line x1="36" y1="16" x2="29" y2="46" stroke="#ffecc2" stroke-width="1.3"/>
+        <line x1="39" y1="17" x2="32" y2="47" stroke="#ffecc2" stroke-width="1.1"/>
+        <line x1="14" y1="48" x2="51" y2="21" stroke="#f5d57e" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="27" cy="40" r="1.4" fill="#2d1204"/>
+        <circle cx="36" cy="42" r="1.4" fill="#2d1204"/>`,
+      nutrition: `
+        <defs>
+          <radialGradient id="bg-nut" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#569463"/><stop offset="56%" stop-color="#204a2b"/><stop offset="100%" stop-color="#0a1d0f"/></radialGradient>
+          <linearGradient id="bw-nut" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7efe0"/><stop offset="100%" stop-color="#cbb892"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-nut)"/>
+        <path d="M16 33 H48 C48 45, 41 51, 32 51 C23 51, 16 45, 16 33 Z" fill="url(#bw-nut)" stroke="#5c4b2b" stroke-width="1.2"/>
+        <rect x="24" y="50" width="16" height="3.2" rx="1.5" fill="#e6c473"/>
+        <circle cx="26" cy="29" r="5.5" fill="#e35d52" stroke="#7d221c" stroke-width="1"/>
+        <circle cx="38" cy="29" r="5" fill="#f5b841" stroke="#8a5a10" stroke-width="1"/>
+        <path d="M32 30 C32 22, 34 15, 41 13 C41 20, 38 26, 32 30 Z" fill="#7ee89c" stroke="#1e5e32" stroke-width="1"/>
+        <path d="M31 28 C27 21, 22 17, 17 18 C20 24, 25 28, 31 28 Z" fill="#a8f5b8" stroke="#1e5e32" stroke-width="1"/>`,
+      logistics: `
+        <defs>
+          <radialGradient id="bg-log" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#4e6f8c"/><stop offset="56%" stop-color="#1d3145"/><stop offset="100%" stop-color="#0a131c"/></radialGradient>
+          <linearGradient id="bx-log" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7d588"/><stop offset="100%" stop-color="#ad7926"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-log)"/>
+        <polygon points="32,14 48,23 32,32 16,23" fill="#ffe6a8" stroke="#5b3e0f" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="16,23 32,32 32,49 16,40" fill="url(#bx-log)" stroke="#5b3e0f" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="48,23 32,32 32,49 48,40" fill="#c78e30" stroke="#5b3e0f" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M24 18.5 L40 27.5" stroke="#8a5a10" stroke-width="2"/>
+        <path d="M10 47 C20 55, 44 55, 54 45" fill="none" stroke="#7fe3ff" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="55,41 54,48 48,45" fill="#7fe3ff"/>`,
+      rail_signal: `
+        <defs>
+          <radialGradient id="bg-rsg" cx="50%" cy="26%" r="76%"><stop offset="0%" stop-color="#355d7d"/><stop offset="56%" stop-color="#14293d"/><stop offset="100%" stop-color="#07101a"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-rsg)"/>
+        <rect x="29" y="13" width="6" height="40" fill="#a8b5c2" stroke="#2c3a47" stroke-width="1"/>
+        <rect x="22" y="11" width="20" height="31" rx="8" fill="#1e242b" stroke="#e6c473" stroke-width="2"/>
+        <circle cx="32" cy="19.5" r="4.5" fill="#ff5a52"/>
+        <circle cx="32" cy="29.5" r="4.5" fill="#ffd154"/>
+        <circle cx="32" cy="39.5" r="4.5" fill="#52f29c"/>
+        <line x1="14" y1="53" x2="50" y2="53" stroke="#e6c473" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18 53 L26 44 M46 53 L38 44" stroke="#8ba2b8" stroke-width="2"/>`,
+      urban_eco: `
+        <defs>
+          <radialGradient id="bg-uec" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#3d8a78"/><stop offset="56%" stop-color="#14453d"/><stop offset="100%" stop-color="#061c1a"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-uec)"/>
+        <rect x="13" y="29" width="11" height="23" fill="#d9c69e" stroke="#4f4024" stroke-width="1"/>
+        <rect x="26" y="19" width="12" height="33" fill="#f0e2c2" stroke="#4f4024" stroke-width="1"/>
+        <rect x="40" y="25" width="11" height="27" fill="#cbb68c" stroke="#4f4024" stroke-width="1"/>
+        <path d="M29 24 H35 M29 29 H35 M29 34 H35 M16 34 H21 M16 39 H21 M43 30 H48 M43 35 H48" stroke="#2c5e54" stroke-width="1.8"/>
+        <path d="M12 46 C22 57, 46 56, 54 38 C46 39, 39 43, 35 49 C29 45, 20 43, 12 46 Z" fill="#6ee89e" stroke="#185432" stroke-width="1.2"/>
+        <circle cx="48" cy="14" r="4.5" fill="#ffe184"/>`,
+      nursing: `
+        <defs>
+          <radialGradient id="bg-nur" cx="50%" cy="28%" r="76%"><stop offset="0%" stop-color="#3f8f94"/><stop offset="56%" stop-color="#15444d"/><stop offset="100%" stop-color="#061b20"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-nur)"/>
+        <path d="M32 51 C20 42, 12 34, 12 24 C12 17, 17 12, 23.5 12 C27.5 12, 30.5 14.5, 32 17.5 C33.5 14.5, 36.5 12, 40.5 12 C47 12, 52 17, 52 24 C52 34, 44 42, 32 51 Z" fill="#d94e5a" stroke="#f7da88" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="29" y="22" width="6" height="18" rx="1.2" fill="#fff7eb"/>
+        <rect x="23" y="28" width="18" height="6" rx="1.2" fill="#fff7eb"/>`,
+      tourism_compass: `
+        <defs>
+          <radialGradient id="bg-tco" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#3e8ab8"/><stop offset="56%" stop-color="#154063"/><stop offset="100%" stop-color="#06192b"/></radialGradient>
+          <radialGradient id="fc-tco" cx="45%" cy="35%" r="60%"><stop offset="0%" stop-color="#fff8e6"/><stop offset="100%" stop-color="#d4bf92"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-tco)"/>
+        <circle cx="32" cy="32" r="20" fill="url(#fc-tco)" stroke="#e6c473" stroke-width="3"/>
+        <circle cx="32" cy="32" r="16" fill="none" stroke="#8a6c2e" stroke-width="1"/>
+        <polygon points="32,14 36,32 32,32" fill="#c93e38"/>
+        <polygon points="32,14 28,32 32,32" fill="#f06e67"/>
+        <polygon points="32,50 36,32 32,32" fill="#2c3f52"/>
+        <polygon points="32,50 28,32 32,32" fill="#52728f"/>
+        <polygon points="14,32 32,28.5 32,35.5" fill="#8a6c2e" opacity="0.6"/>
+        <polygon points="50,32 32,28.5 32,35.5" fill="#b89446" opacity="0.6"/>
+        <circle cx="32" cy="32" r="3" fill="#f7d57e" stroke="#4f360c" stroke-width="1"/>`,
+      // === UNLP Facultad de Artes · 10 nuevos medallones temáticos (Civ V BNW 64x64) ===
+      camera: `
+        <defs>
+          <radialGradient id="bg-cam" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#3c6fa3"/><stop offset="56%" stop-color="#173252"/><stop offset="100%" stop-color="#071324"/></radialGradient>
+          <radialGradient id="ln-cam" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#a8f0ff"/><stop offset="50%" stop-color="#22689c"/><stop offset="100%" stop-color="#0b1d30"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-cam)"/>
+        <rect x="11" y="21" width="42" height="28" rx="4.5" fill="#2c333b" stroke="#e6c473" stroke-width="2"/>
+        <path d="M22 21 L25.5 14.5 H38.5 L42 21 Z" fill="#3d4652" stroke="#e6c473" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="32" cy="35" r="10.5" fill="#182028" stroke="#f5d57e" stroke-width="2"/>
+        <circle cx="32" cy="35" r="7.2" fill="url(#ln-cam)"/>
+        <circle cx="29" cy="32" r="2.2" fill="#ffffff" opacity="0.8"/>
+        <circle cx="46" cy="27" r="2" fill="#ff7d70"/>`,
+      clapperboard: `
+        <defs>
+          <radialGradient id="bg-clp" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#9e4d3a"/><stop offset="56%" stop-color="#471f17"/><stop offset="100%" stop-color="#1a0906"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-clp)"/>
+        <rect x="12" y="26" width="40" height="25" rx="3" fill="#212529" stroke="#e6c473" stroke-width="2"/>
+        <path d="M16 36 H48 M16 43 H38" stroke="#e6c473" stroke-width="1.6" opacity="0.65"/>
+        <g transform="rotate(-11 12 26)">
+          <rect x="12" y="16" width="40" height="9.5" rx="2" fill="#1c1f24" stroke="#e6c473" stroke-width="1.6"/>
+          <polygon points="18,16 24,16 20,25.5 14,25.5" fill="#f7efe0"/>
+          <polygon points="30,16 36,16 32,25.5 26,25.5" fill="#f7efe0"/>
+          <polygon points="42,16 48,16 44,25.5 38,25.5" fill="#f7efe0"/>
+        </g>
+        <circle cx="15" cy="27" r="2" fill="#f7da88"/>`,
+      screenplay: `
+        <defs>
+          <radialGradient id="bg-scr" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#7c567a"/><stop offset="56%" stop-color="#362238"/><stop offset="100%" stop-color="#140c16"/></radialGradient>
+          <linearGradient id="pg-scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbf3df"/><stop offset="100%" stop-color="#d6c29a"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-scr)"/>
+        <path d="M17 12 H39 L47 20 V52 H17 Z" fill="url(#pg-scr)" stroke="#5b3e0f" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M39 12 V20 H47 Z" fill="#c9b183"/>
+        <line x1="22" y1="26" x2="41" y2="26" stroke="#5b4630" stroke-width="2" stroke-linecap="round"/>
+        <line x1="22" y1="32" x2="39" y2="32" stroke="#5b4630" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="22" y1="38" x2="35" y2="38" stroke="#5b4630" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="22" y1="44" x2="32" y2="44" stroke="#8a5a10" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M35 45 L49 30 L52 33 L38 48 L33 50 Z" fill="#f5c96b" stroke="#4f360c" stroke-width="1.1"/>`,
+      sculpt_craft: `
+        <defs>
+          <radialGradient id="bg-scl" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#9e6442"/><stop offset="56%" stop-color="#4a2b1a"/><stop offset="100%" stop-color="#1c0f08"/></radialGradient>
+          <linearGradient id="cl-scl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5e3c6"/><stop offset="100%" stop-color="#c2956e"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-scl)"/>
+        <path d="M24 14 H40 C42 18, 45 20, 44 25 C43 30, 48 34, 46 42 C44 47, 40 50, 32 50 C24 50, 20 47, 18 42 C16 34, 21 30, 20 25 C19 20, 22 18, 24 14 Z" fill="url(#cl-scl)" stroke="#5c3820" stroke-width="1.5"/>
+        <ellipse cx="32" cy="14" rx="8" ry="2.4" fill="#d4aa82" stroke="#5c3820" stroke-width="1.2"/>
+        <rect x="23" y="49" width="18" height="4" rx="1.5" fill="#e6c473" stroke="#5b3e0f" stroke-width="1"/>
+        <path d="M22 33 Q32 38 42 33" fill="none" stroke="#8c5432" stroke-width="1.4" opacity="0.7"/>`,
+      museum: `
+        <defs>
+          <radialGradient id="bg-mus" cx="50%" cy="26%" r="76%"><stop offset="0%" stop-color="#44698c"/><stop offset="56%" stop-color="#1b3047"/><stop offset="100%" stop-color="#09121e"/></radialGradient>
+          <linearGradient id="fr-mus" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fae096"/><stop offset="100%" stop-color="#b58328"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-mus)"/>
+        <rect x="13" y="15" width="38" height="32" rx="2.5" fill="url(#fr-mus)" stroke="#4f360c" stroke-width="1.4"/>
+        <rect x="18" y="20" width="28" height="22" fill="#214d63"/>
+        <circle cx="40" cy="26" r="3.4" fill="#ffe184"/>
+        <path d="M18 37 L26 28 L33 35 L39 30 L46 37 V42 H18 Z" fill="#4f9c7f"/>
+        <path d="M18 40 L29 33 L46 42 H18 Z" fill="#1e5c4a"/>
+        <rect x="18" y="50" width="28" height="3.5" rx="1.5" fill="#e6c473"/>`,
+      choir: `
+        <defs>
+          <radialGradient id="bg-cho" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#5d5cb0"/><stop offset="56%" stop-color="#27265c"/><stop offset="100%" stop-color="#0c0b24"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-cho)"/>
+        <path d="M19 46 C19 26, 20 18, 15 13 C22 14, 24 22, 24 30 V43" fill="none" stroke="#f5d57e" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M45 46 C45 26, 44 18, 49 13 C42 14, 40 22, 40 30 V43" fill="none" stroke="#f5d57e" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M18 46 H46 V51 H18 Z" fill="#e6c473" stroke="#4f360c" stroke-width="1"/>
+        <line x1="27" y1="19" x2="27" y2="46" stroke="#c7f5ff" stroke-width="1.3"/>
+        <line x1="32" y1="17" x2="32" y2="46" stroke="#ffe6a8" stroke-width="1.3"/>
+        <line x1="37" y1="19" x2="37" y2="46" stroke="#c7f5ff" stroke-width="1.3"/>
+        <path d="M14 13 C22 17, 42 17, 50 13" fill="none" stroke="#ffe6a8" stroke-width="2" stroke-linecap="round"/>`,
+      piano: `
+        <defs>
+          <radialGradient id="bg-pia" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#804054"/><stop offset="56%" stop-color="#381823"/><stop offset="100%" stop-color="#14080d"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-pia)"/>
+        <rect x="10" y="16" width="44" height="33" rx="3.5" fill="#181214" stroke="#e6c473" stroke-width="2.2"/>
+        <rect x="13" y="20" width="6.5" height="26" rx="1" fill="#fbf6e8"/>
+        <rect x="20.5" y="20" width="6.5" height="26" rx="1" fill="#fbf6e8"/>
+        <rect x="28" y="20" width="6.5" height="26" rx="1" fill="#fbf6e8"/>
+        <rect x="35.5" y="20" width="6.5" height="26" rx="1" fill="#fbf6e8"/>
+        <rect x="43" y="20" width="7" height="26" rx="1" fill="#fbf6e8"/>
+        <rect x="17.2" y="20" width="4.6" height="15.5" rx="1" fill="#1e1a1c"/>
+        <rect x="25" y="20" width="4.6" height="15.5" rx="1" fill="#1e1a1c"/>
+        <rect x="39.8" y="20" width="4.6" height="15.5" rx="1" fill="#1e1a1c"/>`,
+      gamepad: `
+        <defs>
+          <radialGradient id="bg-gmp" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#3d63b8"/><stop offset="56%" stop-color="#192a59"/><stop offset="100%" stop-color="#080e24"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-gmp)"/>
+        <path d="M18 22 H46 C51 22, 55 27, 54 34 L52 44 C51 48, 46 49, 43 46 L38 41 H26 L21 46 C18 49, 13 48, 12 44 L10 34 C9 27, 13 22, 18 22 Z" fill="#1e2a3d" stroke="#e6c473" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M21 28 V36 M17 32 H25" stroke="#8be0ff" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="43" cy="29" r="2.2" fill="#ff7d70"/>
+        <circle cx="47" cy="33" r="2.2" fill="#7ef2c8"/>
+        <circle cx="43" cy="36.5" r="2.2" fill="#ffe184"/>
+        <circle cx="39" cy="33" r="2.2" fill="#8be0ff"/>`,
+      pedagogy: `
+        <defs>
+          <radialGradient id="bg-ped" cx="48%" cy="28%" r="76%"><stop offset="0%" stop-color="#3d8c6f"/><stop offset="56%" stop-color="#174536"/><stop offset="100%" stop-color="#061c15"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-ped)"/>
+        <path d="M12 24 C20 20, 27 21, 32 25 C37 21, 44 20, 52 24 V47 C44 43, 37 44, 32 48 C27 44, 20 43, 12 47 Z" fill="#f7efe0" stroke="#e6c473" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="32" y1="25" x2="32" y2="48" stroke="#9e7b30" stroke-width="2"/>
+        <path d="M32 10 L17 17 L32 24 L47 17 Z" fill="#2c3a47" stroke="#f5d57e" stroke-width="1.6" stroke-linejoin="round"/>
+        <line x1="47" y1="17" x2="47" y2="27" stroke="#f5d57e" stroke-width="2"/>
+        <circle cx="47" cy="28" r="2" fill="#f5d57e"/>`,
+      editing_tape: `
+        <defs>
+          <radialGradient id="bg-edt" cx="48%" cy="26%" r="76%"><stop offset="0%" stop-color="#6e4aa3"/><stop offset="56%" stop-color="#2e1b4d"/><stop offset="100%" stop-color="#110820"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#bg-edt)"/>
+        <rect x="10" y="15" width="44" height="34" rx="3.5" fill="#181224" stroke="#e6c473" stroke-width="1.8"/>
+        <rect x="14" y="21" width="18" height="6" rx="1.5" fill="#7fe3ff"/>
+        <rect x="34" y="21" width="16" height="6" rx="1.5" fill="#f5c96b"/>
+        <rect x="18" y="30" width="24" height="6" rx="1.5" fill="#ff8f80"/>
+        <rect x="14" y="39" width="32" height="5" rx="1.5" fill="#7ef2a2"/>
+        <line x1="31" y1="13" x2="31" y2="51" stroke="#fff4d1" stroke-width="2"/>
+        <polygon points="27,13 35,13 31,19" fill="#fff4d1"/>`,
     };
 
     const ALL_MEDALLIONS = Object.assign({}, AUD_ICONS, PUB_ICONS, DER_ICONS, EXT_ICONS);
@@ -12831,8 +14343,9 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (/seguridad informatica|ciberseguridad|criptograf/.test(n)) return "lock";
       if (/higiene|seguridad industrial|seguridad e higiene|seguridad en el trabajo|seguridad y salud|riesgos del trabajo|siniestros/.test(n)) return "shield";
 
-      // Ferroviaria (FI)
-      if (/ferroviar|material rodante|traccion|vias? y obras|superestructura ferroviaria|senalamiento ferroviario|infraestructura ferroviaria|trenes?/.test(n)) return "train";
+      // Ferroviaria (FI / UNLa) — Señalamiento, electrificación e infraestructura vs. material rodante/transporte
+      if (/senalamiento|electrificacion|infraestructura ferroviaria|vias? y obras|superestructura ferroviaria|energia ferroviaria|telecomunicaciones ferroviarias/.test(n)) return "rail_signal";
+      if (/ferroviar|material rodante|traccion|trenes?|locomotora/.test(n)) return "train";
       // Arquitectura naval / náutica (UNQ)
       if (/naval|nautic|buque|embarcacion|hidrostatic|casco|propulsion marina|estabilidad i|estabilidad ii|diseno de embarcaciones/.test(n)) return "anchor";
 
@@ -12840,8 +14353,12 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (/zootecni|bovin|lecher|ganader|animal|rumiante|porcin|avicult|equin|ovino|caprino|apicult|acuicult|zoolog|pasto|forraje|pastura|reproduccion|bienestar animal|faena|carnic|veterinar|anatomia y fisiologia animal|nutricion animal|sanidad animal/.test(n)) return "cow";
       // Agrarias · Maquinaria / Agronomía
       if (/maquinaria agricola|mecanizacion|agropecuaria|agronom|rural|labranza|cosecha|tractor/.test(n)) return "tractor";
+      // Nutrición / Dietoterapia / Culinaria (UNLa) vs. Bromatología / Tecnología de Alimentos
+      if (/nutricion|dietoterapia|culinari|evaluacion nutricional|alimentacion saludable|dietetic|metabolismo/.test(n)) return "nutrition";
       // Agrarias · Alimentos / Agroalimentaria
-      if (/aliment|bromatolog|inocuidad|agroaliment|conservacion de|lacteo|panific|enolog|frutihortic|nutricion|gastronom|bebida|fermentac/.test(n)) return "apple";
+      if (/aliment|bromatolog|inocuidad|agroaliment|conservacion de|lacteo|panific|enolog|frutihortic|gastronom|bebida|fermentac/.test(n)) return "apple";
+      // Gestión Ambiental Urbana / Ciudad y Territorio (UNLa)
+      if (/problematica urbana|ciudad y territorio|geografia urbana|urbanismo|ordenamiento territorial|ambiental urbana|cartografia|fotointerpretacion/.test(n)) return "urban_eco";
       // Agrarias · Suelos / Agua / Ambiente / Clima
       if (/edafolog|suelo|clima|agrometeorolog|meteorolog|riego|drenaje|cuenca|hidrolog|hidraulic|ecolog|ambiental|ambiente|residuos|contaminac|sustentab|energias renovables|impacto ambiental|topograf|geodesia/.test(n)) return "soil";
       // Agrarias · Plantas / Botánica / Agroecología
@@ -12852,27 +14369,45 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       // Química / Petroquímica / Laboratorio
       if (/quimic|bioquimic|analitica|laboratorio|petroquimic|reactivo|estequiometr|organica|inorganica|cromatograf|espectroscop|polimero/.test(n)) return "flask";
 
-      // Salud / Enfermería / Terapia Ocupacional / Geriatría
-      if (/enfermer|anatomia|fisiologia|clinic|salud|geriatr|persona mayor|terapia ocupacional|ocupacion|farmacolog|patolog|hospital|pediatr|obstetric|rehabilitac|epidemiolog|cuidados|atencion primaria|primeros auxilios|neuroanatomia/.test(n)) return "stethoscope";
+      // Enfermería / Cuidados / Salud Colectiva / Materno-Infantil (UNLa)
+      if (/enfermer|materno|infantil|cuidado|atencion primaria|salud colectiva|salud comunitaria|primeros auxilios|pediatr|obstetric/.test(n)) return "nursing";
+      // Salud / Anatomía / Terapia Ocupacional / Geriatría
+      if (/anatom|fisiolog|clinic|salud|geriatr|persona mayor|terapia ocupacional|ocupacion|farmacolog|patolog|hospital|rehabilitac|epidemiolog|neuroanatomia/.test(n)) return "stethoscope";
 
+      // Turismo / Espacios turísticos / Patrimonio (UNLa) vs. Hotelería / Alojamiento
+      if (/espacios turisticos|circuitos|patrimonio|turismo cultural|geografia turistica|servicios turisticos|guia/.test(n)) return "tourism_compass";
       // Hotelería / Turismo
-      if (/hoteler|turism|hospitalidad|viaje|alojamiento|destino|servicios turisticos|recreacion/.test(n)) return "hotel";
+      if (/hoteler|turism|hospitalidad|viaje|alojamiento|destino|recreacion/.test(n)) return "hotel";
 
       // Contabilidad / Costos / Impuestos / Auditoría / Valuación
       if (/contabil|contable|costos|impuesto|tributari|auditoria|valuacion|balance|estados contables|liquidacion|presupuesto|matematica financiera|calculo financiero|impuestos/.test(n)) return "calculator";
 
-      // Música / Audio / Electroacústica / Sonido (UNQ Artes)
-      if (/electroacustic|acustic|audio|sonido|sonor|sintesis|mezcla|masteriz|grabacion/.test(n)) return "waveform";
-      if (/musica|musical|armonia|melodia|ritmo|composicion|instrumento|solfeo|audioperceptiva|coro|orquesta|ejecucion/.test(n)) return "music";
+      // Música / Audio / Electroacústica / Orquesta / Coro / Piano (UNQ / UNLa / UNLP FBA)
+      if (/direccion coral|practica coral|tecnica vocal|arreglos vocales|trabajo corporal|coro/.test(n)) return "choir";
+      if (/lectura pianistica|instrumento introductorio|contrapunto|audioperceptiva|educacion auditiva|lenguaje musical tonal|piano/.test(n)) return "piano";
+      if (/electroacustic|acustic|\baudio\b|sonido|sonor|sintesis|mezcla|masteriz|grabacion/.test(n)) return "waveform";
+      if (/orquest|camara|instrument|ensamble|violin|cello|flauta|clarinete|trompeta|arpa|percusion|director|direccion orquestal/.test(n)) return "orchestra";
+      if (/musica|musical|armonia|melodia|ritmo|composicion|solfeo|ejecucion/.test(n)) return "music";
       // Artes / Diseño / Espacios verdes / Imagen
       if (/espacios verdes|paisaj|parque/.test(n)) return "sprout";
-      if (/arte|artist|dibujo|pintura|estetica|lenguaje visual|ilustracion|grabado|escultura|composicion visual|visual|morfologia|color/.test(n)) return "palette";
-      if (/cine|audiovisual|video|animacion|montaje|edicion de video|fotograf|iluminacion/.test(n)) return "film";
+      // UNLP FBA · Fotografía, Cine/Realización, Guión, Post/Animación, Videojuegos, Escultura/Talleres, Museo/Historia del Arte
+      if (/fotograf|fotoquimic|direccion de fotografia/.test(n)) return "camera";
+      if (/postproduccion|animacion multimedial|animacion|computacion grafica|imagen digital|taller de diseno digital|lenguaje de los nuevos medios/.test(n)) return "editing_tape";
+      if (/entornos virtuales|videojuego|simulacion|experiencias interactivas|narrativas transmedia|narrativas multisensoriales|poeticas tecnologicas|narrativas interactivas/.test(n)) return "gamepad";
+      if (/guion|narrativa|estructuras de ficcion|analisis y critica|produccion de textos/.test(n)) return "screenplay";
+      if (/realizacion|montaje|edicion|direccion de actores|generos y estilos|documental|cine|audiovisual|video|iluminacion/.test(n)) return "clapperboard";
+      if (/historia del arte|historiografia|museolog|gestion cultural|patrimonio cultural|teoria del arte|estetica|epistemologia de las artes/.test(n)) return "museum";
+      if (/taller basico|taller complementario|procedimientos de las artes|escultura|ceramica|muralismo|grabado|escenograf/.test(n)) return "sculpt_craft";
+      if (/arte|artist|dibujo|pintura|lenguaje visual|ilustracion|composicion visual|visual|morfologia|color/.test(n)) return "palette";
 
       // Ingeniería · Electrónica / Control / Robótica / Energía
       if (/electrotecn|electronic|robotic|sensor|actuador|control automatico|automatiz|circuito|electricid|maquinas electricas|energia|potencia|plc|neumatic|oleohidraulic|senales|redes de comunicacion industriales/.test(n)) return "circuit";
+      // Diseño Industrial (UNLa) — antes de Ingeniería Industrial para no mezclar taller de diseño con fábrica
+      if (/diseno industrial|ergonomia|modelado digital|materiales y procesos|desarrollos visuales|morfologia|prototip|maquet/.test(n)) return "industrial_design";
+      // Logística / Transporte y Distribución / Supply Chain (UNLa)
+      if (/logistic|supply chain|distribucion|cadena de suministro|almacen|inventario|flota|cargas|transporte/.test(n)) return "logistics";
       // Ingeniería · Industrial / Operaciones / Planta / Calidad
-      if (/industrial|operaciones|planta|logistica|calidad|supply chain|procesos|manufactur|seguridad e higiene|estudio del trabajo|mantenimiento/.test(n)) return "factory";
+      if (/industrial|operaciones|planta|calidad|procesos|manufactur|seguridad e higiene|estudio del trabajo|mantenimiento/.test(n)) return "factory";
       // Ingeniería · Mecánica / Mecatrónica / Máquinas
       if (/mecanic|mecatronic|maquina|mecanismo|fabricacion|soldadura|metrolog|cnc|diseno de componentes|elementos de maquinas|ingenieria/.test(n)) return "gear";
       // Física / Termodinámica / Materiales / Estática / Fluidos
@@ -12892,8 +14427,14 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       // Matemática / Estadística / Probabilidad / Biometría
       if (/matemat|algebra|geometri|calculo|analisis matematic|probabilid|estadistic|biometr|investigacion operativa|ecuaciones/.test(n)) return "chart";
 
+      // Relaciones Internacionales / Diplomacia (UNLa)
+      if (/relaciones internacionales|politica internacional|politica latinoamericana|economia internacional|derecho internacional|diplomaci|geopolit|cooperacion internacional|sistema internacional/.test(n)) return "diplomacy";
+      // Derechos Humanos / Justicia / Seguridad Ciudadana / Criminología (UNLa)
+      if (/derechos humanos|acceso a la justicia|justicia|criminolog|seguridad ciudadana|sistemas de seguridad|democracia y derechos/.test(n)) return "justice";
+      // Ciencia Política / Gobierno / Estado / Administración Pública (UNLa)
+      if (/ciencia politica|teoria politica|teoria del estado|gobierno local|administracion publica|politicas publicas|opinion publica|estado y|estado,|politica comparada|sociologia politica/.test(n)) return "capitol";
       // Derecho / Legislación / Ética / Política
-      if (/derech|legislac|juridic|legal|constituc|laboral|politica|politic|ciudadania|derechos humanos/.test(n)) return "scale";
+      if (/derech|legislac|juridic|legal|constituc|laboral|politica|politic|ciudadania/.test(n)) return "scale";
       if (/etica|filosof|deontolog|epistemolog/.test(n)) return "feather";
 
       // Psicología / Neurociencias
@@ -12908,8 +14449,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (/historia|historic|latinoameric|contemporane|antiguedad|medieval|moderna|argentina y/.test(n)) return "scroll";
       if (/geograf|territori|urbano/.test(n)) return "compass";
 
-      // Educación / Didáctica / Pedagogía
-      if (/didactic|pedagog|educacion|educativ|curriculum|curricul|ensenanza|escuela|practica docente|residencia/.test(n)) return "compass";
+      // Educación / Didáctica / Pedagogía / ESI
+      if (/didactic|pedagog|educacion|educativ|curriculum|curricul|ensenanza|escuela|practica docente|residencia|sexual integral|educacion en linea/.test(n)) return "pedagogy";
 
       // Administración / RRHH / Gestión / Empresas / PyMEs
       if (/administracion|organizacion|direccion|recursos humanos|rrhh|pyme|empresa|emprend|gestion|proyectos|planeamiento|estrategi|relaciones laborales/.test(n)) return "briefcase";
@@ -12923,6 +14464,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       // Dibujo / Representación gráfica / CAD
       if (/representacion grafica|dibujo tecnico|cad|diseno asistido|diseno/.test(n)) return "pen";
 
+      // Tipografía / Traducción / Gramática / Lingüística (UNLa)
+      if (/tipograf|traduccion|gramatic|linguist|lengua inglesa|lengua espanola|interpretacion|terminolog|lexic/.test(n)) return "typography";
       // Lectura / Escritura / Talleres / Electivas
       if (/optativa|electiv|creditos|nucleo/.test(n)) return "layers";
       if (/lectura|escritura|taller|texto|literatur|lengua|ambientacion/.test(n)) return "book";
@@ -12934,6 +14477,10 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (/^UNQ_ARTES_/.test(id)) return "palette";
       if (/^UNQ_SOC_/.test(id)) return "users";
       if (/^UNQ_EA_/.test(id)) return "coins";
+      if (/^UNLA_/.test(id)) return "capitol";
+      if (/^UNLP_FBA_/.test(id)) return "palette";
+      if (/^UNLP_MED_/.test(id)) return "stethoscope";
+      if (/^UNLP_VET_/.test(id)) return "cow";
       return "book";
     }
 
@@ -12948,6 +14495,46 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       }
       if (isUnlaKey(subjKey)) {
         chosen = AUD_UNLA_ICON_BY_ID[subjKey] || "sparkles";
+        SOC_ICON_CACHE[subjKey] = chosen;
+        return chosen;
+      }
+      if (/^UNLP_VET_/.test(subjKey)) {
+        const vn = String(meta.name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (/bovin|leche|porcin|ovin|caprin|equin|aves|pilifer|canin|felin|rumiant|zootecn|animal|bienestar|cria|invernada|veterinari/.test(vn)) chosen = "cow";
+        else if (/suelo/.test(vn)) chosen = "soil";
+        else if (/maquinaria/.test(vn)) chosen = "tractor";
+        else if (/vegetal|trigo|cebada|avena|maiz|sorgo|soja|girasol|agricult|rural|plaga|biorremediac|ambiental/.test(vn)) chosen = "sprout";
+        else if (/bromatolog|alimento|nutricion|inocuidad/.test(vn)) chosen = "nutrition";
+        else if (/genet|biolog|histolog|embriolog|citolog|microbiolog|bacteriolog|micolog|virolog|parasitolog|inmuno|epidemiolog|zoonot|infeccios/.test(vn)) chosen = "dna";
+        else if (/bioquim|quimic|fisicoquim|farmacolog|toxicolog|fisiolog|biofisic|bioproces/.test(vn)) chosen = "flask";
+        else if (/fisica|matematic|algebra|calculo|estadistica|bioestadistica/.test(vn)) chosen = "calculator";
+        else if (/informatic|bioinformatic/.test(vn)) chosen = "monitor";
+        else if (/ingles/.test(vn)) chosen = "book";
+        else if (/etica|legislac|bioetic|acreditac/.test(vn)) chosen = "justice";
+        else if (/gestion|administrac|economia|comercializac|empresa|proyecto|negocio|calidad/.test(vn)) chosen = "briefcase";
+        else if (/creativ|emprended|equipo|negociac|sociolog/.test(vn)) chosen = "users";
+        else if (/muestreo|metodo|analisis|clinica|semiolog|cirugia|patolog|anatomia|reproduccion|diagnostico|practica/.test(vn)) chosen = "stethoscope";
+        else chosen = "cow";
+        SOC_ICON_CACHE[subjKey] = chosen;
+        return chosen;
+      }
+      if (/^UNLP_MED_/.test(subjKey)) {
+        const vn = String(meta.name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (/enfermer|pfo|practica final/.test(vn)) chosen = "nursing";
+        else if (/nutricion|dietet|dietoterap|bromatolog|aliment|gastronom|vianda/.test(vn)) chosen = "nutrition";
+        else if (/genetica|biolog|citolog|histolog|embriolog|microbiolog|parasitolog|inmunolog|epidemiolog/.test(vn)) chosen = "dna";
+        else if (/bioquim|quimica|farmacolog|toxicolog|terapeutica|fisiolog|biofisic/.test(vn)) chosen = "flask";
+        else if (/fisica|exactas|estadistica|matematica/.test(vn)) chosen = "calculator";
+        else if (/informatic/.test(vn)) chosen = "monitor";
+        else if (/ingles/.test(vn)) chosen = "book";
+        else if (/etica|deontolog|legal|marco legal|politica|cultura|estado|derecho/.test(vn)) chosen = "justice";
+        else if (/educacion|didactic|pedagog|comunicacion|proceso intelectual|habilidades/.test(vn)) chosen = "pedagogy";
+        else if (/investigacion|tesis|tesina|trabajo final|metodolog/.test(vn)) chosen = "search";
+        else if (/administracion|gestion|economia|finanzas|costos|planificacion|calidad/.test(vn)) chosen = "briefcase";
+        else if (/psicolog|socioantropolog|ciencias sociales|historia|filosof|salud mental|discapacidad/.test(vn)) chosen = "users";
+        else if (/ecolog|ambiente|rural/.test(vn)) chosen = "sprout";
+        else if (/nuclear|imagenes/.test(vn)) chosen = "atom";
+        else chosen = "stethoscope";
         SOC_ICON_CACHE[subjKey] = chosen;
         return chosen;
       }
@@ -12968,7 +14555,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         SOC_ICON_CACHE[subjKey] = chosen;
         return chosen;
       }
-      if (/^(CE_|FI_|AG_)/.test(subjKey) || isUnqKey(subjKey)) {
+      if (/^(CE_|FI_|AG_|UNLA_|UNLP_FBA_)/.test(subjKey) || isUnqKey(subjKey)) {
         chosen = pickExtendedSubjectIcon(subjKey, meta.name);
         SOC_ICON_CACHE[subjKey] = chosen;
         return chosen;
@@ -13684,7 +15271,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         }
       }
       document.getElementById("hud-title").textContent = `${career.name}`;
-      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ · Derecho" : (career.faculty === "Agrarias" ? "UNLZ · Ciencias Agrarias" : (career.facultyGroup === "UNQ Artes" ? "UNQ · Escuela Universitaria de Artes" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? (career.id === "audiovision_unla" ? "UNLa · Audiovisión" : (career.id === "unla_diseno_industrial" ? "UNLa · Diseño Industrial" : "UNLa")) : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : (career.faculty === "Ingeniería" ? "UNLZ · Ingeniería" : "UNLZ · Ciencias Sociales")))))));
+      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ · Derecho" : (career.faculty === "Agrarias" ? "UNLZ · Ciencias Agrarias" : (career.facultyGroup === "UNQ Artes" ? "UNQ · Escuela Universitaria de Artes" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.facultyGroup === "UNLP Veterinarias" ? "UNLP · Ciencias Veterinarias" : (career.facultyGroup === "UNLP Médicas" ? "UNLP · Ciencias Médicas" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? (career.id === "audiovision_unla" ? "UNLa · Audiovisión" : (career.id === "unla_diseno_industrial" ? "UNLa · Diseño Industrial" : "UNLa")) : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : (career.faculty === "Ingeniería" ? "UNLZ · Ingeniería" : "UNLZ · Ciencias Sociales")))))))));
 
       const hudStats=document.getElementById("hud-stats");
       if(audMs){
@@ -14582,10 +16169,40 @@ const UNQ_CYT_NEW_CAREERS = (() => {
   
     // === FUENTES OFICIALES POR CARRERA (URLS VERIFICADAS) ===
     const DEGREE_SOURCES = {
+      // === UNLP Facultad de Artes (21 nuevas carreras) ===
+      "unlp_fba_lic_artes_plasticas": {"label": "Licenciatura en Artes Plásticas — Plan 2023 (7 orientaciones)", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_Prof-y-Lic-AV-2023.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_prof_artes_plasticas": {"label": "Profesorado en Artes Plásticas — Plan 2023 (7 orientaciones)", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_Prof-y-Lic-AV-2023.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_tec_fotografia": {"label": "Tecnicatura Universitaria en Fotografía — Plan 2022/2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_tec-FOTO-AV-2023.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_lic_multimedia": {"label": "Licenciatura en Diseño Multimedial — Plan 2023/2024", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2024/02/PLAN-DE-ESTUDIOS_Licenciatura-2024.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_prof_multimedia": {"label": "Profesorado en Diseño Multimedial — Plan 2023/2024", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2024/02/PLAN-DE-ESTUDIOS_Profesorado-2024.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_diseno_industrial": {"label": "Diseño Industrial — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "http://www2.fba.unlp.edu.ar/dindustrial/wp-content/uploads/sites/39/2026/04/Plan-de-Estudios-DI-2023-OK.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_prof_diseno_industrial": {"label": "Profesorado en Diseño Industrial — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "http://www2.fba.unlp.edu.ar/dindustrial/wp-content/uploads/sites/39/2026/04/Plan-de-Estudios-Prof.-2023-OK.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_lic_aa_dir_foto": {"label": "Lic. en Artes Audiovisuales · Dir. de Fotografía — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2025/08/PLAN-DE-ESTUDIOS_Dir-foto-AA-2023.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_lic_aa_guion": {"label": "Lic. en Artes Audiovisuales · Guión — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2025/08/PLAN-DE-ESTUDIOS_Guion-AA-2023.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_lic_aa_realizacion": {"label": "Lic. en Artes Audiovisuales · Realización — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_Realizacion-AA-2023-1.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_lic_aa_teoria_critica": {"label": "Lic. en Artes Audiovisuales · Teoría y Crítica — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/12/PLAN-DE-ESTUDIOS_Teoria-y-critica-AA-2023.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_prof_aa": {"label": "Profesorado en Artes Audiovisuales — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "http://fba.unlp.edu.ar/wp-content/uploads//2023/11/PLAN-DE-ESTUDIOS_Prof-AA-2023-1.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_lic_historia_artes": {"label": "Licenciatura en Historia de las Artes — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "http://www2.fba.unlp.edu.ar/estudioshys/wp-content/uploads/sites/9/2025/08/Plan-de-estudios_Lic.-Historia-de-las-Artes-2023.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_prof_historia_artes": {"label": "Profesorado en Historia de las Artes — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "http://www2.fba.unlp.edu.ar/estudioshys/wp-content/uploads/sites/9/2025/10/PLAN-DE-ESTUDIOS-Prof-HDA_2023.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_lic_musica_composicion": {"label": "Lic. en Música · Composición — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof-y-Lic-Composicion.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_prof_musica_composicion": {"label": "Prof. en Música · Composición — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof-y-Lic-Composicion.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_lic_musica_dir_coral": {"label": "Lic. en Música · Dirección Coral — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof-y-Lic-Dir.-Coral.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_prof_musica_dir_coral": {"label": "Prof. en Música · Dirección Coral — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof-y-Lic-Dir.-Coral.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_lic_musica_dir_orquestal": {"label": "Lic. en Música · Dirección Orquestal — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof.-y-Lic.-Direccion-Orquestal.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_prof_musica_dir_orquestal": {"label": "Prof. en Música · Dirección Orquestal — Plan 2023", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/wp-content/uploads//2023/11/Prof.-y-Lic.-Direccion-Orquestal.pdf", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_fba_tec_sonido_grabacion": {"label": "Tecnicatura en Sonido y Grabación — Plan de estudios", "inst": "Facultad de Artes · UNLP", "url": "https://fba.unlp.edu.ar/tecnicatura-en-sonido-y-grabacion/", "portalLabel": "fba.unlp.edu.ar", "portalUrl": "https://fba.unlp.edu.ar/carreras/"},
+      "unlp_med_enfermeria": {"label": "Enfermería Universitaria — Plan de estudios", "inst": "Facultad de Ciencias Médicas · UNLP", "url": "https://www.med.unlp.edu.ar/index.php/carreras/enfermeria-universitaria/plan-de-estudio?view=category&id=246"},
+      "unlp_med_nutricion": {"label": "Licenciatura en Nutrición — Plan de estudios", "inst": "Facultad de Ciencias Médicas · UNLP", "url": "https://www.med.unlp.edu.ar/index.php/carreras/lic-en-obstetricia/plan-de-estudio?view=category&id=247"},
+      "unlp_med_obstetricia": {"label": "Licenciatura en Obstetricia — Plan de estudios", "inst": "Facultad de Ciencias Médicas · UNLP", "url": "https://www.med.unlp.edu.ar/index.php/carreras/lic-en-obstetricia/plan-de-estudio"},
+      "unlp_med_medicina": {"label": "Medicina — Plan de estudios (RM 578/25)", "inst": "Facultad de Ciencias Médicas · UNLP", "url": "https://www.med.unlp.edu.ar/index.php/carreras/medicina/plan-de-estudio"},
+      "unlp_med_cardiologia": {"label": "Tecnicatura en Prácticas Cardiológicas — Plan de estudios", "inst": "Facultad de Ciencias Médicas · UNLP", "url": "https://www.med.unlp.edu.ar/index.php/carreras/tec-en-practicas-cardiologicas/plan-de-estudio"},
+      "unlp_vet_medicina_veterinaria": {"label": "Medicina Veterinaria — Plan 406/14 (Correlatividades)", "inst": "Facultad de Ciencias Veterinarias · UNLP", "url": "https://www.fcv.unlp.edu.ar/wp-content/uploads/2024/03/CORRELATIVIDADES-DEL-PLAN-406-14.pdf"},
+      "unlp_vet_microbiologia": {"label": "Microbiología — Plan de estudios 2023", "inst": "Facultad de Ciencias Veterinarias · UNLP", "url": "https://www.fcv.unlp.edu.ar/wp-content/uploads/2024/03/PLAN-DE-ESTUDIOS-2023.pdf"},
+      "unlp_vet_produccion_agropecuaria": {"label": "Tecnicatura Superior Univ. en Producción Agropecuaria — Asignaturas", "inst": "Facultad de Ciencias Veterinarias · UNLP", "url": "https://www.fcv.unlp.edu.ar/wp-content/uploads/2025/07/ASIGNATURAS-DE-LA-CARRERA-DE-TECNICO-SUPERIOR-UNIVERSITARIO-EN-PRODUCCION-AGROPECUARIA-1.pdf"},
+
       "unla_ciencia_politica_gobierno": {label:"Licenciatura en Ciencia Política y Gobierno — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/ciencia-politica-y-gobierno",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
       "unla_ciencia_tecnologia_alimentos": {label:"Licenciatura en Ciencia y Tecnología de los Alimentos — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/ciencia-y-tecnologia-de-los-alimentos",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
       "unla_diseno_industrial": {label:"Licenciatura en Diseño Industrial — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/diseno-industrial",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
-      "unla_diseno_industrial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5l8-2 8 2v15M4 10h16M8 10v10M16 10v10M4 20h16"/><path d="M10 6h4"/></svg>`,
       "unla_diseno_comunicacion_visual": {label:"Licenciatura en Diseño y Comunicación Visual — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/diseno-y-comunicacion-visual",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
       "unla_economia_empresarial": {label:"Licenciatura en Economía Empresarial — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/economia-empresarial",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
       "unla_economia_politica": {label:"Licenciatura en Economía Política — Plan de estudios",inst:"Universidad Nacional de Lanús",url:"https://www.unla.edu.ar/carreras/grado/licenciaturas/economia-politica",portalLabel:"unla.edu.ar",portalUrl:"https://www.unla.edu.ar/ingreso/carreras"},
@@ -14883,6 +16500,60 @@ const UNQ_CYT_NEW_CAREERS = (() => {
 
 
     const CAREER_CREST_ICONS = {
+      // === UNLP Facultad de Artes (21 nuevas carreras) ===
+      "unlp_fba_lic_artes_plasticas": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 2.2 2.2 0 0 0 1.6-3.7c-.6-.6-.2-1.8.8-1.8H16a5 5 0 0 0 5-5c0-4.1-4-7.5-9-7.5Z" fill="rgba(30,22,4,0.16)"/><circle cx="7.5" cy="11" r="1.2" fill="#1e1604" stroke="none"/><circle cx="10.5" cy="7.5" r="1.2" fill="#1e1604" stroke="none"/><circle cx="15" cy="8.5" r="1.2" fill="#1e1604" stroke="none"/></svg>`,
+      "unlp_fba_prof_artes_plasticas": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a8.5 8.5 0 0 0-3 16.4V21h6v-1.6A8.5 8.5 0 0 0 12 3Z" fill="rgba(30,22,4,0.14)"/><path d="M9 12l6-4M9 12l3 3 5-5"/></svg>`,
+      "unlp_fba_tec_fotografia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="rgba(30,22,4,0.16)"/><path d="M8 6l1.5-2.5h5L16 6"/><circle cx="12" cy="12.5" r="3.5" fill="rgba(30,22,4,0.2)"/></svg>`,
+      "unlp_fba_lic_multimedia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2" fill="rgba(30,22,4,0.16)"/><path d="M10 8l5 2.5-5 2.5V8Z" fill="#1e1604" stroke="none"/><path d="M8 20h8M12 17v3"/></svg>`,
+      "unlp_fba_prof_multimedia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2" fill="rgba(30,22,4,0.14)"/><path d="M7 11l3-3 3 3 4-4"/><path d="M8 20h8M12 17v3"/></svg>`,
+      "unlp_fba_diseno_industrial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2" fill="rgba(30,22,4,0.22)"/><path d="M10.8 7.2 6.5 19.5M13.2 7.2l4.3 12.3"/><path d="M5 13.5a9.5 9.5 0 0 0 14 0"/><path d="M4 20h16"/></svg>`,
+      "unlp_fba_prof_diseno_industrial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" fill="rgba(30,22,4,0.16)"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>`,
+      "unlp_fba_lic_aa_dir_foto": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="rgba(30,22,4,0.14)"/><circle cx="12" cy="12" r="3.5" fill="rgba(30,22,4,0.22)"/><path d="M12 3.5l2.5 5M20.5 12l-5 2.5M12 20.5l-2.5-5M3.5 12l5-2.5"/></svg>`,
+      "unlp_fba_lic_aa_guion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="rgba(30,22,4,0.16)"/><path d="M15 3v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>`,
+      "unlp_fba_lic_aa_realizacion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z" fill="rgba(30,22,4,0.16)"/><path d="M3 9l2-5h14l2 5M8 4l-1.5 5M14 4l-1.5 5"/></svg>`,
+      "unlp_fba_lic_aa_teoria_critica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" fill="rgba(30,22,4,0.16)"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></svg>`,
+      "unlp_fba_prof_aa": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="11" rx="2" fill="rgba(30,22,4,0.16)"/><path d="M17 9l4-2v7l-4-2V9Z" fill="rgba(30,22,4,0.2)"/><path d="M7 19h10"/></svg>`,
+      "unlp_fba_lic_historia_artes": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z" fill="rgba(30,22,4,0.14)"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M3 4h2v16H3"/></svg>`,
+      "unlp_fba_prof_historia_artes": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z" fill="rgba(30,22,4,0.2)"/><path d="M6 10.5v5.5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>`,
+      "unlp_fba_lic_musica_composicion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12"/><circle cx="6.5" cy="17.5" r="2.5" fill="rgba(30,22,4,0.22)"/><circle cx="17.5" cy="15.5" r="2.5" fill="rgba(30,22,4,0.22)"/></svg>`,
+      "unlp_fba_prof_musica_composicion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 11h16M4 15h16M4 19h16" opacity="0.5"/><circle cx="10" cy="15" r="2.5" fill="rgba(30,22,4,0.22)"/><path d="M12.5 15V6l4 2"/></svg>`,
+      "unlp_fba_lic_musica_dir_coral": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.3" fill="rgba(30,22,4,0.2)"/><circle cx="16" cy="8.5" r="2.3" fill="rgba(30,22,4,0.2)"/><path d="M4 19c.5-3 2-4.5 4-4.5s3.5 1.5 4 4.5M12 19c.5-3 2-4.5 4-4.5s3.5 1.5 4 4.5"/><path d="M10 4l2 2 2-2"/></svg>`,
+      "unlp_fba_prof_musica_dir_coral": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="2.5" fill="rgba(30,22,4,0.2)"/><path d="M5 18c1-4 3.5-6 7-6s6 2 7 6"/><path d="M7 9l-3-2M17 9l3-2"/></svg>`,
+      "unlp_fba_lic_musica_dir_orquestal": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5" stroke-width="2.4"/><path d="M14 5h5v5"/><path d="M5 15a5 5 0 0 0 4 4" opacity="0.7"/></svg>`,
+      "unlp_fba_prof_musica_dir_orquestal": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 0 7 3 7 8 0 4-2.5 8-7 10-4.5-2-7-6-7-10 0-5 3-8 7-8Z" fill="rgba(30,22,4,0.14)"/><path d="M12 7v10M9 12h6"/></svg>`,
+      "unlp_fba_tec_sonido_grabacion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-5 3 10 3-13 3 11 2-3h3"/></svg>`,
+      "unlp_med_enfermeria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></svg>`,
+      "unlp_med_nutricion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>`,
+      "unlp_med_obstetricia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-6 5.5 5.5 0 0 1 9 6c-2 4.5-9 9-9 9z"/><circle cx="12" cy="11.5" r="2.2"/></svg>`,
+      "unlp_med_medicina": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>`,
+      "unlp_med_cardiologia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>`,
+      "unlp_vet_medicina_veterinaria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>`,
+      "unlp_vet_microbiologia": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.93 4.93l3.54 3.54M15.54 15.54l3.54 3.54M4.93 19.07l3.54-3.54M15.54 8.46l3.54-3.54"/></svg>`,
+      "unlp_vet_produccion_agropecuaria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10C12 5 8 2 3 2c0 5 3 9 9 8z"/><path d="M12 10c0-5 4-8 9-8 0 5-3 9-9 8z"/><path d="M5 22h14"/></svg>`,
+
+      // === UNLa (21 nuevas carreras) ===
+      "unla_ciencia_politica_gobierno": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M9 6h6"/><path d="M7 10a5 5 0 0 1 10 0Z" fill="rgba(30,22,4,0.18)"/><path d="M4 10h16M5 10v9M9 10v9M15 10v9M19 10v9M3 19h18"/></svg>`,
+      "unla_ciencia_tecnologia_alimentos": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" fill="rgba(30,22,4,0.15)"/><path d="M7.5 16c1.5-.8 3-.8 4.5 0s3 .8 4.5 0"/><path d="M12 18v-5M12 15c1.5-1.2 2.5-1.2 2.5-2.5-1.3 0-2.5.8-2.5 2.5Z" fill="rgba(30,22,4,0.22)"/></svg>`,
+      "unla_diseno_industrial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2" fill="rgba(30,22,4,0.22)"/><path d="M10.8 7.2 6.5 19.5M13.2 7.2l4.3 12.3"/><path d="M5 13.5a9.5 9.5 0 0 0 14 0"/><path d="M12 3v.5M4 20h16"/></svg>`,
+      "unla_diseno_comunicacion_visual": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="3 2" opacity="0.55"/><path d="M12 19 6 12l6-7 6 7-6 7Z" fill="rgba(30,22,4,0.18)"/><path d="M12 5v7"/><circle cx="12" cy="13.2" r="1.4" fill="#1e1604" stroke="none"/></svg>`,
+      "unla_economia_empresarial": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2" fill="rgba(30,22,4,0.16)"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8 16v-3M12 16v-5M16 16v-2"/></svg>`,
+      "unla_economia_politica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5 20v-4M9.5 20v-4M14.5 20v-4M19 20v-4M4 16h16"/><path d="M4 11l5-3 4 2.5L20 5" fill="none"/><path d="M16 5h4v4"/><circle cx="9" cy="8" r="1.2" fill="#1e1604" stroke="none"/></svg>`,
+      "unla_educacion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z" fill="rgba(30,22,4,0.2)"/><path d="M19 8.5v4.5"/><path d="M5 14c2.5-1 5-.5 7 1 2-1.5 4.5-2 7-1v6c-2.5-1-5-.5-7 1-2-1.5-4.5-2-7-1v-6Z" fill="rgba(30,22,4,0.14)"/><path d="M12 15v6"/></svg>`,
+      "unla_enfermeria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.5V12c0 4.8 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.7 7.5-9.5V6.5L12 3Z" fill="rgba(30,22,4,0.16)"/><path d="M12 8v7M8.5 11.5h7"/></svg>`,
+      "unla_gestion_ambiental_urbana": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 20v-7h5v7M9 20v-10h5v10" fill="rgba(30,22,4,0.14)"/><path d="M6.5 15.5h.01M11.5 13h.01M11.5 16h.01"/><path d="M15.5 14.5c3.5 0 5.5-3 5.5-7.5-4.5 0-7.5 2-7.5 5.5 0 .7.1 1.4.4 2Z" fill="rgba(30,22,4,0.22)"/><path d="M15.5 14.5 19.5 8.5"/></svg>`,
+      "unla_ingenieria_ferroviaria": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="12" rx="3" fill="rgba(30,22,4,0.18)"/><path d="M6 10h12"/><circle cx="9.2" cy="13" r="1" fill="#1e1604" stroke="none"/><circle cx="14.8" cy="13" r="1" fill="#1e1604" stroke="none"/><path d="M8.5 16 5 21M15.5 16 19 21M6.5 19h11M10 4V2.5h4V4"/></svg>`,
+      "unla_justicia_derechos_humanos": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M8 20h8M5 8h14"/><path d="M5 8l-2.5 5.5h5L5 8Z" fill="rgba(30,22,4,0.2)"/><path d="M19 8l-2.5 5.5h5L19 8Z" fill="rgba(30,22,4,0.2)"/><circle cx="12" cy="4" r="1.5" fill="rgba(30,22,4,0.25)"/></svg>`,
+      "unla_musica_camara_sinfonica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l11-2.5v11" fill="none"/><path d="M9 9.5 20 7"/><circle cx="6.5" cy="17.5" r="2.5" fill="rgba(30,22,4,0.22)"/><circle cx="17.5" cy="15" r="2.5" fill="rgba(30,22,4,0.22)"/></svg>`,
+      "unla_nutricion": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3-2-7 0-7 5.5C5 17 8 20 10.5 20c.8 0 1.2-.4 1.5-.4s.7.4 1.5.4C16 20 19 17 19 12.5 19 7 15 5 12 7Z" fill="rgba(30,22,4,0.18)"/><path d="M12 7c0-2 1-3.5 3-4"/><path d="M8.5 13h2l1-2 1.5 4 1-2h1.5"/></svg>`,
+      "unla_planificacion_logistica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" fill="rgba(30,22,4,0.16)"/><path d="M4 7.5 12 12l8-4.5M12 12v9M8 5.2l8 4.6"/></svg>`,
+      "unla_relaciones_internacionales": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" fill="rgba(30,22,4,0.14)"/><ellipse cx="12" cy="12" rx="3.8" ry="8"/><path d="M4.5 9.5h15M4.5 14.5h15"/><path d="M3 18.5c4.5 2.5 13.5 2.5 18-3.5"/></svg>`,
+      "unla_seguridad_ciudadana": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4 6v5.8c0 5 3.4 8.2 8 9.7 4.6-1.5 8-4.7 8-9.7V6l-8-3.2Z" fill="rgba(30,22,4,0.18)"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4L12 7.5Z" fill="rgba(30,22,4,0.22)"/></svg>`,
+      "unla_sistemas": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" fill="rgba(30,22,4,0.16)"/><path d="M7.5 8.5 10 10.5 7.5 12.5M12 12.5h4"/><path d="M9 16v3M15 16v3M6.5 19h11"/></svg>`,
+      "unla_tecnologias_ferroviarias": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21 10.5 9M17 21l-3.5-12M7.8 18h8.4M9 14.5h6"/><path d="M13 2.5 9.5 8H13l-1.5 4.5" fill="rgba(30,22,4,0.18)"/></svg>`,
+      "unla_trabajo_social": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="2.5" fill="rgba(30,22,4,0.2)"/><circle cx="15.5" cy="8.5" r="2.5" fill="rgba(30,22,4,0.2)"/><path d="M4 19c.6-3.2 2.4-5 4.5-5s3.9 1.8 4.5 5"/><path d="M11 19c.6-3.2 2.4-5 4.5-5s3.9 1.8 4.5 5"/><path d="M8.5 4.8a5.2 5.2 0 0 1 7 0"/></svg>`,
+      "unla_traductorado_ingles": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h9A1.5 1.5 0 0 1 15 5.5v6A1.5 1.5 0 0 1 13.5 13H8l-3 2.5V13H4.5A1.5 1.5 0 0 1 3 11.5v-6Z" fill="rgba(30,22,4,0.16)"/><path d="M11 15.5h5l2.5 2.5v-2.5H19.5A1.5 1.5 0 0 0 21 14V9.5A1.5 1.5 0 0 0 19.5 8H18"/><path d="M7.5 10.2 9 6.5l1.5 3.7M8 9.2h2"/></svg>`,
+      "unla_turismo": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="rgba(30,22,4,0.14)"/><path d="M15.8 8.2 13.4 13.4 8.2 15.8l2.4-5.2 5.2-2.4Z" fill="rgba(30,22,4,0.22)"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5"/></svg>`,
+
       "ag_ingenieria_agronomica": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 4C6 13 4 9 4 4c5 0 8 2 8 7m0 3c0-5 3-8 8-8 0 5-2 8-8 8" fill="rgba(30,22,4,0.18)"/></svg>`,
       "ag_ingenieria_zootecnista": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13c-2-2-2-5 0-7 2-2 4 0 5 2 1-2 3-4 5-2 2 2 2 5 0 7l-5 7z" fill="rgba(30,22,4,0.18)"/><path d="M9 11h.01M15 11h.01"/></svg>`,
       "ag_lic_economia_social": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e1604" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="rgba(30,22,4,0.14)"/><path d="M16 8c-1-2-7-2-7 1 0 4 7 1 7 5 0 3-6 4-8 1m4-9v12"/></svg>`,
@@ -16390,7 +18061,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           <div class="picker-card-body">
             <div class="picker-badges">
               <span class="picker-type ${c.type}">${c.type}</span>
-              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : (fac === "UNQ" ? "is-unq" : (fac === "UNLP" ? "is-unlp" : (fac === "UNLa" ? "is-unla" : (fac === "Económicas" ? "is-economicas" : ""))))}">${c.facultyGroup === "UNQ Artes" ? "UNQ · Artes" : (c.facultyGroup === "UNQ Sociales" ? "UNQ · Ciencias Sociales" : (fac === "UNQ" ? "UNQ · CyT" : (fac === "UNLP" ? "UNLP · Artes" : (fac === "Económicas" ? "UNLZ · Ciencias Económicas" : fac))))}</span>
+              <span class="picker-faculty ${fac === "Derecho" ? "is-derecho" : (fac === "UNQ" ? "is-unq" : (fac === "UNLP" ? "is-unlp" : (fac === "UNLa" ? "is-unla" : (fac === "Económicas" ? "is-economicas" : ""))))}">${c.facultyGroup === "UNQ Artes" ? "UNQ · Artes" : (c.facultyGroup === "UNQ Sociales" ? "UNQ · Ciencias Sociales" : (fac === "UNQ" ? "UNQ · CyT" : (c.facultyGroup === "UNLP Veterinarias" ? "UNLP · Veterinarias" : (c.facultyGroup === "UNLP Médicas" ? "UNLP · Cs. Médicas" : (fac === "UNLP" ? "UNLP · Artes" : (fac === "Económicas" ? "UNLZ · Ciencias Económicas" : fac))))))} </span>
             </div>
             <div class="picker-name">${c.name}</div>
             <div class="picker-meta">
@@ -16404,16 +18075,82 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       });
     }
 
-    function showCareerPicker() {
+    // === Enrutador de URLs limpias por universidad y carrera (ej: /unlp-medicina) ===
+    const BASE_PAGE_TITLE = document.title;
+    const SITE_ORIGIN = "https://correlativa.netlify.app";
+
+    function slugifyCareerPart(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function getCareerUnivCode(c) {
+      const f = String((c && (c.facultyGroup || c.faculty)) || "");
+      if (/^UNLP/i.test(f)) return "unlp";
+      if (/^UNQ/i.test(f)) return "unq";
+      if (/^UNLa/i.test(f)) return "unla";
+      return "unlz";
+    }
+
+    const CAREER_SLUG_BY_ID = {};
+    const CAREER_BY_SLUG = {};
+    if (Array.isArray(SOC_ALL_CAREERS)) {
+      SOC_ALL_CAREERS.forEach(c => {
+        const univ = getCareerUnivCode(c);
+        const base = `${univ}-${slugifyCareerPart(c.name)}`;
+        let slug = base;
+        if (CAREER_BY_SLUG[slug]) {
+          const typed = `${base}-${slugifyCareerPart(c.type)}`;
+          slug = CAREER_BY_SLUG[typed] ? typed : typed;
+        }
+        let n = 2;
+        const candidate = slug;
+        while (CAREER_BY_SLUG[slug]) {
+          slug = `${candidate}-${n++}`;
+        }
+        CAREER_SLUG_BY_ID[c.id] = slug;
+        CAREER_BY_SLUG[slug] = c;
+      });
+    }
+
+    function updateRouteMeta(career) {
+      const canon = document.querySelector('link[rel="canonical"]');
+      if (career) {
+        const univ = getCareerUnivCode(career).toUpperCase().replace("UNLA", "UNLa");
+        const slug = CAREER_SLUG_BY_ID[career.id] || "";
+        document.title = `${career.name} (${univ}) — Correlativas`;
+        if (canon && slug) canon.setAttribute("href", `${SITE_ORIGIN}/${slug}`);
+      } else {
+        document.title = BASE_PAGE_TITLE;
+        if (canon) canon.setAttribute("href", `${SITE_ORIGIN}/`);
+      }
+    }
+
+    function pushAppRoute(path, replace = false) {
+      if (window.location.protocol === "file:") return;
+      try {
+        if (window.location.pathname === path) return;
+        if (replace) window.history.replaceState({}, "", path);
+        else window.history.pushState({}, "", path);
+      } catch (_) {}
+    }
+
+    function showCareerPicker(opts = {}) {
       if (landingView) landingView.classList.add("is-hidden");
       if (pickerView) {
         renderCareerPicker();
         pickerView.scrollTop = 0;
         pickerView.classList.remove("is-hidden");
       }
+      updateRouteMeta(null);
+      if (!opts.skipHistory) pushAppRoute("/carreras");
     }
 
-    function selectCareerFromPicker(careerId) {
+    function selectCareerFromPicker(careerId, opts = {}) {
       socCareerId = careerId;
       socTypeFilter = "Todas";
       socSelectedSubjId = null;
@@ -16422,26 +18159,53 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (pickerView) pickerView.classList.add("is-hidden");
       if (landingView) landingView.classList.add("is-hidden");
       renderSocialesView();
+      const career = Array.isArray(SOC_ALL_CAREERS) ? SOC_ALL_CAREERS.find(c => c.id === careerId) : null;
+      if (career) {
+        updateRouteMeta(career);
+        const slug = CAREER_SLUG_BY_ID[career.id];
+        if (slug && !opts.skipHistory) pushAppRoute("/" + slug, !!opts.replaceHistory);
+      }
       setTimeout(() => {
         if (typeof fitSocialesView === "function") fitSocialesView();
       }, 60);
     }
 
-    function showLanding() {
+    function showLanding(opts = {}) {
       if (pickerView) pickerView.classList.add("is-hidden");
       if (landingView) {
         landingView.scrollTop = 0;
         landingView.classList.remove("is-hidden");
       }
+      updateRouteMeta(null);
+      if (!opts.skipHistory) pushAppRoute("/");
     }
 
-    document.querySelectorAll("[data-enter-app]").forEach(btn => btn.addEventListener("click", showCareerPicker));
-    document.getElementById("btn-back-landing")?.addEventListener("click", showLanding);
-    document.getElementById("picker-brand-back")?.addEventListener("click", showLanding);
-    document.getElementById("btn-picker-back-landing")?.addEventListener("click", showLanding);
-    document.getElementById("btn-open-picker")?.addEventListener("click", showCareerPicker);
+    function applyRouteFromUrl() {
+      if (window.location.protocol === "file:") return;
+      const raw = decodeURIComponent(window.location.pathname || "/").replace(/^\/+|\/+$/g, "");
+      if (!raw || raw === "index.html") {
+        showLanding({ skipHistory: true });
+        return;
+      }
+      if (raw === "carreras") {
+        showCareerPicker({ skipHistory: true });
+        return;
+      }
+      const matched = CAREER_BY_SLUG[raw.toLowerCase()];
+      if (matched) {
+        selectCareerFromPicker(matched.id, { skipHistory: true });
+      }
+    }
+
+    window.addEventListener("popstate", applyRouteFromUrl);
+
+    document.querySelectorAll("[data-enter-app]").forEach(btn => btn.addEventListener("click", () => showCareerPicker()));
+    document.getElementById("btn-back-landing")?.addEventListener("click", () => showLanding());
+    document.getElementById("picker-brand-back")?.addEventListener("click", () => showLanding());
+    document.getElementById("btn-picker-back-landing")?.addEventListener("click", () => showLanding());
+    document.getElementById("btn-open-picker")?.addEventListener("click", () => showCareerPicker());
     const hudTitleEl = document.getElementById("hud-title");
-    hudTitleEl?.addEventListener("click", showCareerPicker);
+    hudTitleEl?.addEventListener("click", () => showCareerPicker());
     hudTitleEl?.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -16468,6 +18232,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       renderCareerPicker();
     });
   </script>
-  <script src="https://accounts.google.com/gsi/client" defer onload="initializeGoogleIdentity()"></script>
+  <script src="https://accounts.google.com/gsi/client" defer onload="initializeGoogleIdentity()">    applyRouteFromUrl();
+  </script>
 </body>
 </html>
