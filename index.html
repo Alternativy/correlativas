@@ -18343,7 +18343,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (!raw || raw === "index.html") {
         let lastRoute = "";
         try { lastRoute = localStorage.getItem(LAST_VISITED_ROUTE_KEY) || ""; } catch (_) {}
-        const lastPath = lastRoute.replace(/^\\/+|\\/+$/g, "");
+        const lastPath = lastRoute.replace(/^\/+|\/+$/g, "");
         if (lastPath && (lastPath === "carreras" || CAREER_BY_SLUG[lastPath.toLowerCase()])) {
           try { window.history.replaceState({}, "", lastRoute); } catch (_) {}
           applyRouteFromUrl();
