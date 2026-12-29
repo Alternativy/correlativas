@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP, UNLa y UBA</title>
-  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 145 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU). Gratis, rápido y con importador de SIU." />
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 157 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU y FMED). Gratis, rápido y con importador de SIU." />
   <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, correlativas uba, fadu uba, arquitectura uba, diseño grafico uba, diseño industrial uba, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
   <meta name="author" content="Iván González" />
   <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://correlativa.netlify.app/" />
   <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
-  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí qué podés cursar en 145 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU). 100 % gratis." />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí qué podés cursar en 157 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU y FMED). 100 % gratis." />
   <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Correlativas — El mapa de tu carrera" />
-  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 145 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU). Gratis y sin vueltas." />
+  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 157 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU y FMED). Gratis y sin vueltas." />
   <meta name="twitter:image" content="https://correlativa.netlify.app/og-image.png" />
 
   <!-- Datos estructurados Schema.org -->
@@ -37,7 +37,7 @@
     "name": "Correlativas — El mapa de tu carrera",
     "alternateName": "Correlativas UNLZ",
     "url": "https://correlativa.netlify.app/",
-    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 145 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU)",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 157 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU y FMED)",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-AR",
@@ -1615,11 +1615,11 @@
     <div class="picker-container">
       <header class="picker-header">
         <h2 class="picker-title">Elegí tu carrera</h2>
-        <p class="picker-sub">UNLZ (Sociales y Derecho) · UNQ (CyT, Artes, Ciencias Sociales y Economía y Administración) · UNLP (Artes) · UNLa · UBA (FADU)</p>
+        <p class="picker-sub">UNLZ (Sociales y Derecho) · UNQ (CyT, Artes, Ciencias Sociales y Economía y Administración) · UNLP (Artes) · UNLa · UBA (FADU y Medicina)</p>
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (145)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (157)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (12)</button>
@@ -1630,6 +1630,7 @@
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP Médicas">UNLP · Cs. Médicas (5)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP Veterinarias">UNLP · Veterinarias (3)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · FADU">UBA · FADU (7)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · FMED">UBA · Medicina (12)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (23)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>
@@ -13992,7 +13993,104 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       ]}
     ];
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNLA_NEW_CAREERS, ...UNLP_FBA_NEW_CAREERS, ...UNLP_MED_NEW_CAREERS, ...UNLP_VET_NEW_CAREERS, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, ...UNQ_ECONOMIA_ADMIN_NEW_CAREERS, ...FADU_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
+
+    // === Facultad de Medicina · Universidad de Buenos Aires ===
+    // Se excluyen las complementaciones curriculares de Enfermería (C.C.C.).
+    let FMED_ORDER = 0;
+    function fmedS(code, name, prereq = [], regime = "Cuatrimestral") {
+      const id = "UBA_FMED_" + code;
+      SUBJECTS_DB[id] = { code, name, regime };
+      return { id, order: ++FMED_ORDER, prereq: prereq.map(k => "UBA_FMED_" + k) };
+    }
+    function fmedCycle(title, rows) {
+      FMED_ORDER = 0;
+      return { title, subjects: rows.map(([code,name,pre=[],reg="Cuatrimestral"]) => fmedS(code,name,pre,reg)) };
+    }
+    function fmedCBC(mode="general") {
+      const common = [["CBC_TYS","Trabajo y Sociedad"],["CBC_IPC","Introducción al Pensamiento Científico"],["CBC_QUIM","Química"],["CBC_FIS","Física e Introducción a la Biofísica"],["CBC_MAT","Matemática"],["CBC_BIO","Biología e Introducción a la Biología Celular"]];
+      if(mode==="medicina"||mode==="grado") return fmedCycle("1° Año · Ciclo Básico Común",[["CBC_QUIM","Química"],["CBC_ICSE","Introducción al Conocimiento de la Sociedad y el Estado"],["CBC_IPC","Introducción al Pensamiento Científico"],["CBC_MAT","Matemática"],["CBC_FIS","Física e Introducción a la Biofísica",["CBC_MAT"]],["CBC_BIO","Biología e Introducción a la Biología Celular",["CBC_QUIM"]]]);
+      return fmedCycle("Ciclo Básico Común",common);
+    }
+    const FMED_CAREERS = [
+      {id:"uba_fmed_medicina",name:"Medicina",type:"Grado",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCBC("medicina"),
+        fmedCycle("Ciclo Biomédico · 1° Año",[["ANAT","Anatomía",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"],"Anual"],["HIST","Histología, Biología Celular, Embriología y Genética",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"],"Anual"],["SM","Salud Mental",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"]],["BIOET","Bioética",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"]],["MF1","Medicina Familiar I",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"]]]),
+        fmedCycle("Ciclo Biomédico · 2° Año",[["QB","Química Biológica",["HIST","ANAT"]],["FISIO","Fisiología y Biofísica",["HIST","ANAT"]],["MICRO","Microbiología, Parasitología e Inmunología",["QB","FISIO"]],["PATO1","Patología",["FISIO","QB"]],["FARMA1","Farmacología",["FISIO","QB"]],["GENET","Genética Médica",["HIST"]],["INMUNO","Inmunología",["MICRO"]]]),
+        fmedCycle("Ciclo Clínico · 1° Año",[["MED1","Medicina I",["MICRO","PATO1","FARMA1"]],["CIR","Cirugía",["MED1","MICRO"]],["PED","Pediatría",["MED1","MICRO"]],["DERM","Dermatología",["MED1","MICRO"]],["INF","Enfermedades Infecciosas",["MED1","MICRO"]],["IMG","Diagnóstico por Imágenes",["MED1"]],["NEUM","Neumonología",["MED1"]],["NEURO","Neurología",["MED1"]],["NUTRI","Nutrición",["MED1"]],["NEUROC","Neurocirugía",["MED1","CIR"]],["OFT","Oftalmología",["MED1"]],["ORT","Ortopedia y Traumatología",["MED1","CIR"]],["URO","Urología",["MED1","CIR"]],["ORL","Otorrinolaringología",["MED1"]],["GINE","Ginecología",["MED1"]],["OBST","Obstetricia",["MED1","GINE"]],["PSIQ","Psiquiatría",["MED1","SM"]],["TOX","Toxicología",["MED1","FARMA1"]]]),
+        fmedCycle("Ciclo Clínico · 2° Año",[["MED2","Medicina II",["MED1","MICRO"]],["CLIN","Clínica Médica",["MED1","MED2"]],["CIR2","Cirugía II",["CIR","MED1"]],["PED2","Pediatría II",["PED","MED1"]],["GINE2","Ginecología y Obstetricia",["GINE","OBST"]],["SALUD","Salud Pública",["MF1"]],["LEGAL","Medicina Legal",["MED1","BIOET"]],["ELECT","Asignaturas electivas",["MED1"]]]),
+        fmedCycle("Práctica Final Obligatoria",[["PFO","Práctica Final Obligatoria",["MED2","CLIN","CIR2","PED2","GINE2","SALUD","LEGAL"]]])
+      ]},
+      {id:"uba_fmed_nutricion",name:"Licenciatura en Nutrición",type:"Licenciatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCBC("medicina"),
+        fmedCycle("2° Año",[["BN","Bioquímica de la Nutrición",["CBC_QUIM","CBC_BIO"],"Anual"],["ANAT","Anatomía",[],"Anual"],["FISIO","Fisiología",[],"Anual"],["NN","Nutrición Normal",[],"Anual"],["ISP","Introducción a la Salud Pública"],["SA","Socioantropología"],["EST","Estadística"]]),
+        fmedCycle("3° Año",[["FISIOP","Fisiopatología",["ANAT","FISIO","BN","NN"],"Anual"],["TD","Técnica Dietética",["BN","NN"],"Anual"],["BTA","Bromatología y Tecnología Alimentaria",["BN","NN"],"Anual"],["MICRO","Microbiología y Parasitología",["BN","ANAT","FISIO"]],["ANS","Alimentación del Niño Sano",["ANAT","FISIO","BN","NN"]],["DC","Desarrollo de la Comunidad",["CBC_ICSE"]],["EGF","Economía General y Familiar",["NN"]],["BIEST","Bioestadística",["EST"]],["RHE","Relaciones Humanas y Éticas",["CBC_ICSE"]],["SAHA","Saneamiento Ambiental e Higiene de los Alimentos",["ISP"]],["PMA","Producción y Mercadeo de Alimentos",["EGF"]],["MIN","Metodología de la Investigación en Nutrición",["BIEST"]]]),
+        fmedCycle("4° Año",[["PSN","Psicología de la Nutrición",["SA","ANS"]],["EDN","Educación en Nutrición",["ANS","DC","TD","BTA"],"Anual"],["ASA","Administración de Servicios de Alimentación",["PMA","TD","BTA"],"Anual"],["PAGS","Planificación y Administración General y Sanitaria",["ISP","EGF"]],["EN","Epidemiología en Nutrición",["MIN"]],["EVN","Evaluación Nutricional",["BIEST","ANS"]],["TDT","Técnica Dietoterápica",["FISIOP","TD","BTA"],"Anual"],["FDTN","Fisiopatología y Dietoterapia del Niño",["ANS","FISIOP","TD","BTA"]],["NSP","Nutrición en Salud Pública",["ISP","EN","EVN"]],["DA","Dietoterapia del Adulto",["FISIOP","TD","BTA"],"Anual"]]),
+        fmedCycle("5° Año",[["PNSP","Prácticas de Nutrición en Salud Pública",["PSN","EDN","ASA","PAGS","EN","EVN","TDT","FDTN","NSP","DA"]],["PDASA","Prácticas de Dietoterapia y Administración de Servicios de Alimentación",["PSN","EDN","ASA","PAGS","EN","EVN","TDT","FDTN","NSP","DA"]],["SEM","Seminarios",["PSN","EDN","ASA","PAGS","EN","EVN","TDT","FDTN","NSP","DA"]],["OPT","Asignaturas electivas (seleccionar tres)",["FISIOP","TD","BTA","MICRO","ANS","DC","EGF","BIEST","RHE","SAHA","PMA","MIN"]]])
+      ]},
+      {id:"uba_fmed_kinesiologia",name:"Licenciatura en Kinesiología y Fisiatría",type:"Licenciatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCBC("medicina"),
+        fmedCycle("2° Año",[["ANAT","Anatomía",[],"Anual"],["BIOF","Biofísica",[],"Anual"],["HBEG","Biología Celular, Histología, Embriología y Genética",[],"Anual"],["FISIO","Fisiología",[],"Anual"],["MIK","Módulo de Introducción a la Kinesiología y Fisiatría",[]],["PM","Psicología Médica",[]]]),
+        fmedCycle("3° Año",[["BAF","Biomecánica y Anatomía Funcional",["ANAT","BIOF","FISIO","MIK"],"Anual"],["TK1","Técnicas Kinésicas I",["ANAT","FISIO","MIK"],"Anual"],["EK","Evaluaciones Kinefisiátricas",["ANAT","FISIO","MIK"]],["FT1","Fisioterapia I",["ANAT","BIOF","FISIO"]],["QB","Química Biológica",["HBEG"]],["SM","Semiopatología Médica",["ANAT","FISIO","HBEG"]],["SQ","Semiopatología Quirúrgica",["SM"]],["TK2","Técnicas Kinésicas II",["TK1","BAF"],"Anual"],["FT2","Fisioterapia II",["FT1","SM"]],["FARMA","Farmacología",["QB","FISIO"]],["KINF","Kinefilaxia",["BAF","TK1"]],["MIC","Microbiología e Inmunología",["QB"]],["APS","Módulo de Atención Primaria",["MIK"]]]),
+        fmedCycle("4° Año",[["CFM","Clínica Fisiátrica Médica",["SM","SQ","FT2"]],["PN","Psicomotricidad y Neurodesarrollo",["PM","SM"]],["TK3","Técnicas Kinésicas III",["TK2","SQ"],"Anual"],["KD","Kinesiología Deportiva",["BAF","KINF"]],["OP","Órtesis y Prótesis",["BAF","SQ"]]]),
+        fmedCycle("5° Año",[["CKQ","Clínica Kinefisiátrica Quirúrgica",["CFM","TK3"]],["KLD","Kinefisiatría Legal y Deontológica",["CFM"]],["BRC","Bioinformática y Rehabilitación Computacional",["EK"]],["LAB","Kinesiología Laboral",["CFM"]],["KE","Kinefisiatría Estética",["CFM"]],["OH","Organización Hospitalaria, Institucional y de Centros de Rehabilitación",["APS","CFM"]]])
+      ]},
+      {id:"uba_fmed_fonoaudiologia",name:"Licenciatura en Fonoaudiología",type:"Licenciatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCBC("medicina"),
+        fmedCycle("2° Año · Formación básica",[["ANAT","Anatomía",[],"Anual"],["FISIO","Fisiología",[],"Anual"],["HIST","Histología y Embriología",[]],["LING","Lingüística",[]],["PSI","Psicología",[]],["FON","Fonética y Fonología",[]],["BIOF","Biofísica",[]],["SALUD","Salud Pública",[]]]),
+        fmedCycle("3° Año · Formación específica",[["AUDIO","Audiología",["ANAT","FISIO"]],["VOZ","Patología y Terapéutica de la Voz",["ANAT","FON"]],["LENG","Patología y Terapéutica del Lenguaje",["LING","PSI"]],["HAB","Habla",["FON","ANAT"]],["NEURO","Neurología",["ANAT","FISIO"]],["INF","Informática",[]],["MET","Metodología de la Investigación",["SALUD"]]]),
+        fmedCycle("4° Año · Formación clínica",[["AUDIO2","Audiología Clínica",["AUDIO"]],["VOZ2","Clínica de la Voz",["VOZ"]],["LENG2","Clínica del Lenguaje",["LENG"]],["HAB2","Clínica del Habla",["HAB"]],["NEURO2","Neuropsicología",["NEURO","PSI"]],["PED","Fonoaudiología Pediátrica",["LENG","HAB"]],["PRACT","Práctica Profesional Supervisada",["AUDIO2","VOZ2","LENG2","HAB2"]]]),
+        fmedCycle("5° Año · Práctica profesional",[["PFO","Práctica Final / Clínica Integrada",["PRACT"]],["ETICA","Ética y Deontología Profesional",["MET"]],["INV","Investigación en Fonoaudiología",["MET"]]])
+      ]},
+      {id:"uba_fmed_obstetricia",name:"Licenciatura en Obstetricia",type:"Licenciatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCBC("medicina"),
+        fmedCycle("2° Año",[["ANAT","Anatomía",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"],"Anual"],["FISIO","Fisiología",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"],"Anual"],["HBEG","Histología, Biología Celular, Embriología y Genética",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"],"Anual"],["MPI","Microbiología, Parasitología e Inmunología",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"]],["FB","Física Biológica",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"]],["SM","Salud Mental",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"]],["QB","Química Biológica",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"]],["IDO","Introducción a la Disciplina Obstétrica",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"]],["IAH","Introducción al Ambiente Hospitalario",["CBC_QUIM","CBC_ICSE","CBC_IPC","CBC_MAT","CBC_FIS","CBC_BIO"]]]),
+        fmedCycle("3° Año",[["ON","Obstetricia Normal",["ANAT","FISIO","HBEG","MPI","SM","IAH"],"Anual"],["PG","Psicología General",["SM"]],["NN","Neonatología Normal",["ANAT","FISIO","HBEG"]],["FARMA","Farmacología General y Aplicada a la Salud Reproductiva",["FISIO","QB"]],["NMI","Nutrición Materno Infantil",["ANAT","FISIO"]],["APS","Atención Primaria de la Salud en la Disciplina Obstétrica",["IDO"]],["APP","Atención Preconcepcional y Perinatológica",["ON","IDO"]],["PH1","Práctica Hospitalaria I",["ON","IAH"],"Anual"]]),
+        fmedCycle("4° Año",[["OPQ","Obstetricia Patológica y Quirúrgica",["ON","PG","NN","PH1"],"Anual"],["NP","Neonatología Patológica",["NN"]],["SP","Salud Pública en la Disciplina Obstétrica",["APS"]],["DB","Deontología y Bioética Aplicada a la Obstetricia",["SM","IDO"],"Anual"],["PE","Psicología Evolutiva y del Embarazo",["PG"]],["ADO","Antropología en la Disciplina Obstétrica",["IDO"]],["ES","Educación para la Salud de la Mujer y el Niño",["APS"]],["PH2","Práctica Hospitalaria II",["OPQ","PH1"],"Anual"]])
+      ]},
+      {id:"uba_fmed_bioimagenes",name:"Licenciatura en Producción de Bioimágenes",type:"Licenciatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCBC("medicina"),
+        fmedCycle("1° Etapa · Técnico Radiólogo Universitario",[["Q","Química",["CBC_QUIM"]],["IB","Introducción a la Biología y Fisiología Humana",["CBC_BIO"]],["AN1","Anatomía I",["Q","IB"]],["AN2","Anatomía II",["AN1"]],["TR1","Técnicas Radiológicas I",["AN1"]],["IR","Introducción a la Radioterapia",["AN1"]],["TR2","Técnicas Radiológicas II",["TR1","AN2"]],["PSI","Psicología",[]],["ET","Ética y Deontología del Ejercicio Profesional",[]],["NRR","Nociones de Radiobiología y Radioprotección",["IR","TR1"]]]),
+        fmedCycle("Título intermedio · Técnico Radiólogo Universitario",[["TIT_TEC","Técnico Radiólogo Universitario · título intermedio",["AN1","AN2","TR1","IR","TR2","PSI","ET","NRR"]]]),
+        fmedCycle("2° Etapa · Licenciatura",[["MAT","Matemática",["CBC_MAT"]],["BIO","Biología e Introducción a la Biología Celular",["CBC_BIO"]],["FIS","Física e Introducción a la Biofísica",["CBC_FIS"]],["MOD","Modalidades Avanzadas de Diagnóstico por Imágenes",["TR2","NRR"]],["GEST","Gestión de Servicios de Diagnóstico por Imágenes",["TR2","ET"]],["INV","Metodología de la Investigación",["MAT","BIO"]],["PRA","Práctica Profesional de Bioimágenes",["MOD","GEST"]],["TF","Trabajo Final",["MOD","GEST","INV","PRA"]]])
+      ]},
+      {id:"uba_fmed_anestesia",name:"Tecnicatura Universitaria en Anestesia",type:"Tecnicatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCycle("1° Año · CBC",[["TYS","Trabajo y Sociedad"],["IPC","Introducción al Pensamiento Científico"],["MAT","Matemática"],["FIS","Física e Introducción a la Biofísica"],["QUI","Química"]]),
+        fmedCycle("2° Año · 1° Cuatrimestre",[["ICB","Introducción a las Ciencias Biológicas",["TYS","IPC","MAT","FIS","QUI"]],["FISIO","Fisiología",["TYS","IPC","MAT","FIS","QUI"]],["BIOF","Biofísica",["TYS","IPC","MAT","FIS","QUI"]],["INF","Informática",["TYS","IPC","MAT","FIS","QUI"]]]),
+        fmedCycle("2° Año · 2° Cuatrimestre",[["PP2","Práctica Profesional de 2° Año",["TYS","IPC","MAT","FIS","QUI","ICB","FISIO","BIOF","INF"]],["ING","Inglés Básico",["TYS","IPC","MAT","FIS","QUI"]],["DCQ","Diseño y Circulación de Quirófano",["TYS","IPC","MAT","FIS","QUI"]],["IA","Introducción a la Anestesia",["TYS","IPC","MAT","FIS","QUI"]],["BIOSEG","Bioseguridad",["TYS","IPC","MAT","FIS","QUI"]],["ES1","Equipamiento y Suministros I",["TYS","IPC","MAT","FIS","QUI"]]]),
+        fmedCycle("3° Año",[["INST","Instrumentación",["ICB","FISIO","BIOF","INF"]],["ES2","Equipamiento y Suministros II",["ING","DCQ","IA","BIOSEG","ES1"]],["SIM","Simulación",["DCQ","IA","BIOSEG"]],["BF","Bases Farmacológicas de la Anestesiología",["FISIO","ICB"]],["PP3","Práctica Profesional de 3° Año",["PP2","INST","ES2","SIM","BF"]]])
+      ]},
+      {id:"uba_fmed_cosmetologia",name:"Tecnicatura Universitaria en Cosmetología Facial y Corporal",type:"Tecnicatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCycle("1° Año · CBC",[["TYS","Trabajo y Sociedad"],["QUI","Química"],["FIS","Física e Introducción a la Biofísica"]]),
+        fmedCycle("1° Año · FMED",[["HC","Historia de la Cosmetología",["TYS","QUI","FIS"]],["ANAT","Anatomía",["TYS","QUI","FIS"]],["BHG","Biología, Histología y Genética",["TYS","QUI","FIS"]],["FISIO","Fisiología",["TYS","QUI","FIS"]],["CFA","Cosmetología Facial y Anexos",["TYS","QUI","FIS"]]]),
+        fmedCycle("2° Año",[["PP2","Práctica Profesional 2° Año",["TYS","QUI","FIS","ANAT","BHG","FISIO","CFA"],"Anual"],["MB","Maquillaje Básico",["TYS","QUI","FIS","HC","CFA"]],["PGA","Psicología General y Aplicada",["TYS","QUI","FIS","CFA"]],["DB","Dermatología Básica",["TYS","QUI","FIS","ANAT","BHG","FISIO","CFA"]]]),
+        fmedCycle("3° Año",[["CF","Cosmetología Facial",["PP2","DB"]],["CC","Cosmetología Corporal",["PP2","DB"]],["EP","Ética Profesional",["PGA"]],["PP3","Práctica Profesional 3° Año",["CF","CC","EP"],"Anual"]])
+      ]},
+      {id:"uba_fmed_hemoterapia",name:"Tecnicatura Universitaria en Hemoterapia e Inmunohematología",type:"Tecnicatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCycle("Ciclo Básico Común",[["TYS","Trabajo y Sociedad"],["IPC","Introducción al Pensamiento Científico"],["QUI","Química"],["BIO","Biología e Introducción a la Biología Celular"]]),
+        fmedCycle("1° Año",[["SP","Salud Pública",["TYS","IPC","QUI","BIO"]],["HMT","Historia de la Medicina Transfusional",["TYS","IPC","QUI","BIO"]],["ANAT","Anatomía",["TYS","IPC","QUI","BIO"]],["HIST","Histología",["TYS","IPC","QUI","BIO"]],["FG","Fisiología General",["TYS","IPC","QUI","BIO"]],["FS","Fisiología de la Sangre",["FG","HIST"]]]),
+        fmedCycle("2° Año",[["MIC","Microbiología",["HIST","FG"]],["INM","Inmunología",["HIST","FG"]],["IH","Inmunohematología",["FS","INM"]],["BS","Banco de Sangre",["IH","MIC"]],["IS","Inmunoserología",["IH","INM"]],["PI","Patología Inmunohematológica",["IH","INM"]],["BE","Bioestadística y Epidemiología",["SP"]],["ING","Inglés Básico",[]],["PP2","Práctica Profesional de 2° Año",["ANAT","HIST","FG","FS"],"Anual"]]),
+        fmedCycle("3° Año",[["TT","Terapia Transfusional",["IH","BS","IS","PI"]],["DEP","Deontología del Ejercicio Profesional",["HMT"]],["INGT","Inglés Técnico",["ING"]],["PP3","Práctica Profesional de 3° Año",["PP2","TT","DEP"],"Anual"],["OPT","Electiva: Promoción de la Donación / Banco de Sangre del Cordón Umbilical / Banco de Tejidos / Biología Molecular",["IH"]]])
+      ]},
+      {id:"uba_fmed_instrumentacion",name:"Tecnicatura Universitaria en Instrumentación Quirúrgica",type:"Tecnicatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCycle("1° Año · CBC",[["TYS","Trabajo y Sociedad"],["FIS","Física e Introducción a la Biofísica"],["QUI","Química"]]),
+        fmedCycle("1° Año · FMED",[["ANAT","Anatomía",["TYS","FIS","QUI"]],["FISIO","Fisiología",["TYS","FIS","QUI"]],["FIQ","Fundamentos de Instrumentación Quirúrgica",["TYS","FIS","QUI"]],["MIC","Microbiología y Parasitología",["ANAT","FISIO"]],["INF","Informática",[]]]),
+        fmedCycle("2° Año",[["PQ1","Procedimientos Quirúrgicos I",["ANAT","FISIO","FIQ","MIC"]],["PQ2","Prácticas Quirúrgicas I",["PQ1"]],["PSI","Psicología Social e Institucional",["TYS"]],["ING","Inglés Técnico",["INF"]],["ET","Ética y Deontología",["PSI"]],["OG","Organización y Gestión de Instituciones de Salud",["FIQ"]],["PP2","Práctica Profesional de 2° Año",["PQ1","PQ2"],"Anual"]]),
+        fmedCycle("3° Año",[["PQ3","Procedimientos Quirúrgicos II",["PQ1","PQ2"]],["PQ4","Prácticas Quirúrgicas II",["PQ3"]],["PP3","Práctica Profesional de 3° Año",["PP2","PQ3","PQ4"],"Anual"]])
+      ]},
+      {id:"uba_fmed_podologia",name:"Tecnicatura Universitaria en Podología",type:"Tecnicatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCycle("1° Año",[["ANAT","Anatomía del Miembro Inferior"],["FISIO","Fisiología"],["BIO","Biología"],["HIST","Histología"],["POD1","Podología General"],["PSI","Psicología"],["SALUD","Salud Pública"]]),
+        fmedCycle("2° Año",[["POD2","Podología Especial",["POD1","ANAT"]],["DERM","Dermatología",["HIST","FISIO"]],["ORT","Ortopodología",["ANAT","POD1"]],["CLIN","Clínica Podológica",["POD1","POD2"]],["FARMA","Farmacología",["FISIO"]],["PRA","Práctica Podológica I",["POD1","ANAT"]],["OPT1","Electiva I"],["OPT2","Electiva II"],["OPT3","Electiva III"]]),
+        fmedCycle("3° Año",[["POD3","Podología Clínica",["POD2","CLIN"]],["PRA2","Práctica Podológica II",["PRA","POD2"]],["ET","Ética y Deontología",["SALUD"]],["PRA3","Práctica Profesional",["POD3","PRA2"]]])
+      ]},
+      {id:"uba_fmed_practicas_cardiologicas",name:"Tecnicatura Universitaria en Prácticas Cardiológicas",type:"Tecnicatura",faculty:"UBA",facultyGroup:"UBA · FMED",cycles:[
+        fmedCycle("1° Año · 1° Cuatrimestre",[["TYS","Trabajo y Sociedad"],["BIO","Biología e Introducción a la Biología Celular"],["FIS","Física e Introducción a Biofísica"]]),
+        fmedCycle("1° Año · 2° Cuatrimestre",[["AF","Anatomía y Fisiología",["TYS","BIO","FIS"]],["PP1","Práctica Profesional I",["TYS","BIO","FIS"]],["ING","Inglés Básico",["TYS","BIO","FIS"]],["CC1","Cardiología Clínica I",["TYS","BIO","FIS"]],["ECG","Electrocardiografía",["TYS","BIO","FIS"]]]),
+        fmedCycle("2° Año",[["PP2","Práctica Profesional II",["TYS","BIO","FIS","PP1"],"Anual"],["ERGO","Ergometría y Consumo de O2",["CC1","ECG"]],["ENI","Electrofisiología No Invasiva",["CC1","ECG"]],["INGT","Inglés Técnico",["ING"]],["CC2","Cardiología Clínica II",["CC1"]],["EI","Electrofisiología Invasiva",["ENI"]],["ECO","Ecocardiografía y Doppler Cardiovascular",["CC2"]],["INF","Informática en Medicina",[]]]),
+        fmedCycle("3° Año",[["PP3","Práctica Profesional III",["PP2","ERGO","ENI","CC2"],"Anual"],["CN","Cardiología Nuclear",["CC2"]],["CI","Cardiología Intervencionista",["EI","ECO"]],["EST","Estadística",[]],["CCRH","Cirugía Cardíaca, Recuperación y Rehabilitación",["CI"]],["SP","Salud Pública",[]],["BIOET","Bioética",[]],["CC3","Cardiología Clínica III",["CC2","ERGO","ECO"]]])
+      ]}
+    ];
+
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNLA_NEW_CAREERS, ...UNLP_FBA_NEW_CAREERS, ...UNLP_MED_NEW_CAREERS, ...UNLP_VET_NEW_CAREERS, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, ...UNQ_ECONOMIA_ADMIN_NEW_CAREERS, ...FADU_CAREERS, ...FMED_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -14047,6 +14145,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     const UNLP_KEY_RE = /^UNLP_/;
     const UBA_FADU_KEY_RE = /^UBA_FADU_/;
     function isUbaFaduKey(k) { return UBA_FADU_KEY_RE.test(String(k || "")); }
+    const UBA_FMED_KEY_RE = /^UBA_FMED_/;
+    function isUbaFmedKey(k) { return UBA_FMED_KEY_RE.test(String(k || "")); }
     function isUnlpKey(k) {
       return UNLP_KEY_RE.test(String(k || ""));
     }
@@ -14070,11 +14170,11 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (isUnqKey(k)) return "UNQ";
       if (isUnlpKey(k)) return "UNLP";
       if (isUnlaKey(k)) return "UNLa";
-      if (isUbaFaduKey(k)) return "UBA";
+      if (isUbaFaduKey(k) || isUbaFmedKey(k)) return "UBA";
       return "Sociales";
     }
     Object.entries(SUBJECTS_DB).forEach(([k, meta]) => {
-      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isUbaFaduKey(k) || isEconomicasKey(k) || isIngenieriaKey(k) || isAgrariasKey(k)) return;
+      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isUbaFaduKey(k) || isUbaFmedKey(k) || isEconomicasKey(k) || isIngenieriaKey(k) || isAgrariasKey(k)) return;
       if (meta && isValidSiuCode(meta.code)) CODE_TO_SOC_KEY[String(meta.code).trim()] = k;
     });
 
@@ -15710,7 +15810,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     }
 
     function getSocCareerSubtitle(career) {
-      if (career.faculty === "UBA") return "UBA · FADU";
+      if (career.faculty === "UBA") return career.facultyGroup === "UBA · FMED" ? "UBA · Facultad de Medicina" : "UBA · FADU";
       if (career.faculty === "Derecho") return "UNLZ · Derecho";
       if (career.faculty === "Agrarias") return "UNLZ · Ciencias Agrarias";
       if (career.facultyGroup === "UNQ Artes") return "UNQ · Escuela Universitaria de Artes";
@@ -17003,6 +17103,19 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       "uba_fadu_textil": { label: "Plan de estudios y cuadro de correlatividades de Diseño Textil", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/diseno-textil/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
       "uba_fadu_diseno_industrial": { label: "Nuevo plan de estudios y cuadro de correlatividades de Diseño Industrial", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/nuevo-plan-de-estudios-de-diseno-industrial/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
       "uba_fadu_paisaje": { label: "Plan de estudios y cuadro de correlatividades de Planificación y Diseño del Paisaje", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/lic-en-planificacion-y-diseno-del-paisaje/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
+
+      "uba_fmed_medicina": {label:"Plan de estudios 2024 · RESCS-2023-1217-UBA-REC",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/carreras/medicina/plan-de-estudios-24-rescs-2023-1217-uba-rec",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_nutricion": {label:"Plan de estudios y correlatividades · Licenciatura en Nutrición",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/carreras/licenciatura-en-nutricion/plan-de-estudios",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_kinesiologia": {label:"Programas y estructura curricular · Kinesiología y Fisiatría",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/carreras/licenciatura-en-kinesiologia-y-fisiatria/programas-de-las-asignaturas",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_fonoaudiologia": {label:"Plan de estudios · Licenciatura en Fonoaudiología",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/carreras/licenciatura-en-fonoaudiologia/plan-de-estudios",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_obstetricia": {label:"Plan de estudios y correlatividades · Licenciatura en Obstetricia",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/sites/default/files/2023-04/OBSTETRICIA%20-%20PLAN%20DE%20ESTUDIOS%20DRUPAL.pdf",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_bioimagenes": {label:"Plan de estudios · Técnico Radiólogo Universitario y Licenciatura en Producción de Bioimágenes",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/carreras/curso-de-tec-radiologo-universitario-lic-en-produccion-de-bioimagenes/informacion-general",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_anestesia": {label:"Plan de estudios · Tecnicatura Universitaria en Anestesia",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/sites/default/files/2021-11/ANESTESIA%20-%20PLAN%20DE%20ESTUDIOS%202021.pdf",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_cosmetologia": {label:"Plan de estudios y correlatividades · Tecnicatura en Cosmetología",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/carreras/tecnicatura-universitaria-en-cosmetologia-facial-y-corporal/plan-de-estudios.html",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_hemoterapia": {label:"Plan de estudios · Tecnicatura en Hemoterapia e Inmunohematología",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/carreras/tecnicatura-universitaria-en-hemoterapia-e-inmunohematologia/plan-de-estudios",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_instrumentacion": {label:"Plan nuevo 2025 y correlatividades · Instrumentación Quirúrgica",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/sites/default/files/2024-12/Cuadro%20de%20CORRELATIVIDADES%20Plan%20Nuevo.pdf",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_podologia": {label:"Plan de estudios y régimen de correlatividades · Tecnicatura en Podología",inst:"Facultad de Medicina · UBA",url:"https://www.fmed.uba.ar/carreras/tecnicatura-universitaria-en-podologia/regimen-de-correlatividades.html",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
+      "uba_fmed_practicas_cardiologicas": {label:"Plan de estudios y correlatividades · Prácticas Cardiológicas",inst:"Facultad de Medicina · UBA",url:"https://fmed.uba.ar/carreras/tecnicatura-universitaria-en-practicas-cardiologicas/plan-de-estudios-y-correlatividades.html",portalLabel:"fmed.uba.ar",portalUrl:"https://www.fmed.uba.ar/carreras-y-tecnicaturas/carreras-de-grado"},
     };
 
     const DEFAULT_SOCIALES_SOURCE = {
