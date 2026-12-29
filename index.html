@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP y UNLa</title>
-  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 138 carreras: Ciencias Sociales, Derecho, Económicas, Ingeniería y Agrarias (UNLZ), Informática (UNQ), Diseño en Comunicación Visual (UNLP) y las carreras de grado (UNLa). Gratis, rápido y con importador de SIU." />
-  <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
+  <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP, UNLa y UBA</title>
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 145 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU). Gratis, rápido y con importador de SIU." />
+  <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, correlativas uba, fadu uba, arquitectura uba, diseño grafico uba, diseño industrial uba, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
   <meta name="author" content="Iván González" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0c1013" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://correlativa.netlify.app/" />
   <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
-  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí al instante qué podés cursar en 138 carreras de UNLZ (Sociales, Derecho, Económicas, Ingeniería y Agrarias), UNQ, UNLP (Artes) y UNLa. 100 % gratis." />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí qué podés cursar en 145 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU). 100 % gratis." />
   <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Correlativas — El mapa de tu carrera" />
-  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 138 carreras de UNLZ, UNQ (CyT, Artes y Ciencias Sociales), UNLP (Artes) y UNLa. Gratis y sin vueltas." />
+  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 145 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU). Gratis y sin vueltas." />
   <meta name="twitter:image" content="https://correlativa.netlify.app/og-image.png" />
 
   <!-- Datos estructurados Schema.org -->
@@ -37,7 +37,7 @@
     "name": "Correlativas — El mapa de tu carrera",
     "alternateName": "Correlativas UNLZ",
     "url": "https://correlativa.netlify.app/",
-    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 138 carreras de UNLZ (Ciencias Sociales y Derecho), UNQ (Ciencia y Tecnología, Escuela Universitaria de Artes y Ciencias Sociales), UNLP (Facultad de Artes) y UNLa (23 carreras)",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 145 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU)",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-AR",
@@ -1615,11 +1615,11 @@
     <div class="picker-container">
       <header class="picker-header">
         <h2 class="picker-title">Elegí tu carrera</h2>
-        <p class="picker-sub">UNLZ (Sociales y Derecho) · UNQ (CyT, Artes, Ciencias Sociales y Economía y Administración) · UNLP (Artes) · UNLa</p>
+        <p class="picker-sub">UNLZ (Sociales y Derecho) · UNQ (CyT, Artes, Ciencias Sociales y Economía y Administración) · UNLP (Artes) · UNLa · UBA (FADU)</p>
       </header>
 
       <div class="picker-faculty-row" role="group" aria-label="Filtrar por facultad">
-        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (138)</button>
+        <button class="picker-faculty-btn active" type="button" data-pfaculty="Todas">Todas (145)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Sociales">UNLZ · Ciencias Sociales (18)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Derecho">UNLZ · Derecho (6)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNQ">UNQ · CyT (12)</button>
@@ -1629,6 +1629,7 @@
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP">UNLP · Artes (23)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP Médicas">UNLP · Cs. Médicas (5)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP Veterinarias">UNLP · Veterinarias (3)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · FADU">UBA · FADU (7)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (23)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>
@@ -13809,7 +13810,189 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       return [vet, micro, agro];
     })();
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNLA_NEW_CAREERS, ...UNLP_FBA_NEW_CAREERS, ...UNLP_MED_NEW_CAREERS, ...UNLP_VET_NEW_CAREERS, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, ...UNQ_ECONOMIA_ADMIN_NEW_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
+
+    // === FADU · Universidad de Buenos Aires ===
+    // IDs aislados por universidad. Los requisitos alternativos se modelan como grupos OR.
+    let FADU_ORDER = 0;
+    function faduS(code, name, prereq = [], prereqAny = [], regime = "Cuatrimestral") {
+      const id = "UBA_FADU_" + code;
+      SUBJECTS_DB[id] = { code, name, regime };
+      const out = { id, order: ++FADU_ORDER, prereq: prereq.map(k => "UBA_FADU_" + k) };
+      if (prereqAny.length) out.prereqAny = prereqAny.map(g => g.map(k => "UBA_FADU_" + k));
+      return out;
+    }
+    function faduCycle(title, rows) {
+      FADU_ORDER = 0;
+      return { title, subjects: rows.map(([code, name, prereq = [], any = [], regime = "Cuatrimestral"]) => faduS(code, name, prereq, any, regime)) };
+    }
+    function faduCBC(kind = "diseno") {
+      const rows = [
+        ["CBC_ICSE", "Introducción al Conocimiento de la Sociedad y el Estado"],
+        ["CBC_IPC", "Introducción al Pensamiento Científico"],
+        ["CBC_ICP1", "Introducción al Conocimiento Proyectual I"],
+        ["CBC_ICP2", "Introducción al Conocimiento Proyectual II"],
+        ["CBC_MAT", "Matemática"],
+        ["CBC_DIB", "Taller de Dibujo", [], [], "Anual"]
+      ];
+      rows.splice(5, 0, kind === "arquitectura" ? ["CBC_FIL", "Filosofía"] : kind === "paisaje" ? ["CBC_BIO", "Biología"] : kind === "industrial" ? ["CBC_ANT", "Antropología"] : ["CBC_SEM", "Semiología"]);
+      return faduCycle("1° Año · Ciclo Básico Común", rows);
+    }
+
+    const FADU_CAREERS = [
+      { id:"uba_fadu_arquitectura", name:"Arquitectura", type:"Grado", faculty:"UBA", facultyGroup:"UBA · FADU", cycles:[
+        faduCBC("arquitectura"),
+        faduCycle("2° Año · Nivel 1",[
+          ["ARQ_A1","Arquitectura I",[],[],"Anual"],["ARQ_MAT2","Matemática II",[],[],"Anual"],["ARQ_SRG","Sistemas de Representación Geométrica",[],[],"Anual"],
+          ["ARQ_FAA","Física Aplicada a la Arquitectura"],["ARQ_IAC","Introducción a la Arquitectura Contemporánea"],["ARQ_ITC","Introducción a los Tipos Constructivos"],["ARQ_ITE","Introducción a los Tipos Estructurales"]
+        ]),
+        faduCycle("3° Año · Nivel 2",[
+          ["ARQ_A2","Arquitectura II",["ARQ_A1","ARQ_SRG"],[],"Anual"],["ARQ_E1","Estructuras I",["ARQ_ITC","ARQ_ITE","ARQ_MAT2"],[],"Anual"],["ARQ_H1","Historia I",["ARQ_IAC"],[],"Anual"],
+          ["ARQ_C1","Construcciones I",["ARQ_ITC","ARQ_ITE","ARQ_MAT2"]],["ARQ_I1","Instalaciones I",["ARQ_ITC","ARQ_FAA","ARQ_MAT2"]],["ARQ_M1","Morfología I",["ARQ_SRG"]],["ARQ_RA","Representación Arquitectónica",["ARQ_SRG"]]
+        ]),
+        faduCycle("4° Año · Nivel 3",[
+          ["ARQ_A3","Arquitectura III",["ARQ_A2","ARQ_M1","ARQ_RA"],[],"Anual"],["ARQ_E2","Estructuras II",["ARQ_C1","ARQ_E1"],[],"Anual"],["ARQ_H2","Historia II",["ARQ_H1"],[],"Anual"],
+          ["ARQ_C2","Construcciones II",["ARQ_C1"]],["ARQ_I2","Instalaciones II",["ARQ_C1","ARQ_I1"]],["ARQ_M2","Morfología II",["ARQ_A1","ARQ_M1","ARQ_RA"]],["ARQ_MP","Materialización de Proyectos",["ARQ_A2","ARQ_M1","ARQ_RA"]]
+        ]),
+        faduCycle("5° Año · Nivel 4",[
+          ["ARQ_A4","Arquitectura IV",["ARQ_IAC","ARQ_ITC","ARQ_ITE","ARQ_FAA","ARQ_MAT2","ARQ_A3","ARQ_M2","ARQ_MP"],[],"Anual"],["ARQ_E3","Estructuras III",["ARQ_E2"],[],"Anual"],["ARQ_PU","Planificación Urbana",["ARQ_H1","ARQ_E1","ARQ_I1"],[],"Anual"],
+          ["ARQ_C3","Construcciones III",["ARQ_C2"]],["ARQ_I3","Instalaciones III",["ARQ_C2","ARQ_I2"]],["ARQ_H3","Historia III",["ARQ_H2"]],["ARQ_T","Teoría de la Arquitectura",["ARQ_A3","ARQ_M2","ARQ_MP"]],
+          ["ARQ_PPA","Prácticas Profesionales Asistidas",["ARQ_A4","ARQ_E3","ARQ_PU","ARQ_C3","ARQ_I3","ARQ_H3","ARQ_T"]],["ARQ_OPT","Materias Optativas · 240/300 horas"]
+        ]),
+        faduCycle("6° Año · Nivel 5",[
+          ["ARQ_DLO","Dirección y Legislación de Obra",["ARQ_A4","ARQ_H1","ARQ_C1","ARQ_E1","ARQ_I1"],[],"Anual"],
+          ["ARQ_PUR","Proyecto Urbano",["ARQ_A4","ARQ_H1","ARQ_C1","ARQ_E1","ARQ_I1","ARQ_T"]],
+          ["ARQ_PA","Proyecto Arquitectónico",["ARQ_PUR"]]
+        ])
+      ]},
+      { id:"uba_fadu_diseno_grafico", name:"Diseño Gráfico", type:"Grado", faculty:"UBA", facultyGroup:"UBA · FADU", cycles:[
+        faduCBC(),
+        faduCycle("2° Año · Ciclo de Formación Inicial",[
+          ["DG_DG1","Diseño Gráfico I",[],[],"Anual"],["DG_M1","Morfología I",[],[],"Anual"],["DG_TIP1","Tipografía I",[],[],"Anual"],
+          ["DG_C1","Comunicación I"],["DG_H1","Historia I"],["DG_TEC1","Tecnología I"],["DG_ELEC1","Electiva I"]
+        ]),
+        faduCycle("3° Año · Ciclo de Formación General",[
+          ["DG_DG2","Diseño Gráfico II",["DG_DG1","DG_M1","DG_TIP1"],[],"Anual"],["DG_M2","Morfología II",["DG_M1"],[],"Anual"],["DG_TIP2","Tipografía II",["DG_TIP1"],[],"Anual"],
+          ["DG_C2","Comunicación II",["DG_C1"]],["DG_H2","Historia II",["DG_H1"]],["DG_ME1","Medios Expresivos I"],["DG_TEC2","Tecnología II",["DG_TEC1"]]
+        ]),
+        faduCycle("4° Año · Ciclo de Formación General",[
+          ["DG_DG3","Diseño Gráfico III",["DG_DG2","DG_M2","DG_TIP2","DG_C2","DG_H2","DG_ME1","DG_TEC2"],[],"Anual"],
+          ["DG_LPP","Legislación y Práctica Profesional"],["DG_ELEC_SH","Electiva Socio Humanística"],["DG_ME2","Medios Expresivos II",["DG_ME1"]]
+        ]),
+        faduCycle("5° Año · Ciclo de Formación Orientada",[
+          ["DG_DG4","Diseño Gráfico IV",["DG_DG3"],[],"Anual"],["DG_EO1","Electiva Orientada I",["DG_DG3"]],["DG_EO2","Electiva Orientada II",["DG_DG3"]],
+          ["DG_OPT1","Materia Optativa I"],["DG_OPT2","Materia Optativa II"],["DG_SEM1","Seminario Optativo I"],["DG_SEM2","Seminario Optativo II"],["DG_SEM3","Seminario Optativo III"]
+        ])
+      ]},
+      { id:"uba_fadu_imagen_sonido", name:"Diseño de Imagen y Sonido", type:"Grado", faculty:"UBA", facultyGroup:"UBA · FADU", cycles:[
+        faduCBC(),
+        faduCycle("2° Año · Nivel 1",[
+          ["DIS_PAV1","Proyecto Audiovisual 1",[],[],"Anual"],["DIS_S1","Sonido 1",[],[],"Anual"],["DIS_M1","Montaje 1",[],[],"Anual"],["DIS_NA","Narrativas Audiovisuales"],["DIS_EA1","Escrituras Audiovisuales 1"],
+          ["DIS_DYRA","Dibujo y Representación Audiovisual"],["DIS_IYC1","Iluminación y Cámara 1"],["DIS_E","Estética"],["DIS_SOC","Sociología"]
+        ]),
+        faduCycle("3° Año · Nivel 2",[
+          ["DIS_PAV2","Proyecto Audiovisual 2",["DIS_PAV1"],[["DIS_EA1","DIS_NA"],["DIS_S1","DIS_IYC1","DIS_M1"]],"Anual"],["DIS_S2","Sonido 2",["DIS_S1"]],
+          ["DIS_EA2","Escrituras Audiovisuales 2",["DIS_EA1"]],["DIS_PYP","Producción y Planificación",["DIS_PAV1"]],["DIS_TECAV","Técnicas Audiovisuales",["DIS_PAV1"]],
+          ["DIS_IYC2","Iluminación y Cámara 2",["DIS_IYC1"]],["DIS_HAMA1","Historia Analítica de los Medios Audiovisuales 1"],["DIS_TAV","Teorías Audiovisuales"]
+        ]),
+        faduCycle("4° Año · Nivel 3",[
+          ["DIS_PAV3","Proyecto Audiovisual 3",["DIS_PAV2","DIS_M2","DIS_DYC"],[],"Anual"],["DIS_M2","Montaje 2",["DIS_M1"],[],"Anual"],
+          ["DIS_DYC","Difusión y Comercialización de los Medios",["DIS_PAV2"]],["DIS_HAMA2","Historia Analítica de los Medios Audiovisuales 2",["DIS_HAMA1"]],
+          ["DIS_TEM","Teoría y Estética de los Medios"],["DIS_ELECTIVAS","Asignaturas Electivas · tramo no obligatorio (mínimo 360 hs)"],["DIS_OPTATIVAS","Asignaturas Optativas / Pasantías con crédito académico"]
+        ]),
+        faduCycle("5° Año · Nivel 4",[["DIS_PAV4","Proyecto Audiovisual 4",["DIS_PAV3"],[],"Anual"]])
+      ]},
+      { id:"uba_fadu_indumentaria", name:"Diseño de Indumentaria", type:"Grado", faculty:"UBA", facultyGroup:"UBA · FADU", cycles:[
+        faduCBC(),
+        faduCycle("2° Año",[
+          ["IND_ME1","Medios Expresivos I",[],[],"Anual"],["IND_FGDM","Fundamentos Geométricos del Modelaje"],["IND_IP","Introducción al Proyecto"],["IND_HDIT1","Historia del Diseño de Indumentaria y Textil I"],
+          ["IND_ADIT1","Análisis del Diseño de Indumentaria y Textil I"],["IND_TPIN1","Técnicas de Producción e Industria Nacional I"],["IND_TPIN2","Técnicas de Producción e Industria Nacional II",["IND_TPIN1"]]
+        ]),
+        faduCycle("3° Año",[
+          ["IND_PI1","Proyecto de Indumentaria I",["IND_IP","IND_ME1","IND_FGDM"],[],"Anual"],["IND_ME2","Medios Expresivos II",["IND_ME1"],[],"Anual"],["IND_MP","Materialización de Proyecto",["IND_IP","IND_ME1"]],
+          ["IND_TPI1","Técnicas de Producción de Indumentaria I",["IND_TPIN2"]],["IND_HDIT2","Historia del Diseño de Indumentaria y Textil II",["IND_HDIT1"]],
+          ["IND_ADIT2","Análisis del Diseño de Indumentaria y Textil II",["IND_ADIT1"]],["IND_TPI2","Técnicas de Producción de Indumentaria II",["IND_TPI1"]]
+        ]),
+        faduCycle("4° Año",[
+          ["IND_PI2","Proyecto de Indumentaria II",["IND_IP","IND_ME1","IND_FGDM"]],["IND_PI3","Proyecto de Indumentaria III",["IND_PI1","IND_MP","IND_ME2"]],["IND_PA1","Proyecto de Accesorios I",["IND_PI1"]],
+          ["IND_CYC","Comunicación y Crítica",["IND_ADIT2","IND_ADIT1"]],["IND_SOC","Sociología",["IND_ADIT1","IND_HDIT1"]],["IND_CYM1","Comercialización y Mercado I",["IND_TPI1","IND_HDIT2"]],
+          ["IND_TPI3","Técnicas de Producción de Indumentaria III",["IND_TPI2"]],["IND_CYM2","Comercialización y Mercado II",["IND_CYM1","IND_TPI1","IND_HDIT2"]],["IND_TPI4","Técnicas de Producción de Indumentaria IV",["IND_TPI3"]]
+        ]),
+        faduCycle("5° Año",[
+          ["IND_PI4","Proyecto de Indumentaria IV",["IND_PI3","IND_PI2","IND_PI1","IND_TPI1","IND_TPI2"]],["IND_PA2","Proyecto de Accesorios II",["IND_PA1","IND_PI2","IND_PI1"]],
+          ["IND_EP","Ética Profesional",["IND_HDIT2"]],["IND_OPT1","Optativa I"],["IND_OPT2","Optativa II"],["IND_TFC","Trabajo Final de Carrera",["IND_PI4","IND_PA2"]],
+          ["IND_PPA","Práctica Profesional Asistida · 60 horas",["IND_PI4"]]
+        ])
+      ]},
+      { id:"uba_fadu_textil", name:"Diseño Textil", type:"Grado", faculty:"UBA", facultyGroup:"UBA · FADU", cycles:[
+        faduCBC(),
+        faduCycle("2° Año",[
+          ["TEX_ME1","Medios Expresivos I",[],[],"Anual"],["TEX_FGDT","Fundamentos Geométricos del Textil"],["TEX_IP","Introducción al Proyecto"],["TEX_HDIT1","Historia del Diseño de Indumentaria y Textil I"],
+          ["TEX_ADIT1","Análisis del Diseño de Indumentaria y Textil I"],["TEX_TPIN1","Técnicas de Producción e Industria Nacional I"],["TEX_TPIN2","Técnicas de Producción e Industria Nacional II",["TEX_TPIN1"]]
+        ]),
+        faduCycle("3° Año",[
+          ["TEX_PT1","Proyecto Textil I",["TEX_IP","TEX_ME1","TEX_FGDT"],[],"Anual"],["TEX_PTET","Procesos de Teñido, Estampado y Terminación",["TEX_IP","TEX_ME1"]],["TEX_ME2","Medios Expresivos II",["TEX_ME1"],[],"Anual"],
+          ["TEX_HDIT2","Historia del Diseño de Indumentaria y Textil II",["TEX_HDIT1"]],["TEX_ADIT2","Análisis del Diseño de Indumentaria y Textil II",["TEX_ADIT1"]],
+          ["TEX_TPT1","Técnicas de Producción Textil I",["TEX_TPIN2"]],["TEX_TPT2","Técnicas de Producción Textil II",["TEX_TPT1"]]
+        ]),
+        faduCycle("4° Año",[
+          ["TEX_HT","Historia del Textil",["TEX_HDIT2","TEX_HDIT1"]],["TEX_PT2","Proyecto Textil II",["TEX_PT1","TEX_ME1","TEX_FGDT"]],["TEX_PT3","Proyecto Textil III",["TEX_PT2","TEX_TPT1","TEX_PTET","TEX_ME2"]],
+          ["TEX_CYC","Comunicación y Crítica",["TEX_ADIT2","TEX_PT1"]],["TEX_SOC","Sociología",["TEX_ADIT1","TEX_HDIT1"]],["TEX_CYM1","Comercialización y Mercado I",["TEX_TPT1","TEX_HDIT2"]],
+          ["TEX_TPT3","Técnicas de Producción Textil III",["TEX_TPT2"]],["TEX_CYM2","Comercialización y Mercado II",["TEX_CYM1","TEX_TPT1","TEX_HDIT2"]],["TEX_TPT4","Técnicas de Producción Textil IV",["TEX_TPT3","TEX_TPT2","TEX_TPT1"]]
+        ]),
+        faduCycle("5° Año",[
+          ["TEX_PT4","Proyecto Textil IV",["TEX_PT1","TEX_PT2","TEX_PT3","TEX_TPT1","TEX_TPT2"]],["TEX_PA1","Proyecto de Accesorios I",["TEX_PT2"]],["TEX_EP","Ética Profesional",["TEX_HDIT2"]],
+          ["TEX_OPT1","Optativa I"],["TEX_OPT2","Optativa II"],["TEX_TFC","Trabajo Final de Carrera",["TEX_PT4"]],["TEX_PPA","Práctica Profesional Asistida · 60 horas",["TEX_PT4"]]
+        ])
+      ]},
+      { id:"uba_fadu_diseno_industrial", name:"Diseño Industrial", type:"Grado", faculty:"UBA", facultyGroup:"UBA · FADU", cycles:[
+        faduCBC("industrial"),
+        faduCycle("2° Año",[
+          ["DI_TDI1","Taller de Diseño Industrial I",[],[],"Anual"],["DI_M1","Morfología I",[],[],"Anual"],["DI_T1","Tecnología I",[],[],"Anual"],
+          ["DI_F1","Física I"],["DI_MAT1","Matemática I"],["DI_AP","Análisis de Productos",[],[],"Anual"]
+        ]),
+        faduCycle("3° Año",[
+          ["DI_TDI2","Taller de Diseño Industrial II",["DI_TDI1","DI_M1","DI_T1","DI_MAT1","DI_AP","DI_F1"],[],"Anual"],["DI_M2","Morfología II",["DI_M1"],[],"Anual"],
+          ["DI_T2","Tecnología II",["DI_T1","DI_F1"],[],"Anual"],["DI_ERG","Ergonomía y factores humanos",["DI_F1"]],["DI_HDI1","Historia del Diseño Industrial 1"]
+        ]),
+        faduCycle("4° Año",[
+          ["DI_TDI3","Taller de Diseño Industrial III",["DI_TDI2","DI_T2","DI_M2","DI_ERG"],[],"Anual"],["DI_M3","Morfología III",["DI_M2"],[],"Anual"],
+          ["DI_T3","Tecnología III",["DI_T2"],[],"Anual"],["DI_F2","Física II",["DI_F1"]],["DI_HDI2","Historia del Diseño Industrial 2",["DI_HDI1"]]
+        ]),
+        faduCycle("5° Año",[
+          ["DI_T4","Tecnología IV",["DI_F2","DI_T3"],[],"Anual"],["DI_TDI4","Taller de Diseño Industrial IV",["DI_TDI3","DI_T3","DI_F2","DI_HDI2"],[],"Anual"],
+          ["DI_SAD","Sociología aplicada al Diseño",["DI_HDI2"]],["DI_GI","Gestión Industrial",["DI_HDI2"]],["DI_OPT","Materias optativas y electivas · 120 horas"]
+        ]),
+        faduCycle("6° Año",[
+          ["DI_MID","Metodología de la investigación en diseño",["DI_TDI3","DI_T2","DI_M2","DI_ERG"]],["DI_LPP","Legislación y Práctica Profesional",["DI_T3","DI_HDI2"]],
+          ["DI_PF","Proyecto Final",["DI_TDI4","DI_T3","DI_F2","DI_HDI2"],[],"Anual"],["DI_GP","Gestión de proyecto",["DI_TDI4"]],
+          ["DI_PP","Práctica Profesional · 60 horas",["DI_TDI3","DI_T2","DI_M2","DI_ERG"]]
+        ])
+      ]},
+      { id:"uba_fadu_paisaje", name:"Licenciatura en Planificación y Diseño del Paisaje", type:"Licenciatura", faculty:"UBA", facultyGroup:"UBA · FADU", cycles:[
+        faduCBC("paisaje"),
+        faduCycle("2° Año · Nivel 1",[
+          ["PAI_PDP1","Planificación y Diseño del Paisaje I",[],[],"Anual"],["PAI_SRG","Sistemas de Representación Geométrica",[],[],"Anual"],["PAI_QG","Química General"],["PAI_BG","Botánica General"],["PAI_FA","Física Aplicada"],
+          ["PAI_QB","Química Biológica"],["PAI_BS","Botánica Sistemática",["PAI_BG"]],["PAI_MEPC","Materiales, Elementos y Procedimientos de Construcción"],["PAI_V1","Vegetación I",["PAI_BG"]]
+        ]),
+        faduCycle("3° Año · Nivel 2",[
+          ["PAI_PDP2","Planificación y Diseño del Paisaje II",["PAI_PDP1","PAI_SRG","PAI_V1"],[],"Anual"],["PAI_V2","Vegetación II",["PAI_V1"],[],"Anual"],
+          ["PAI_FV","Fisiología Vegetal",["PAI_QB","PAI_BG"]],["PAI_E","Edafología",["PAI_QB"]],["PAI_IYE","Instalaciones y Equipamientos",["PAI_FA","PAI_MEPC"]],
+          ["PAI_CYF","Climatología y Fenología",["PAI_BS"]],["PAI_T","Topografía",["PAI_SRG"]],["PAI_MYC1","Morfología y Comunicación I"]
+        ]),
+        faduCycle("4° Año · Nivel 3",[
+          ["PAI_PDP3","Planificación y Diseño del Paisaje III",["PAI_PDP2","PAI_MYC1"],[],"Anual"],["PAI_HAP1","Historia de la Arquitectura Paisajística I",["PAI_PDP1"],[],"Anual"],
+          ["PAI_MYC2","Morfología y Comunicación II",["PAI_PDP2","PAI_MYC1"]],["PAI_MSV","Manejo del Suelo y la Vegetación",["PAI_FV","PAI_T","PAI_CYF","PAI_IYE","PAI_V2"]],
+          ["PAI_ECO","Ecología",["PAI_BS","PAI_FV","PAI_E","PAI_CYF"]],["PAI_G","Geografía",["PAI_PDP2"]],["PAI_FIT","Fitogeografía",["PAI_BS","PAI_T","PAI_CYF"]],["PAI_OPT1","Asignaturas Optativas I"]
+        ]),
+        faduCycle("5° Año · Nivel 4",[
+          ["PAI_PDP4","Planificación y Diseño del Paisaje IV",["PAI_PDP3","PAI_MYC2"],[],"Anual"],["PAI_HAP2","Historia de la Arquitectura Paisajística II",["PAI_PDP3","PAI_HAP1"]],
+          ["PAI_PUR","Planeamiento Urbano y Regional",["PAI_PDP3","PAI_MYC2","PAI_G"]],["PAI_TF","Trabajo Final",["PAI_PDP3","PAI_MYC2","PAI_HAP1","PAI_MSV","PAI_ECO","PAI_G","PAI_FIT"]],
+          ["PAI_PP","Práctica Profesional",["PAI_PDP3","PAI_MSV"]],["PAI_EP","Ecología del Paisaje",["PAI_ECO","PAI_FIT"]],["PAI_OPT2","Asignaturas Optativas II"]
+        ])
+      ]}
+    ];
+
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNLA_NEW_CAREERS, ...UNLP_FBA_NEW_CAREERS, ...UNLP_MED_NEW_CAREERS, ...UNLP_VET_NEW_CAREERS, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, ...UNQ_ECONOMIA_ADMIN_NEW_CAREERS, ...FADU_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -13862,6 +14045,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       return UNQ_KEY_RE.test(String(k || ""));
     }
     const UNLP_KEY_RE = /^UNLP_/;
+    const UBA_FADU_KEY_RE = /^UBA_FADU_/;
+    function isUbaFaduKey(k) { return UBA_FADU_KEY_RE.test(String(k || "")); }
     function isUnlpKey(k) {
       return UNLP_KEY_RE.test(String(k || ""));
     }
@@ -13885,10 +14070,11 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (isUnqKey(k)) return "UNQ";
       if (isUnlpKey(k)) return "UNLP";
       if (isUnlaKey(k)) return "UNLa";
+      if (isUbaFaduKey(k)) return "UBA";
       return "Sociales";
     }
     Object.entries(SUBJECTS_DB).forEach(([k, meta]) => {
-      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isEconomicasKey(k) || isIngenieriaKey(k) || isAgrariasKey(k)) return;
+      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isUbaFaduKey(k) || isEconomicasKey(k) || isIngenieriaKey(k) || isAgrariasKey(k)) return;
       if (meta && isValidSiuCode(meta.code)) CODE_TO_SOC_KEY[String(meta.code).trim()] = k;
     });
 
@@ -15055,6 +15241,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
               order: s.order !== undefined ? s.order : (orderedIds.length + 1),
               origIdx: orderedIds.length,
               prereq: (s.prereq || []).filter(p => p !== s.id),
+              prereqAny: Array.isArray(s.prereqAny) ? s.prereqAny.map(group => group.filter(p => p !== s.id)) : [],
               prereqRegular: Array.isArray(s.prereqRegular) ? s.prereqRegular.filter(p => p !== s.id) : undefined,
               prereqApproved: Array.isArray(s.prereqApproved) ? s.prereqApproved.filter(p => p !== s.id) : undefined,
               prereqExam: (s.prereqExam || []).filter(p => p !== s.id),
@@ -15363,7 +15550,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     function buildSocLayout(career) {
       if (career && career.id === "unla_diseno_industrial") return buildUnlaIndustrialLayout(career);
       if (career && (career.id === "audiovision_unla" || career.id === "tec_audiovision_unla")) return buildAudiovisionLayout(career);
-      if (career && (career.faculty === "Derecho" || career.faculty === "UNQ" || career.faculty === "UNQ Artes" || career.faculty === "UNLP" || career.faculty === "UNLa" || career.faculty === "Económicas")) return buildDerechoLayout(career);
+      if (career && (career.faculty === "Derecho" || career.faculty === "UNQ" || career.faculty === "UNQ Artes" || career.faculty === "UNLP" || career.faculty === "UNLa" || career.faculty === "UBA" || career.faculty === "Económicas")) return buildDerechoLayout(career);
       const nodeMap = {};
       const orderedIds = [];
       const licCycleIndex = career.cycles.findIndex(cy => /licenciatura/i.test(cy.title || ""));
@@ -15501,7 +15688,9 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (r && r.status === "aprobado") return "aprobado";
       if (r && r.status === "equivalencia") return "equivalencia";
       if (r && r.status === "encurso") return "encurso";
-      return node.prereq.every(isSocPassed) ? "disponible" : "bloqueada";
+      const mandatoryPassed = node.prereq.every(isSocPassed);
+      const alternativesPassed = (node.prereqAny || []).every(group => group.some(isSocPassed));
+      return mandatoryPassed && alternativesPassed ? "disponible" : "bloqueada";
     }
 
     function populateSocSelect() {
@@ -15518,6 +15707,21 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         if (c.id === socCareerId) opt.selected = true;
         sel.appendChild(opt);
       });
+    }
+
+    function getSocCareerSubtitle(career) {
+      if (career.faculty === "UBA") return "UBA · FADU";
+      if (career.faculty === "Derecho") return "UNLZ · Derecho";
+      if (career.faculty === "Agrarias") return "UNLZ · Ciencias Agrarias";
+      if (career.facultyGroup === "UNQ Artes") return "UNQ · Escuela Universitaria de Artes";
+      if (career.faculty === "UNQ") return "UNQ · Ciencia y Tecnología";
+      if (career.facultyGroup === "UNLP Veterinarias") return "UNLP · Ciencias Veterinarias";
+      if (career.facultyGroup === "UNLP Médicas") return "UNLP · Ciencias Médicas";
+      if (career.faculty === "UNLP") return "UNLP · Facultad de Artes";
+      if (career.faculty === "UNLa") return career.id === "audiovision_unla" ? "UNLa · Audiovisión" : (career.id === "unla_diseno_industrial" ? "UNLa · Diseño Industrial" : "UNLa");
+      if (career.faculty === "Económicas") return "UNLZ · Ciencias Económicas";
+      if (career.faculty === "Ingeniería") return "UNLZ · Ingeniería";
+      return "UNLZ · Ciencias Sociales";
     }
 
     function renderSocialesView() {
@@ -15544,7 +15748,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         }
       }
       document.getElementById("hud-title").textContent = `${career.name}`;
-      document.getElementById("hud-subtitle").textContent = career.faculty === "Derecho" ? "UNLZ · Derecho" : (career.faculty === "Agrarias" ? "UNLZ · Ciencias Agrarias" : (career.facultyGroup === "UNQ Artes" ? "UNQ · Escuela Universitaria de Artes" : (career.faculty === "UNQ" ? "UNQ · Ciencia y Tecnología" : (career.facultyGroup === "UNLP Veterinarias" ? "UNLP · Ciencias Veterinarias" : (career.facultyGroup === "UNLP Médicas" ? "UNLP · Ciencias Médicas" : (career.faculty === "UNLP" ? "UNLP · Facultad de Artes" : (career.faculty === "UNLa" ? (career.id === "audiovision_unla" ? "UNLa · Audiovisión" : (career.id === "unla_diseno_industrial" ? "UNLa · Diseño Industrial" : "UNLa")) : (career.faculty === "Económicas" ? "UNLZ · Ciencias Económicas" : (career.faculty === "Ingeniería" ? "UNLZ · Ingeniería" : "UNLZ · Ciencias Sociales")))))))));
+      document.getElementById("hud-subtitle").textContent = getSocCareerSubtitle(career);
+
 
       const hudStats=document.getElementById("hud-stats");
       if(audMs){
@@ -16790,7 +16995,14 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         url: "https://www.unq.edu.ar/carrera/32-tecnicatura-universitaria-en-programacion-informatica/",
         portalLabel: "unq.edu.ar",
         portalUrl: "https://www.unq.edu.ar/"
-      }
+      },
+      "uba_fadu_arquitectura": { label: "Plan de estudios y cuadro de correlatividades de Arquitectura", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/arquitectura/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
+      "uba_fadu_diseno_grafico": { label: "Plan de estudios y cuadro de correlatividades de Diseño Gráfico", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/diseno-grafico/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
+      "uba_fadu_imagen_sonido": { label: "Plan de estudios y cuadro de correlatividades de Diseño de Imagen y Sonido", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/diseno-de-imagen-y-sonido/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
+      "uba_fadu_indumentaria": { label: "Plan de estudios y cuadro de correlatividades de Diseño de Indumentaria", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/diseno-de-indumentaria/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
+      "uba_fadu_textil": { label: "Plan de estudios y cuadro de correlatividades de Diseño Textil", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/diseno-textil/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
+      "uba_fadu_diseno_industrial": { label: "Nuevo plan de estudios y cuadro de correlatividades de Diseño Industrial", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/nuevo-plan-de-estudios-de-diseno-industrial/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
+      "uba_fadu_paisaje": { label: "Plan de estudios y cuadro de correlatividades de Planificación y Diseño del Paisaje", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/lic-en-planificacion-y-diseno-del-paisaje/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
     };
 
     const DEFAULT_SOCIALES_SOURCE = {
@@ -18396,6 +18608,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (/^UNLP/i.test(f)) return "unlp";
       if (/^UNQ/i.test(f)) return "unq";
       if (/^UNLa/i.test(f)) return "unla";
+      if (/^UBA/i.test(f)) return "uba";
       return "unlz";
     }
 
