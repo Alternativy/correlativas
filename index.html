@@ -1557,6 +1557,7 @@
         <button class="civ-btn" id="btn-zoom-in" title="Acercar">+</button>
         <button class="civ-btn" id="btn-zoom-fit" title="Ver el árbol completo en pantalla">Ver completo</button>
         <button class="civ-btn" id="btn-zoom-fit-v" title="Ajustar al alto de la pantalla">Ajustar vertical</button>
+        <button class="civ-btn" id="btn-snap-align" type="button" aria-pressed="false" title="Alinear materias con otras filas al arrastrar">Snap: desactivado</button>
       </div>
       <div class="legend" id="legend-bar"></div>
     </div>
@@ -2521,6 +2522,14 @@
     // Posiciones manuales y selección múltiple: se conservan durante la sesión.
     const subjectOffsets = Object.create(null);
     const selectedNodes = new Set();
+    let snapAlignmentEnabled = false;
+    const snapButton = document.getElementById("btn-snap-align");
+    snapButton?.addEventListener("click", () => {
+      snapAlignmentEnabled = !snapAlignmentEnabled;
+      snapButton.textContent = snapAlignmentEnabled ? "Snap: activado" : "Snap: desactivado";
+      snapButton.setAttribute("aria-pressed", String(snapAlignmentEnabled));
+      snapButton.classList.toggle("active", snapAlignmentEnabled);
+    });
     let activeDrag = null;
     let activeSelection = null;
     let suppressNodeClick = false;
@@ -2603,10 +2612,40 @@
       const dy = (event.clientY - d.startY) / d.zoom;
       if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
       if (!d.moved) return;
+
+      let snappedDy = dy;
+      if (snapAlignmentEnabled) {
+        const moving = new Set(d.nodes.map(item => item.node));
+        const targets = [...stage.querySelectorAll(".tech-node")].filter(node =>
+          !moving.has(node) && (!!node.dataset.socId === d.social)
+        );
+        const tolerance = 10 / d.zoom;
+        let best = null;
+        d.nodes.forEach(item => {
+          const h = item.node.offsetHeight;
+          const movingYs = [item.top + dy, item.top + dy + h / 2, item.top + dy + h];
+          targets.forEach(target => {
+            const top = parseFloat(target.style.top) || 0;
+            const targetH = target.offsetHeight;
+            const targetYs = [top, top + targetH / 2, top + targetH];
+            movingYs.forEach((movingY, mi) => targetYs.forEach((targetY, ti) => {
+              const correction = targetY - movingY;
+              const distance = Math.abs(correction);
+              if (distance <= tolerance && (!best || distance < best.distance)) {
+                best = { distance, correction };
+              }
+            }));
+          });
+        });
+        if (best) snappedDy += best.correction;
+      }
+
       d.nodes.forEach(item => {
         item.node.style.left = (item.left + dx) + "px";
-        item.node.style.top = (item.top + dy) + "px";
+        item.node.style.top = (item.top + snappedDy) + "px";
       });
+      d.lastDx = dx;
+      d.lastDy = snappedDy;
     });
 
     const finishSubjectDrag = () => {
@@ -2619,9 +2658,10 @@
       d.nodes.forEach(item => item.node.classList.remove("is-dragging"));
       if (d.moved) {
         d.nodes.forEach(item => {
-          const left = parseFloat(item.node.style.left) || item.left;
-          const top = parseFloat(item.node.style.top) || item.top;
-          subjectOffsets[item.key] = { x: item.baseX + left - item.left, y: item.baseY + top - item.top };
+          subjectOffsets[item.key] = {
+            x: item.baseX + (d.lastDx || 0),
+            y: item.baseY + (d.lastDy || 0)
+          };
         });
         suppressNodeClick = true;
         clearSubjectSelection();
