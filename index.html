@@ -15794,7 +15794,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       const resolvedColumns = columnIds.map(ids => ids.filter(id => nodeMap[id]));
       const eras = resolvedColumns.map((ids, index) => {
         const col = ids.map(id => nodeMap[id]);
-        col._subLabel = index === 0 ? "Tronco Común" : (index % 2 ? "1° Cuatrimestre" : "2° Cuatrimestre");
+        col._subLabel = index === 0 ? "Tronco Común" : (index === 1 || index % 2 === 0 ? "1° Cuatrimestre" : "2° Cuatrimestre");
         return col;
       });
       const langNodes = languageIds.filter(id => nodeMap[id]).map(id => nodeMap[id]);
