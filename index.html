@@ -2626,6 +2626,7 @@
           const movingYs = [item.top + dy, item.top + dy + h / 2, item.top + dy + h];
           targets.forEach(target => {
             const top = parseFloat(target.style.top) || 0;
+            if (Math.abs(top - item.top) < Math.max(h, target.offsetHeight) * 0.65) return;
             const targetH = target.offsetHeight;
             const targetYs = [top, top + targetH / 2, top + targetH];
             movingYs.forEach((movingY, mi) => targetYs.forEach((targetY, ti) => {
