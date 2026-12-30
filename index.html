@@ -15748,7 +15748,97 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       return {career,nodeMap,orderedIds,eras,customYears,totalW:leftPad*2+eras.length*colW-(colW-nodeW),totalH,colW,leftPad,nodeW,nodeH,licStartCol:6};
     }
 
+    function buildPublicidadLayout(career) {
+      const nodeMap = {};
+      const orderedIds = [];
+      career.cycles.forEach((cy, cycleIdx) => {
+        cy.subjects.forEach(subject => {
+          if (nodeMap[subject.id]) return;
+          nodeMap[subject.id] = {
+            id: subject.id,
+            meta: SUBJECTS_DB[subject.id] || { code: "—", name: subject.id, regime: "Cuatrimestral" },
+            cycleTitle: cy.title,
+            cycleIdx,
+            order: subject.order ?? orderedIds.length + 1,
+            origIdx: orderedIds.length,
+            prereq: (subject.prereq || []).filter(id => id !== subject.id),
+            unlocks: []
+          };
+          orderedIds.push(subject.id);
+        });
+      });
+
+      // Distribución visual basada en la referencia: tronco común y dos cuatrimestres por año.
+      const columnIds = [
+        ["IPC", "HIS", "RED", "ECO", "SOC", "FIL", "PSI"],
+        ["TCOM1", "PUB1", "CVIS", "MKT1"],
+        ["PUB4", "SEM", "MET", "PSIS"],
+        ["TCOM2", "PUB2", "PAV", "PUB3"],
+        ["TCOM3", "PMED", "MKT2", "OPI"],
+        ["OEMP", "DMUL", "SEMIOL", "INVP"],
+        ["PUB5", "CREAT_PUB", "LEGM", "PREN"]
+      ];
+      const languageIds = ["ING1", "ING2", "POR1", "POR2"];
+      languageIds.forEach(id => {
+        if (!nodeMap[id] && SUBJECTS_DB[id]) {
+          nodeMap[id] = {
+            id, meta: SUBJECTS_DB[id], cycleTitle: "Idioma Extranjero",
+            cycleIdx: career.cycles.length, order: orderedIds.length + 1,
+            origIdx: orderedIds.length, prereq: [], unlocks: []
+          };
+          orderedIds.push(id);
+        }
+      });
+
+      // Traducir los nombres de referencia a los IDs reales del plan, sin alterar correlativas.
+      const resolvedColumns = columnIds.map(ids => ids.filter(id => nodeMap[id]));
+      const eras = resolvedColumns.map((ids, index) => {
+        const col = ids.map(id => nodeMap[id]);
+        col._subLabel = index === 0 ? "Tronco Común" : (index === 1 || index % 2 === 0 ? "1° Cuatrimestre" : "2° Cuatrimestre");
+        return col;
+      });
+      const langNodes = languageIds.filter(id => nodeMap[id]).map(id => nodeMap[id]);
+      langNodes._isIdiomaCol = true;
+      eras.push(langNodes);
+
+      eras.forEach((col, colIdx) => {
+        col.forEach(node => {
+          node.era = colIdx;
+          node.prereq = node.prereq.filter(id => !!nodeMap[id]);
+          node.prereq.forEach(id => nodeMap[id].unlocks.push(node.id));
+        });
+      });
+
+      const customYears = [
+        { label: "1° Año", startCol: 0, spanCols: 2 },
+        { label: "2° Año", startCol: 2, spanCols: 2 },
+        { label: "3° Año", startCol: 4, spanCols: 2 },
+        { label: "4° Año", startCol: 6, spanCols: 2 },
+        { label: "Idioma Extranjero", startCol: 8, spanCols: 1 }
+      ];
+      const nodeW = 264, nodeH = 68, colW = 342, rowGap = 18, topPad = 58, leftPad = 40;
+      const maxRows = Math.max(1, ...eras.map(col => col.length));
+      const totalW = leftPad * 2 + eras.length * colW - (colW - nodeW);
+      const totalH = topPad + maxRows * (nodeH + rowGap) + 52;
+      eras.forEach((col, colIdx) => {
+        const colH = col.length * nodeH + (col.length - 1) * rowGap;
+        const availH = maxRows * nodeH + (maxRows - 1) * rowGap;
+        const startY = topPad + Math.max(0, Math.round((availH - colH) / 2));
+        col.forEach((node, rowIdx) => {
+          node.x = leftPad + colIdx * colW;
+          node.y = startY + rowIdx * (nodeH + rowGap);
+          node.w = nodeW;
+          node.h = nodeH;
+        });
+      });
+      return {
+        career, nodeMap, orderedIds, eras, customYears, totalW, totalH,
+        colW, leftPad, nodeW, nodeH, licStartCol: null
+      };
+    }
+
     function buildSocLayout(career) {
+      if (career && career.id === "lic_publicidad") return buildPublicidadLayout(career);
       if (career && career.id === "unla_diseno_industrial") return buildUnlaIndustrialLayout(career);
       if (career && (career.id === "audiovision_unla" || career.id === "tec_audiovision_unla")) return buildAudiovisionLayout(career);
       if (career && (career.faculty === "Derecho" || career.faculty === "UNQ" || career.faculty === "UNQ Artes" || career.faculty === "UNLP" || career.faculty === "UNLa" || career.faculty === "UBA" || career.faculty === "Económicas")) return buildDerechoLayout(career);
@@ -16038,8 +16128,13 @@ const UNQ_CYT_NEW_CAREERS = (() => {
             hd.innerHTML = `<div class="era-name">${yg.label}</div><div class="era-sub-row">${subSpans.join("")}</div>`;
           } else {
             const c1 = socLayout.eras[yg.startCol];
-            const d1 = c1.filter(n => isSocPassed(n.id)).length;
-            hd.innerHTML = `<div class="era-name">${yg.label}</div><div class="era-sub">${d1}/${c1.length} materias</div>`;
+            if (c1._isIdiomaCol) {
+              const lang = getBestLangPairCount(c1.map(n => n.id));
+              hd.innerHTML = `<div class="era-name">Idioma Extranjero</div><div class="era-sub">Requisito · ${lang.approved}/${lang.total || c1.length}</div>`;
+            } else {
+              const d1 = c1.filter(n => isSocPassed(n.id)).length;
+              hd.innerHTML = `<div class="era-name">${yg.label}</div><div class="era-sub">${d1}/${c1.length} materias</div>`;
+            }
           }
           stage.appendChild(hd);
         });
