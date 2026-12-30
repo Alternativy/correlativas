@@ -15797,6 +15797,13 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         col._subLabel = index === 0 ? "Tronco Común" : (index === 1 || index % 2 === 0 ? "1° Cuatrimestre" : "2° Cuatrimestre");
         return col;
       });
+      // La grilla reserva dos columnas por año (además del tronco común).
+      // Completar la columna visual faltante evita que el encabezado de Idioma apunte fuera de eras.
+      while (eras.length < 8) {
+        const emptyColumn = [];
+        emptyColumn._subLabel = "2° Cuatrimestre";
+        eras.push(emptyColumn);
+      }
       const langNodes = languageIds.filter(id => nodeMap[id]).map(id => nodeMap[id]);
       langNodes._isIdiomaCol = true;
       eras.push(langNodes);
@@ -16101,6 +16108,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           let totalSpanW = 0;
           for (let k = 0; k < yg.spanCols; k++) {
             const eIdx = yg.startCol + k;
+            const era = socLayout.eras[eIdx] || [];
             const bx = eIdx === 0 ? 0 : socLayout.leftPad + eIdx * socLayout.colW - 40;
             const bw = eIdx === socLayout.eras.length - 1 ? socLayout.totalW - bx : socLayout.colW;
             totalSpanW += bw;
@@ -16127,7 +16135,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
             }
             hd.innerHTML = `<div class="era-name">${yg.label}</div><div class="era-sub-row">${subSpans.join("")}</div>`;
           } else {
-            const c1 = socLayout.eras[yg.startCol];
+            const c1 = socLayout.eras[yg.startCol] || [];
             if (c1._isIdiomaCol) {
               const lang = getBestLangPairCount(c1.map(n => n.id));
               hd.innerHTML = `<div class="era-name">Idioma Extranjero</div><div class="era-sub">Requisito · ${lang.approved}/${lang.total || c1.length}</div>`;
@@ -18229,9 +18237,11 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     let cloudSyncTimer = null;
 
     const authModal = document.getElementById("auth-modal");
-    const authMsg = document.getElementById("auth-msg");
 
     function showAuthMsg(text, type = "ok") {
+      // Google Identity puede disparar onload antes de inicializar las variables
+      // declaradas más abajo; consultar el nodo evita el acceso a una let en TDZ.
+      const authMsg = document.getElementById("auth-msg");
       if (!authMsg) return;
       authMsg.textContent = text;
       authMsg.className = `modal-msg show ${type}`;
