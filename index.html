@@ -2625,7 +2625,10 @@
         });
         suppressNodeClick = true;
         clearSubjectSelection();
-        if (d.social) renderSocialesView(); else renderTree();
+        setTimeout(() => {
+          if (d.social) renderSocialesView(); else renderTree();
+          suppressNodeClick = false;
+        }, 80);
       }
       activeDrag = null;
     };
