@@ -397,6 +397,17 @@
     .tech-node:hover { transform: translateY(-2px) scale(1.015); z-index: 12; }
     .tech-node { touch-action: none; cursor: grab; }
     .tech-node.is-dragging { cursor: grabbing; transition: none !important; z-index: 30; transform: none !important; }
+    .tech-node.is-multi-selected {
+      outline: 2px solid #8ee6ff;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 4px rgba(75, 194, 238, 0.18), 0 0 16px rgba(75, 194, 238, 0.32);
+    }
+    .subject-selection-box {
+      position: fixed; z-index: 9999; pointer-events: none;
+      border: 1px solid rgba(142, 230, 255, 0.95);
+      background: rgba(75, 194, 238, 0.14);
+      box-shadow: 0 0 0 1px rgba(10, 25, 32, 0.65) inset;
+    }
     .tech-node.status-aprobado {
       background: linear-gradient(180deg, var(--node-done-bg1) 0%, var(--node-done-bg2) 100%);
       border-color: var(--node-done-border); color: var(--node-done-text);
@@ -2507,52 +2518,126 @@
     const viewport = document.getElementById("viewport");
     const svg = document.getElementById("pipes-svg");
 
-    // Posiciones manuales de materias: se conservan al cambiar de vista durante la sesión.
+    // Posiciones manuales y selección múltiple: se conservan durante la sesión.
     const subjectOffsets = Object.create(null);
+    const selectedNodes = new Set();
     let activeDrag = null;
+    let activeSelection = null;
+    let suppressNodeClick = false;
     const offsetKey = (id, social = activeKey === "sociales") =>
       (social ? (socCareerId || "sociales") : activeKey) + ":" + id;
 
+    function clearSubjectSelection() {
+      selectedNodes.forEach(node => node.classList.remove("is-multi-selected"));
+      selectedNodes.clear();
+    }
+
+    function updateSubjectSelection(rect, social) {
+      clearSubjectSelection();
+      stage.querySelectorAll(".tech-node").forEach(node => {
+        if (!!node.dataset.socId !== social) return;
+        const r = node.getBoundingClientRect();
+        if (r.right >= rect.left && r.left <= rect.right && r.bottom >= rect.top && r.top <= rect.bottom) {
+          selectedNodes.add(node);
+          node.classList.add("is-multi-selected");
+        }
+      });
+    }
+
     stage.addEventListener("pointerdown", event => {
+      if (event.button !== 0 || event.target.closest("button, a, input")) return;
       const node = event.target.closest(".tech-node");
-      if (!node || event.button !== 0 || event.target.closest("button, a, input")) return;
+      if (!node) {
+        if (event.target.closest(".pipes-svg")) return;
+        clearSubjectSelection();
+        const box = document.createElement("div");
+        box.className = "subject-selection-box";
+        document.body.appendChild(box);
+        activeSelection = { startX: event.clientX, startY: event.clientY, social: activeKey === "sociales", box, moved: false };
+        stage.setPointerCapture?.(event.pointerId);
+        event.preventDefault();
+        return;
+      }
+
       const id = node.dataset.id || node.dataset.socId;
       if (!id) return;
       const social = !!node.dataset.socId;
-      const key = offsetKey(id, social);
-      const current = subjectOffsets[key] || { x: 0, y: 0 };
+      if (!selectedNodes.has(node)) {
+        clearSubjectSelection();
+        selectedNodes.add(node);
+        node.classList.add("is-multi-selected");
+      }
+      const group = [...selectedNodes].filter(n => (!!n.dataset.socId === social));
       const zoom = social ? (window.socZoom || 1) : (cur().zoom || 1);
-      activeDrag = { node, id, key, social, startX: event.clientX, startY: event.clientY,
-        baseX: current.x, baseY: current.y, zoom, moved: false };
-      node.classList.add("is-dragging");
-      node.setPointerCapture?.(event.pointerId);
+      activeDrag = {
+        nodes: group.map(n => {
+          const nodeId = n.dataset.id || n.dataset.socId;
+          const key = offsetKey(nodeId, social);
+          const offset = subjectOffsets[key] || { x: 0, y: 0 };
+          return { node: n, key, baseX: offset.x, baseY: offset.y,
+            left: parseFloat(n.style.left) || 0, top: parseFloat(n.style.top) || 0 };
+        }),
+        startX: event.clientX, startY: event.clientY, zoom, moved: false, social
+      };
+      group.forEach(n => n.classList.add("is-dragging"));
+      stage.setPointerCapture?.(event.pointerId);
       event.preventDefault();
     });
 
     stage.addEventListener("pointermove", event => {
+      if (activeSelection) {
+        const a = activeSelection;
+        const left = Math.min(a.startX, event.clientX), top = Math.min(a.startY, event.clientY);
+        const width = Math.abs(event.clientX - a.startX), height = Math.abs(event.clientY - a.startY);
+        a.box.style.left = left + "px"; a.box.style.top = top + "px";
+        a.box.style.width = width + "px"; a.box.style.height = height + "px";
+        if (width + height > 5) {
+          a.moved = true;
+          updateSubjectSelection({ left, top, right: left + width, bottom: top + height }, a.social);
+        }
+        return;
+      }
       if (!activeDrag) return;
       const d = activeDrag;
       const dx = (event.clientX - d.startX) / d.zoom;
       const dy = (event.clientY - d.startY) / d.zoom;
       if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
       if (!d.moved) return;
-      d.node.style.left = (parseFloat(d.node.style.left) + dx - (d.lastDx || 0)) + "px";
-      d.node.style.top = (parseFloat(d.node.style.top) + dy - (d.lastDy || 0)) + "px";
-      d.lastDx = dx; d.lastDy = dy;
+      d.nodes.forEach(item => {
+        item.node.style.left = (item.left + dx) + "px";
+        item.node.style.top = (item.top + dy) + "px";
+      });
     });
 
     const finishSubjectDrag = () => {
+      if (activeSelection) {
+        activeSelection.box.remove();
+        activeSelection = null;
+      }
       if (!activeDrag) return;
       const d = activeDrag;
-      d.node.classList.remove("is-dragging");
+      d.nodes.forEach(item => item.node.classList.remove("is-dragging"));
       if (d.moved) {
-        subjectOffsets[d.key] = { x: d.baseX + (d.lastDx || 0), y: d.baseY + (d.lastDy || 0) };
-        renderTree();
+        d.nodes.forEach(item => {
+          const left = parseFloat(item.node.style.left) || item.left;
+          const top = parseFloat(item.node.style.top) || item.top;
+          subjectOffsets[item.key] = { x: item.baseX + left - item.left, y: item.baseY + top - item.top };
+        });
+        suppressNodeClick = true;
+        if (d.social) renderSocialesView(); else renderTree();
+        setTimeout(() => { suppressNodeClick = false; }, 0);
       }
       activeDrag = null;
     };
     stage.addEventListener("pointerup", finishSubjectDrag);
     stage.addEventListener("pointercancel", finishSubjectDrag);
+    stage.addEventListener("click", event => {
+      if (!suppressNodeClick) return;
+      if (event.target.closest(".tech-node")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
 
     const cur = () => CAREERS[activeKey];
     const getById = (id, key = activeKey) => CAREERS[key].subjects.find(s => s.id === id);
