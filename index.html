@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Correlativas — El mapa de tu carrera | UNLZ, UNQ, UNLP, UNLa y UBA</title>
-  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 157 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU y FMED). Gratis, rápido y con importador de SIU." />
+  <meta name="description" content="Visualizá en forma de árbol las correlatividades de 161 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU, FMED y Derecho). Gratis, rápido y con importador de SIU." />
   <meta name="keywords" content="correlativas unlz, correlativas unq, correlativas unlp, correlativas unla, correlativas uba, fadu uba, arquitectura uba, diseño grafico uba, diseño industrial uba, diseño en comunicacion visual unlp, profesorado dcv unlp, audiovision unla, licenciatura en informatica unq, correlativas sociales unlz, correlativas derecho unlz, plan de estudios" />
   <meta name="author" content="Iván González" />
   <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://correlativa.netlify.app/" />
   <meta property="og:title" content="Correlativas — El mapa de tu carrera" />
-  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí qué podés cursar en 157 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU y FMED). 100 % gratis." />
+  <meta property="og:description" content="Marcá tus materias aprobadas y descubrí qué podés cursar en 161 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU, FMED y Derecho). 100 % gratis." />
   <meta property="og:image" content="https://correlativa.netlify.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Correlativas — El mapa de tu carrera" />
-  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 157 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU y FMED). Gratis y sin vueltas." />
+  <meta name="twitter:description" content="Árbol interactivo de correlatividades para 161 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU, FMED y Derecho). Gratis y sin vueltas." />
   <meta name="twitter:image" content="https://correlativa.netlify.app/og-image.png" />
 
   <!-- Datos estructurados Schema.org -->
@@ -37,7 +37,7 @@
     "name": "Correlativas — El mapa de tu carrera",
     "alternateName": "Correlativas UNLZ",
     "url": "https://correlativa.netlify.app/",
-    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 157 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU y FMED)",
+    "description": "Aplicación web gratuita para visualizar y simular correlatividades de 161 carreras de UNLZ, UNQ, UNLP, UNLa y UBA (FADU, FMED y Derecho)",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-AR",
@@ -1631,6 +1631,7 @@
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLP Veterinarias">UNLP · Veterinarias (3)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · FADU">UBA · FADU (7)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · FMED">UBA · Medicina (12)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · Derecho">UBA · Derecho (4)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (23)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>
@@ -14090,7 +14091,104 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       ]}
     ];
 
-    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNLA_NEW_CAREERS, ...UNLP_FBA_NEW_CAREERS, ...UNLP_MED_NEW_CAREERS, ...UNLP_VET_NEW_CAREERS, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, ...UNQ_ECONOMIA_ADMIN_NEW_CAREERS, ...FADU_CAREERS, ...FMED_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
+
+    // === UBA · FACULTAD DE DERECHO ===
+    let FDER_ORDER = 0;
+    function fderS(code, name, prereq = [], regime = "Cuatrimestral") {
+      const id = "UBA_DER_" + code;
+      SUBJECTS_DB[id] = { code, name, regime };
+      return { id, order: ++FDER_ORDER, prereq: prereq.map(k => "UBA_DER_" + k) };
+    }
+    function fderCycle(title, rows) {
+      FDER_ORDER = 0;
+      return { title, subjects: rows.map(([code,name,pre=[],reg="Cuatrimestral"]) => fderS(code,name,pre,reg)) };
+    }
+    function fderCBC(kind = "abogacia") {
+      const rows = kind === "caligrafo"
+        ? [["CBC_PGL","Principios Generales del Derecho Latinoamericano"],["CBC_IPC","Introducción al Pensamiento Científico"],["CBC_TYS","Trabajo y Sociedad"]]
+        : [["CBC_SOC","Sociología"],["CBC_DDHH","Principios de Derechos Humanos y Derecho Constitucional"],["CBC_POL","Ciencia Política"],["CBC_ICSE","Introducción al Conocimiento de la Sociedad y el Estado"],["CBC_IPC","Introducción al Pensamiento Científico"],["CBC_PGL","Principios Generales del Derecho Latinoamericano"]];
+      if (kind === "traductor") rows.splice(4,0,["CBC_SEM","Semiología"]);
+      return fderCycle("Ciclo Básico Común", rows);
+    }
+    const FDER_CPC = [
+      ["CPC_TGD","Teoría General del Derecho",["CBC_IPC","CBC_PGL"]],
+      ["CPC_TE","Teoría del Estado",["CBC_POL","CBC_ICSE"]],
+      ["CPC_DHG","Derechos Humanos y Garantías",["CBC_DDHH"]],
+      ["CPC_EDC","Elementos de Derecho Constitucional",["CPC_TE"]],
+      ["CPC_CIV","Elementos de Derecho Civil (Parte General)",["CBC_PGL"]],
+      ["CPC_OBL","Obligaciones Civiles y Comerciales",["CPC_CIV"]],
+      ["CPC_COM","Elementos de Derecho Comercial",["CPC_CIV"]],
+      ["CPC_CON","Contratos Civiles y Comerciales",["CPC_OBL"],"Anual"],
+      ["CPC_PROC","Elementos de Derecho Procesal Civil y Comercial",["CPC_OBL"]],
+      ["CPC_PEN","Elementos de Derecho Penal y de Procesal Penal",["CPC_TGD","CPC_DHG"],"Anual"],
+      ["CPC_REAL","Elementos de Derechos Reales",["CPC_OBL"]],
+      ["CPC_ADM","Elementos de Derecho Administrativo",["CPC_DHG","CPC_EDC","CPC_OBL"]],
+      ["CPC_TRAB","Elementos de Derecho del Trabajo y de la Seguridad Social",["CPC_EDC","CPC_CON"]],
+      ["CPC_ECO","Elementos de Análisis Económico y Financiero",["CBC_SOC","CBC_POL"]]
+    ];
+    const FDER_CPO = [
+      ["CPO_DIP","Derecho Internacional Público",["CPC_DHG","CPC_EDC","CPC_CON"]],
+      ["CPO_SOC","Sociedades Civiles y Comerciales",["CPC_CON","CPC_COM"]],
+      ["CPO_FAM","Derecho de Familia y Sucesiones",["CPC_CON","CPC_REAL"]],
+      ["CPO_FIN","Finanzas Públicas y Derecho Tributario",["CPC_PEN","CPC_ADM","CPO_SOC"]],
+      ["CPO_DIPR","Derecho Internacional Privado",["CPC_COM","CPO_FAM"]]
+    ];
+    const FDER_CAREERS = [
+      {id:"uba_der_abogacia",name:"Abogacía",type:"Grado",faculty:"UBA",facultyGroup:"UBA · Derecho",cycles:[
+        fderCBC(),
+        fderCycle("Ciclo Profesional Común",FDER_CPC),
+        fderCycle("Título intermedio · Bachiller Universitario en Derecho",[["TIT_BACH","Bachiller Universitario en Derecho",FDER_CPC.map(r=>r[0])]]),
+        fderCycle("Ciclo Profesional Orientado · Obligatorio",FDER_CPO),
+        fderCycle("Ciclo Profesional Orientado · Formación y práctica",[
+          ["CPO_AMBI","Derecho de los Recursos Naturales y Protección del Ambiente",["CPO_SOC","CPO_FIN"]],
+          ["CPO_CONSP","Derecho Constitucional Profundizado",["CPC_ADM","CPO_DIP"]],
+          ["CPO_INTEG","Derecho de la Integración",["CPO_DIP","CPO_SOC","CPO_FAM","CPO_FIN","CPO_DIPR"]],
+          ["CPO_SOCIALES","Cursos del Departamento de Ciencias Sociales · 4 puntos",["CPC_TGD"]],
+          ["CPO_FILOSOFIA","Cursos del Departamento de Filosofía del Derecho · 4 puntos",["CPC_TGD"]],
+          ["CPO_PROCESAL","Cursos de Derecho Procesal y clínica jurídica · 6 puntos",["CPC_PROC","CPC_PEN"]],
+          ["CPO_ORIENT","Cursos de orientación elegida · 20 puntos",["CPO_DIP","CPO_SOC","CPO_FAM","CPO_FIN","CPO_DIPR"]],
+          ["CPO_LIBRE","Cursos de libre elección · 4 puntos",["CPO_DIP","CPO_SOC","CPO_FAM","CPO_FIN","CPO_DIPR"]],
+          ["CPO_PRACT","Departamento de Práctica Profesional · 19 puntos",["CPC_PROC","CPC_ADM","CPO_DIP","CPO_SOC","CPO_FAM","CPO_FIN","CPO_DIPR","CPO_ORIENT"]],
+          ["CPO_IDIOMA","Lectocomprensión en Lengua Extranjera",["CPO_DIP","CPO_SOC","CPO_FAM"]]
+        ]),
+        fderCycle("Título intermedio · Procurador",[["TIT_PROCURADOR","Procurador",["CPO_FAM","CPO_SOC","CPO_PROCESAL","CPC_ADM"]]]),
+        fderCycle("Título final",[["TIT_ABOGADO","Abogado",["TIT_BACH","CPO_DIP","CPO_SOC","CPO_FAM","CPO_FIN","CPO_DIPR","CPO_AMBI","CPO_CONSP","CPO_INTEG","CPO_SOCIALES","CPO_FILOSOFIA","CPO_PROCESAL","CPO_ORIENT","CPO_LIBRE","CPO_PRACT","CPO_IDIOMA"]]])
+      ]},
+      {id:"uba_der_traductor",name:"Traductor Público",type:"Grado",faculty:"UBA",facultyGroup:"UBA · Derecho",cycles:[
+        fderCBC("traductor"),
+        fderCycle("Formación específica · tramo inicial",[
+          ["TR_L1","Lengua I: Gramática",["CBC_IPC"],"Anual"],["TR_T1","Traducción I: Historia de la traducción y traducción técnica",["CBC_PGL"]],["TR_D1","Derecho I (en lengua extranjera)",["CBC_PGL"]],["TR_F1","Fonología de la lengua extranjera I",["CBC_SEM"]],["TR_ES1","Lengua española I",["CBC_IPC"]],
+          ["TR_L2","Lengua II: Lingüística",["TR_L1"],"Anual"],["TR_T2","Traducción II: Técnicas de traducción y traducción jurídica básica",["TR_T1"]],["TR_D2","Derecho II (en lengua extranjera)",["TR_D1","CPC_CIV"]],["TR_F2","Fonología de la lengua extranjera II",["TR_F1"]],["TR_ES2","Lengua española II",["TR_ES1"]]
+        ]),
+        fderCycle("Formación específica · tramo avanzado",[
+          ["TR_LD1","Lengua y Derecho I",["TR_L2"],"Anual"],["TR_T3","Traducción III: Traducción jurídica",["TR_T2"]],["TR_INT1","Interpretación I",["TR_L2","TR_F2"]],["TR_LD2","Lengua y Derecho II",["TR_LD1"],"Anual"],["TR_T4","Traducción IV: Traducción jurídica y económico-empresarial",["TR_T3"]],["TR_INT2","Interpretación II",["TR_INT1"]],["TR_ECO1","Contabilidad, Economía y Finanzas I (en español)",["CBC_SOC"]],["TR_ECO2","Contabilidad, Economía y Finanzas II (en lengua extranjera)",["TR_ECO1"]],["TR_REG","Régimen Legal de la Traducción y del Traductor Público",["TR_LD2"]],["TR_CONTR","Estudios lingüísticos contrastivos",["TR_L1"]],["TR_INV","Traducción Inversa",["TR_T4"]],["TR_TALLER","Taller de traducción e interpretación consecutiva",["TR_T4"]]
+        ]),
+        fderCycle("Asignaturas jurídicas comunes con Abogacía",[
+          ["CPC_CIV","Elementos de Derecho Civil (Parte General)",["CBC_PGL"]],["CPC_EDC","Elementos de Derecho Constitucional",["CBC_DDHH"]],["CPC_OBL","Obligaciones Civiles y Comerciales",["CPC_CIV"]],["CPC_COM","Elementos de Derecho Comercial",["CPC_CIV"]],["CPC_REAL","Elementos de Derechos Reales",["CPC_OBL"]],["CPC_CON","Contratos Civiles y Comerciales",["CPC_OBL"],"Anual"],["CPO_FAM","Derecho de Familia y Sucesiones",["CPC_CON","CPC_REAL"]],["CPO_SOC","Sociedades Civiles y Comerciales",["CPC_CON","CPC_COM"]],["CPC_PROC","Elementos de Derecho Procesal Civil y Comercial",["CPC_OBL"]],["CPC_PEN","Elementos de Derecho Penal y de Procesal Penal",["CPC_TGD","CPC_DHG"],"Anual"]
+        ])
+      ]},
+      {id:"uba_der_caligrafo",name:"Calígrafo Público",type:"Grado",faculty:"UBA",facultyGroup:"UBA · Derecho",cycles:[
+        fderCBC("caligrafo"),
+        fderCycle("Formación específica · tramo inicial",[
+          ["CAL_PRIV1","Elementos de Derecho Privado I"],["CAL_DIB1","Dibujo Lineal"],["CAL_FIS","Física Aplicada"],["CAL_FOTO1","Fotografía Pericial I"],["CAL_TEC1","Técnica Profesional I"],["CAL_CAL1","Caligrafía I"],["CAL_CAL2","Caligrafía II",["CAL_CAL1"],"Anual"],["CAL_TEC2","Técnica Profesional II",["CAL_TEC1"],"Anual"],["CAL_PRIV2","Elementos de Derecho Privado II",["CAL_PRIV1"]],["CAL_GRAF","Escrituras Mecanográficas, Artes Gráficas e Impresiones",["CAL_TEC1"],"Anual"],["CAL_DIB2","Dibujo Ornamental",["CAL_DIB1"]],["CAL_ING1","Inglés I"]
+        ]),
+        fderCycle("Formación específica · tramo avanzado",[
+          ["CAL_DEON","Deontología Pericial",["CAL_TEC1"]],["CAL_TEC3","Técnica Profesional III",["CAL_TEC2"],"Anual"],["CAL_QUIM","Química Aplicada",["CAL_FIS"],"Anual"],["CAL_CAL3","Caligrafía III",["CAL_CAL2"],"Anual"],["CAL_PROC","Procedimientos Periciales",["CAL_TEC3"],"Anual"],["CAL_INFO","Informática Aplicada",["CAL_TEC2"],"Anual"],["CAL_ING2","Inglés II",["CAL_ING1"],"Anual"],["CAL_GRAFOP","Grafopatología",["CAL_CAL2"]],["CAL_FOTO2","Fotografía Pericial II",["CAL_FOTO1"]],["CAL_PSICO","Psicología Jurídica",["CAL_DEON"]]
+        ]),
+        fderCycle("Asignaturas comunes con Abogacía",[
+          ["CPC_EDC","Elementos de Derecho Constitucional",["CBC_PGL"]],["CPC_PEN","Elementos de Derecho Penal y Procesal Penal",["CPC_EDC"],"Anual"],["CPC_PROC","Elementos de Derecho Procesal Civil y Comercial",["CPC_EDC"]]
+        ])
+      ]},
+      {id:"uba_der_profesorado",name:"Profesorado para la Enseñanza Media y Superior en Ciencias Jurídicas",type:"Profesorado",faculty:"UBA",facultyGroup:"UBA · Derecho",cycles:[
+        fderCBC(),
+        fderCycle("Formación jurídica previa · Ciclo Profesional Común",FDER_CPC),
+        fderCycle("Formación jurídica previa · CPO obligatorio",FDER_CPO),
+        fderCycle("Formación pedagógica",[
+          ["PROF_DIDG","Didáctica General",["CPO_DIP","CPO_SOC","CPO_FAM","CPO_FIN","CPO_DIPR"]],["PROF_PSIEDU","Psicología Educacional",["CPO_DIP","CPO_SOC","CPO_FAM","CPO_FIN","CPO_DIPR"]],["PROF_EPIST","Epistemología y Metodología de la Investigación",["CPO_DIP","CPO_SOC","CPO_FAM","CPO_FIN","CPO_DIPR"]],["PROF_DIDES","Didáctica Especial",["PROF_DIDG","PROF_PSIEDU"]],["PROF_OBS","Observación y Prácticas de la Enseñanza",["PROF_DIDES"]],["PROF_FIL","Filosofía",["CPO_DIP","CPO_SOC","CPO_FAM","CPO_FIN","CPO_DIPR"]],["PROF_ORG","Aspectos Organizacionales y Administrativos de la Educación Argentina",["PROF_DIDG"]],["PROF_RES","Residencia Docente",["PROF_OBS","PROF_DIDES","PROF_ORG"]],["PROF_TPE","Teoría y Política Educacional",["PROF_DIDG","PROF_PSIEDU"]]
+        ])
+      ]}
+    ];
+    const SOC_OTHER_CAREERS = [...CAREERS_DB, ...UNLA_NEW_CAREERS, ...UNLP_FBA_NEW_CAREERS, ...UNLP_MED_NEW_CAREERS, ...UNLP_VET_NEW_CAREERS, ...UNQ_CYT_NEW_CAREERS, ...UNQ_ARTES_NEW_CAREERS, ...UNQ_SOCIALES_NEW_CAREERS, ...UNQ_ECONOMIA_ADMIN_NEW_CAREERS, ...FADU_CAREERS, ...FMED_CAREERS, ...FDER_CAREERS, UNLP_DCV_CAREER, UNLP_PROF_DCV_CAREER, AUD_CAREER_PUBLIC, AUD_TEC_CAREER_PUBLIC, CE_CONTADOR_PUBLICO_LIC_CAREER, CE_TEC_CONTABLE_CAREER, CE_TEC_ADMIN_CAREER, CE_LIC_ADMIN_CAREER, FI_INDUSTRIAL_CAREER, FI_RAILWAY_CAREER, FI_MECHANICAL_CAREER, FI_MECHATRONICS_CAREER, AG_AGRONOMIA, AG_ZOOTECNIA, AG_LIC_ECONOMIA, AG_LIC_BIOLOGICAS, AG_TEC_AGROECOLOGIA, AG_TEC_ARBOL, AG_TEC_ANIMAL, AG_TEC_VEGETAL, AG_TEC_ESPACIOS_VERDES, AG_TEC_AGROALIMENTARIO, AG_LIC_CALIDAD];
     const SOC_ALL_CAREERS = SOC_OTHER_CAREERS;
 
     // Mapa inverso: subjectKey -> carreras de UNLZ Sociales
@@ -14147,6 +14245,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     function isUbaFaduKey(k) { return UBA_FADU_KEY_RE.test(String(k || "")); }
     const UBA_FMED_KEY_RE = /^UBA_FMED_/;
     function isUbaFmedKey(k) { return UBA_FMED_KEY_RE.test(String(k || "")); }
+    const UBA_FDER_KEY_RE = /^UBA_DER_/;
+    function isUbaFderKey(k) { return UBA_FDER_KEY_RE.test(String(k || "")); }
     function isUnlpKey(k) {
       return UNLP_KEY_RE.test(String(k || ""));
     }
@@ -14170,11 +14270,11 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       if (isUnqKey(k)) return "UNQ";
       if (isUnlpKey(k)) return "UNLP";
       if (isUnlaKey(k)) return "UNLa";
-      if (isUbaFaduKey(k) || isUbaFmedKey(k)) return "UBA";
+      if (isUbaFaduKey(k) || isUbaFmedKey(k) || isUbaFderKey(k)) return "UBA";
       return "Sociales";
     }
     Object.entries(SUBJECTS_DB).forEach(([k, meta]) => {
-      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isUbaFaduKey(k) || isUbaFmedKey(k) || isEconomicasKey(k) || isIngenieriaKey(k) || isAgrariasKey(k)) return;
+      if (isDerechoKey(k) || isUnqKey(k) || isUnlpKey(k) || isUnlaKey(k) || isUbaFaduKey(k) || isUbaFmedKey(k) || isUbaFderKey(k) || isEconomicasKey(k) || isIngenieriaKey(k) || isAgrariasKey(k)) return;
       if (meta && isValidSiuCode(meta.code)) CODE_TO_SOC_KEY[String(meta.code).trim()] = k;
     });
 
@@ -15810,7 +15910,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     }
 
     function getSocCareerSubtitle(career) {
-      if (career.faculty === "UBA") return career.facultyGroup === "UBA · FMED" ? "UBA · Facultad de Medicina" : "UBA · FADU";
+      if (career.faculty === "UBA") return career.facultyGroup === "UBA · FMED" ? "UBA · Facultad de Medicina" : (career.facultyGroup === "UBA · Derecho" ? "UBA · Facultad de Derecho" : "UBA · FADU");
       if (career.faculty === "Derecho") return "UNLZ · Derecho";
       if (career.faculty === "Agrarias") return "UNLZ · Ciencias Agrarias";
       if (career.facultyGroup === "UNQ Artes") return "UNQ · Escuela Universitaria de Artes";
@@ -17096,7 +17196,11 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         portalLabel: "unq.edu.ar",
         portalUrl: "https://www.unq.edu.ar/"
       },
-      "uba_fadu_arquitectura": { label: "Plan de estudios y cuadro de correlatividades de Arquitectura", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/arquitectura/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
+            "uba_der_abogacia": {"label":"Plan de estudios de Abogacía · Texto ordenado 2023 (Res. CS 818/23)","inst":"Facultad de Derecho · UBA","url":"https://www.derecho.uba.ar/academica/carreras_grado/abogacia.php","portalLabel":"derecho.uba.ar","portalUrl":"https://www.derecho.uba.ar/academica/carreras_grado/"},
+      "uba_der_traductor": {"label":"Materias y correlatividades del Traductorado Público · Plan 2008","inst":"Facultad de Derecho · UBA","url":"https://www.derecho.uba.ar/academica/carreras_grado/traductorado_materias.php","portalLabel":"derecho.uba.ar","portalUrl":"https://www.derecho.uba.ar/academica/carreras_grado/"},
+      "uba_der_caligrafo": {"label":"Plan de Estudios de Calígrafo Público · 2015","inst":"Facultad de Derecho · UBA","url":"https://www.derecho.uba.ar/academica/carreras_grado/caligrafo_plan_estudios_2015.php","portalLabel":"derecho.uba.ar","portalUrl":"https://www.derecho.uba.ar/academica/carreras_grado/"},
+      "uba_der_profesorado": {"label":"Plan de estudios del Profesorado · Res. CS 3344/04 y modificatorias","inst":"Facultad de Derecho · UBA","url":"https://www.derecho.uba.ar/academica/profesorado_en_med_sup/profesorado_en_media_sup_plan-estudio.php","portalLabel":"derecho.uba.ar","portalUrl":"https://www.derecho.uba.ar/academica/carreras_grado/"},
+"uba_fadu_arquitectura": { label: "Plan de estudios y cuadro de correlatividades de Arquitectura", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/arquitectura/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
       "uba_fadu_diseno_grafico": { label: "Plan de estudios y cuadro de correlatividades de Diseño Gráfico", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/diseno-grafico/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
       "uba_fadu_imagen_sonido": { label: "Plan de estudios y cuadro de correlatividades de Diseño de Imagen y Sonido", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/diseno-de-imagen-y-sonido/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
       "uba_fadu_indumentaria": { label: "Plan de estudios y cuadro de correlatividades de Diseño de Indumentaria", inst: "FADU · Universidad de Buenos Aires", url: "https://www.fadu.uba.ar/diseno-de-indumentaria/", portalLabel: "fadu.uba.ar", portalUrl: "https://www.fadu.uba.ar/carreras/" },
