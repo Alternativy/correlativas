@@ -1632,6 +1632,7 @@
         <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · FADU">UBA · FADU (7)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · FMED">UBA · Medicina (12)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · Derecho">UBA · Derecho (4)</button>
+        <button class="picker-faculty-btn" type="button" data-pfaculty="UBA · Derecho">UBA · Derecho (4)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="UNLa">UNLa (23)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Económicas">UNLZ · Ciencias Económicas (4)</button>
         <button class="picker-faculty-btn" type="button" data-pfaculty="Ingeniería">UNLZ · Ingeniería (4)</button>
@@ -14245,6 +14246,8 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     function isUbaFaduKey(k) { return UBA_FADU_KEY_RE.test(String(k || "")); }
     const UBA_FMED_KEY_RE = /^UBA_FMED_/;
     function isUbaFmedKey(k) { return UBA_FMED_KEY_RE.test(String(k || "")); }
+    const UBA_FDER_KEY_RE = /^UBA_DER_/;
+    function isUbaFderKey(k) { return UBA_FDER_KEY_RE.test(String(k || "")); }
     const UBA_FDER_KEY_RE = /^UBA_DER_/;
     function isUbaFderKey(k) { return UBA_FDER_KEY_RE.test(String(k || "")); }
     function isUnlpKey(k) {
