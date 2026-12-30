@@ -14108,7 +14108,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       const rows = kind === "caligrafo"
         ? [["CBC_PGL","Principios Generales del Derecho Latinoamericano"],["CBC_IPC","Introducción al Pensamiento Científico"],["CBC_TYS","Trabajo y Sociedad"]]
         : [["CBC_SOC","Sociología"],["CBC_DDHH","Principios de Derechos Humanos y Derecho Constitucional"],["CBC_POL","Ciencia Política"],["CBC_ICSE","Introducción al Conocimiento de la Sociedad y el Estado"],["CBC_IPC","Introducción al Pensamiento Científico"],["CBC_PGL","Principios Generales del Derecho Latinoamericano"]];
-      if (kind === "traductor") rows.splice(4,0,["CBC_SEM","Semiología"]);
+      if (kind === "traductor") { rows.splice(2,1); rows.splice(4,0,["CBC_SEM","Semiología"]); }
       return fderCycle("Ciclo Básico Común", rows);
     }
     const FDER_CPC = [
@@ -14165,7 +14165,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
           ["TR_LD1","Lengua y Derecho I",["TR_L2"],"Anual"],["TR_T3","Traducción III: Traducción jurídica",["TR_T2"]],["TR_INT1","Interpretación I",["TR_L2","TR_F2"]],["TR_LD2","Lengua y Derecho II",["TR_LD1"],"Anual"],["TR_T4","Traducción IV: Traducción jurídica y económico-empresarial",["TR_T3"]],["TR_INT2","Interpretación II",["TR_INT1"]],["TR_ECO1","Contabilidad, Economía y Finanzas I (en español)",["CBC_SOC"]],["TR_ECO2","Contabilidad, Economía y Finanzas II (en lengua extranjera)",["TR_ECO1"]],["TR_REG","Régimen Legal de la Traducción y del Traductor Público",["TR_LD2"]],["TR_CONTR","Estudios lingüísticos contrastivos",["TR_L1"]],["TR_INV","Traducción Inversa",["TR_T4"]],["TR_TALLER","Taller de traducción e interpretación consecutiva",["TR_T4"]]
         ]),
         fderCycle("Asignaturas jurídicas comunes con Abogacía",[
-          ["CPC_CIV","Elementos de Derecho Civil (Parte General)",["CBC_PGL"]],["CPC_EDC","Elementos de Derecho Constitucional",["CBC_DDHH"]],["CPC_OBL","Obligaciones Civiles y Comerciales",["CPC_CIV"]],["CPC_COM","Elementos de Derecho Comercial",["CPC_CIV"]],["CPC_REAL","Elementos de Derechos Reales",["CPC_OBL"]],["CPC_CON","Contratos Civiles y Comerciales",["CPC_OBL"],"Anual"],["CPO_FAM","Derecho de Familia y Sucesiones",["CPC_CON","CPC_REAL"]],["CPO_SOC","Sociedades Civiles y Comerciales",["CPC_CON","CPC_COM"]],["CPC_PROC","Elementos de Derecho Procesal Civil y Comercial",["CPC_OBL"]],["CPC_PEN","Elementos de Derecho Penal y de Procesal Penal",["CPC_TGD","CPC_DHG"],"Anual"]
+          ["CPC_CIV","Elementos de Derecho Civil (Parte General)",["CBC_PGL"]],["CPC_EDC","Elementos de Derecho Constitucional",["CBC_DDHH"]],["CPC_OBL","Obligaciones Civiles y Comerciales",["CPC_CIV"]],["CPC_COM","Elementos de Derecho Comercial",["CPC_CIV"]],["CPC_REAL","Elementos de Derechos Reales",["CPC_OBL"]],["CPC_CON","Contratos Civiles y Comerciales",["CPC_OBL"],"Anual"],["CPO_FAM","Derecho de Familia y Sucesiones",["CPC_CON","CPC_REAL"]],["CPO_SOC","Sociedades Civiles y Comerciales",["CPC_CON","CPC_COM"]],["CPC_PROC","Elementos de Derecho Procesal Civil y Comercial",["CPC_OBL"]],["CPC_PEN","Elementos de Derecho Penal y de Procesal Penal",["CPC_EDC"],"Anual"]
         ])
       ]},
       {id:"uba_der_caligrafo",name:"Calígrafo Público",type:"Grado",faculty:"UBA",facultyGroup:"UBA · Derecho",cycles:[
@@ -14246,8 +14246,6 @@ const UNQ_CYT_NEW_CAREERS = (() => {
     function isUbaFaduKey(k) { return UBA_FADU_KEY_RE.test(String(k || "")); }
     const UBA_FMED_KEY_RE = /^UBA_FMED_/;
     function isUbaFmedKey(k) { return UBA_FMED_KEY_RE.test(String(k || "")); }
-    const UBA_FDER_KEY_RE = /^UBA_DER_/;
-    function isUbaFderKey(k) { return UBA_FDER_KEY_RE.test(String(k || "")); }
     const UBA_FDER_KEY_RE = /^UBA_DER_/;
     function isUbaFderKey(k) { return UBA_FDER_KEY_RE.test(String(k || "")); }
     function isUnlpKey(k) {
