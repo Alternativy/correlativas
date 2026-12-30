@@ -2624,8 +2624,8 @@
           subjectOffsets[item.key] = { x: item.baseX + left - item.left, y: item.baseY + top - item.top };
         });
         suppressNodeClick = true;
+        clearSubjectSelection();
         if (d.social) renderSocialesView(); else renderTree();
-        setTimeout(() => { suppressNodeClick = false; }, 0);
       }
       activeDrag = null;
     };
@@ -2634,6 +2634,7 @@
     stage.addEventListener("click", event => {
       if (!suppressNodeClick) return;
       if (event.target.closest(".tech-node")) {
+        suppressNodeClick = false;
         event.preventDefault();
         event.stopImmediatePropagation();
       }
