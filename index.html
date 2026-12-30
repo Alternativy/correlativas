@@ -15774,9 +15774,9 @@ const UNQ_CYT_NEW_CAREERS = (() => {
         ["TCOM1", "PUB1", "CVIS", "MKT1"],
         ["PUB4", "SEM", "MET", "PSIS"],
         ["TCOM2", "PUB2", "PAV", "PUB3"],
-        ["TCOM3", "PMED", "MKT2", "OPU"],
-        ["OAE", "DMUL", "SEMI", "IPUB"],
-        ["PRACT", "CREA", "POLMED", "PRENSA"]
+        ["TCOM3", "PMED", "MKT2", "OPI"],
+        ["OEMP", "DMUL", "SEMIOL", "INVP"],
+        ["PUB5", "CREAT_PUB", "LEGM", "PREN"]
       ];
       const languageIds = ["ING1", "ING2", "POR1", "POR2"];
       languageIds.forEach(id => {
@@ -15791,16 +15791,7 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       });
 
       // Traducir los nombres de referencia a los IDs reales del plan, sin alterar correlativas.
-      const aliases = {
-        TCOM1: "TCOM1", TCOM2: "TCOM2", TCOM3: "TCOM3",
-        PUB1: "PUB1", CVIS: "CVIS", MKT1: "MKT1", PUB4: "PUB4",
-        SEM: "SEM", MET: "MET", PSIS: "PSIS", PUB2: "PUB2",
-        PAV: "PAV", PUB3: "PUB3", PMED: "PMED", MKT2: "MKT2",
-        OPU: "OPU", OAE: "OAE", DMUL: "DMUL", SEMI: "SEMI",
-        IPUB: "IPUB", PRACT: "PRACT", CREA: "CREA", POLMED: "POLMED",
-        PRENSA: "PRENSA"
-      };
-      const resolvedColumns = columnIds.map(ids => ids.map(id => aliases[id] || id).filter(id => nodeMap[id]));
+      const resolvedColumns = columnIds.map(ids => ids.filter(id => nodeMap[id]));
       const eras = resolvedColumns.map((ids, index) => {
         const col = ids.map(id => nodeMap[id]);
         col._subLabel = index === 0 ? "Tronco Común" : (index % 2 ? "1° Cuatrimestre" : "2° Cuatrimestre");
