@@ -395,6 +395,19 @@
       user-select: none;
     }
     .tech-node:hover { transform: translateY(-2px) scale(1.015); z-index: 12; }
+    .tech-node { touch-action: none; cursor: grab; }
+    .tech-node.is-dragging { cursor: grabbing; transition: none !important; z-index: 30; transform: none !important; }
+    .tech-node.is-multi-selected {
+      outline: 2px solid #8ee6ff;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 4px rgba(75, 194, 238, 0.18), 0 0 16px rgba(75, 194, 238, 0.32);
+    }
+    .subject-selection-box {
+      position: fixed; z-index: 9999; pointer-events: none;
+      border: 1px solid rgba(142, 230, 255, 0.95);
+      background: rgba(75, 194, 238, 0.14);
+      box-shadow: 0 0 0 1px rgba(10, 25, 32, 0.65) inset;
+    }
     .tech-node.status-aprobado {
       background: linear-gradient(180deg, var(--node-done-bg1) 0%, var(--node-done-bg2) 100%);
       border-color: var(--node-done-border); color: var(--node-done-text);
@@ -1705,6 +1718,7 @@
         <button class="civ-btn" id="btn-zoom-in" title="Acercar">+</button>
         <button class="civ-btn" id="btn-zoom-fit" title="Ver el árbol completo en pantalla">Ver completo</button>
         <button class="civ-btn" id="btn-zoom-fit-v" title="Ajustar al alto de la pantalla">Ajustar vertical</button>
+        <button class="civ-btn" id="btn-snap-align" type="button" aria-pressed="false" title="Alinear materias con otras filas al arrastrar">Snap: desactivado</button>
       </div>
       <div class="legend" id="legend-bar"></div>
     </div>
@@ -2666,6 +2680,171 @@
     const viewport = document.getElementById("viewport");
     const svg = document.getElementById("pipes-svg");
 
+    // Posiciones manuales y selección múltiple: se conservan durante la sesión.
+    const subjectOffsets = Object.create(null);
+    const selectedNodes = new Set();
+    let snapAlignmentEnabled = false;
+    const snapButton = document.getElementById("btn-snap-align");
+    snapButton?.addEventListener("click", () => {
+      snapAlignmentEnabled = !snapAlignmentEnabled;
+      snapButton.textContent = snapAlignmentEnabled ? "Snap: activado" : "Snap: desactivado";
+      snapButton.setAttribute("aria-pressed", String(snapAlignmentEnabled));
+      snapButton.classList.toggle("active", snapAlignmentEnabled);
+    });
+    let activeDrag = null;
+    let activeSelection = null;
+    let suppressNodeClick = false;
+    const offsetKey = (id, social = activeKey === "sociales") =>
+      (social ? (socCareerId || "sociales") : activeKey) + ":" + id;
+
+    function clearSubjectSelection() {
+      selectedNodes.forEach(node => node.classList.remove("is-multi-selected"));
+      selectedNodes.clear();
+    }
+
+    function updateSubjectSelection(rect, social) {
+      clearSubjectSelection();
+      stage.querySelectorAll(".tech-node").forEach(node => {
+        if (!!node.dataset.socId !== social) return;
+        const r = node.getBoundingClientRect();
+        if (r.right >= rect.left && r.left <= rect.right && r.bottom >= rect.top && r.top <= rect.bottom) {
+          selectedNodes.add(node);
+          node.classList.add("is-multi-selected");
+        }
+      });
+    }
+
+    stage.addEventListener("pointerdown", event => {
+      if (event.button !== 0 || event.target.closest("button, a, input")) return;
+      const node = event.target.closest(".tech-node");
+      if (!node) {
+        if (event.target.closest(".pipes-svg")) return;
+        clearSubjectSelection();
+        const box = document.createElement("div");
+        box.className = "subject-selection-box";
+        document.body.appendChild(box);
+        activeSelection = { startX: event.clientX, startY: event.clientY, social: activeKey === "sociales", box, moved: false };
+        stage.setPointerCapture?.(event.pointerId);
+        event.preventDefault();
+        return;
+      }
+
+      const id = node.dataset.id || node.dataset.socId;
+      if (!id) return;
+      const social = !!node.dataset.socId;
+      if (!selectedNodes.has(node)) {
+        clearSubjectSelection();
+        selectedNodes.add(node);
+        node.classList.add("is-multi-selected");
+      }
+      const group = [...selectedNodes].filter(n => (!!n.dataset.socId === social));
+      const zoom = social ? (window.socZoom || 1) : (cur().zoom || 1);
+      activeDrag = {
+        nodes: group.map(n => {
+          const nodeId = n.dataset.id || n.dataset.socId;
+          const key = offsetKey(nodeId, social);
+          const offset = subjectOffsets[key] || { x: 0, y: 0 };
+          return { node: n, key, baseX: offset.x, baseY: offset.y,
+            left: parseFloat(n.style.left) || 0, top: parseFloat(n.style.top) || 0 };
+        }),
+        startX: event.clientX, startY: event.clientY, zoom, moved: false, social
+      };
+      group.forEach(n => n.classList.add("is-dragging"));
+      stage.setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+    });
+
+    stage.addEventListener("pointermove", event => {
+      if (activeSelection) {
+        const a = activeSelection;
+        const left = Math.min(a.startX, event.clientX), top = Math.min(a.startY, event.clientY);
+        const width = Math.abs(event.clientX - a.startX), height = Math.abs(event.clientY - a.startY);
+        a.box.style.left = left + "px"; a.box.style.top = top + "px";
+        a.box.style.width = width + "px"; a.box.style.height = height + "px";
+        if (width + height > 5) {
+          a.moved = true;
+          updateSubjectSelection({ left, top, right: left + width, bottom: top + height }, a.social);
+        }
+        return;
+      }
+      if (!activeDrag) return;
+      const d = activeDrag;
+      const dx = (event.clientX - d.startX) / d.zoom;
+      const dy = (event.clientY - d.startY) / d.zoom;
+      if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
+      if (!d.moved) return;
+
+      let snappedDy = dy;
+      if (snapAlignmentEnabled) {
+        const moving = new Set(d.nodes.map(item => item.node));
+        const targets = [...stage.querySelectorAll(".tech-node")].filter(node =>
+          !moving.has(node) && (!!node.dataset.socId === d.social)
+        );
+        const tolerance = 10 / d.zoom;
+        let best = null;
+        d.nodes.forEach(item => {
+          const h = item.node.offsetHeight;
+          const movingYs = [item.top + dy, item.top + dy + h / 2, item.top + dy + h];
+          targets.forEach(target => {
+            const top = parseFloat(target.style.top) || 0;
+            if (Math.abs(top - item.top) < Math.max(h, target.offsetHeight) * 0.65) return;
+            const targetH = target.offsetHeight;
+            const targetYs = [top, top + targetH / 2, top + targetH];
+            movingYs.forEach((movingY, mi) => targetYs.forEach((targetY, ti) => {
+              const correction = targetY - movingY;
+              const distance = Math.abs(correction);
+              if (distance <= tolerance && (!best || distance < best.distance)) {
+                best = { distance, correction };
+              }
+            }));
+          });
+        });
+        if (best) snappedDy += best.correction;
+      }
+
+      d.nodes.forEach(item => {
+        item.node.style.left = (item.left + dx) + "px";
+        item.node.style.top = (item.top + snappedDy) + "px";
+      });
+      d.lastDx = dx;
+      d.lastDy = snappedDy;
+    });
+
+    const finishSubjectDrag = () => {
+      if (activeSelection) {
+        activeSelection.box.remove();
+        activeSelection = null;
+      }
+      if (!activeDrag) return;
+      const d = activeDrag;
+      d.nodes.forEach(item => item.node.classList.remove("is-dragging"));
+      if (d.moved) {
+        d.nodes.forEach(item => {
+          subjectOffsets[item.key] = {
+            x: item.baseX + (d.lastDx || 0),
+            y: item.baseY + (d.lastDy || 0)
+          };
+        });
+        suppressNodeClick = true;
+        clearSubjectSelection();
+        setTimeout(() => {
+          if (d.social) renderSocialesView(); else renderTree();
+          suppressNodeClick = false;
+        }, 80);
+      }
+      activeDrag = null;
+    };
+    stage.addEventListener("pointerup", finishSubjectDrag);
+    stage.addEventListener("pointercancel", finishSubjectDrag);
+    stage.addEventListener("click", event => {
+      if (!suppressNodeClick) return;
+      if (event.target.closest(".tech-node")) {
+        suppressNodeClick = false;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+
     const cur = () => CAREERS[activeKey];
     const getById = (id, key = activeKey) => CAREERS[key].subjects.find(s => s.id === id);
     const isPassed = s => s.status === "Aprobado" || s.status === "Equivalencia" || s.status === "Acreditada";
@@ -2867,7 +3046,8 @@
 
     function nodePos(sub) {
       const c = cur();
-      return { x: c.leftPad + sub.era * c.colWidth, y: c.topOffset + getNodeRow(sub) * c.rowStep };
+      const offset = subjectOffsets[offsetKey(sub.id, false)] || { x: 0, y: 0 };
+      return { x: c.leftPad + sub.era * c.colWidth + offset.x, y: c.topOffset + getNodeRow(sub) * c.rowStep + offset.y };
     }
 
     function buildPipePath(fromSub, toSub, kind, idx) {
@@ -15931,6 +16111,12 @@ const UNQ_CYT_NEW_CAREERS = (() => {
       const career = filteredList.find(c => c.id === socCareerId) || filteredList[0] || SOC_OTHER_CAREERS[0];
       socCareerId = career.id;
       socLayout = buildSocLayout(career);
+      socLayout.orderedIds.forEach(id => {
+        const offset = subjectOffsets[offsetKey(id, true)] || { x: 0, y: 0 };
+        const node = socLayout.nodeMap[id];
+        node.x += offset.x;
+        node.y += offset.y;
+      });
       if (typeof updateFooterSource === 'function') updateFooterSource();
 
       const audMs = career.id === "audiovision_unla" ? getAudiovisionMentionStats() : null;
